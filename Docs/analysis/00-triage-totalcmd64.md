@@ -1,5 +1,8 @@
 # Triaje inicial — TOTALCMD64.EXE (Total Commander 11.51 x64)
 
+> Archivo histórico: conserva rutas y afirmaciones de su etapa original.
+> Consultar el [estado actual](../project/STATUS.md) y la [migración](../development/DOCUMENTATION.md).
+
 Fecha: 2026-12-21
 Herramientas: REA 6.7.0 (Ghidra Rust worker 2.1.0), objdump, GNU strings.
 

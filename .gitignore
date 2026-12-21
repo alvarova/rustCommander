@@ -6,12 +6,12 @@
 /referencia/
 
 # Large, reproducible analysis databases and inventories
-/analysis/ghidra/project/
-/analysis/rizin/totalcmd.rzdb
-/analysis/rizin/functions.json
-/analysis/rizin/callgraph.json
-/analysis/rizin/strings.json
-/analysis/rizin/callers.json
+/Docs/analysis/ghidra/project/
+/Docs/analysis/rizin/totalcmd.rzdb
+/Docs/analysis/rizin/functions.json
+/Docs/analysis/rizin/callgraph.json
+/Docs/analysis/rizin/strings.json
+/Docs/analysis/rizin/callers.json
 
 # Local caches, credentials and runtime state
 __pycache__/

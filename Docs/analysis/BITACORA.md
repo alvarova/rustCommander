@@ -1,5 +1,8 @@
 # Bitácora — RustCommander / análisis de Total Commander 11.51 x64
 
+> Archivo histórico: conserva rutas y afirmaciones de su etapa original.
+> Consultar el [estado actual](../project/STATUS.md) y la [migración](../development/DOCUMENTATION.md).
+
 Registro cronológico de interacciones, comandos relevantes y hallazgos.
 Última actualización: 2026-12-21.
 

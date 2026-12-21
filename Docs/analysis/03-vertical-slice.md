@@ -1,5 +1,8 @@
 # Rebanada vertical: arranque → ventana principal → panel de archivos (etapa 3)
 
+> Archivo histórico: conserva rutas y afirmaciones de su etapa original.
+> Consultar el [estado actual](../project/STATUS.md) y la [migración](../development/DOCUMENTATION.md).
+
 Fecha: 2026-12-21
 Fuentes: `analysis/ghidra/decompiled_anchors.c` (Ghidra 12.2, JDK 25),
 `analysis/ghidra/ghidra_functions.csv`, `02-functional-surface.md`.

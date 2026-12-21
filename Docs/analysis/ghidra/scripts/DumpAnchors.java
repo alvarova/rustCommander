@@ -12,7 +12,7 @@ import java.nio.file.Paths;
 import java.util.Collection;
 
 public class DumpAnchors extends GhidraScript {
-    private static final String OUT = "/home/alvarova/Public/00.Personal/RustCommander/analysis/ghidra";
+    private static final String OUT = "/home/alvarova/Public/00.Personal/RustCommander/Docs/analysis/ghidra";
 
     private static int count(Collection<?> c) {
         return c == null ? 0 : c.size();

@@ -2,8 +2,8 @@
 """Genera rc-core/src/rt_strings.rs desde los RT_STRING extraídos del EXE."""
 import json, os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'analysis', 'resources', 'rt_string.json')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+SRC = os.path.join(ROOT, 'Docs', 'analysis', 'resources', 'rt_string.json')
 DST = os.path.join(ROOT, 'rustcommander', 'crates', 'rc-core', 'src', 'rt_strings.rs')
 
 def rust_str(s):
@@ -24,8 +24,8 @@ rt = json.load(open(SRC, encoding='utf-8'))
 items = sorted(((int(k), v['text']) for k, v in rt.items()), key=lambda p: p[0])
 with open(DST, 'w', encoding='utf-8') as f:
     f.write('//! Tabla RT_STRING de TOTALCMD64.EXE (Total Commander 11.51 x64).\n')
-    f.write('//! Generada por `analysis/gen_rt_strings.py`; no editar a mano.\n')
-    f.write('//! Fuente: `analysis/resources/rt_string.json` (86 bloques, %d entradas).\n\n' % len(items))
+    f.write('//! Generada por `Docs/analysis/gen_rt_strings.py`; no editar a mano.\n')
+    f.write('//! Fuente: `Docs/analysis/resources/rt_string.json` (86 bloques, %d entradas).\n\n' % len(items))
     f.write('pub const RT_STRINGS: &[(u16, &str)] = &[\n')
     for ident, text in items:
         f.write('    (%d, %s),\n' % (ident, rust_str(text)))

@@ -3,36 +3,27 @@
 Prototipo de administrador de archivos en Rust, basado en el comportamiento
 observable de Total Commander 11.51 x64.
 
+**Estado:** prototipo v0.1.0; existen bloqueantes de compilación y riesgos en
+operaciones de archivo. No usar con datos importantes. Ver [estado actual](Docs/project/STATUS.md).
+
+## Puntos de entrada
+
+- [Documentación y conocimiento](Docs/README.md)
+- [Instrucciones para agentes IA](AGENTS.md)
+- [Preparar el entorno](Docs/development/SETUP.md)
+- [Arquitectura](Docs/architecture/OVERVIEW.md)
+- [Próximas tareas](Docs/project/ROADMAP.md)
+- [Contrato funcional](Docs/spec/SPEC.md)
+
 ## Estructura
 
-- `rustcommander/`: workspace de la aplicación (`rc-core`, `rc-ui`, `rc-verify`).
-- `analysis/`: bitácora, informes, scripts y evidencias del análisis.
-- `install-rea.sh`: descarga local histórica; contiene HTML, no un script ejecutable válido.
-- `referencia/` y `rea-rust/`: dependencias locales externas, excluidas de Git.
+| Ruta | Contenido |
+|---|---|
+| `rustcommander/` | Workspace Cargo: `rc-core`, `rc-ui`, `rc-verify` |
+| `Docs/` | Documentación, conocimiento, recursos y evidencias |
+| `analysis` | Alias de compatibilidad hacia `Docs/analysis` |
+| `referencia/`, `rea-rust/` | Original y tooling externos, no versionados |
+| `Docs/archive/install-rea.html` | Descarga histórica HTML; no es un instalador |
 
-Las compilaciones, bases de Ghidra/rizin e inventarios JSON de mayor tamaño
-también quedan excluidos. Este repositorio conserva los informes, scripts y
-extractos de análisis; no constituye una copia completa del entorno local.
-
-## Estado del primer snapshot
-
-Snapshot del 21 de diciembre de 2026, **no una versión estable**.
-
-Existe una interfaz eframe/egui con dos paneles, navegación, configuración INI,
-temas y comandos internos básicos. Copiar/mover/borrar están en desarrollo.
-
-La revisión previa al snapshot detectó:
-
-- `cargo build --workspace --locked`: falla por usar `move` como variable en
-  `rustcommander/crates/rc-ui/src/app.rs`.
-- `cargo test --workspace --locked`: falla por variables `plan` que ocultan la
-  función homónima en `rustcommander/crates/rc-core/src/ops.rs`.
-- Las comprobaciones de formato y Clippy no pasan.
-- Las operaciones de archivo necesitan protecciones frente a origen y destino
-  idénticos y frente a operar sobre `..`. No usar con datos importantes.
-
-Los reportes históricos de verificación no certifican este snapshot. Parte de
-la documentación interna todavía describe una etapa anterior de desarrollo.
-
-Consultar [la documentación de la aplicación](rustcommander/README.md) y
-[la bitácora](analysis/BITACORA.md) para el contexto y los comandos de trabajo.
+El repositorio no incluye compilaciones ni bases pesadas de análisis.
+El primer snapshot es `cb66447`; esta organización no corrige la aplicación.

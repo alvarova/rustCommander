@@ -1,5 +1,8 @@
 # Superficie funcional — TOTALCMD64.EXE (etapa 2)
 
+> Archivo histórico: conserva rutas y afirmaciones de su etapa original.
+> Consultar el [estado actual](../project/STATUS.md) y la [migración](../development/DOCUMENTATION.md).
+
 Fecha: 2026-12-21
 Sujeto: `referencia/TOTALCMD64.EXE` (SHA-256 `cfb4e7f0…cfd56a`), Total Commander 11.51 x64.
 Entradas: `analysis/rizin/*.json`, recursos PE leídos con `rizin iRj`, `analysis/extract_surface.py`.

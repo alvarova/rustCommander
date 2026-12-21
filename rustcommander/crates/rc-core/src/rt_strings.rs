@@ -1,6 +1,6 @@
 //! Tabla RT_STRING de TOTALCMD64.EXE (Total Commander 11.51 x64).
-//! Generada por `analysis/gen_rt_strings.py`; no editar a mano.
-//! Fuente: `analysis/resources/rt_string.json` (86 bloques, 1070 entradas).
+//! Generada por `Docs/analysis/gen_rt_strings.py`; no editar a mano.
+//! Fuente: `Docs/analysis/resources/rt_string.json` (86 bloques, 1070 entradas).
 
 pub const RT_STRINGS: &[(u16, &str)] = &[
     (0, "Access denied on file\n%s!"),

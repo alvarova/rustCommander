@@ -3,14 +3,14 @@
 
 Extrae recursos PE (RT_STRING, DFM/RCDATA, RT_DIALOG, manifiesto) y construye
 un indice de strings UTF-16 con sus referencias desde el call graph de rizin.
-No modifica el binario; solo escribe artefactos en analysis/resources/.
+No modifica el binario; solo escribe artefactos en Docs/analysis/resources/.
 """
 import json, os, struct, collections, re
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 EXE = os.path.join(ROOT, 'referencia', 'TOTALCMD64.EXE')
-OUT = os.path.join(ROOT, 'analysis', 'resources')
-RZ = os.path.join(ROOT, 'analysis', 'rizin')
+OUT = os.path.join(ROOT, 'Docs', 'analysis', 'resources')
+RZ = os.path.join(ROOT, 'Docs', 'analysis', 'rizin')
 os.makedirs(OUT, exist_ok=True)
 
 data = open(EXE, 'rb').read()

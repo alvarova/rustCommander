@@ -2,7 +2,7 @@
 //!
 //! `rust-anything` no analiza PE nativos, así que no puede verificar el EXE de
 //! Total Commander directamente. Este crate ejecuta sus comandos sobre el port
-//! Rust y guarda cada resultado como evidencia en `analysis/verification/`.
+//! Rust y guarda cada resultado como evidencia en `Docs/analysis/verification/`.
 
 use std::env;
 use std::fs;
@@ -71,7 +71,7 @@ fn main() {
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_secs())
         .unwrap_or(0);
-    let dir = root.join("../analysis/verification");
+    let dir = root.join("../Docs/analysis/verification");
     if let Err(e) = fs::create_dir_all(&dir) {
         eprintln!("No se pudo crear {}: {}", dir.display(), e);
     } else {
