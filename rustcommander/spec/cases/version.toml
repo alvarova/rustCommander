@@ -1,0 +1,4 @@
+bin.name = "rustcommander"
+args = ["--version"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,1324 @@
+{
+ "TCALENDARPOPUPFORM": {
+  "class": "TCalendarPopupForm",
+  "name": "CalendarPopupForm",
+  "depth": 0,
+  "props": {
+   "Left": 635,
+   "Height": 192,
+   "Top": 259,
+   "Width": 233,
+   "AutoSize": true,
+   "BorderIcons": [
+    "biMinimize",
+    "biMaximize"
+   ],
+   "BorderStyle": "bsNone",
+   "Caption": "CalendarPopupForm",
+   "ClientHeight": 192,
+   "ClientWidth": 233,
+   "OnClose": "FormClose",
+   "OnCreate": "FormCreate",
+   "OnDeactivate": "FormDeactivate",
+   "PopupMode": "pmAuto",
+   "LCLVersion": "0.9.31"
+  },
+  "children": [
+   {
+    "class": "TCalendar",
+    "name": "Calendar",
+    "depth": 1,
+    "props": {
+     "Left": 1,
+     "Height": 176,
+     "Top": 1,
+     "Width": 177,
+     "AutoSize": true,
+     "BorderSpacing.Around": 1,
+     "DateTime": 38823,
+     "OnDblClick": "CalendarDblClick",
+     "OnKeyDown": "CalendarKeyDown",
+     "TabStop": true
+    },
+    "children": []
+   }
+  ]
+ },
+ "TDUPESELFORM": {
+  "class": "TDupeSelForm",
+  "name": "DupeSelForm",
+  "depth": 0,
+  "props": {
+   "Tag": 1,
+   "Left": 428,
+   "Height": 418,
+   "Top": 187,
+   "Width": 452,
+   "HelpContext": 1050,
+   "HorzScrollBar.Visible": false,
+   "VertScrollBar.Visible": false,
+   "BorderIcons": [
+    "biSystemMenu",
+    "biMaximize"
+   ],
+   "Caption": "Select duplicate files",
+   "ClientHeight": 418,
+   "ClientWidth": 452,
+   "Font.Color": "clWindowText",
+   "Font.Height": -11,
+   "Font.Name": "MS Sans Serif",
+   "KeyPreview": true,
+   "OnClose": "FormClose",
+   "OnCloseQuery": "FormCloseQuery",
+   "OnDestroy": "FormDestroy",
+   "OnKeyDown": "FormKeyDown",
+   "OnResize": "FormResize",
+   "OnShow": "FormShow"
+  },
+  "children": [
+   {
+    "class": "\u0000\u0011",
+    "name": "ExtendedNotebook\u000bTabNotebook\u0003Tag\u0002\u0002\u0004Left\u0002\b\u0006Height\u0003B\u0001\u0003Top\u0002\u0003\u0005Width\u0003µ\u0001\nActivePage\u0007\u0005Page1",
+    "depth": 1,
+    "props": {
+     "TabIndex": 0,
+     "TabOrder": 0
+    },
+    "children": [
+     {
+      "class": "TTabSheet",
+      "name": "Page1",
+      "depth": 2,
+      "props": {
+       "Caption": "Files",
+       "ClientHeight": 296,
+       "ClientWidth": 429
+      },
+      "children": [
+       {
+        "class": "TMyLabel",
+        "name": "SelLabel",
+        "depth": 3,
+        "props": {
+         "Tag": 3,
+         "Left": 8,
+         "Height": 17,
+         "Top": 4,
+         "Width": 409,
+         "RTLFlag": false,
+         "AutoSize": false,
+         "Caption": "Select by &name/extension:",
+         "FocusControl": "SelByNameCombo",
+         "ParentColor": false,
+         "WordWrap": true
+        },
+        "children": []
+       },
+       {
+        "class": "TMyLabel",
+        "name": "UnselLabel",
+        "depth": 3,
+        "props": {
+         "Tag": 4,
+         "Left": 8,
+         "Height": 17,
+         "Top": 50,
+         "Width": 409,
+         "RTLFlag": false,
+         "AutoSize": false,
+         "Caption": "&Remove selection by name/extension:",
+         "FocusControl": "RemoveByNameCombo",
+         "ParentColor": false,
+         "WordWrap": true
+        },
+        "children": []
+       },
+       {
+        "class": "TMyLabel",
+        "name": "SelByDateTimeLabel",
+        "depth": 3,
+        "props": {
+         "Tag": 5,
+         "Left": 8,
+         "Height": 17,
+         "Top": 112,
+         "Width": 168,
+         "RTLFlag": false,
+         "AutoSize": false,
+         "Caption": "Select by date/&time:",
+         "FocusControl": "SelByDateTimeCombo",
+         "ParentColor": false
+        },
+        "children": []
+       },
+       {
+        "class": "TMyLabel",
+        "name": "SelBySizeLabel",
+        "depth": 3,
+        "props": {
+         "Tag": 6,
+         "Left": 8,
+         "Height": 17,
+         "Top": 139,
+         "Width": 168,
+         "RTLFlag": false,
+         "AutoSize": false,
+         "Caption": "Select by file si&ze:",
+         "FocusControl": "SelBySizeCombo",
+         "ParentColor": false
+        },
+        "children": []
+       },
+       {
+        "class": "TMyComboBox",
+        "name": "SelByNameCombo",
+        "depth": 3,
+        "props": {
+         "Left": 8,
+         "Height": 21,
+         "Top": 21,
+         "Width": 373,
+         "DropDownCount": 10,
+         "Font.Color": "clWindowText",
+         "Font.Height": -11,
+         "Font.Name": "MS Sans Serif",
+         "ItemHeight": 13,
+         "ParentFont": false,
+         "TabOrder": 0
+        },
+        "children": []
+       },
+       {
+        "class": "TButton",
+        "name": "SelByNameBtn",
+        "depth": 3,
+        "props": {
+         "Left": 384,
+         "Height": 25,
+         "Top": 18,
+         "Width": 33,
+         "Caption": ">>",
+         "OnClick": "SelByNameBtnClick",
+         "TabOrder": 1
+        },
+        "children": []
+       },
+       {
+        "class": "TMyComboBox",
+        "name": "RemoveByNameCombo",
+        "depth": 3,
+        "props": {
+         "Left": 8,
+         "Height": 21,
+         "Top": 67,
+         "Width": 373,
+         "DropDownCount": 10,
+         "Font.Color": "clWindowText",
+         "Font.Height": -11,
+         "Font.Name": "MS Sans Serif",
+         "ItemHeight": 13,
+         "ParentFont": false,
+         "TabOrder": 2
+        },
+        "children": []
+       },
+       {
+        "class": "TButton",
+        "name": "RemoveByNameBtn",
+        "depth": 3,
+        "props": {
+         "Left": 384,
+         "Height": 25,
+         "Top": 64,
+         "Width": 33,
+         "Caption": ">>",
+         "OnClick": "RemoveByNameBtnClick",
+         "TabOrder": 3
+        },
+        "children": []
+       },
+       {
+        "class": "TMyComboBox",
+        "name": "SelByDateTimeCombo",
+        "depth": 3,
+        "props": {
+         "Tag": 19,
+         "Left": 176,
+         "Height": 21,
+         "Top": 108,
+         "Width": 245,
+         "ItemHeight": 13,
+         "Items.Strings": [
+          "-----",
+          "All older files",
+          "All newer files",
+          "Just the oldest file",
+          "Just the newest file"
+         ],
+         "Style": "csDropDownList",
+         "TabOrder": 4
+        },
+        "children": []
+       },
+       {
+        "class": "TMyComboBox",
+        "name": "SelBySizeCombo",
+        "depth": 3,
+        "props": {
+         "Tag": 20,
+         "Left": 176,
+         "Height": 21,
+         "Top": 135,
+         "Width": 245,
+         "ItemHeight": 13,
+         "Items.Strings": [
+          "-----",
+          "All larger than the smallest file",
+          "All smaller than the largest file",
+          "Just the largest file",
+          "Just the smallest file"
+         ],
+         "Style": "csDropDownList",
+         "TabOrder": 5
+        },
+        "children": []
+       }
+      ]
+     },
+     {
+      "class": "TTabSheet",
+      "name": "Page2",
+      "depth": 2,
+      "props": {
+       "Caption": "Select by folder",
+       "ClientHeight": 296,
+       "ClientWidth": 429
+      },
+      "children": [
+       {
+        "class": "TMyPanel",
+        "name": "Panel2",
+        "depth": 3,
+        "props": {
+         "Left": 0,
+         "Height": 88,
+         "Top": 208,
+         "Width": 429,
+         "Align": "alBottom",
+         "BevelOuter": "bvNone",
+         "ClientHeight": 88,
+         "ClientWidth": 429,
+         "TabOrder": 1,
+         "RightLine": false,
+         "NoFlicker": false
+        },
+        "children": [
+         {
+          "class": "TMyLabel",
+          "name": "FolderPatternLabel",
+          "depth": 4,
+          "props": {
+           "Tag": 11,
+           "Left": 8,
+           "Height": 17,
+           "Top": 25,
+           "Width": 161,
+           "RTLFlag": false,
+           "AutoSize": false,
+           "Caption": "Select folders by &pattern:",
+           "FocusControl": "DirSelCombo",
+           "ParentColor": false,
+           "WordWrap": true
+          },
+          "children": []
+         },
+         {
+          "class": "TMyCheckBox",
+          "name": "DirSelSubfolders",
+          "depth": 4,
+          "props": {
+           "Tag": 10,
+           "Left": 20,
+           "Height": 19,
+           "Top": 4,
+           "Width": 264,
+           "Caption": "Also select all s&ubfolders (manually and with pattern)",
+           "TabOrder": 0
+          },
+          "children": []
+         },
+         {
+          "class": "TMyComboBox",
+          "name": "DirSelCombo",
+          "depth": 4,
+          "props": {
+           "Left": 172,
+           "Height": 21,
+           "Top": 22,
+           "Width": 249,
+           "DropDownCount": 20,
+           "Font.Color": "clWindowText",
+           "Font.Height": -11,
+           "Font.Name": "MS Sans Serif",
+           "ItemHeight": 13,
+           "ParentFont": false,
+           "TabOrder": 1
+          },
+          "children": []
+         },
+         {
+          "class": "TMyCheckBox",
+          "name": "DirSelParentOnly",
+          "depth": 4,
+          "props": {
+           "Tag": 12,
+           "Left": 20,
+           "Height": 19,
+           "Top": 45,
+           "Width": 258,
+           "Caption": "Apply this pattern &only to the direct parent directory",
+           "TabOrder": 2
+          },
+          "children": []
+         },
+         {
+          "class": "TButton",
+          "name": "DirSelSelect",
+          "depth": 4,
+          "props": {
+           "Tag": 13,
+           "Left": 8,
+           "Height": 23,
+           "Top": 63,
+           "Width": 80,
+           "Caption": "&Select",
+           "OnClick": "DirSelSelectClick",
+           "TabOrder": 3
+          },
+          "children": []
+         },
+         {
+          "class": "TButton",
+          "name": "DirSelRemove",
+          "depth": 4,
+          "props": {
+           "Tag": 14,
+           "Left": 92,
+           "Height": 23,
+           "Top": 63,
+           "Width": 80,
+           "Caption": "&Remove",
+           "OnClick": "DirSelRemoveClick",
+           "TabOrder": 4
+          },
+          "children": []
+         },
+         {
+          "class": "TButton",
+          "name": "DirSelAll",
+          "depth": 4,
+          "props": {
+           "Tag": 15,
+           "Left": 173,
+           "Height": 23,
+           "Top": 63,
+           "Width": 80,
+           "Caption": "Al&l",
+           "OnClick": "DirSelAllClick",
+           "TabOrder": 5
+          },
+          "children": []
+         },
+         {
+          "class": "TButton",
+          "name": "DirSelNone",
+          "depth": 4,
+          "props": {
+           "Tag": 16,
+           "Left": 257,
+           "Height": 23,
+           "Top": 63,
+           "Width": 80,
+           "Caption": "&None",
+           "OnClick": "DirSelNoneClick",
+           "TabOrder": 6
+          },
+          "children": []
+         },
+         {
+          "class": "TButton",
+          "name": "DirSelReverse",
+          "depth": 4,
+          "props": {
+           "Tag": 17,
+           "Left": 341,
+           "Height": 23,
+           "Top": 63,
+           "Width": 80,
+           "Caption": "Re&verse",
+           "OnClick": "DirSelReverseClick",
+           "TabOrder": 7
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "class": "TPanel",
+        "name": "Panel3",
+        "depth": 3,
+        "props": {
+         "Left": 0,
+         "Height": 208,
+         "Top": 0,
+         "Width": 429,
+         "Align": "alClient",
+         "BevelOuter": "bvNone",
+         "Caption": "Panel3",
+         "ClientHeight": 208,
+         "ClientWidth": 429,
+         "TabOrder": 0,
+         "OnResize": "Panel3Resize"
+        },
+        "children": [
+         {
+          "class": "TMyLabel",
+          "name": "DirListLabel",
+          "depth": 4,
+          "props": {
+           "Tag": 9,
+           "Left": 8,
+           "Height": 17,
+           "Top": 2,
+           "Width": 413,
+           "RTLFlag": false,
+           "AutoSize": false,
+           "Caption": "&Choose folders in which files can be selected:",
+           "FocusControl": "DirSelList",
+           "ParentColor": false,
+           "WordWrap": true
+          },
+          "children": []
+         },
+         {
+          "class": "TMyListBox",
+          "name": "DirSelList",
+          "depth": 4,
+          "props": {
+           "Left": 8,
+           "Height": 189,
+           "Top": 17,
+           "Width": 413,
+           "ExtendedSelect": false,
+           "ItemHeight": 13,
+           "MultiSelect": true,
+           "OnClick": "DirSelListClick",
+           "OnDrawItem": "DirSelListDrawItem",
+           "OnKeyUp": "DirSelListKeyUp",
+           "Style": "lbOwnerDrawFixed",
+           "TabOrder": 0,
+           "AlreadyErasedOnce": true,
+           "TrueColumnWidth": 0,
+           "OnLButtonDown": "DirSelListLButtonDown"
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "flags": 240
+   },
+   {
+    "class": "\u0001\b",
+    "name": "MyPanel\u0006Panel1\u0004Left\u0002\u0000\u0006Height\u0002^\u0003Top\u0003E\u0001\u0005Width\u0003Ã\u0001\nBevelOuter\u0007\u0006bvNone\fClientHeight\u0002^\u000bCli",
+    "depth": 1,
+    "props": {
+     "ntWidth\u0003Ã\u0001\bTabOrder\u0002\u0001\tRightLine\b\tNoFlicker\b\u0000\bTMyLabel\u0006Label2\u0004Left\u0003\u0000\u0006Height\u0002\r\u0003Top\u0002,\u0005Width\u0002\u0015\u0007RTLFlag\b\t": "<unknown:0x41>",
+     "ignment\u0007\u000etaRightJustify\bAutoSize\b\u0007Caption\u0006\u0003&2.\fFocusControl\u0007\nKeepCombo2\u000bParentColor\b\u0000\u0000\bTMyLabel\u0006Label3\u0004Left\u0003": "<unknown:0x28>",
+     "\u0006": "<unknown:0x48>",
+     "ight\u0002\r\u0003Top\u0002,\u0005Width\u0002\u0015\u0007RTLFlag\b\tAlignment\u0007\u000etaRightJustify\bAutoSize\b\u0007Caption\u0006\u0003&3.\fFocusControl\u0007\nKeepComb": "<unknown:0x6f>",
+     "\u000bParentColor\b\u0000\u0000\bTMyLabel\u0006Label1\u0004Left\u0002\u0004\u0006Height\u0002\r\u0003Top": 44,
+     "Width": 17,
+     "RTLFlag": false,
+     "Alignment": "taRightJustify",
+     "AutoSize": false,
+     "Caption": "&1.",
+     "FocusControl": "KeepCombo1",
+     "ParentColor": false
+    },
+    "children": [],
+    "flags": 240
+   },
+   {
+    "class": "TMyLabel",
+    "name": "NoteLabel",
+    "depth": 1,
+    "props": {
+     "Tag": 8,
+     "Left": 24,
+     "Height": 17,
+     "Top": 22,
+     "Width": 421,
+     "RTLFlag": false,
+     "AutoSize": false,
+     "Caption": "Note: This can remove the selection from previously selected files",
+     "ParentColor": false
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "OK",
+    "depth": 1,
+    "props": {
+     "Tag": 4001,
+     "Left": 115,
+     "Height": 23,
+     "Top": 65,
+     "Width": 80,
+     "Caption": "OK",
+     "Default": true,
+     "OnClick": "OKClick",
+     "TabOrder": 4
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "Cancel",
+    "depth": 1,
+    "props": {
+     "Tag": 4002,
+     "Left": 199,
+     "Height": 23,
+     "Top": 65,
+     "Width": 80,
+     "Cancel": true,
+     "Caption": "Cancel",
+     "ModalResult": 2,
+     "TabOrder": 5
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "Help",
+    "depth": 1,
+    "props": {
+     "Tag": 4003,
+     "Left": 283,
+     "Height": 23,
+     "Top": 65,
+     "Width": 80,
+     "Caption": "Help",
+     "OnClick": "HelpClick",
+     "TabOrder": 6
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "Apply",
+    "depth": 1,
+    "props": {
+     "Tag": 18,
+     "Left": 367,
+     "Height": 23,
+     "Top": 65,
+     "Width": 80,
+     "Caption": "&Apply",
+     "OnClick": "ApplyClick",
+     "TabOrder": 7
+    },
+    "children": []
+   },
+   {
+    "class": "TMyCheckBox",
+    "name": "KeepOneCheck",
+    "depth": 1,
+    "props": {
+     "Tag": 7,
+     "Left": 8,
+     "Height": 19,
+     "Top": 4,
+     "Width": 436,
+     "AutoSize": false,
+     "Caption": "L&eave at least one file in each group unselected:",
+     "Checked": true,
+     "OnClick": "KeepOneCheckClick",
+     "State": "cbChecked",
+     "TabOrder": 0
+    },
+    "children": []
+   },
+   {
+    "class": "TMyComboBox",
+    "name": "KeepCombo1",
+    "depth": 1,
+    "props": {
+     "Tag": 21,
+     "Left": 24,
+     "Height": 21,
+     "Top": 40,
+     "Width": 121,
+     "ItemHeight": 13,
+     "Items.Strings": [
+      "Newest",
+      "Oldest",
+      "Largest",
+      "Smallest",
+      "First in group",
+      "Last in group"
+     ],
+     "Style": "csDropDownList",
+     "TabOrder": 1
+    },
+    "children": []
+   },
+   {
+    "class": "TMyComboBox",
+    "name": "KeepCombo2",
+    "depth": 1,
+    "props": {
+     "Tag": 21,
+     "Left": 172,
+     "Height": 21,
+     "Top": 40,
+     "Width": 121,
+     "ItemHeight": 13,
+     "Items.Strings": [
+      "Newest",
+      "Oldest",
+      "Largest",
+      "Smallest",
+      "First in group",
+      "Last in group"
+     ],
+     "Style": "csDropDownList",
+     "TabOrder": 2
+    },
+    "children": []
+   },
+   {
+    "class": "TMyComboBox",
+    "name": "KeepCombo3",
+    "depth": 1,
+    "props": {
+     "Tag": 22,
+     "Left": 320,
+     "Height": 21,
+     "Top": 40,
+     "Width": 121,
+     "ItemHeight": 13,
+     "Items.Strings": [
+      "First in group",
+      "Last in group"
+     ],
+     "Style": "csDropDownList",
+     "TabOrder": 3
+    },
+    "children": []
+   }
+  ],
+  "flags": 240
+ },
+ "TFINDDIALOGFORM": {
+  "class": "TFindDialogForm",
+  "name": "FindDialogForm",
+  "depth": 0,
+  "props": {
+   "Left": 499,
+   "Height": 131,
+   "Top": 403,
+   "Width": 444,
+   "ActiveControl": "FindButton",
+   "BorderIcons": [
+    "biSystemMenu",
+    "biHelp"
+   ],
+   "Caption": "Find",
+   "ClientHeight": 131,
+   "ClientWidth": 444,
+   "OnCreate": "FormCreate",
+   "Position": "poScreenCenter",
+   "LCLVersion": "0.9.27"
+  },
+  "children": [
+   {
+    "class": "TLabel",
+    "name": "FindLabel",
+    "depth": 1,
+    "props": {
+     "Left": 6,
+     "Height": 18,
+     "Top": 15,
+     "Width": 70,
+     "Caption": "Text to find",
+     "FocusControl": "EditFind",
+     "ParentColor": false
+    },
+    "children": []
+   },
+   {
+    "class": "TEdit",
+    "name": "EditFind",
+    "depth": 1,
+    "props": {
+     "Left": 72,
+     "Height": 23,
+     "Top": 10,
+     "Width": 269,
+     "Anchors": [
+      "akTop",
+      "akLeft",
+      "akRight"
+     ],
+     "OnChange": "EditFindChange",
+     "TabOrder": 0,
+     "Text": "EditFind"
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "FindButton",
+    "depth": 1,
+    "props": {
+     "Left": 349,
+     "Height": 25,
+     "Top": 8,
+     "Width": 91,
+     "Anchors": [
+      "akTop",
+      "akRight"
+     ],
+     "Caption": "Find more",
+     "Default": true,
+     "TabOrder": 1
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "CancelButton",
+    "depth": 1,
+    "props": {
+     "Left": 349,
+     "Height": 25,
+     "Top": 40,
+     "Width": 91,
+     "Anchors": [
+      "akTop",
+      "akRight"
+     ],
+     "Cancel": true,
+     "Caption": "Cancel",
+     "ModalResult": 2,
+     "TabOrder": 2
+    },
+    "children": []
+   },
+   {
+    "class": "TCheckBox",
+    "name": "WholeWordsOnlyCheckBox",
+    "depth": 1,
+    "props": {
+     "Left": 6,
+     "Height": 22,
+     "Top": 51,
+     "Width": 133,
+     "Caption": "Whole words only",
+     "TabOrder": 3
+    },
+    "children": []
+   },
+   {
+    "class": "TCheckBox",
+    "name": "CaseSensitiveCheckBox",
+    "depth": 1,
+    "props": {
+     "Left": 6,
+     "Height": 22,
+     "Top": 78,
+     "Width": 116,
+     "Caption": "Case sensitive",
+     "TabOrder": 4
+    },
+    "children": []
+   },
+   {
+    "class": "TRadioGroup",
+    "name": "DirectionRadioGroup",
+    "depth": 1,
+    "props": {
+     "Left": 144,
+     "Height": 45,
+     "Top": 46,
+     "Width": 197,
+     "AutoFill": true,
+     "Caption": "Direction",
+     "ChildSizing.LeftRightSpacing": 6,
+     "ChildSizing.TopBottomSpacing": 6,
+     "ChildSizing.EnlargeHorizontal": "crsHomogenousChildResize",
+     "ChildSizing.EnlargeVertical": "crsHomogenousChildResize",
+     "ChildSizing.ShrinkHorizontal": "crsScaleChilds",
+     "ChildSizing.ShrinkVertical": "crsScaleChilds",
+     "ChildSizing.Layout": "cclLeftToRightThenTopToBottom",
+     "ChildSizing.ControlsPerLine": 2,
+     "ClientHeight": 26,
+     "ClientWidth": 193,
+     "Columns": 2,
+     "Items.Strings": [
+      "Forward",
+      "Backward"
+     ],
+     "TabOrder": 5
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "HelpButton",
+    "depth": 1,
+    "props": {
+     "Left": 349,
+     "Height": 25,
+     "Top": 100,
+     "Width": 91,
+     "Anchors": [
+      "akRight",
+      "akBottom"
+     ],
+     "Caption": "Help",
+     "TabOrder": 6
+    },
+    "children": []
+   },
+   {
+    "class": "TCheckBox",
+    "name": "EntireScopeCheckBox",
+    "depth": 1,
+    "props": {
+     "Left": 6,
+     "Height": 22,
+     "Top": 103,
+     "Width": 132,
+     "Caption": "Search entire file",
+     "TabOrder": 7
+    },
+    "children": []
+   }
+  ]
+ },
+ "THISTORYFORM": {
+  "class": "THistoryForm",
+  "name": "HistoryForm",
+  "depth": 0,
+  "props": {
+   "Left": 300,
+   "Height": 475,
+   "Top": 121,
+   "Width": 331,
+   "HorzScrollBar.Visible": false,
+   "VertScrollBar.Visible": false,
+   "BorderIcons": [],
+   "BorderStyle": "bsNone",
+   "BorderWidth": 2,
+   "Caption": "PathSelForm",
+   "ClientHeight": 475,
+   "ClientWidth": 331,
+   "Color": "clMenu",
+   "Font.Color": "clMenuText",
+   "Font.Height": -11,
+   "Font.Name": "MS Sans Serif",
+   "FormStyle": "fsStayOnTop",
+   "KeyPreview": true,
+   "OnKeyDown": "FormKeyDown",
+   "OnKeyPress": "FormKeyPress",
+   "OnKeyUp": "FormKeyUp",
+   "OnMouseUp": "FormMouseUp",
+   "OnShow": "FormShow",
+   "OnUTF8KeyPress": "FormUTF8KeyPress",
+   "ShowInTaskBar": "stNever"
+  },
+  "children": [],
+  "flags": 240
+ },
+ "TPLUGINSELFORM": {
+  "class": "TPluginSelForm",
+  "name": "PluginSelForm",
+  "depth": 0,
+  "props": {
+   "Tag": 1,
+   "Left": 404,
+   "Height": 371,
+   "Top": 273,
+   "Width": 377,
+   "HelpContext": 727,
+   "HorzScrollBar.Visible": false,
+   "VertScrollBar.Visible": false,
+   "ActiveControl": "W_filteredit",
+   "Caption": "Choose plugin property",
+   "ClientHeight": 371,
+   "ClientWidth": 377,
+   "Font.Color": "clBtnText",
+   "Font.Height": -11,
+   "Font.Name": "MS Sans Serif",
+   "KeyPreview": true,
+   "OnClose": "FormClose",
+   "OnCloseQuery": "FormCloseQuery",
+   "OnCreate": "FormCreate",
+   "OnDestroy": "FormDestroy",
+   "OnKeyDown": "FormKeyDown",
+   "OnKeyPress": "FormKeyPress",
+   "OnShow": "FormShow"
+  },
+  "children": [
+   {
+    "class": "\u0000\u0006",
+    "name": "Panel\u0006Panel1\u0004Left\u0002\u0000\u0006Height\u0003?\u0001\u0003Top\u0002\u0000\u0005Width\u0003y\u0001\u0005Align\u0007\balClient\nBevelOuter\u0007\u0006bvNone\fClie",
+    "depth": 1,
+    "props": {
+     "tHeight\u0003?\u0001\u000bClientWidth\u0003y\u0001\bTabOrder\u0002\u0000\bOnResize\u0007\fPanel1Resize\u0000\bTMyLabel\u0006Label1\u0003Tag\u0002\u0002\u0004Left\u0002\u0004\u0006Height\u0002\u0010\u0003Top\u0002\u0006\u0005Width": 129,
+     "RTLFlag": false,
+     "AutoSize": false,
+     "Caption": "&Plugins:",
+     "FocusControl": "categorylist",
+     "ParentColor": false
+    },
+    "children": [],
+    "flags": 240
+   },
+   {
+    "class": "TMyLabel",
+    "name": "Label2",
+    "depth": 1,
+    "props": {
+     "Tag": 3,
+     "Left": 146,
+     "Height": 16,
+     "Top": 6,
+     "Width": 299,
+     "RTLFlag": false,
+     "AutoSize": false,
+     "Caption": "&Properties:",
+     "FocusControl": "identifierlist",
+     "ParentColor": false
+    },
+    "children": []
+   },
+   {
+    "class": "TMyListBox",
+    "name": "categorylist",
+    "depth": 1,
+    "props": {
+     "Left": 4,
+     "Height": 265,
+     "Top": 24,
+     "Width": 136,
+     "Font.Color": "clWindowText",
+     "Font.Height": -11,
+     "Font.Name": "MS Sans Serif",
+     "ItemHeight": 17,
+     "OnClick": "categorylistClick",
+     "OnDrawItem": "categorylistDrawItem",
+     "ParentFont": false,
+     "Style": "lbOwnerDrawFixed",
+     "TabOrder": 0,
+     "AlreadyErasedOnce": true,
+     "TrueColumnWidth": 0
+    },
+    "children": []
+   },
+   {
+    "class": "TMyListBox",
+    "name": "identifierlist",
+    "depth": 1,
+    "props": {
+     "Left": 144,
+     "Height": 265,
+     "Top": 24,
+     "Width": 213,
+     "Font.Color": "clWindowText",
+     "Font.Height": -11,
+     "Font.Name": "MS Sans Serif",
+     "ItemHeight": 17,
+     "OnClick": "identifierlistClick",
+     "OnDblClick": "identifierlistDblClick",
+     "OnDrawItem": "identifierlistDrawItem",
+     "OnKeyDown": "identifierlistKeyDown",
+     "OnMouseDown": "identifierlistMouseDown",
+     "OnMouseUp": "identifierlistMouseUp",
+     "ParentFont": false,
+     "PopupMenu": "PopupMenu1",
+     "Style": "lbOwnerDrawFixed",
+     "TabOrder": 1,
+     "AlreadyErasedOnce": true,
+     "TrueColumnWidth": 0
+    },
+    "children": []
+   }
+  ],
+  "flags": 240
+ },
+ "TREPLACEDIALOGFORM": {
+  "class": "TReplaceDialogForm",
+  "name": "ReplaceDialogForm",
+  "depth": 0,
+  "props": {
+   "Left": 415,
+   "Height": 162,
+   "Top": 391,
+   "Width": 432,
+   "ActiveControl": "EditFind",
+   "BorderIcons": [
+    "biSystemMenu",
+    "biHelp"
+   ],
+   "Caption": "Replace text",
+   "ClientHeight": 162,
+   "ClientWidth": 432,
+   "LCLVersion": "0.9.31"
+  },
+  "children": [
+   {
+    "class": "TLabel",
+    "name": "TextLabel",
+    "depth": 1,
+    "props": {
+     "Left": 4,
+     "Height": 16,
+     "Top": 19,
+     "Width": 61,
+     "Caption": "Text to find",
+     "FocusControl": "EditFind",
+     "ParentColor": false
+    },
+    "children": []
+   },
+   {
+    "class": "TLabel",
+    "name": "ReplaceLabel",
+    "depth": 1,
+    "props": {
+     "Left": 4,
+     "Height": 16,
+     "Top": 48,
+     "Width": 68,
+     "Caption": "Replace with",
+     "FocusControl": "EditReplace",
+     "ParentColor": false
+    },
+    "children": []
+   },
+   {
+    "class": "TEdit",
+    "name": "EditFind",
+    "depth": 1,
+    "props": {
+     "Left": 72,
+     "Height": 23,
+     "Top": 10,
+     "Width": 257,
+     "Anchors": [
+      "akTop",
+      "akLeft",
+      "akRight"
+     ],
+     "TabOrder": 0,
+     "Text": "EditFind"
+    },
+    "children": []
+   },
+   {
+    "class": "TEdit",
+    "name": "EditReplace",
+    "depth": 1,
+    "props": {
+     "Left": 72,
+     "Height": 23,
+     "Top": 42,
+     "Width": 257,
+     "Anchors": [
+      "akTop",
+      "akLeft",
+      "akRight"
+     ],
+     "TabOrder": 1,
+     "Text": "EditReplace"
+    },
+    "children": []
+   },
+   {
+    "class": "TCheckBox",
+    "name": "WholeWordsOnlyCheckBox",
+    "depth": 1,
+    "props": {
+     "Left": 4,
+     "Height": 19,
+     "Top": 80,
+     "Width": 115,
+     "Caption": "Whole words only",
+     "TabOrder": 2
+    },
+    "children": []
+   },
+   {
+    "class": "TCheckBox",
+    "name": "CaseSensitiveCheckBox",
+    "depth": 1,
+    "props": {
+     "Left": 4,
+     "Height": 19,
+     "Top": 104,
+     "Width": 93,
+     "Caption": "Case sensitive",
+     "TabOrder": 3
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "FindMoreButton",
+    "depth": 1,
+    "props": {
+     "Tag": 1,
+     "Left": 337,
+     "Height": 25,
+     "Top": 11,
+     "Width": 91,
+     "Anchors": [
+      "akTop",
+      "akRight"
+     ],
+     "Caption": "Find more",
+     "Default": true,
+     "TabOrder": 4
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "ReplaceButton",
+    "depth": 1,
+    "props": {
+     "Tag": 2,
+     "Left": 337,
+     "Height": 25,
+     "Top": 40,
+     "Width": 91,
+     "Anchors": [
+      "akTop",
+      "akRight"
+     ],
+     "Caption": "Replace",
+     "TabOrder": 5
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "ReplaceAllButton",
+    "depth": 1,
+    "props": {
+     "Tag": 3,
+     "Left": 337,
+     "Height": 25,
+     "Top": 68,
+     "Width": 91,
+     "Anchors": [
+      "akTop",
+      "akRight"
+     ],
+     "Caption": "Replace all",
+     "TabOrder": 6
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "CancelButton",
+    "depth": 1,
+    "props": {
+     "Left": 337,
+     "Height": 25,
+     "Top": 96,
+     "Width": 91,
+     "Anchors": [
+      "akTop",
+      "akRight"
+     ],
+     "Cancel": true,
+     "Caption": "Cancel",
+     "ModalResult": 2,
+     "TabOrder": 7
+    },
+    "children": []
+   },
+   {
+    "class": "TButton",
+    "name": "HelpButton",
+    "depth": 1,
+    "props": {
+     "Left": 337,
+     "Height": 25,
+     "Top": 129,
+     "Width": 91,
+     "Anchors": [
+      "akRight",
+      "akBottom"
+     ],
+     "Caption": "Help",
+     "TabOrder": 8
+    },
+    "children": []
+   },
+   {
+    "class": "TRadioGroup",
+    "name": "DirectionRadioGroup",
+    "depth": 1,
+    "props": {
+     "Left": 136,
+     "Height": 45,
+     "Top": 80,
+     "Width": 184,
+     "AutoFill": true,
+     "Caption": "Direction",
+     "ChildSizing.LeftRightSpacing": 6,
+     "ChildSizing.TopBottomSpacing": 6,
+     "ChildSizing.EnlargeHorizontal": "crsHomogenousChildResize",
+     "ChildSizing.EnlargeVertical": "crsHomogenousChildResize",
+     "ChildSizing.ShrinkHorizontal": "crsScaleChilds",
+     "ChildSizing.ShrinkVertical": "crsScaleChilds",
+     "ChildSizing.Layout": "cclLeftToRightThenTopToBottom",
+     "ChildSizing.ControlsPerLine": 2,
+     "ClientHeight": 27,
+     "ClientWidth": 180,
+     "Columns": 2,
+     "Items.Strings": [
+      "Forward",
+      "Backward"
+     ],
+     "TabOrder": 9
+    },
+    "children": []
+   },
+   {
+    "class": "TCheckBox",
+    "name": "EntireScopeCheckBox",
+    "depth": 1,
+    "props": {
+     "Left": 4,
+     "Height": 19,
+     "Top": 128,
+     "Width": 107,
+     "Caption": "Search entire file",
+     "TabOrder": 10
+    },
+    "children": []
+   }
+  ]
+ }
+}

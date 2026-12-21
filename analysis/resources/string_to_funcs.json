@@ -1,0 +1,12360 @@
+{
+ "\\\\.\\LPTGHISLER1": [
+  "0x403f90"
+ ],
+ "11.51": [
+  "0x404030",
+  "0x7a80e0"
+ ],
+ "DpiPerScreen": [
+  "0x404030"
+ ],
+ "FontQuality": [
+  "0x404030"
+ ],
+ "FontQualityMenu": [
+  "0x404030"
+ ],
+ "INSTALLDRIVER": [
+  "0x404030"
+ ],
+ "REMOVEDRIVER": [
+  "0x404030"
+ ],
+ "TApplication": [
+  "0x404030"
+ ],
+ "Total Commander": [
+  "0x404030",
+  "0xa84400",
+  "0xb821d0",
+  "0xb825a0"
+ ],
+ "Window": [
+  "0x404030",
+  "0x95d090",
+  "0x95ede0",
+  "0x95f040"
+ ],
+ "ghisler.default": [
+  "0x404030",
+  "0x45a4a0"
+ ],
+ "ghisler.defaultmenu": [
+  "0x404030",
+  "0x45a4a0"
+ ],
+ "x<y5": [
+  "0x4068b0"
+ ],
+ "0123456789ABCDEFj": [
+  "0x407460",
+  "0x4074d0",
+  "0x407570"
+ ],
+ "3This binary has no widestrings support compiled in.": [
+  "0x40c130"
+ ],
+ "PRecompile the application with a widestrings-manager in the program uses clause.": [
+  "0x40c130"
+ ],
+ "6This binary has no unicodestrings support compiled in.": [
+  "0x40e2d0"
+ ],
+ "SRecompile the application with a unicodestrings-manager in the program uses clause.": [
+  "0x40e2d0"
+ ],
+ "\b.stabstr": [
+  "0x41a910",
+  "0xb7e8a0"
+ ],
+ "IsUserAnAdmin": [
+  "0x41d7e0"
+ ],
+ "shell32": [
+  "0x41d7e0",
+  "0x41eda0",
+  "0x492dd0",
+  "0x4a6640",
+  "0x4b7600",
+  "0x4b7a50",
+  "0x4c1fe0",
+  "0x4d3360",
+  "0x4d3430",
+  "0x6103a0",
+  "0x623a30",
+  "0x62d4d0"
+ ],
+ "COMMANDER_DRIVE": [
+  "0x41d860",
+  "0x4b3900"
+ ],
+ "COMMANDER_EXE": [
+  "0x41d860",
+  "0x4b3900"
+ ],
+ "COMMANDER_PATH": [
+  "0x41d860",
+  "0x41f930",
+  "0x4b3900"
+ ],
+ "COMMANDER_SESSIONNAME": [
+  "0x41d860"
+ ],
+ "admin": [
+  "0x41d860"
+ ],
+ "user": [
+  "0x41d860",
+  "0x4aa960"
+ ],
+ "YMDhms": [
+  "0x41dd70"
+ ],
+ "SHGetKnownFolderPath": [
+  "0x41eda0"
+ ],
+ "date": [
+  "0x41eda0",
+  "0x573df0"
+ ],
+ "$clipboard": [
+  "0x41f1c0",
+  "0x41fd20"
+ ],
+ "$clipname": [
+  "0x41f1c0",
+  "0x41fd20"
+ ],
+ "$clipname_ne": [
+  "0x41f1c0",
+  "0x41fd20"
+ ],
+ "APPDATA": [
+  "0x41f1c0",
+  "0x41fd20"
+ ],
+ "%COMMANDER_PATH%": [
+  "0x41f930",
+  "0x80f590",
+  "0x9cb0c0",
+  "0xae13b0"
+ ],
+ "0123456789ABCDEF0": [
+  "0x426260",
+  "0x426890",
+  "0x4268f0",
+  "0x4269f0",
+  "0x426a50",
+  "0x426b30"
+ ],
+ "SetDllDirectoryA": [
+  "0x4276d0"
+ ],
+ "kernel32": [
+  "0x4276d0",
+  "0x47a540",
+  "0x4b3c90",
+  "0x4b7e80",
+  "0x4be9b0",
+  "0x4c20d0",
+  "0x4c21f0",
+  "0x4c2280",
+  "0x4c2330",
+  "0x4c3b10",
+  "0x4c4be0",
+  "0x526030",
+  "0x5aef60",
+  "0x724d50",
+  "0x836440",
+  "0x8d5450",
+  "0x8d54f0",
+  "0x97eef0",
+  "0x98a540",
+  "0x98d8e0",
+  "0xa5dda0",
+  "0xa5e1c0",
+  "0xa844b0"
+ ],
+ "noclose64.exe": [
+  "0x427910"
+ ],
+ "%ix%i (%ix%i)": [
+  "0x427980"
+ ],
+ "AllResolutions": [
+  "0x427980",
+  "0x5c5580",
+  "0x5d7e60",
+  "0x7aba60"
+ ],
+ "dd.MM.yyyy": [
+  "0x429940"
+ ],
+ "yyyy.MM.dd": [
+  "0x429940"
+ ],
+ "HH:mm:ss": [
+  "0x429a00"
+ ],
+ "hh:mm:sst": [
+  "0x429a00"
+ ],
+ "\\**\\": [
+  "0x42c580",
+  "0x42cdc0"
+ ],
+ "bytes/s": [
+  "0x42e7a0"
+ ],
+ "kbytes/s": [
+  "0x42e7a0"
+ ],
+ "%04d%02d%02d%02d%02d%02d": [
+  "0x42fc70",
+  "0x42fd10"
+ ],
+ "iMeasure": [
+  "0x430130"
+ ],
+ "intl": [
+  "0x430130"
+ ],
+ "\\\\?\\": [
+  "0x431860",
+  "0x4c44e0",
+  "0x59a5a0",
+  "0x59a710",
+  "0x622170",
+  "0x638bc0",
+  "0x993f90"
+ ],
+ "\\\\?\\UNC": [
+  "0x431860"
+ ],
+ "Totalcmd": [
+  "0x433de0",
+  "0x4b6770"
+ ],
+ "wincmd": [
+  "0x433de0",
+  "0x56ccf0"
+ ],
+ "windows commander": [
+  "0x433de0"
+ ],
+ "windows-commander": [
+  "0x433de0"
+ ],
+ "GetTickCount64": [
+  "0x434650"
+ ],
+ "kernel32.dll": [
+  "0x434650",
+  "0x5258a0",
+  "0x81ee40",
+  "0x835ad0"
+ ],
+ "Shlwapi": [
+  "0x4347d0",
+  "0x434920"
+ ],
+ "StrCmpLogicalW": [
+  "0x4347d0",
+  "0x434920"
+ ],
+ "xn--": [
+  "0x435430",
+  "0x435600"
+ ],
+ "file://": [
+  "0x4363c0",
+  "0x4ae110"
+ ],
+ "localhost/": [
+  "0x4363c0"
+ ],
+ "smb://": [
+  "0x4363c0",
+  "0x4ae110"
+ ],
+ "\\DavWWWRoot\\": [
+  "0x436570"
+ ],
+ "https://": [
+  "0x436570",
+  "0x4ae110",
+  "0x5feac0",
+  "0x657060",
+  "0x6570f0",
+  "0x65a740"
+ ],
+ "iso-8859-": [
+  "0x4384c0"
+ ],
+ "windows-": [
+  "0x4384c0"
+ ],
+ "x-cp": [
+  "0x4384c0"
+ ],
+ "[TCustomForm.SetFocus] ": [
+  "0x43cd40"
+ ],
+ " AWinControl.CanFocus=": [
+  "0x43ffc0"
+ ],
+ " AWinControl=": [
+  "0x43ffc0"
+ ],
+ " Enabled=": [
+  "0x43ffc0",
+  "0x4428b0"
+ ],
+ " GetParentForm(AWinControl)=": [
+  "0x43ffc0"
+ ],
+ " IsControlVisible=": [
+  "0x43ffc0"
+ ],
+ " csLoading=": [
+  "0x43ffc0"
+ ],
+ "TCustomForm.SetActiveControl ": [
+  "0x43ffc0"
+ ],
+ "TCustomForm.ShowModal Self = nil": [
+  "0x4422c0"
+ ],
+ " FormStyle=fsMDIChild": [
+  "0x4428b0"
+ ],
+ " MDIChild=": [
+  "0x4428b0"
+ ],
+ " already modal": [
+  "0x4428b0"
+ ],
+ " already visible (hint for designer forms: set Visible property to false)": [
+  "0x4428b0"
+ ],
+ " fsModal=": [
+  "0x4428b0"
+ ],
+ " impossible, because": [
+  "0x4428b0"
+ ],
+ " not enabled": [
+  "0x4428b0"
+ ],
+ "TCustomForm.ShowModal Visible=": [
+  "0x4428b0"
+ ],
+ "TCustomForm.ShowModal for ": [
+  "0x4428b0"
+ ],
+ "0.9.31": [
+  "0x4430b0"
+ ],
+ "TScreen.MoveFormToFocusFront": [
+  "0x443f20"
+ ],
+ "TScreen.MoveFormToZFront": [
+  "0x444050"
+ ],
+ "cur_": [
+  "0x444d50"
+ ],
+ "  Caption=\"": [
+  "0x4466e0"
+ ],
+ "  Flags=": [
+  "0x4466e0"
+ ],
+ "  Text=\"": [
+  "0x4466e0"
+ ],
+ "WARNING: TApplication.MessageBox: no MessageBoxFunction": [
+  "0x4466e0"
+ ],
+ "\r\tTHintInfoX": [
+  "0x447a80"
+ ],
+ "TApplication.AddHandler": [
+  "0x449920"
+ ],
+ "TApplication.EnableIdleHandler": [
+  "0x449fe0"
+ ],
+ "TApplication.QueueAsyncCall already shut down": [
+  "0x44ae40"
+ ],
+ "THintWindow": [
+  "0x44b6e0"
+ ],
+ ": Unsupported MimeType: ": [
+  "0x44e050"
+ ],
+ "image/jpeg": [
+  "0x44f510",
+  "0xa395a0"
+ ],
+ "image/png": [
+  "0x44f510",
+  "0xa395a0"
+ ],
+ "TPenHandleCache.Add Added: %p": [
+  "0x455b70"
+ ],
+ "TPenHandleCache.Add pen desc added twice": [
+  "0x455b70"
+ ],
+ "TFontHandleCache.Add Added: %p LongFontName=%s": [
+  "0x457b20"
+ ],
+ "TFontHandleCache.Add font desc added twice": [
+  "0x457b20"
+ ],
+ "\u0007default                        ": [
+  "0x45a8c0"
+ ],
+ "WARNING: TCanvas.DoCopyRect from ": [
+  "0x45c1f0"
+ ],
+ "nsigned": [
+  "0x45e6f0"
+ ],
+ "tatic": [
+  "0x45e6f0"
+ ],
+ "ICON": [
+  "0x461180"
+ ],
+ "CreateFont Name=\"": [
+  "0x46a240"
+ ],
+ "\\..\\": [
+  "0x46bd60",
+  "0x767980",
+  "0x796890"
+ ],
+ "0123456789ABCDEF": [
+  "0x46d940",
+  "0x46dab0",
+  "0x9ed670"
+ ],
+ "False": [
+  "0x471920",
+  "0x865f70"
+ ],
+ "True": [
+  "0x471920",
+  "0x865f70"
+ ],
+ "%d-%d-%d is not a valid date specification": [
+  "0x4724b0"
+ ],
+ "\"%s\" is not a valid date format": [
+  "0x472b20"
+ ],
+ "Invalid date": [
+  "0x472b20"
+ ],
+ "AM/PM": [
+  "0x474480"
+ ],
+ "AMPM": [
+  "0x474480"
+ ],
+ "Illegal character in format string": [
+  "0x474480"
+ ],
+ "%s:\n%s": [
+  "0x478180"
+ ],
+ "\r\nTSearchRecp": [
+  "0x4789e0",
+  "0x9a83b0"
+ ],
+ "yyyy": [
+  "0x479300"
+ ],
+ ":nn:ss": [
+  "0x4798d0"
+ ],
+ "m/d/yy": [
+  "0x4798d0"
+ ],
+ "mmmm d, yyyy": [
+  "0x4798d0"
+ ],
+ "GetDiskFreeSpaceExA": [
+  "0x47a540",
+  "0x4c21f0"
+ ],
+ "shell:": [
+  "0x47b070",
+  "0x497b50",
+  "0x541470",
+  "0x573df0",
+  "0x5fcf90",
+  "0x5fd120"
+ ],
+ "FtpIniName": [
+  "0x47c240",
+  "0x47c3c0",
+  "0x4bc360",
+  "0x4bcc70"
+ ],
+ "IniFileName": [
+  "0x47c240",
+  "0x47c3c0",
+  "0x4bcc70"
+ ],
+ "SOFTWARE\\Ghisler\\Total Commander": [
+  "0x47c240",
+  "0x47c3c0",
+  "0x4baee0",
+  "0x4bafc0",
+  "0x4bb060",
+  "0x4bc360",
+  "0x4bcc70",
+  "0x588620"
+ ],
+ "UseIniInProgramDir": [
+  "0x47c5c0"
+ ],
+ "wcx_ftp.ini": [
+  "0x47c5c0",
+  "0x47cf00"
+ ],
+ "wincmd.ini": [
+  "0x47c5c0"
+ ],
+ "display": [
+  "0x47c6d0"
+ ],
+ "MSH_SCROLL_LINES_MSG": [
+  "0x47c770"
+ ],
+ "Magellan MSWHEEL": [
+  "0x47c770"
+ ],
+ "MouseZ": [
+  "0x47c770"
+ ],
+ "%APPDATA%": [
+  "0x47cf00",
+  "0x4bc360",
+  "0x4bcc70",
+  "0xa5bc20"
+ ],
+ "GHISLER\\": [
+  "0x47cf00"
+ ],
+ "COMMANDER_INI": [
+  "0x47d0b0",
+  "0x4b3900"
+ ],
+ "COMMANDER_INI_PATH": [
+  "0x47d0b0",
+  "0x4b3900"
+ ],
+ "SetThreadDpiAwarenessContext": [
+  "0x47d160"
+ ],
+ "user32.dll": [
+  "0x47d160",
+  "0x4b97a0",
+  "0x5fdb80",
+  "0x92cd70"
+ ],
+ "EnableLUA": [
+  "0x47d210"
+ ],
+ "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System": [
+  "0x47d210"
+ ],
+ "ntdll.dll": [
+  "0x47d2c0",
+  "0x4d5d00",
+  "0x4d5e90",
+  "0x987180"
+ ],
+ "wine_get_version": [
+  "0x47d2c0",
+  "0x4b8700"
+ ],
+ "ActiveTitle": [
+  "0x47e5a0"
+ ],
+ "ActiveTitleText": [
+  "0x47e5a0"
+ ],
+ "DarkBackground": [
+  "0x47e5a0"
+ ],
+ "DarkBorder": [
+  "0x47e5a0"
+ ],
+ "DarkForeground": [
+  "0x47e5a0"
+ ],
+ "DarkHighlight": [
+  "0x47e5a0"
+ ],
+ "HintBackground": [
+  "0x47e5a0"
+ ],
+ "HintBorder": [
+  "0x47e5a0"
+ ],
+ "HintForeground": [
+  "0x47e5a0"
+ ],
+ "HorizontalLines": [
+  "0x47e5a0"
+ ],
+ "InactiveTitle": [
+  "0x47e5a0"
+ ],
+ "InactiveTitleText": [
+  "0x47e5a0"
+ ],
+ "ProgressBarBottom": [
+  "0x47e5a0"
+ ],
+ "ProgressBarTop": [
+  "0x47e5a0"
+ ],
+ "wblind": [
+  "0x47e5a0",
+  "0x493aa0"
+ ],
+ "wblind64": [
+  "0x47e5a0",
+  "0x493aa0"
+ ],
+ "CurVer": [
+  "0x481de0",
+  "0x482060"
+ ],
+ "Open": [
+  "0x481de0"
+ ],
+ "shell\\open": [
+  "0x481de0"
+ ],
+ "ApplicationName": [
+  "0x482060"
+ ],
+ "application": [
+  "0x482060",
+  "0x6d5cc0"
+ ],
+ "ReleaseID": [
+  "0x482300"
+ ],
+ "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion": [
+  "0x482300",
+  "0x4823e0",
+  "0x4824a0"
+ ],
+ "DisplayVersion": [
+  "0x4823e0"
+ ],
+ "EditionID": [
+  "0x4824a0"
+ ],
+ "HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0": [
+  "0x4825b0"
+ ],
+ "ProcessorNameString": [
+  "0x4825b0"
+ ],
+ "Application": [
+  "0x482700",
+  "0x4a7f30",
+  "0x4a9030",
+  "0x6d1a20"
+ ],
+ "%ProgramFiles%": [
+  "0x482c80"
+ ],
+ "%ProgramW6432%": [
+  "0x482c80"
+ ],
+ "\\default.bar": [
+  "0x482c80"
+ ],
+ "\\vertical.bar": [
+  "0x482c80"
+ ],
+ "options": [
+  "0x482c80",
+  "0x807640",
+  "0x809140"
+ ],
+ "redirect": [
+  "0x482c80"
+ ],
+ ".br2": [
+  "0x483120"
+ ],
+ "totalcmd.inc": [
+  "0x483180",
+  "0x631380"
+ ],
+ ".inc": [
+  "0x483330",
+  "0x4aa870",
+  "0x4aafa0",
+  "0xa0eb70"
+ ],
+ "wciconex.dll": [
+  "0x483330",
+  "0x4aa960"
+ ],
+ "wcmicons": [
+  "0x483330"
+ ],
+ "wcmicons.dll": [
+  "0x483330",
+  "0x4aa960",
+  "0x4bb3b0",
+  "0x4bb450",
+  "0x52fd20",
+  "0x532d20",
+  "0xabea20",
+  "0xaccde0",
+  "0xb0e6e0"
+ ],
+ "ftptemplate.txt": [
+  "0x484b30"
+ ],
+ "maintemplate.txt": [
+  "0x484b30"
+ ],
+ "configuration": [
+  "0x484c50"
+ ],
+ "true": [
+  "0x486de0",
+  "0xa2f1a0"
+ ],
+ "?|?|": [
+  "0x487120",
+  "0x487510",
+  "0x487700",
+  "0x487980",
+  "0x487de0"
+ ],
+ "\r\n\r\n\"": [
+  "0x488ed0",
+  "0x834040"
+ ],
+ "<program>": [
+  "0x488ed0"
+ ],
+ "  -  ": [
+  "0x489940",
+  "0x54e4c0",
+  "0x54f7e0",
+  "0x7a4b00",
+  "0x7a51b0",
+  "0x7a69d0"
+ ],
+ "internal_": [
+  "0x48f140"
+ ],
+ " =========================================": [
+  "0x490d10"
+ ],
+ "menu": [
+  "0x490d10",
+  "0x52fd20",
+  "0x532d20",
+  "0xac1d70"
+ ],
+ "TaskbarCreated": [
+  "0x491bf0"
+ ],
+ "switchwin2": [
+  "0x491bf0"
+ ],
+ "MAINICON": [
+  "0x491ed0",
+  "0x492580",
+  "0x95ede0",
+  "0xa0be00"
+ ],
+ "Arial": [
+  "0x492580",
+  "0x6363b0",
+  "0x638bc0",
+  "0x6a4460",
+  "0xa37fa0",
+  "0xa38700"
+ ],
+ "SHGetSetSettings": [
+  "0x492dd0"
+ ],
+ "GetMessageExtraInfo": [
+  "0x492f30"
+ ],
+ "user32": [
+  "0x492f30",
+  "0x492fa0",
+  "0x493030",
+  "0x4a2c30",
+  "0x4a2da0",
+  "0x4ad500",
+  "0x4b74e0",
+  "0x4d0f90",
+  "0x526030",
+  "0x7dacc0",
+  "0x8dd890",
+  "0x92a5b0",
+  "0x94c010",
+  "0x94c460"
+ ],
+ "RegisterTouchWindow": [
+  "0x492fa0"
+ ],
+ "GetTouchInputInfo": [
+  "0x493030"
+ ],
+ "SOFTWARE\\Microsoft\\Internet Explorer": [
+  "0x493130"
+ ],
+ "Version": [
+  "0x493130",
+  "0x5a8ab0"
+ ],
+ "gdi32.dll": [
+  "0x493430",
+  "0x92cd70"
+ ],
+ "\\\\.\\c:": [
+  "0x4937b0"
+ ],
+ "*.docx *.docm *.dotx *.dotm *.xlsx *.xlsm *.xltx *.xltm *.pptx *.pptm *.ppsx *.potx *.potm *.vsdx *.odt *.ods *.odp *.odg": [
+  "0x493aa0"
+ ],
+ "DebugThreads": [
+  "0x493aa0"
+ ],
+ "DirTabFilters": [
+  "0x493aa0",
+  "0x5db3e0"
+ ],
+ "DirTabGotoLastVisited": [
+  "0x493aa0",
+  "0x5db3e0"
+ ],
+ "DirTabIcons": [
+  "0x493aa0",
+  "0x5db3e0"
+ ],
+ "DirTabLimit": [
+  "0x493aa0",
+  "0x5db3e0"
+ ],
+ "DirTabOpenList": [
+  "0x493aa0",
+  "0x5db3e0"
+ ],
+ "DirTabOptions": [
+  "0x493aa0",
+  "0x5db3e0"
+ ],
+ "DirTabRevert": [
+  "0x493aa0",
+  "0x5db3e0"
+ ],
+ "FindFirstFileLevel": [
+  "0x493aa0"
+ ],
+ "FixEmptyPanel": [
+  "0x493aa0"
+ ],
+ "HistoryDebug": [
+  "0x493aa0"
+ ],
+ "IconOverlays": [
+  "0x493aa0",
+  "0x5d6ff0",
+  "0x7dfad0"
+ ],
+ "IconOverlaysOneDrive": [
+  "0x493aa0"
+ ],
+ "IconOverlaysUsb": [
+  "0x493aa0"
+ ],
+ "LockedTabChange": [
+  "0x493aa0"
+ ],
+ "MediaRemote": [
+  "0x493aa0"
+ ],
+ "MftAllowed": [
+  "0x493aa0"
+ ],
+ "NethoodReadInfo": [
+  "0x493aa0"
+ ],
+ "NethoodStyle": [
+  "0x493aa0"
+ ],
+ "NewTimeZoneMethod": [
+  "0x493aa0"
+ ],
+ "SeparateTreeWidth": [
+  "0x493aa0",
+  "0x499090"
+ ],
+ "ShowCentury": [
+  "0x493aa0",
+  "0x5cdbd0",
+  "0x5dc9e0",
+  "0x7aba60"
+ ],
+ "Small83Names": [
+  "0x493aa0",
+  "0x5d4840",
+  "0x7dfad0"
+ ],
+ "TabEnterDirChange": [
+  "0x493aa0"
+ ],
+ "Total Commander: debug logging enabled": [
+  "0x493aa0"
+ ],
+ "TranslateMessageButtons": [
+  "0x493aa0"
+ ],
+ "TreeUpdateLimit": [
+  "0x493aa0"
+ ],
+ "X64Timeout": [
+  "0x493aa0"
+ ],
+ "oldcopy": [
+  "0x493aa0"
+ ],
+ "activelocked": [
+  "0x497b50",
+  "0x807640",
+  "0x809140"
+ ],
+ "activepanelcolor": [
+  "0x497b50",
+  "0x499090"
+ ],
+ "activepanelcolor2": [
+  "0x497b50",
+  "0x499090"
+ ],
+ "activepanelcolordark": [
+  "0x497b50",
+  "0x499090"
+ ],
+ "activepanelcolordark2": [
+  "0x497b50",
+  "0x499090"
+ ],
+ "customsortorder": [
+  "0x497b50",
+  "0x499090"
+ ],
+ "lefttabs": [
+  "0x497b50",
+  "0x499090",
+  "0x807640",
+  "0x809140"
+ ],
+ "righttabs": [
+  "0x497b50",
+  "0x499090",
+  "0x807640",
+  "0x809140"
+ ],
+ "activetab": [
+  "0x499090",
+  "0x807640",
+  "0x809140"
+ ],
+ "&20/80": [
+  "0x49a340"
+ ],
+ "&30/70": [
+  "0x49a340"
+ ],
+ "&40/60": [
+  "0x49a340"
+ ],
+ "&50/50": [
+  "0x49a340"
+ ],
+ "&60/40": [
+  "0x49a340"
+ ],
+ "&70/30": [
+  "0x49a340"
+ ],
+ "&80/20": [
+  "0x49a340"
+ ],
+ "-.$#!\" \b\tkmjo\r\u001b%'&(": [
+  "0x49ac90",
+  "0x49b0c0"
+ ],
+ "Alt+": [
+  "0x49ac90",
+  "0x5c44c0"
+ ],
+ "Ctrl+": [
+  "0x49ac90"
+ ],
+ "Shift+": [
+  "0x49ac90",
+  "0x5c44c0"
+ ],
+ "Win+": [
+  "0x49ac90"
+ ],
+ "OEM_+": [
+  "0x49b0c0"
+ ],
+ "LRST": [
+  "0x49b510"
+ ],
+ "OPENCUSTOMVIEW": [
+  "0x49b510",
+  "0x83a190"
+ ],
+ "SAVEDETAILS": [
+  "0x49b510",
+  "0x83a190"
+ ],
+ "SELECTFILES": [
+  "0x49b510",
+  "0x83a190"
+ ],
+ ".%03i": [
+  "0x49d7d0",
+  "0x68f7b0",
+  "0xb88990",
+  "0xb8c130"
+ ],
+ "wcftplog.txt": [
+  "0x49d7d0"
+ ],
+ "DarkMode_Explorer": [
+  "0x49f6f0",
+  "0x4dc0b0",
+  "0x54cd10",
+  "0x5c3300",
+  "0x5cee50",
+  "0x5e76b0",
+  "0x655d60",
+  "0x69bff0",
+  "0x6eb380",
+  "0x79d870",
+  "0x79db40",
+  "0x7af260",
+  "0x7b2c50",
+  "0x7cec80",
+  "0x7de450",
+  "0x819530",
+  "0x9ca7a0",
+  "0x9ea870",
+  "0xb6c280"
+ ],
+ "FtpPanel": [
+  "0x49f6f0"
+ ],
+ "MS Sans Serif": [
+  "0x49f6f0",
+  "0x5d7e60",
+  "0x9e9640",
+  "0xa60fc0",
+  "0xb39440"
+ ],
+ "Microsoft Sans Serif": [
+  "0x49f6f0",
+  "0x5016b0",
+  "0x71eaf0",
+  "0x9e9640"
+ ],
+ "W_FtpLogList": [
+  "0x49f6f0"
+ ],
+ "\r\n\r\n": [
+  "0x4a0ce0",
+  "0x4af630",
+  "0x4b14a0",
+  "0x4b2380",
+  "0x50d270",
+  "0x511630",
+  "0x595100",
+  "0x5a8ab0",
+  "0x684ec0",
+  "0x6d7910",
+  "0x6e0f50",
+  "0x714280",
+  "0x714550",
+  "0x717e90",
+  "0x767a20",
+  "0x7741d0",
+  "0x789a30",
+  "0x9749b0",
+  "0x97a630",
+  "0x9a8f20",
+  "0xa9cc50",
+  "0xad3990",
+  "0xb60080",
+  "0xb8baf0"
+ ],
+ " (z:": [
+  "0x4a0ce0"
+ ],
+ "Software\\Classes": [
+  "0x4a1460",
+  "0x4a1580"
+ ],
+ "SOFTWARE\\Ghisler\\Total Commander\\": [
+  "0x4a1700",
+  "0x4a1880"
+ ],
+ "SystemParametersInfoForDpi": [
+  "0x4a2c30",
+  "0x94c010"
+ ],
+ "GetSystemMetricsForDpi": [
+  "0x4a2da0",
+  "0x8dd890",
+  "0x92a5b0",
+  "0x94c010"
+ ],
+ "imageres.dll": [
+  "0x4a6640",
+  "0x4aa960"
+ ],
+ ".current": [
+  "0x4a6fe0"
+ ],
+ "AppEvents\\Schemes\\Apps\\": [
+  "0x4a6fe0",
+  "0x4a7340"
+ ],
+ "Media\\": [
+  "0x4a6fe0"
+ ],
+ "Wincmd\\": [
+  "0x4a6fe0"
+ ],
+ "AppEvents\\EventLabels": [
+  "0x4a7340"
+ ],
+ "WincmdConnected": [
+  "0x4a7340",
+  "0xa6f500",
+  "0xa6ff30"
+ ],
+ "WincmdCopyComplete": [
+  "0x4a7340",
+  "0x99caa0"
+ ],
+ "WincmdDeleteComplete": [
+  "0x4a7340",
+  "0x97eb60"
+ ],
+ "WincmdPackComplete": [
+  "0x4a7340",
+  "0x585df0",
+  "0x9a61e0",
+  "0x9a71e0",
+  "0x9bc320",
+  "0x9c2700"
+ ],
+ "WincmdSearchComplete": [
+  "0x4a7340",
+  "0x6886c0"
+ ],
+ "WincmdTransferComplete": [
+  "0x4a7340",
+  "0x790e60",
+  "0x793b30",
+  "0x796930",
+  "0xa731e0",
+  "0xa772f0"
+ ],
+ "WincmdUnpackComplete": [
+  "0x4a7340",
+  "0x5899f0",
+  "0x9a5190",
+  "0x9c2bd0"
+ ],
+ "ProgID": [
+  "0x4a7f30",
+  "0x4a8c00",
+  "0x4a8ec0"
+ ],
+ "MRUList": [
+  "0x4a8a30"
+ ],
+ "\\OpenWithList": [
+  "0x4a8a30",
+  "0x4a8d90"
+ ],
+ "\\UserChoice": [
+  "0x4a8c00",
+  "0x4a9030"
+ ],
+ "Applications\\": [
+  "0x4a92b0",
+  "0x5099d0"
+ ],
+ "\\CurVer": [
+  "0x4a9370"
+ ],
+ "\\Shell": [
+  "0x4a9370"
+ ],
+ "\\DefaultIcon": [
+  "0x4a9580",
+  "0x5618f0",
+  "0x6d3ff0",
+  "0xacc330"
+ ],
+ "\\OpenWithProgIDs": [
+  "0x4a9690"
+ ],
+ "Shell_TrayWnd": [
+  "0x4a97a0"
+ ],
+ "CLEANSWEEP_USEMON_CLASS": [
+  "0x4a9e00"
+ ],
+ "U3_APP_DATA_PATH": [
+  "0x4aa100"
+ ],
+ "edit": [
+  "0x4aa710",
+  "0x7ceb60",
+  "0x7dfad0",
+  "0x843e30"
+ ],
+ "list": [
+  "0x4aa7b0"
+ ],
+ "mappings": [
+  "0x4aa870",
+  "0x4aafa0"
+ ],
+ "%COMMANDER_EXE%": [
+  "0x4aa960"
+ ],
+ ".ico": [
+  "0x4aa960",
+  "0x4bea80",
+  "0x5618f0",
+  "0xacc3c0"
+ ],
+ "TOTALCMD.EXE": [
+  "0x4aa960"
+ ],
+ "TOTALCMD64.EXE": [
+  "0x4aa960"
+ ],
+ "button": [
+  "0x4aa960",
+  "0x52fd20",
+  "0x532d20",
+  "0xb2cf90"
+ ],
+ "shell32.dll": [
+  "0x4aa960",
+  "0x4b4ee0",
+  "0x4d10f0",
+  "0x4d1a30",
+  "0x5fcea0",
+  "0x622750",
+  "0x624dc0",
+  "0x92cd70"
+ ],
+ "TotalCommanderLogMutex": [
+  "0x4ac8c0"
+ ],
+ " -> ": [
+  "0x4acb20",
+  "0x4d7210",
+  "0x6b8120",
+  "0x7357b0",
+  "0x77ef80",
+  "0x7945e0",
+  "0xa723c0",
+  "0xb28240",
+  "0xb39d90",
+  "0xb3b4e0",
+  "0xb3e6f0",
+  "0xb41e80",
+  "0xb44770"
+ ],
+ " UTF-8": [
+  "0x4acb20"
+ ],
+ "%temp%\\": [
+  "0x4acb20",
+  "0xa7ee00"
+ ],
+ "GetMenuBarInfo": [
+  "0x4ad500",
+  "0x92cd70"
+ ],
+ "GetMenuInfo": [
+  "0x4ad500"
+ ],
+ "SetMenuInfo": [
+  "0x4ad500"
+ ],
+ ".bat": [
+  "0x4adb90",
+  "0x9bf660"
+ ],
+ "IconFile": [
+  "0x4ae030"
+ ],
+ "InternetShortcut": [
+  "0x4ae030",
+  "0x4ae110"
+ ],
+ "CMDBROWSE": [
+  "0x4aee60"
+ ],
+ "CMDBROWSEA": [
+  "0x4aee60"
+ ],
+ "OpenSSL": [
+  "0x4af630"
+ ],
+ "CertAddCertificateContextToStore": [
+  "0x4afda0"
+ ],
+ "CertCloseStore": [
+  "0x4afda0",
+  "0x8d6100",
+  "0xa82490"
+ ],
+ "CertCreateCertificateContext": [
+  "0x4afda0"
+ ],
+ "CertDuplicateCertificateContext": [
+  "0x4afda0"
+ ],
+ "CertEnumCertificatesInStore": [
+  "0x4afda0",
+  "0xa82490"
+ ],
+ "CertFreeCertificateContext": [
+  "0x4afda0",
+  "0x8d6100"
+ ],
+ "CertGetIssuerCertificateFromStore": [
+  "0x4afda0"
+ ],
+ "CertGetNameStringW": [
+  "0x4afda0",
+  "0x8d6100"
+ ],
+ "CertNameToStrW": [
+  "0x4afda0"
+ ],
+ "CertOpenStore": [
+  "0x4afda0"
+ ],
+ "CertOpenSystemStoreW": [
+  "0x4afda0",
+  "0xa82490"
+ ],
+ "CryptDecodeObjectEx": [
+  "0x4afda0"
+ ],
+ "CryptStringToBinaryA": [
+  "0x4afda0"
+ ],
+ "crypt32.dll": [
+  "0x4afda0",
+  "0x8d6100",
+  "0xa82490"
+ ],
+ "2.5.29.17": [
+  "0x4aff90"
+ ],
+ "          (": [
+  "0x4b03a0"
+ ],
+ " (cert store)": [
+  "0x4b0760"
+ ],
+ " (chain)": [
+  "0x4b0760"
+ ],
+ "Chain verification (2): OK": [
+  "0x4b0760"
+ ],
+ "Chain verification: OK": [
+  "0x4b0760"
+ ],
+ "Chain verification: Subject: ": [
+  "0x4b0760"
+ ],
+ "AuthRoot": [
+  "0x4b0ca0",
+  "0x4b0e30"
+ ],
+ "ROOT": [
+  "0x4b0ca0",
+  "0x4b0e30"
+ ],
+ "\r\n\r\nConnected to: ": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\n\r\nSHA1 Fingerprint:\r\n": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\n\r\nValidity: ": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nAlternate names: \t": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nCommon name: \t": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nContinue anyway?": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nCountry:     \t": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nE-Mail:      \t": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nLocation:    \t": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nOrg. Unit:   \t": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nOrganisation:\t": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nState:       \t": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\r\nWARNING: The certificate has changed since the last connection!\r\n": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "\rAlways trust this server?": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ " (UTC)": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ " Continue anyway?": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ " until ": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "(expired)": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "Always trust this server": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "Certificate OK!": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "Could not verify cerificate signature!": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "Invalid server certificate!": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "No server certificate available!": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "The certificate was not signed by a trusted party!": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "The presented server certificate seems to belong to a different server name!": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "The server certificate has expired!": [
+  "0x4b14a0",
+  "0x4b2380"
+ ],
+ "emailaddress=": [
+  "0x4b14a0"
+ ],
+ "\r\nPlease put certificate file wincmd.pem in same dir as wincmd.ini, see help.": [
+  "0x4b2380"
+ ],
+ "/CN=": [
+  "0x4b2380"
+ ],
+ "/Cn=": [
+  "0x4b2380"
+ ],
+ "/cn=": [
+  "0x4b2380"
+ ],
+ "/emailaddress=": [
+  "0x4b2380"
+ ],
+ "/ou=": [
+  "0x4b2380"
+ ],
+ "/st=": [
+  "0x4b2380"
+ ],
+ "Cert issuer: ": [
+  "0x4b2380",
+  "0xa831e0",
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "Cert subject: ": [
+  "0x4b2380",
+  "0xa831e0",
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "The certificate was not signed by a trusted party (self-signed)!": [
+  "0x4b2380"
+ ],
+ "COMMANDER_INSTANCE": [
+  "0x4b3900",
+  "0x7b4260"
+ ],
+ "CreateEnvironmentBlock": [
+  "0x4b3990"
+ ],
+ "DestroyEnvironmentBlock": [
+  "0x4b3990"
+ ],
+ "userenv.dll": [
+  "0x4b3990"
+ ],
+ "SetThreadExecutionState": [
+  "0x4b3c90"
+ ],
+ ".EXE": [
+  "0x4b3e20",
+  "0x595100",
+  "0x5b8260"
+ ],
+ "print": [
+  "0x4b3e20",
+  "0x58b7c0"
+ ],
+ "\"%1\"": [
+  "0x4b48b0",
+  "0x5618f0",
+  "0x563cb0",
+  "0x595d90",
+  "0x674260",
+  "0x6d69e0"
+ ],
+ "@default": [
+  "0x4b48b0"
+ ],
+ "DefaultIcon": [
+  "0x4b48b0",
+  "0x5618f0",
+  "0xacc270"
+ ],
+ "\\Command": [
+  "0x4b48b0",
+  "0x5618f0",
+  "0x5bafb0",
+  "0x83a190"
+ ],
+ "shell\\": [
+  "0x4b48b0",
+  "0x5618f0"
+ ],
+ "ExtractIconEx": [
+  "0x4b4ee0"
+ ],
+ "ExtractIconExW": [
+  "0x4b4ee0"
+ ],
+ ".chm": [
+  "0x4b5340",
+  "0x4d67d0",
+  "0xa84b20"
+ ],
+ "U3_DEVICE_EXEC_PATH": [
+  "0x4b5340",
+  "0x5a8ab0",
+  "0x5c3c30",
+  "0xa102a0"
+ ],
+ "language\\wcmd_": [
+  "0x4b5340"
+ ],
+ "wcmd_": [
+  "0x4b5340"
+ ],
+ ".tmp": [
+  "0x4b58d0",
+  "0x6fb720",
+  "0x824030",
+  "0xa5d870"
+ ],
+ "TTOTAL_CMD": [
+  "0x4b5b10",
+  "0x4b6770",
+  "0x7b4260"
+ ],
+ "TTOTAL_CMD.UnicodeClass": [
+  "0x4b5b10",
+  "0x4b6770"
+ ],
+ "OverrideDPI": [
+  "0x4b5c20",
+  "0x4bba80",
+  "0x5c6f80",
+  "0x5d7e60"
+ ],
+ "Totalcmd tool": [
+  "0x4b5c20"
+ ],
+ "Uiautomationcore.dll": [
+  "0x4b5c20"
+ ],
+ "RegisterDeviceNotificationW": [
+  "0x4b74e0"
+ ],
+ "UnregisterDeviceNotification": [
+  "0x4b74e0"
+ ],
+ "SHChangeNotification_Lock": [
+  "0x4b7600"
+ ],
+ "SHChangeNotification_Unlock": [
+  "0x4b7600"
+ ],
+ "SHChangeNotifyDeregister": [
+  "0x4b7600"
+ ],
+ "SHChangeNotify": [
+  "0x4b7a50"
+ ],
+ "GlassSessionId": [
+  "0x4b7e80"
+ ],
+ "ProcessIdToSessionId": [
+  "0x4b7e80"
+ ],
+ "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\": [
+  "0x4b7e80"
+ ],
+ "WTSGetActiveConsoleSessionId": [
+  "0x4b7e80"
+ ],
+ "ntdll": [
+  "0x4b8700"
+ ],
+ "DwmGetWindowAttribute": [
+  "0x4b8750"
+ ],
+ "dwmapi.dll": [
+  "0x4b8750"
+ ],
+ "anonymous": [
+  "0x4b8880",
+  "0x4b8ca0",
+  "0x53b2d0",
+  "0x58d040",
+  "0x58d4a0",
+  "0x738a40",
+  "0x7ff040",
+  "0xa6ff30",
+  "0xa723c0",
+  "0xa7ea80",
+  "0xac58b0",
+  "0xb439b0"
+ ],
+ "%commander_path%": [
+  "0x4b9480",
+  "0x838a10",
+  "0xac4ac0"
+ ],
+ ".bar": [
+  "0x4b9480",
+  "0x56b3c0",
+  "0xac4ac0",
+  "0xac58b0"
+ ],
+ ".bar\"": [
+  "0x4b9480",
+  "0xac4ac0"
+ ],
+ "OPENBAR ": [
+  "0x4b9480",
+  "0x83a190",
+  "0xac4ac0"
+ ],
+ "OPENBAR1 ": [
+  "0x4b9480",
+  "0x83a190",
+  "0xac4ac0"
+ ],
+ "OPENBAR2 ": [
+  "0x4b9480",
+  "0x83a190",
+  "0xac4ac0"
+ ],
+ "OPENBARMENU ": [
+  "0x4b9480",
+  "0x83a190",
+  "0xac4ac0"
+ ],
+ "ChangeWindowMessageFilter": [
+  "0x4b97a0"
+ ],
+ "ChangeWindowMessageFilterEx": [
+  "0x4b97a0"
+ ],
+ "DnsQuery_A": [
+  "0x4b9950"
+ ],
+ "DnsRecordListFree": [
+  "0x4b9950"
+ ],
+ "Dnsapi.dll": [
+  "0x4b9950"
+ ],
+ "abcdefgh": [
+  "0x4bb110",
+  "0x5e63d0"
+ ],
+ "rahs": [
+  "0x4bb110"
+ ],
+ "zipa": [
+  "0x4bb110",
+  "0x5e63d0"
+ ],
+ ".dll": [
+  "0x4bb3b0",
+  "0x4bb450",
+  "0x52fd20",
+  "0x532d20",
+  "0x5a8ab0",
+  "0xb0e6e0"
+ ],
+ "WTSRegisterSessionNotification": [
+  "0x4bb990"
+ ],
+ "WTSUnRegisterSessionNotification": [
+  "0x4bb990"
+ ],
+ "wtsapi32.dll": [
+  "0x4bb990"
+ ],
+ "_dpi": [
+  "0x4bbc50",
+  "0x4bbef0"
+ ],
+ "Test": [
+  "0x4bc160",
+  "0x675710"
+ ],
+ "menuheighttestwindow": [
+  "0x4bc160"
+ ],
+ "GHISLER": [
+  "0x4bc360",
+  "0x4bcc70",
+  "0x4bf810",
+  "0x5feac0"
+ ],
+ "\r->\r": [
+  "0x4bcc70"
+ ],
+ "*.ini": [
+  "0x4bcc70",
+  "0x71d2f0",
+  "0xa5da80"
+ ],
+ ".bak": [
+  "0x4bcc70",
+  "0x6fb720",
+  "0xa6d960"
+ ],
+ "system.ini": [
+  "0x4bcc70"
+ ],
+ "win.ini": [
+  "0x4bcc70"
+ ],
+ "GlobalMemoryStatusEx": [
+  "0x4be9b0",
+  "0x526030"
+ ],
+ "*.ico": [
+  "0x4bea80"
+ ],
+ ".exe": [
+  "0x4bea80",
+  "0x4d10f0",
+  "0x5618f0",
+  "0x562e80",
+  "0x5b8660",
+  "0x5bafb0",
+  "0x638bc0",
+  "0x67a230",
+  "0x6af5a0",
+  "0x6d4440",
+  "0x6d6bc0",
+  "0x714280",
+  "0x83a190",
+  "0xa6bb50",
+  "0xac58b0",
+  "0xacc3c0"
+ ],
+ "\\StringFileInfo\\040904B0\\CompanyName": [
+  "0x4bf810"
+ ],
+ "/INSTALLDRIVER": [
+  "0x4bfbf0"
+ ],
+ "/REMOVEDRIVER": [
+  "0x4bfbf0"
+ ],
+ "runas": [
+  "0x4bfbf0",
+  "0x60b610",
+  "0x7fe6b0",
+  "0x828a10"
+ ],
+ ".sys": [
+  "0x4bfe90",
+  "0x4c0550",
+  "0xb5b3c0"
+ ],
+ "Could not copy driver to system32\\drivers!": [
+  "0x4bfe90"
+ ],
+ "Could not start driver!": [
+  "0x4bfe90"
+ ],
+ "DRIVERS\\": [
+  "0x4bfe90",
+  "0x4c0550"
+ ],
+ "Driver installed OK!": [
+  "0x4bfe90"
+ ],
+ "Stop previous driver first!": [
+  "0x4bfe90"
+ ],
+ "There is already a driver with this name from another vendor!": [
+  "0x4bfe90",
+  "0x4c0550"
+ ],
+ "cglpt64": [
+  "0x4bfe90",
+  "0x4c0550",
+  "0xb5b0a0",
+  "0xb5b3c0"
+ ],
+ "Could not remove driver!": [
+  "0x4c0550"
+ ],
+ "Driver removed OK!": [
+  "0x4c0550"
+ ],
+ "\\\\.\\CGLPT9X.VXD": [
+  "0x4c0950"
+ ],
+ " returned from ECR (2)!": [
+  "0x4c0dc0"
+ ],
+ " returned from ECR -> no ECP port detected.": [
+  "0x4c0dc0"
+ ],
+ " returned from ECR instead of $35!": [
+  "0x4c0dc0"
+ ],
+ "Setting ECR ... ECR=": [
+  "0x4c0dc0"
+ ],
+ "//./": [
+  "0x4c1ce0",
+  "0x4c1e70"
+ ],
+ "\\\\.\\": [
+  "0x4c1ce0",
+  "0x4c1e70"
+ ],
+ "hmpcbmsppu\\efwjdf\\dpoesw\\lfsofmdpoofdu": [
+  "0x4c1ce0",
+  "0x4c1e70"
+ ],
+ "SHFileOperationW": [
+  "0x4c1fe0"
+ ],
+ "SHGetFileInfoW": [
+  "0x4c1fe0"
+ ],
+ "SHGetPathFromIDListW": [
+  "0x4c1fe0",
+  "0x4d3430"
+ ],
+ "Shell_NotifyIconW": [
+  "0x4c1fe0"
+ ],
+ "FindFirstFileExW": [
+  "0x4c20d0"
+ ],
+ "GetDiskFreeSpaceExW": [
+  "0x4c21f0"
+ ],
+ "GetCompressedFileSizeA": [
+  "0x4c2280"
+ ],
+ "GetCompressedFileSizeW": [
+  "0x4c2330"
+ ],
+ "CreateSymbolicLinkW": [
+  "0x4c3b10"
+ ],
+ "SeCreateSymbolicLinkPrivilege": [
+  "0x4c3c90"
+ ],
+ "Volume{": [
+  "0x4c3d10"
+ ],
+ "\\??\\": [
+  "0x4c3e70",
+  "0x4c44e0",
+  "0x4c47b0",
+  "0x4c4df0",
+  "0x4c5200",
+  "0x4c90c0",
+  "0x541470",
+  "0x638bc0",
+  "0x80fc00",
+  "0x993f90"
+ ],
+ "SkyDrive": [
+  "0x4c4150",
+  "0x564290"
+ ],
+ "\\??\\UNC\\": [
+  "0x4c47b0",
+  "0x541470"
+ ],
+ "\\??\\Volume{": [
+  "0x4c47b0"
+ ],
+ "\\\\?\\Volume{": [
+  "0x4c47b0"
+ ],
+ "GetFileInformationByHandleEx": [
+  "0x4c4be0"
+ ],
+ "\\??\\UNC": [
+  "0x4c4df0"
+ ],
+ "\\??\\Volume": [
+  "0x4c5200"
+ ],
+ "WINMM.DLL": [
+  "0x4c6190"
+ ],
+ "close ding": [
+  "0x4c6190"
+ ],
+ "mciSendStringA": [
+  "0x4c6190"
+ ],
+ "set ding door closed wait": [
+  "0x4c6190"
+ ],
+ "X:\\*.*": [
+  "0x4c6280"
+ ],
+ "%windir%\\": [
+  "0x4ca320"
+ ],
+ "FTP:": [
+  "0x4ca700"
+ ],
+ "UNC\\": [
+  "0x4cd0c0"
+ ],
+ "MonitorFromRect": [
+  "0x4d0f90",
+  "0x92a5b0",
+  "0x94c010",
+  "0x9f1ad0"
+ ],
+ "COMMANDER_OPEN": [
+  "0x4d1060"
+ ],
+ ".lnk": [
+  "0x4d10f0",
+  "0x4d1a30",
+  "0x50ad10",
+  "0x5618f0",
+  "0x562e80",
+  "0x5a0e50",
+  "0x5b8660",
+  "0x605f20",
+  "0x616090",
+  "0x61db40",
+  "0x620790",
+  "0x7c0690",
+  "0x9a0710",
+  "0xac26d0",
+  "0xac58b0",
+  "0xad0c70"
+ ],
+ "ShellExecuteExW": [
+  "0x4d10f0",
+  "0x4d1a30"
+ ],
+ "open": [
+  "0x4d10f0",
+  "0x4d1a30",
+  "0x50ad10",
+  "0x56b3c0",
+  "0x56ccf0",
+  "0x570c00",
+  "0x589930",
+  "0x593200",
+  "0x595d90",
+  "0x5b8660",
+  "0x608f90",
+  "0x60a370",
+  "0x60b610",
+  "0x6134f0",
+  "0x635aa0",
+  "0x65a740",
+  "0x674260",
+  "0x6d27c0",
+  "0x6d5cc0",
+  "0x7fe6b0",
+  "0x829e20",
+  "0x975200",
+  "0xa84b20",
+  "0xb67ba0"
+ ],
+ "%systemroot%": [
+  "0x4d22c0",
+  "0x4d2450"
+ ],
+ "SystemRoot": [
+  "0x4d22c0",
+  "0x4d2450"
+ ],
+ "SHGetPathFromIDList": [
+  "0x4d3360"
+ ],
+ "SHGetSpecialFolderLocation": [
+  "0x4d3360",
+  "0x4d3430"
+ ],
+ "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\DriveIcons\\F\\DefaultLabel": [
+  "0x4d43e0"
+ ],
+ "\\\\.\\vwin32": [
+  "0x4d4800"
+ ],
+ "\\\\.\\A:": [
+  "0x4d4b60"
+ ],
+ "NTFS": [
+  "0x4d5bb0"
+ ],
+ "NtQueryInformationFile": [
+  "0x4d5d00",
+  "0x4d5e90",
+  "0x987180"
+ ],
+ "NtSetInformationFile": [
+  "0x4d5d00",
+  "0x4d5e90"
+ ],
+ "\\\\wsl$\\": [
+  "0x4d5e90"
+ ],
+ ":Zone.Identifier": [
+  "0x4d6310",
+  "0x4d67d0"
+ ],
+ "HostUrl": [
+  "0x4d6310",
+  "0x4d67d0",
+  "0x813520"
+ ],
+ "ReferrerUrl": [
+  "0x4d6310",
+  "0x813520"
+ ],
+ "ghisler.fileburst.com": [
+  "0x4d67d0"
+ ],
+ "Copied (": [
+  "0x4d7210"
+ ],
+ "trumpet": [
+  "0x4d7b00"
+ ],
+ "Template": [
+  "0x4d7db0"
+ ],
+ "Error, failed to restore previous directory!": [
+  "0x4da2e0"
+ ],
+ "Button": [
+  "0x4dbce0"
+ ],
+ "HEADER": [
+  "0x4dbce0"
+ ],
+ "LISTVIEW": [
+  "0x4dbce0"
+ ],
+ "Rebar": [
+  "0x4dbce0"
+ ],
+ "Toolbar": [
+  "0x4dbce0"
+ ],
+ "Treeview": [
+  "0x4dbce0"
+ ],
+ "SCROLLBAR": [
+  "0x4dc0b0"
+ ],
+ "darkmode_test_window": [
+  "0x4dc0b0"
+ ],
+ "AppsUseLightTheme": [
+  "0x4dc8d0"
+ ],
+ "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize": [
+  "0x4dc8d0"
+ ],
+ "TPrinter is an abstract base class. Please use a printer implementation like the package printers4lazarus.": [
+  "0x4dd3a0"
+ ],
+ "Printer \"%s\" doesn't exist.": [
+  "0x4dda10"
+ ],
+ "Unable to set default printer!": [
+  "0x4dda10"
+ ],
+ "Canvas Class not defined.": [
+  "0x4ddd60"
+ ],
+ "Canvas not allowed in Raw Mode": [
+  "0x4ddd60"
+ ],
+ "Printer is not printing": [
+  "0x4dde20"
+ ],
+ "Printer is printing": [
+  "0x4dde20"
+ ],
+ "Printer is in Raw Mode": [
+  "0x4ddf10"
+ ],
+ "Printer is not in Raw Mode": [
+  "0x4ddf10"
+ ],
+ "No printers found.": [
+  "0x4de1e0"
+ ],
+ "No printers defined!": [
+  "0x4de280"
+ ],
+ "Printer index out of range!": [
+  "0x4de280"
+ ],
+ "Legal": [
+  "0x4de7f0"
+ ],
+ "Letter": [
+  "0x4de7f0"
+ ],
+ "TMediaSize.Create, aOwner must be defined!": [
+  "0x4deda0"
+ ],
+ "HARDWARE\\DESCRIPTION\\System\\FloatingPointProcessor": [
+  "0x4df2f0"
+ ],
+ "left": [
+  "0x4ea250"
+ ],
+ "OWNER": [
+  "0x4edde0"
+ ],
+ "\u000b\u0007Variant": [
+  "0x4f1c00",
+  "0x4f2cb0",
+  "0x4f6f20",
+  "0x8533d0",
+  "0x855a00",
+  "0xafe950"
+ ],
+ ".Owner": [
+  "0x4f6f20"
+ ],
+ "Owner": [
+  "0x4f6f20"
+ ],
+ "9999": [
+  "0x4fb830"
+ ],
+ "Date:": [
+  "0x4fb830"
+ ],
+ "Invalid input!": [
+  "0x4fb830"
+ ],
+ "Time:": [
+  "0x4fb830"
+ ],
+ "<fs>": [
+  "0x4fe740",
+  "0x5b07f0",
+  "0x724d50",
+  "0xa24d40",
+  "0xa24e50",
+  "0xa2c310",
+  "0xa2f9c0"
+ ],
+ "From active panel (source)": [
+  "0x4ff770"
+ ],
+ "From target": [
+  "0x4ff770"
+ ],
+ "------------------------": [
+  "0x5016b0",
+  "0x71eaf0"
+ ],
+ " := ": [
+  "0x5020f0"
+ ],
+ "<@#$?": [
+  "0x5020f0",
+  "0x732a00",
+  "0x782990"
+ ],
+ ",cd \"": [
+  "0x507aa0",
+  "0x52fd20",
+  "0x532d20"
+ ],
+ ",cm_": [
+  "0x507aa0",
+  "0x52fd20",
+  "0x532d20"
+ ],
+ ",em_": [
+  "0x507aa0",
+  "0x52fd20",
+  "0x532d20"
+ ],
+ "cd \"": [
+  "0x507aa0",
+  "0x52fd20",
+  "0x532d20",
+  "0x625c30",
+  "0x8388e0",
+  "0x83a190",
+  "0x843e30"
+ ],
+ "  C:": [
+  "0x5086e0"
+ ],
+ "AppX": [
+  "0x5099d0",
+  "0x50a3f0"
+ ],
+ "Applications": [
+  "0x5099d0"
+ ],
+ "$$$$none": [
+  "0x509eb0"
+ ],
+ "RedirectSection": [
+  "0x509eb0",
+  "0x5c9720",
+  "0x5ea5e0",
+  "0x5eef90"
+ ],
+ " \"%1\"": [
+  "0x50ad10"
+ ],
+ " file": [
+  "0x50ad10"
+ ],
+ ".exe.com.bat.pif.lnk": [
+  "0x50ad10"
+ ],
+ ".lnk\"": [
+  "0x50ad10",
+  "0x5b8660"
+ ],
+ "_file": [
+  "0x50ad10"
+ ],
+ "$SEARCH$.WC": [
+  "0x50d270",
+  "0x53bf30",
+  "0x581210"
+ ],
+ "    OEM/DOS (": [
+  "0x511350"
+ ],
+ " -&v": [
+  "0x511840"
+ ],
+ " -je": [
+  "0x511840"
+ ],
+ " -sfx": [
+  "0x511840",
+  "0x9afbe0"
+ ],
+ " -vva": [
+  "0x511840"
+ ],
+ "1200f": [
+  "0x511840"
+ ],
+ "1440f": [
+  "0x511840"
+ ],
+ "360f": [
+  "0x511840"
+ ],
+ "720f": [
+  "0x511840"
+ ],
+ "tar.": [
+  "0x511840",
+  "0x9a5a80"
+ ],
+ ".TAR.": [
+  "0x514890"
+ ],
+ "TAR.": [
+  "0x514890",
+  "0x9ac900"
+ ],
+ "7zip (dll)": [
+  "0x5171b0",
+  "0x9afbe0"
+ ],
+ "br (dll)": [
+  "0x5171b0"
+ ],
+ "zstd (dll)": [
+  "0x5171b0"
+ ],
+ "----": [
+  "0x517730",
+  "0x54f300",
+  "0x6cded0",
+  "0x813520",
+  "0xa2c310"
+ ],
+ "-lh0-": [
+  "0x517730",
+  "0x9d2d30",
+  "0xb53650"
+ ],
+ "0: stored ": [
+  "0x517730"
+ ],
+ "1: best": [
+  "0x517730"
+ ],
+ "1: fastest": [
+  "0x517730"
+ ],
+ "2: fast": [
+  "0x517730"
+ ],
+ "2: good": [
+  "0x517730"
+ ],
+ "3: fast": [
+  "0x517730"
+ ],
+ "3: normal": [
+  "0x517730"
+ ],
+ "4: fastest": [
+  "0x517730"
+ ],
+ "4: good": [
+  "0x517730"
+ ],
+ "5: best": [
+  "0x517730"
+ ],
+ "BROTLI": [
+  "0x517730"
+ ],
+ "LZMA": [
+  "0x517730",
+  "0x5cb100"
+ ],
+ "LZMA(XZ)": [
+  "0x517730"
+ ],
+ "WAVPACK": [
+  "0x517730"
+ ],
+ "ZIP20crypt, ": [
+  "0x517730"
+ ],
+ "ZSTD": [
+  "0x517730"
+ ],
+ "bzip2": [
+  "0x517730"
+ ],
+ "deflate64(TM)": [
+  "0x517730"
+ ],
+ "deflated": [
+  "0x517730"
+ ],
+ "h0h1h2h3h4h5zsz5z4h6h7": [
+  "0x517730"
+ ],
+ "imploded": [
+  "0x517730"
+ ],
+ "ppmd": [
+  "0x517730"
+ ],
+ "reduced": [
+  "0x517730"
+ ],
+ "shrunk ": [
+  "0x517730"
+ ],
+ "stored ": [
+  "0x517730"
+ ],
+ "tokenized": [
+  "0x517730"
+ ],
+ "%commander_path%\\tcmatch64.dll": [
+  "0x518b60"
+ ],
+ "MatchFileExW": [
+  "0x518b60"
+ ],
+ "MatchFileW": [
+  "0x518b60"
+ ],
+ "MatchGetSetOptions": [
+  "0x518b60"
+ ],
+ "&1  Text only": [
+  "0x520080"
+ ],
+ "&2  Binary (fixed line length)": [
+  "0x520080"
+ ],
+ "&3  Hex": [
+  "0x520080"
+ ],
+ "&4  Image/Multimedia": [
+  "0x520080"
+ ],
+ "&5  HTML text (strip tags)": [
+  "0x520080"
+ ],
+ "&6  Unicode": [
+  "0x520080"
+ ],
+ "&7  UTF-8": [
+  "0x520080"
+ ],
+ "&8  Explorer Preview": [
+  "0x520080"
+ ],
+ "4i  ": [
+  "0x520080"
+ ],
+ "Internal (no plugins)": [
+  "0x520080"
+ ],
+ " -startup": [
+  "0x524730",
+  "0x5f55f0"
+ ],
+ "'Everything': ": [
+  "0x524730",
+  "0x5f55f0"
+ ],
+ "Everything.exe": [
+  "0x524730",
+  "0x5f55f0"
+ ],
+ "folder:path:\"": [
+  "0x524730"
+ ],
+ "GetNativeSystemInfo": [
+  "0x5258a0"
+ ],
+ "AMD Am486": [
+  "0x5259d0"
+ ],
+ "AMD Athlon": [
+  "0x5259d0"
+ ],
+ "AMD Athlon 64": [
+  "0x5259d0"
+ ],
+ "AMD K5": [
+  "0x5259d0"
+ ],
+ "AMD K6": [
+  "0x5259d0"
+ ],
+ "AMD K6-2": [
+  "0x5259d0"
+ ],
+ "AMD K6-3": [
+  "0x5259d0"
+ ],
+ "AuthenticAMD": [
+  "0x5259d0"
+ ],
+ "CentaurHauls": [
+  "0x5259d0"
+ ],
+ "Cyrix": [
+  "0x5259d0"
+ ],
+ "CyrixInstead": [
+  "0x5259d0"
+ ],
+ "GenuineIntel": [
+  "0x5259d0"
+ ],
+ "IDT WinChip": [
+  "0x5259d0"
+ ],
+ "INTEL 486": [
+  "0x5259d0"
+ ],
+ "INTEL ATOM": [
+  "0x5259d0"
+ ],
+ "INTEL CORE": [
+  "0x5259d0"
+ ],
+ "INTEL CORE I7": [
+  "0x5259d0"
+ ],
+ "INTEL CORE2": [
+  "0x5259d0"
+ ],
+ "INTEL Celeron": [
+  "0x5259d0"
+ ],
+ "INTEL Celeron M": [
+  "0x5259d0"
+ ],
+ "INTEL Itanium": [
+  "0x5259d0"
+ ],
+ "INTEL Pentium": [
+  "0x5259d0"
+ ],
+ "INTEL Pentium M": [
+  "0x5259d0"
+ ],
+ "INTEL Pentium-4": [
+  "0x5259d0"
+ ],
+ "INTEL Pentium-II": [
+  "0x5259d0"
+ ],
+ "INTEL Pentium-III": [
+  "0x5259d0"
+ ],
+ "INTEL Pentium-Pro": [
+  "0x5259d0"
+ ],
+ "VIA Nano": [
+  "0x5259d0"
+ ],
+ "VIA WinChip": [
+  "0x5259d0"
+ ],
+ " Stepping ": [
+  "0x526030"
+ ],
+ " bit)": [
+  "0x526030"
+ ],
+ " max.": [
+  "0x526030"
+ ],
+ "%ix%ix%li": [
+  "0x526030"
+ ],
+ "80386": [
+  "0x526030"
+ ],
+ "80486": [
+  "0x526030"
+ ],
+ "AMD 8664": [
+  "0x526030"
+ ],
+ "Alpha 64": [
+  "0x526030"
+ ],
+ "BIOSDate": [
+  "0x526030"
+ ],
+ "BIOSName": [
+  "0x526030"
+ ],
+ "COM1:": [
+  "0x526030"
+ ],
+ "DEC Alpha 21064": [
+  "0x526030"
+ ],
+ "EnumDisplayDevicesA": [
+  "0x526030",
+  "0x9f1ad0"
+ ],
+ "Enum\\Root": [
+  "0x526030"
+ ],
+ "GetMonitorInfoA": [
+  "0x526030",
+  "0x92a5b0",
+  "0x94c010",
+  "0x9f1ad0"
+ ],
+ "HARDWARE\\DESCRIPTION\\System": [
+  "0x526030"
+ ],
+ "IA32 on WIN64": [
+  "0x526030"
+ ],
+ "IA64": [
+  "0x526030"
+ ],
+ "Intel 860": [
+  "0x526030"
+ ],
+ "LPT1:": [
+  "0x526030"
+ ],
+ "MIPS R2000": [
+  "0x526030"
+ ],
+ "MIPS R3000": [
+  "0x526030"
+ ],
+ "MIPS R4000": [
+  "0x526030"
+ ],
+ "Model ": [
+  "0x526030"
+ ],
+ "MonitorFromWindow": [
+  "0x526030",
+  "0x92a5b0",
+  "0x94c010",
+  "0x9f1ad0"
+ ],
+ "Pentium": [
+  "0x526030"
+ ],
+ "Pentium Pro": [
+  "0x526030"
+ ],
+ "Rev. ": [
+  "0x526030"
+ ],
+ "SystemBiosDate": [
+  "0x526030"
+ ],
+ "SystemBiosVersion": [
+  "0x526030"
+ ],
+ "\\0000": [
+  "0x526030"
+ ],
+ "device": [
+  "0x526030",
+  "0xb06dc0"
+ ],
+ "temp., ": [
+  "0x526030"
+ ],
+ "windows": [
+  "0x526030",
+  "0xb06dc0"
+ ],
+ "%d.%d (Build %d)": [
+  "0x527bc0"
+ ],
+ ", Fall 20": [
+  "0x527bc0"
+ ],
+ ", Spring 20": [
+  "0x527bc0"
+ ],
+ "1511, Nov. 2015": [
+  "0x527bc0"
+ ],
+ "1607, Anniversary 2016": [
+  "0x527bc0"
+ ],
+ "1703, Creators 2017": [
+  "0x527bc0"
+ ],
+ "1709, Fall Creators 2017": [
+  "0x527bc0"
+ ],
+ "1803, Spring Creators 2018": [
+  "0x527bc0"
+ ],
+ "1809, Fall 2018": [
+  "0x527bc0"
+ ],
+ "1903, Spring 2019": [
+  "0x527bc0"
+ ],
+ "1909, Fall 2019": [
+  "0x527bc0"
+ ],
+ "> Windows 8: 6.": [
+  "0x527bc0"
+ ],
+ "> Windows XP: 5.": [
+  "0x527bc0"
+ ],
+ "Unknown Windows: ": [
+  "0x527bc0"
+ ],
+ "Win32s": [
+  "0x527bc0"
+ ],
+ "Windows 10": [
+  "0x527bc0"
+ ],
+ "Windows 10.": [
+  "0x527bc0"
+ ],
+ "Windows 11": [
+  "0x527bc0"
+ ],
+ "Windows 2000": [
+  "0x527bc0"
+ ],
+ "Windows 7": [
+  "0x527bc0"
+ ],
+ "Windows 8": [
+  "0x527bc0"
+ ],
+ "Windows 8.1": [
+  "0x527bc0"
+ ],
+ "Windows 95": [
+  "0x527bc0"
+ ],
+ "Windows 98": [
+  "0x527bc0"
+ ],
+ "Windows 9x": [
+  "0x527bc0"
+ ],
+ "Windows ME": [
+  "0x527bc0"
+ ],
+ "Windows NT": [
+  "0x527bc0"
+ ],
+ "Windows Server 10": [
+  "0x527bc0"
+ ],
+ "Windows Server 10.": [
+  "0x527bc0"
+ ],
+ "Windows Server 2003": [
+  "0x527bc0"
+ ],
+ "Windows Server 2003 \"R2\"": [
+  "0x527bc0"
+ ],
+ "Windows Server 2008": [
+  "0x527bc0"
+ ],
+ "Windows Server 2008 R2": [
+  "0x527bc0"
+ ],
+ "Windows Server 2012": [
+  "0x527bc0"
+ ],
+ "Windows Server 2012 R2": [
+  "0x527bc0"
+ ],
+ "Windows Vista": [
+  "0x527bc0"
+ ],
+ "Windows XP": [
+  "0x527bc0"
+ ],
+ "Windows XP Pro x64": [
+  "0x527bc0"
+ ],
+ "Wine: ": [
+  "0x527bc0"
+ ],
+ "Domain:": [
+  "0x528c70"
+ ],
+ "NetApiBufferFree": [
+  "0x528c70",
+  "0x5feac0",
+  "0x62ea40",
+  "0x6a2f40"
+ ],
+ "NetGetJoinInformation": [
+  "0x528c70"
+ ],
+ "netapi32.dll": [
+  "0x528c70",
+  "0x5feac0",
+  "0x62ea40",
+  "0x6a2f40"
+ ],
+ "wcmicon": [
+  "0x52fd20",
+  "0x532d20"
+ ],
+ "[-a-]": [
+  "0x53ace0"
+ ],
+ ">>> UC2 (DIR) <<<": [
+  "0x53bf30"
+ ],
+ "%USERPROFILE%": [
+  "0x541470"
+ ],
+ "%windir%": [
+  "0x541470",
+  "0x9cb0c0"
+ ],
+ ".tab\\": [
+  "0x541470"
+ ],
+ "AppData": [
+  "0x541470"
+ ],
+ "DriverStore": [
+  "0x541470"
+ ],
+ "Drivers": [
+  "0x541470"
+ ],
+ "Sysnative": [
+  "0x541470"
+ ],
+ "catroot": [
+  "0x541470"
+ ],
+ "catroot2": [
+  "0x541470"
+ ],
+ "logfiles": [
+  "0x541470"
+ ],
+ "spool": [
+  "0x541470"
+ ],
+ "Removing bitmaps and icons from background thread queue": [
+  "0x548670"
+ ],
+ "?   ": [
+  "0x54e310",
+  "0x54f7e0",
+  "0x5963f0",
+  "0x74c100",
+  "0x74f170",
+  "0x7fc890"
+ ],
+ "   ?": [
+  "0x54f7e0",
+  "0x5965c0",
+  "0x596660",
+  "0x783280"
+ ],
+ "\\ftp": [
+  "0x556490",
+  "0x558c10",
+  "0x5649b0",
+  "0x56a570",
+  "0x8315f0",
+  "0x831880",
+  "0xb31750"
+ ],
+ "desktop.ini": [
+  "0x556490",
+  "0x56a570",
+  "0x572090",
+  "0x592d60",
+  "0x601b80",
+  "0x6886c0",
+  "0x804070",
+  "0x831ac0"
+ ],
+ "::{018D5C66": [
+  "0x558c10"
+ ],
+ ".png": [
+  "0x560c30"
+ ],
+ "Associations": [
+  "0x5618f0"
+ ],
+ "CLSID": [
+  "0x5618f0"
+ ],
+ "CLSID\\": [
+  "0x5618f0"
+ ],
+ "ShellEx\\IconHandler": [
+  "0x5618f0"
+ ],
+ "dummy": [
+  "0x5618f0",
+  "0x714ba0",
+  "0x756a40",
+  "0x75f420",
+  "0x813520",
+  "0x9793c0",
+  "0x9c10e0",
+  "0xaac720"
+ ],
+ "LastKnownCloudFilesEnabled": [
+  "0x564190",
+  "0x5643e0"
+ ],
+ "Software\\Microsoft\\OneDrive\\Accounts\\Personal": [
+  "0x564190"
+ ],
+ "Software\\Microsoft\\OneDrive\\Accounts": [
+  "0x5643e0"
+ ],
+ "UserFolder": [
+  "0x5643e0"
+ ],
+ "business": [
+  "0x5643e0"
+ ],
+ "blake3": [
+  "0x5649b0",
+  "0x56ccf0",
+  "0xb63570",
+  "0xb635c0"
+ ],
+ "sha1": [
+  "0x5649b0",
+  "0xb635c0"
+ ],
+ "sha2": [
+  "0x5649b0",
+  "0xb635c0"
+ ],
+ "sha224": [
+  "0x5649b0",
+  "0xb635c0"
+ ],
+ "sha256": [
+  "0x5649b0",
+  "0xb635c0"
+ ],
+ "sha3": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha3-224": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha3-256": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha3-384": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha3-512": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha384": [
+  "0x5649b0",
+  "0xb635c0"
+ ],
+ "sha3_224": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha3_256": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha3_384": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha3_512": [
+  "0x5649b0",
+  "0xb63460"
+ ],
+ "sha512": [
+  "0x5649b0",
+  "0xb635c0"
+ ],
+ "zipfldr.dll": [
+  "0x568be0"
+ ],
+ "TC_ExeIcon.exe": [
+  "0x5693d0"
+ ],
+ "TC_FolderIcon": [
+  "0x5693d0"
+ ],
+ "TC_NoIcon.tcnoicon": [
+  "0x5693d0"
+ ],
+ "wc32to16.exe": [
+  "0x5693d0",
+  "0x975200"
+ ],
+ "internal_sha": [
+  "0x56b3c0"
+ ],
+ "%ProgramFiles%\\Windows Photo Viewer\\PhotoViewer.dll": [
+  "0x56ccf0"
+ ],
+ "%SystemRoot%\\System32\\rundll32.exe": [
+  "0x56ccf0"
+ ],
+ ", ImageView_Fullscreen ": [
+  "0x56ccf0"
+ ],
+ "<lnk>": [
+  "0x56ccf0"
+ ],
+ "Extensions": [
+  "0x56ccf0"
+ ],
+ "SHA1": [
+  "0x56ccf0"
+ ],
+ "SHA2": [
+  "0x56ccf0"
+ ],
+ "SHA224": [
+  "0x56ccf0"
+ ],
+ "SHA256": [
+  "0x56ccf0"
+ ],
+ "SHA3": [
+  "0x56ccf0"
+ ],
+ "SHA3-224": [
+  "0x56ccf0"
+ ],
+ "SHA3-256": [
+  "0x56ccf0"
+ ],
+ "SHA3-384": [
+  "0x56ccf0"
+ ],
+ "SHA3-512": [
+  "0x56ccf0"
+ ],
+ "SHA384": [
+  "0x56ccf0"
+ ],
+ "SHA3_224": [
+  "0x56ccf0"
+ ],
+ "SHA3_256": [
+  "0x56ccf0"
+ ],
+ "SHA3_384": [
+  "0x56ccf0"
+ ],
+ "SHA3_512": [
+  "0x56ccf0"
+ ],
+ "SHA512": [
+  "0x56ccf0"
+ ],
+ "properties": [
+  "0x56ccf0",
+  "0x58bc80",
+  "0x58c810",
+  "0x594910",
+  "0x60b610",
+  "0x6206f0",
+  "0x6a2ca0",
+  "0x7784b0"
+ ],
+ "RUNDLL32.EXE": [
+  "0x570c00"
+ ],
+ "openas": [
+  "0x570c00"
+ ],
+ "shell32.dll,OpenAs_RunDLL ": [
+  "0x570c00"
+ ],
+ " /user:": [
+  "0x573df0",
+  "0x83a190"
+ ],
+ "ComSpec": [
+  "0x573df0"
+ ],
+ "PUT ": [
+  "0x573df0",
+  "0x6b7030",
+  "0xab0590",
+  "0xab4d30",
+  "0xb22680"
+ ],
+ "cmdline": [
+  "0x573df0"
+ ],
+ "copy": [
+  "0x573df0",
+  "0x5acbc0",
+  "0x5acd30",
+  "0x60b610",
+  "0x6134f0",
+  "0x61a890",
+  "0x624e90",
+  "0x7dfad0",
+  "0x9a0710"
+ ],
+ "http://": [
+  "0x573df0",
+  "0x5feac0",
+  "0x657060",
+  "0x6570f0",
+  "0x83a190",
+  "0xa9cd40"
+ ],
+ "time": [
+  "0x573df0"
+ ],
+ "type": [
+  "0x573df0",
+  "0xa93eb0"
+ ],
+ "www.": [
+  "0x573df0",
+  "0x6577a0",
+  "0x658420",
+  "0x83a190"
+ ],
+ " % - ": [
+  "0x5772a0",
+  "0x577920"
+ ],
+ "100 %": [
+  "0x579ac0"
+ ],
+ "msctls_progress32": [
+  "0x579ac0"
+ ],
+ "    ": [
+  "0x57e8d0"
+ ],
+ "aaaaaaaaaa": [
+  "0x57e8d0"
+ ],
+ "\\\\___": [
+  "0x583bb0"
+ ],
+ " \\|<>:.,-/!=\"'@": [
+  "0x584760"
+ ],
+ "(int)": [
+  "0x585020",
+  "0xa24d40",
+  "0xa24e50",
+  "0xa2c310"
+ ],
+ "size": [
+  "0x585020",
+  "0xa2fdd0",
+  "0xa93eb0",
+  "0xb29e40"
+ ],
+ "\r\n...": [
+  "0x585df0",
+  "0x595100",
+  "0x758510",
+  "0x97f570",
+  "0x9a7f90"
+ ],
+ "Stack trace": [
+  "0x5880a0"
+ ],
+ "Stack trace (x64):": [
+  "0x5880a0"
+ ],
+ "WrwA": [
+  "0x588510"
+ ],
+ "SOFTWARE\\Ghisler\\Total Commander:key": [
+  "0x588620"
+ ],
+ "<BR>": [
+  "0x588870"
+ ],
+ "<br>": [
+  "0x588870"
+ ],
+ "==Total Commander key==": [
+  "0x588870"
+ ],
+ "==tal Commander key==": [
+  "0x588870"
+ ],
+ "?a=auto&r=": [
+  "0x588870"
+ ],
+ "ghisler com": [
+  "0x588870"
+ ],
+ "ghisler dot com": [
+  "0x588870"
+ ],
+ "ghisler.com": [
+  "0x588870"
+ ],
+ "\r\rCopyright © 1993-": [
+  "0x589040"
+ ],
+ "\r\re-mail: support@ghisler.com\r\r": [
+  "0x589040"
+ ],
+ " 64 bit": [
+  "0x589040"
+ ],
+ " by Christian Ghisler\r": [
+  "0x589040"
+ ],
+ "2025": [
+  "0x589040"
+ ],
+ "Christian Ghisler": [
+  "0x589040"
+ ],
+ "Copyright": [
+  "0x589040"
+ ],
+ "This product uses a commercially licensed version of the SoundTouch audio processing library.\r": [
+  "0x589040"
+ ],
+ "%COMSPEC%": [
+  "0x589930"
+ ],
+ ".7z.": [
+  "0x5899f0"
+ ],
+ "contextmenu": [
+  "0x58b7c0",
+  "0x60b610"
+ ],
+ "directory\\shell": [
+  "0x58b7c0"
+ ],
+ "printto": [
+  "0x58b7c0"
+ ],
+ "\r\r->": [
+  "0x58ca90"
+ ],
+ "[DirMenu]\r\n": [
+  "0x58ca90"
+ ],
+ "FTPOPEN ": [
+  "0x58d6b0",
+  "0x83a190"
+ ],
+ "&*  ": [
+  "0x58ecd0"
+ ],
+ "&+  ": [
+  "0x58ecd0"
+ ],
+ "&-  ": [
+  "0x58ecd0"
+ ],
+ "hotlist": [
+  "0x58ecd0",
+  "0x7af1b0"
+ ],
+ "Brief": [
+  "0x58fb00",
+  "0x5c2b40"
+ ],
+ "Comments": [
+  "0x58fb00",
+  "0x5c2b40"
+ ],
+ "Full": [
+  "0x58fb00",
+  "0x5c2b40"
+ ],
+ "Thumbnails": [
+  "0x58fb00",
+  "0x5c2b40"
+ ],
+ "\\.\\.": [
+  "0x590b20",
+  "0x594910"
+ ],
+ " /R=": [
+  "0x593200"
+ ],
+ " /i=": [
+  "0x593200"
+ ],
+ "/S=F:S": [
+  "0x593200"
+ ],
+ " exe com bat pif": [
+  "0x593f50"
+ ],
+ ": 0        \r\n": [
+  "0x595100"
+ ],
+ "Print the following %d files:": [
+  "0x595100"
+ ],
+ ".htm": [
+  "0x595d90",
+  "0x67a230",
+  "0xa6d960",
+  "0xb3e6f0",
+  "0xb88990"
+ ],
+ "\\shell\\open\\command": [
+  "0x595d90",
+  "0x6d3920"
+ ],
+ "update": [
+  "0x595f40"
+ ],
+ "File comment": [
+  "0x5967f0"
+ ],
+ "*.txt": [
+  "0x59a400",
+  "0x781e30"
+ ],
+ "TEMP": [
+  "0x59d480",
+  "0x77bd60",
+  "0x9a4020",
+  "0xb2b9d0"
+ ],
+ ".DOC": [
+  "0x5a0e50"
+ ],
+ ".doc": [
+  "0x5a0e50"
+ ],
+ ".nfo": [
+  "0x5a0e50"
+ ],
+ ".txt": [
+  "0x5a0e50",
+  "0x604c50",
+  "0x605f20",
+  "0x781e30",
+  "0xb88990"
+ ],
+ "file_id.diz": [
+  "0x5a0e50"
+ ],
+ "read": [
+  "0x5a0e50"
+ ],
+ "readme": [
+  "0x5a0e50"
+ ],
+ "changeini": [
+  "0x5a2a20"
+ ],
+ "OKSIGN": [
+  "0x5a3d70"
+ ],
+ " zip": [
+  "0x5a5640"
+ ],
+ "/*.*": [
+  "0x5a5640"
+ ],
+ "\\*.*": [
+  "0x5a5640",
+  "0x9b3de0"
+ ],
+ "zip ": [
+  "0x5a5640"
+ ],
+ "zip-": [
+  "0x5a5640"
+ ],
+ "%d,%d,%d,%d": [
+  "0x5a7da0"
+ ],
+ "Divider": [
+  "0x5a7da0"
+ ],
+ "DividerComments": [
+  "0x5a7da0"
+ ],
+ "DividerQuickView": [
+  "0x5a7da0"
+ ],
+ "monitor(%d,%d,%d,%d;%d)": [
+  "0x5a7da0"
+ ],
+ "wcx64": [
+  "0x5a86c0"
+ ],
+ "wdx64": [
+  "0x5a86c0"
+ ],
+ "wfx64": [
+  "0x5a86c0"
+ ],
+ "wlx64": [
+  "0x5a86c0"
+ ],
+ "MKDIR\t": [
+  "0x5a88d0",
+  "0x978f80"
+ ],
+ "*.* | pluginst.inf": [
+  "0x5a8ab0"
+ ],
+ ".mnu": [
+  "0x5a8ab0",
+  "0x5e85e0",
+  "0x83a190"
+ ],
+ "Version:": [
+  "0x5a8ab0"
+ ],
+ "WCMICON": [
+  "0x5a8ab0"
+ ],
+ "language": [
+  "0x5a8ab0"
+ ],
+ "plugins": [
+  "0x5a8ab0",
+  "0x7a69d0"
+ ],
+ "paste": [
+  "0x5acbc0",
+  "0x5acd30",
+  "0x60b610",
+  "0x614010",
+  "0x61a890",
+  "0x624e90",
+  "0x7dfad0",
+  "0x9a0710"
+ ],
+ "History timer invoked!": [
+  "0x5adc20"
+ ],
+ "test": [
+  "0x5adc20",
+  "0x5dd460",
+  "0x6616f0",
+  "0x674f80",
+  "0x675710",
+  "0x684ec0",
+  "0x717e90",
+  "0x767650",
+  "0x78cd00",
+  "0x7dfad0",
+  "0x9f0540",
+  "0xaf2f90",
+  "0xb23e10"
+ ],
+ "GetCPInfoExW": [
+  "0x5aef60"
+ ],
+ "Tree": [
+  "0x5aef60",
+  "0x801290"
+ ],
+ " ...": [
+  "0x5b2580"
+ ],
+ "DLGCONFIGALL": [
+  "0x5b5ab0",
+  "0x9ea870"
+ ],
+ "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz": [
+  "0x5b6820"
+ ],
+ "Fileviewer": [
+  "0x5b8050"
+ ],
+ "QuickView": [
+  "0x5b83d0"
+ ],
+ ".000": [
+  "0x5b8660",
+  "0xb8e6f0"
+ ],
+ ".exe\"": [
+  "0x5b8660"
+ ],
+ "view": [
+  "0x5b8660"
+ ],
+ "%windir%\\notepad.exe": [
+  "0x5bad50",
+  "0x68f7b0"
+ ],
+ "notepad ": [
+  "0x5bad50",
+  "0x68f7b0"
+ ],
+ "notepad \"": [
+  "0x5bad50",
+  "0x68f7b0"
+ ],
+ "notepad.exe": [
+  "0x5bad50",
+  "0x68f7b0"
+ ],
+ "notepad.exe ": [
+  "0x5bad50",
+  "0x68f7b0"
+ ],
+ "notepad.exe \"": [
+  "0x5bad50",
+  "0x68f7b0"
+ ],
+ "RunAs": [
+  "0x5bafb0",
+  "0x83a190"
+ ],
+ "RunAsUser": [
+  "0x5bafb0",
+  "0x83a190"
+ ],
+ "\\shell\\": [
+  "0x5bafb0",
+  "0x6d5cc0",
+  "0x83a190"
+ ],
+ "%$Templates%": [
+  "0x5bc030"
+ ],
+ "NewFileHistory": [
+  "0x5bc030"
+ ],
+ "editname": [
+  "0x5bc030"
+ ],
+ "editnew": [
+  "0x5bc030"
+ ],
+ "f4fromlister": [
+  "0x5bc030",
+  "0x64e610"
+ ],
+ "none ": [
+  "0x5bc030"
+ ],
+ "notepad++.exe": [
+  "0x5bc030"
+ ],
+ "UTF16": [
+  "0x5c0440"
+ ],
+ "UTF16 Mac": [
+  "0x5c0440"
+ ],
+ "UTF8": [
+  "0x5c0440"
+ ],
+ "descript.ion:": [
+  "0x5c0440"
+ ],
+ "files.bbs (DOS)": [
+  "0x5c0440"
+ ],
+ "----------------------": [
+  "0x5c2b40",
+  "0x5c2f60"
+ ],
+ "Date": [
+  "0x5c2f60"
+ ],
+ "Ext.": [
+  "0x5c2f60"
+ ],
+ "Name\nExt.\nSize\nDate": [
+  "0x5c2f60"
+ ],
+ "Size": [
+  "0x5c2f60"
+ ],
+ " English": [
+  "0x5c3c30"
+ ],
+ "codepage=": [
+  "0x5c3c30",
+  "0xa0e360"
+ ],
+ "wcmd_*.lng": [
+  "0x5c3c30"
+ ],
+ "External viewer": [
+  "0x5c4700",
+  "0x5d5970"
+ ],
+ "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz ": [
+  "0x5c5580"
+ ],
+ "%TEMP%\\tcftp.log": [
+  "0x5c8da0"
+ ],
+ "10000": [
+  "0x5c8da0"
+ ],
+ "11000": [
+  "0x5c8da0"
+ ],
+ "BCJ2": [
+  "0x5cb100"
+ ],
+ "BZIP2": [
+  "0x5cb100"
+ ],
+ "COPY": [
+  "0x5cb100"
+ ],
+ "DEFLATE": [
+  "0x5cb100"
+ ],
+ "DEFLATE64": [
+  "0x5cb100"
+ ],
+ "LZMA2": [
+  "0x5cb100",
+  "0x713ce0"
+ ],
+ "PPMD": [
+  "0x5cb100"
+ ],
+ "      @@@      @@@": [
+  "0x5ccd50"
+ ],
+ "0000": [
+  "0x5cdbd0",
+  "0x5dc9e0"
+ ],
+ "%TEMP%\\totalcmd.log": [
+  "0x5ce2e0"
+ ],
+ "tcignore.txt": [
+  "0x5ce900"
+ ],
+ "DirUsageLocation": [
+  "0x5cf1d0",
+  "0x5da550",
+  "0xae13e0"
+ ],
+ "Ctrl+Tab switches to last &visited": [
+  "0x5cfc50"
+ ],
+ "Last &visited first": [
+  "0x5cfc50"
+ ],
+ "&Verify after copy (MD5 checksum)": [
+  "0x5d0080"
+ ],
+ "/BLAKE": [
+  "0x5d0080"
+ ],
+ "BLAKE": [
+  "0x5d0080"
+ ],
+ "10240": [
+  "0x5d01a0"
+ ],
+ "ThumbExplTypes": [
+  "0x5d28d0",
+  "0x80f6b0"
+ ],
+ "ThumbGdiplusTypes": [
+  "0x5d28d0",
+  "0x80f6b0"
+ ],
+ "ThumbIrfXnTypes": [
+  "0x5d28d0",
+  "0x80f6b0"
+ ],
+ "ThumbOptions": [
+  "0x5d28d0",
+  "0x80f6b0"
+ ],
+ "ThumbPlgTypes": [
+  "0x5d28d0",
+  "0x80f6b0"
+ ],
+ "ThumbTxtTypes": [
+  "0x5d28d0",
+  "0x80f6b0"
+ ],
+ "ThumbsCopyDel": [
+  "0x5d28d0",
+  "0x80f6b0"
+ ],
+ "ThumbsCustomField": [
+  "0x5d28d0",
+  "0x716800",
+  "0x80e3d0"
+ ],
+ "ThumbsCustomFieldsEnabled": [
+  "0x5d28d0",
+  "0x80e3d0"
+ ],
+ "ThumbsLocation": [
+  "0x5d28d0",
+  "0x80f590",
+  "0x9cb0c0"
+ ],
+ " (Language)": [
+  "0x5d51d0"
+ ],
+ "LANGUAGE": [
+  "0x5d51d0"
+ ],
+ "_mode": [
+  "0x5d6250",
+  "0xadc6c0"
+ ],
+ "_rules": [
+  "0x5d6250",
+  "0xadc6c0"
+ ],
+ "_commands": [
+  "0x5d65a0",
+  "0xadc010"
+ ],
+ "_icon": [
+  "0x5d65a0",
+  "0xadc010"
+ ],
+ "_name": [
+  "0x5d65a0",
+  "0xadc010"
+ ],
+ "_options": [
+  "0x5d65a0",
+  "0xadc010"
+ ],
+ "16x16": [
+  "0x5d6ff0"
+ ],
+ "32x32": [
+  "0x5d6ff0"
+ ],
+ "CompareDifferenceBack": [
+  "0x5d8b50"
+ ],
+ "Ignore list": [
+  "0x5d9e20",
+  "0x97a630"
+ ],
+ "Invalid path: %s!": [
+  "0x5dc160"
+ ],
+ "historylist": [
+  "0x5dd100",
+  "0x7af1b0"
+ ],
+ "2.0.1": [
+  "0x5dfcd0"
+ ],
+ ">=2.0.1": [
+  "0x5dfcd0"
+ ],
+ "ftp://ftp.uu.net/pub/archiving/zip/": [
+  "0x5dfcd0"
+ ],
+ "https://infozip.sourceforge.net/": [
+  "0x5dfcd0"
+ ],
+ "wcmdzip#.exe": [
+  "0x5dfcd0"
+ ],
+ "aaa.txt": [
+  "0x5e25d0"
+ ],
+ " (2)": [
+  "0x5e2d40"
+ ],
+ "\r\r'Everything' >= 1.3!": [
+  "0x5f55f0"
+ ],
+ "Everything": [
+  "0x5f55f0",
+  "0x68d070"
+ ],
+ "https://www.ghisler.com/everything": [
+  "0x5f55f0"
+ ],
+ "DD-MM-YYYY": [
+  "0x5f67c0"
+ ],
+ "MM-DD-YYYY": [
+  "0x5f67c0"
+ ],
+ "YYYY-MM-DD": [
+  "0x5f67c0"
+ ],
+ "hh:mm": [
+  "0x5f69c0"
+ ],
+ "hh:mm:ss": [
+  "0x5f69c0"
+ ],
+ "OLE2 Command failed! Either your OLE2 subsystem is damaged, or you have installed a shell extension which is incompatible with Total Commander!": [
+  "0x5f8450"
+ ],
+ "shell": [
+  "0x5faba0"
+ ],
+ ">.<lnk>": [
+  "0x5fba50"
+ ],
+ "Refresh": [
+  "0x5fba50"
+ ],
+ " (\\\\": [
+  "0x5fc670"
+ ],
+ "CDefFolderMenu_Create2": [
+  "0x5fcea0"
+ ],
+ "NotifyWinEvent": [
+  "0x5fdb80"
+ ],
+ "NET2\r\n": [
+  "0x5fe010"
+ ],
+ "NetShareEnum": [
+  "0x5feac0",
+  "0x62ea40"
+ ],
+ "\\usb": [
+  "0x5feac0"
+ ],
+ "target.lnk": [
+  "0x601b80",
+  "0xac58b0"
+ ],
+ "Command": [
+  "0x604c50",
+  "0x605f20"
+ ],
+ "Data": [
+  "0x604c50",
+  "0x605dd0",
+  "0x605f20"
+ ],
+ "FileName": [
+  "0x604c50",
+  "0x605f20"
+ ],
+ "FriendlyTypeName": [
+  "0x604c50"
+ ],
+ "NullFile": [
+  "0x604c50",
+  "0x605f20"
+ ],
+ "ShellNew": [
+  "0x604c50",
+  "0x605f20"
+ ],
+ "ShellNew\\": [
+  "0x6054f0"
+ ],
+ "Filename": [
+  "0x605f20"
+ ],
+ "rundll32.exe appwiz.cpl,NewLinkHere %1": [
+  "0x605f20"
+ ],
+ "GETBITMAP ": [
+  "0x606ce0"
+ ],
+ "GETBITMAPDATABLOCK": [
+  "0x606ce0",
+  "0x607650"
+ ],
+ "INITMENUPOPUP ": [
+  "0x6073c0"
+ ],
+ "REQUESTMENUTEXT": [
+  "0x6073c0",
+  "0x607bb0"
+ ],
+ "DRAWITEM": [
+  "0x607650"
+ ],
+ "MEASUREITEM": [
+  "0x607650"
+ ],
+ "APPENDIGNORE ": [
+  "0x607a10"
+ ],
+ "IgnoreMenuExtensions": [
+  "0x607a10",
+  "0x608560"
+ ],
+ "STARTIGNORELIST ": [
+  "0x607a10"
+ ],
+ " (tcmdx32.exe)": [
+  "0x607bb0"
+ ],
+ "APPENDNAMES ": [
+  "0x607bb0"
+ ],
+ "REQUESTMENUSIZE": [
+  "0x607bb0"
+ ],
+ "STARTCONTEXTMENU ": [
+  "0x607bb0"
+ ],
+ "FREEMENUITEMS": [
+  "0x608390"
+ ],
+ "REQUESTSHELLEXTSIZE": [
+  "0x608560"
+ ],
+ "REQUESTSHELLEXTTEXT": [
+  "0x608560"
+ ],
+ "Filter": [
+  "0x608f90",
+  "0x672db0",
+  "0x674190",
+  "0x674260"
+ ],
+ "open=": [
+  "0x608f90",
+  "0x6d3ff0"
+ ],
+ "opencontextmenu": [
+  "0x60a370"
+ ],
+ "LaunchImageViewer": [
+  "0x60a8d0",
+  "0x60b050"
+ ],
+ "ShareThisList": [
+  "0x60a8d0",
+  "0x60b050",
+  "0x60b480"
+ ],
+ "TCshareWin10x64.dll": [
+  "0x60a8d0",
+  "0x60b050"
+ ],
+ ".???": [
+  "0x60b050"
+ ],
+ "0123456789abcdef4": [
+  "0x60b1f0"
+ ],
+ "ms-photos:viewer?fileName=": [
+  "0x60b240"
+ ],
+ "TCshareWin10.dll": [
+  "0x60b480"
+ ],
+ " (Lister)": [
+  "0x60b610"
+ ],
+ "Windows.ModernShare": [
+  "0x60b610"
+ ],
+ "delete": [
+  "0x60b610",
+  "0x97f570",
+  "0x9c4300"
+ ],
+ "find": [
+  "0x60b610",
+  "0x68f7b0"
+ ],
+ "pastelink": [
+  "0x60b610"
+ ],
+ "rename": [
+  "0x60b610"
+ ],
+ "runasuser": [
+  "0x60b610"
+ ],
+ "SHCreateItemFromParsingName": [
+  "0x6103a0",
+  "0x92cd70"
+ ],
+ "FileContents": [
+  "0x617a90",
+  "0x61b330"
+ ],
+ "FileGroupDescriptor": [
+  "0x617a90",
+  "0x619680",
+  "0x619900",
+  "0x61ca50"
+ ],
+ "Shell IDList Array": [
+  "0x619680",
+  "0x619900",
+  "0x61a890",
+  "0x61db40"
+ ],
+ "AWrw": [
+  "0x61b330"
+ ],
+ "NWrw": [
+  "0x61b330"
+ ],
+ "Directory": [
+  "0x61cea0"
+ ],
+ "Directory\\shellex\\DragDropHandlers\\": [
+  "0x61cea0"
+ ],
+ "Drive\\shellex\\DragDropHandlers\\": [
+  "0x61cea0"
+ ],
+ "Folder": [
+  "0x61cea0"
+ ],
+ "shellex\\DragDropHandlers": [
+  "0x61cea0"
+ ],
+ ".bmp": [
+  "0x61db40"
+ ],
+ "FileNameMap": [
+  "0x61db40"
+ ],
+ ".LNK": [
+  "0x620790",
+  "0x9a0710"
+ ],
+ "\\\\vboxsvr\\": [
+  "0x621b90"
+ ],
+ "\\\\wsl$": [
+  "0x621b90"
+ ],
+ "%WINDIR%\\explorer.exe": [
+  "0x622750"
+ ],
+ "%WinDir%\\System32\\rundll32.exe": [
+  "0x622750"
+ ],
+ "FileProtocolHandler": [
+  "0x622750"
+ ],
+ "OpenURL": [
+  "0x622750"
+ ],
+ "ShellExec_RunDLL": [
+  "0x622750"
+ ],
+ "url.dll": [
+  "0x622750"
+ ],
+ "DllGetVersion": [
+  "0x623a30"
+ ],
+ "SHBrowseForFolderW": [
+  "0x623a30"
+ ],
+ "EditAuditInfo": [
+  "0x624100"
+ ],
+ "EditOwnerInfo": [
+  "0x624100"
+ ],
+ "EditPermissionInfo": [
+  "0x624100"
+ ],
+ "acledit.dll": [
+  "0x624100"
+ ],
+ "CreateProcessWithLogonW": [
+  "0x6247d0"
+ ],
+ "LookupAccountNameW": [
+  "0x6247d0"
+ ],
+ "advapi32.dll": [
+  "0x6247d0",
+  "0x815770",
+  "0xa18460",
+  "0xb81cf0"
+ ],
+ "Administrator": [
+  "0x624880",
+  "0x624b20"
+ ],
+ "TaskbarButtonCreated": [
+  "0x624cd0"
+ ],
+ "SHCreateDefaultContextMenu": [
+  "0x624dc0"
+ ],
+ "SHGetDataFromIDListA": [
+  "0x624dc0"
+ ],
+ "SHGetDataFromIDListW": [
+  "0x624dc0"
+ ],
+ "SHGetNameFromIDList": [
+  "0x624dc0"
+ ],
+ "FSPLG": [
+  "0x628970"
+ ],
+ "Dimensions": [
+  "0x62a230",
+  "0x62a4e0"
+ ],
+ "prealloc": [
+  "0x62a4e0"
+ ],
+ ".new": [
+  "0x62c130"
+ ],
+ "PropVariantClear": [
+  "0x62d4d0"
+ ],
+ "SHGetPropertyStoreForWindow": [
+  "0x62d4d0"
+ ],
+ "SHStrDupW": [
+  "0x62d4d0"
+ ],
+ "ole32": [
+  "0x62d4d0"
+ ],
+ "shlwapi.dll": [
+  "0x62d4d0"
+ ],
+ "AssocQueryStringW": [
+  "0x62f910",
+  "0x62fa00"
+ ],
+ "Shlwapi.dll": [
+  "0x62f910",
+  "0x62fa00"
+ ],
+ "SystemFileAssociations\\": [
+  "0x62fa00"
+ ],
+ "\\shellex\\{8895b1c6-b41f-4c1c-a562-0d564250836f}": [
+  "0x62fa00"
+ ],
+ "file": [
+  "0x62fa00",
+  "0xb29e40"
+ ],
+ "{8895b1c6-b41f-4c1c-a562-0d564250836f}": [
+  "0x62fa00"
+ ],
+ "{8a7cae0e-5951-49cb-bf20-ab3fa1e44b01}": [
+  "0x62fa00"
+ ],
+ "BgColor": [
+  "0x6305a0"
+ ],
+ "BgSelColor": [
+  "0x6305a0"
+ ],
+ "FgColor": [
+  "0x6305a0"
+ ],
+ "FgSelColor": [
+  "0x6305a0"
+ ],
+ "LinkColor": [
+  "0x6305a0"
+ ],
+ "MediaBgColor": [
+  "0x6305a0"
+ ],
+ "MediaFgColor": [
+  "0x6305a0"
+ ],
+ "Exception caught!": [
+  "0x631020",
+  "0x631130"
+ ],
+ "Using SetProtectedScrollPos": [
+  "0x631020"
+ ],
+ "Using SetProtectedScrollInfo": [
+  "0x631130"
+ ],
+ "IrfanView": [
+  "0x631210",
+  "0x635aa0",
+  "0x66a770"
+ ],
+ "totalcmd64.exe": [
+  "0x631380"
+ ],
+ "\\$q\\": [
+  "0x632320"
+ ],
+ " /hidden": [
+  "0x635aa0"
+ ],
+ "i_view": [
+  "0x635aa0"
+ ],
+ "i_view32.exe": [
+  "0x635aa0"
+ ],
+ "*.gif *.jpg *.jpeg *.jfif *.tga *.tif *.tiff *.pcx *.png *.ani *.acr *.cam *.clp *.cpt *.cur *.dcx *.dib *.eps *.g3 *.iff *.img *.lbm *.lwf *.pbm *.pgm *.pcd *.ppm *.psd *.psp *.ps *.ras *.rle *.sfw *.iw44 *.djvu *.rgb *.dcm *.acr *.wbmp *.mos *.kdc *.xbm *.xpm *.swf *.fpx *.sgi *.jp2 *.j2k": [
+  "0x636e50"
+ ],
+ "*.wbmp *.g3 *.dcm *.acr *.mos *.kdc *.xbm *.xpm *.img *.jp2 *.j2k": [
+  "0x636e50"
+ ],
+ "PCD_OPA": [
+  "0x636e50"
+ ],
+ "Paint Shop Pro Image File": [
+  "0x636e50"
+ ],
+ "{\\rtf1": [
+  "0x637620"
+ ],
+ "{\\rtf\\": [
+  "0x637620"
+ ],
+ "Error creating %s": [
+  "0x637a80",
+  "0xa34410",
+  "0xb09a80"
+ ],
+ "Error opening %s": [
+  "0x637a80",
+  "0xa34410",
+  "0xb09a80"
+ ],
+ "%04i%02i%02i-%02i%02i%02i": [
+  "0x637ee0"
+ ],
+ "TotalCommanderSaveTime": [
+  "0x637ee0"
+ ],
+ "    +": [
+  "0x638bc0"
+ ],
+ "   -": [
+  "0x638bc0"
+ ],
+ "   C": [
+  "0x638bc0"
+ ],
+ "   E": [
+  "0x638bc0"
+ ],
+ "   M": [
+  "0x638bc0"
+ ],
+ " - <": [
+  "0x638bc0"
+ ],
+ " - [": [
+  "0x638bc0",
+  "0x644590"
+ ],
+ "*.avi *.wav *.mid *.rmi": [
+  "0x638bc0"
+ ],
+ "*.bmp *.jpg *.jpeg *.png *.gif": [
+  "0x638bc0"
+ ],
+ "*.bmp *.wmf *.emf *.ico": [
+  "0x638bc0"
+ ],
+ "*.m3u": [
+  "0x638bc0"
+ ],
+ "*.mp2 *.mp3 *.mp4 *.mkv": [
+  "0x638bc0"
+ ],
+ ".dat": [
+  "0x638bc0"
+ ],
+ "00:00:00 / 00:00:00": [
+  "0x638bc0"
+ ],
+ "100.0 &%": [
+  "0x638bc0"
+ ],
+ "<!doctype html": [
+  "0x638bc0"
+ ],
+ "<body": [
+  "0x638bc0",
+  "0xad3990"
+ ],
+ "<head>": [
+  "0x638bc0"
+ ],
+ "<html ": [
+  "0x638bc0"
+ ],
+ "<html>": [
+  "0x638bc0"
+ ],
+ "<title": [
+  "0x638bc0"
+ ],
+ "Control +": [
+  "0x638bc0"
+ ],
+ "GifMinDelay": [
+  "0x638bc0"
+ ],
+ "MCIWndCreateA": [
+  "0x638bc0"
+ ],
+ "MINUSICO": [
+  "0x638bc0",
+  "0x655d60"
+ ],
+ "MSVFW32.DLL": [
+  "0x638bc0"
+ ],
+ "PLUSICO": [
+  "0x638bc0",
+  "0x655d60"
+ ],
+ "STEPICO": [
+  "0x638bc0",
+  "0x655d60"
+ ],
+ "Shift +": [
+  "0x638bc0"
+ ],
+ "Volume": [
+  "0x638bc0",
+  "0x97eef0"
+ ],
+ "Warning": [
+  "0x638bc0"
+ ],
+ "Warning: XySubFilter not supported! No subtitles will be shown.\rPlease install DirectVobSub, or put VSFilter.dll in Totalcmd\\32 directory.": [
+  "0x638bc0"
+ ],
+ "mci extensions": [
+  "0x638bc0"
+ ],
+ "{EE30215D-164F-4A92-A4EB-9D4C13390F9F}|{04FE9017-F873-410E-871E-AB91661A4EF7},{E8E73B6B-4CB3-44A4-BE99-4F7BCB96E491}|{0F40E1E5-4F79-4988-B1A9-CC98794E6B55}": [
+  "0x638bc0"
+ ],
+ "            ": [
+  "0x641450"
+ ],
+ "*.utf": [
+  "0x6456e0"
+ ],
+ "ENCODING=\"": [
+  "0x6456e0"
+ ],
+ "UTF-8": [
+  "0x6456e0",
+  "0x704a40",
+  "0xad3760",
+  "0xad3990"
+ ],
+ "F:0000000000000000": [
+  "0x64acf0"
+ ],
+ "F:FFFFFFFFFFFFFFFF": [
+  "0x64acf0"
+ ],
+ " &%  ": [
+  "0x64b660"
+ ],
+ " &%    ": [
+  "0x64b8d0"
+ ],
+ "MUT1ICO": [
+  "0x650bb0",
+  "0x650ed0"
+ ],
+ "ART0ICO": [
+  "0x650e70"
+ ],
+ "ART1ICO": [
+  "0x650e70"
+ ],
+ "MUT0ICO": [
+  "0x650ed0"
+ ],
+ "PAUSEICO": [
+  "0x650f30"
+ ],
+ "PLAYICO": [
+  "0x650f30"
+ ],
+ "Explorer": [
+  "0x655d60",
+  "0x7b2c50",
+  "0x9ca7a0",
+  "0x9eb030"
+ ],
+ "-+&@#/%?=~_|!:,.;`*(){}[]": [
+  "0x657170",
+  "0x6571c0"
+ ],
+ "ContextMenu": [
+  "0x658420"
+ ],
+ "HTTP://": [
+  "0x658420"
+ ],
+ "HTTPS:/": [
+  "0x658420"
+ ],
+ " (0.1-1000%)": [
+  "0x65faf0"
+ ],
+ "&Size:": [
+  "0x65faf0"
+ ],
+ "  (L=": [
+  "0x6616f0"
+ ],
+ ">127)": [
+  "0x6616f0"
+ ],
+ ">255)": [
+  "0x6616f0"
+ ],
+ "Error in regular expression!": [
+  "0x6616f0"
+ ],
+ "Search text too long!": [
+  "0x6616f0"
+ ],
+ "tfilecompform": [
+  "0x66bd40"
+ ],
+ "tlister": [
+  "0x66bd40"
+ ],
+ "UserEncodings": [
+  "0x66f310",
+  "0x7fb590"
+ ],
+ ".wlx": [
+  "0x670a10"
+ ],
+ "/S=L:": [
+  "0x670a10"
+ ],
+ ".CAB": [
+  "0x671bd0"
+ ],
+ ".ACE": [
+  "0x671c20"
+ ],
+ "Color": [
+  "0x671e50"
+ ],
+ "ColorFilter": [
+  "0x671e50"
+ ],
+ "Dark": [
+  "0x671e50"
+ ],
+ "|*.*": [
+  "0x672db0",
+  "0x673380"
+ ],
+ "exts": [
+  "0x673380",
+  "0x674f80",
+  "0x67f9e0",
+  "0x70c610",
+  "0x80e3d0",
+  "0x80e660",
+  "0x80e8c0",
+  "0x80eb20"
+ ],
+ "fields": [
+  "0x673380",
+  "0x674f80",
+  "0x80e3d0",
+  "0x80e660",
+  "0x80e8c0",
+  "0x80eb20"
+ ],
+ ".icon": [
+  "0x674260"
+ ],
+ "Find text:": [
+  "0x675710"
+ ],
+ "Seach for:": [
+  "0x675710",
+  "0x717e90",
+  "0x767650"
+ ],
+ "_dupeplugins": [
+  "0x676850",
+  "0x6940c0",
+  "0x695d80",
+  "0x696e10"
+ ],
+ "_plugin": [
+  "0x676850",
+  "0x6940c0",
+  "0x695d80",
+  "0x696060",
+  "0x696e10"
+ ],
+ ".apxl": [
+  "0x67a230"
+ ],
+ ".opf": [
+  "0x67a230"
+ ],
+ ".xhtm": [
+  "0x67a230"
+ ],
+ ".xml": [
+  "0x67a230"
+ ],
+ ".zip": [
+  "0x67a230"
+ ],
+ "/text:p": [
+  "0x67a230"
+ ],
+ "/w:p": [
+  "0x67a230"
+ ],
+ "w:br": [
+  "0x67a230"
+ ],
+ "Date between:": [
+  "0x684ec0"
+ ],
+ " (          ": [
+  "0x6886c0"
+ ],
+ " (L>127)": [
+  "0x6886c0"
+ ],
+ " (L>255)": [
+  "0x6886c0"
+ ],
+ " + FTP": [
+  "0x6886c0"
+ ],
+ "\" + \"": [
+  "0x6886c0"
+ ],
+ "File system plugins": [
+  "0x6886c0"
+ ],
+ "SearchName": [
+  "0x6886c0"
+ ],
+ "SearchText": [
+  "0x6886c0",
+  "0x6aee90"
+ ],
+ "\r...": [
+  "0x68c030",
+  "0x975940",
+  "0x998810"
+ ],
+ " dm:<=": [
+  "0x68d070"
+ ],
+ " dm:>=": [
+  "0x68d070"
+ ],
+ " nopath:<": [
+  "0x68d070"
+ ],
+ " parents:<": [
+  "0x68d070"
+ ],
+ " regex:": [
+  "0x68d070"
+ ],
+ " size:": [
+  "0x68d070"
+ ],
+ "%04i%02i%02i": [
+  "0x68d070"
+ ],
+ "Everything: ": [
+  "0x68d070"
+ ],
+ "path:": [
+  "0x68d070"
+ ],
+ "|0000": [
+  "0x6940c0"
+ ],
+ " in ": [
+  "0x696060"
+ ],
+ " text ": [
+  "0x696060"
+ ],
+ "\"*.*\"": [
+  "0x696060"
+ ],
+ ", 2x": [
+  "0x696060"
+ ],
+ ", D<=": [
+  "0x696060"
+ ],
+ ", plugins:": [
+  "0x696060"
+ ],
+ ", zip": [
+  "0x696060"
+ ],
+ "22222": [
+  "0x696060"
+ ],
+ "temp": [
+  "0x69ded0",
+  "0x6fb720",
+  "0x835dc0"
+ ],
+ "results: ": [
+  "0x6a08c0"
+ ],
+ " (error=": [
+  "0x6a2f40"
+ ],
+ "ADMIN$": [
+  "0x6a2f40",
+  "0x6a3e20"
+ ],
+ "Add connection error": [
+  "0x6a2f40"
+ ],
+ "NetFileEnum": [
+  "0x6a2f40"
+ ],
+ "NetShareGetInfo": [
+  "0x6a2f40"
+ ],
+ "SVRAPI.DLL": [
+  "0x6a2f40"
+ ],
+ "Arial,": [
+  "0x6a4460"
+ ],
+ "Arial,10": [
+  "0x6a4460"
+ ],
+ "Consolas": [
+  "0x6a4460"
+ ],
+ "Consolas,": [
+  "0x6a4460"
+ ],
+ "Courier New,10": [
+  "0x6a4460"
+ ],
+ "OldDefaultFonts": [
+  "0x6a4460"
+ ],
+ "Verdana": [
+  "0x6a4460"
+ ],
+ "Verdana,": [
+  "0x6a4460"
+ ],
+ "%LOCALAPPDATA%": [
+  "0x6b1ae0"
+ ],
+ "Virtualstore\\": [
+  "0x6b1ae0"
+ ],
+ "c:\\totalcmd\\": [
+  "0x6b1ae0"
+ ],
+ "bnsd": [
+  "0x6b1fa0"
+ ],
+ " (x64) ": [
+  "0x6b2340"
+ ],
+ " User licence": [
+  "0x6b2340"
+ ],
+ "Single user licence": [
+  "0x6b2340"
+ ],
+ "Using Cracks is unfair!\r\nPlease get the official release from www.ghisler.com.": [
+  "0x6b2340",
+  "0x7dfad0"
+ ],
+ "Your key is invalid. Please request a new one from newkey@ghisler.com!": [
+  "0x6b3680"
+ ],
+ "port://": [
+  "0x6b3930"
+ ],
+ "CDUP": [
+  "0x6b7030"
+ ],
+ "CWD ": [
+  "0x6b7030",
+  "0xa95bf0"
+ ],
+ "GET ": [
+  "0x6b7030",
+  "0xa9cd40",
+  "0xab0590",
+  "0xab4d30",
+  "0xb22680"
+ ],
+ "PASS": [
+  "0x6b7030",
+  "0xa934d0"
+ ],
+ "QUIT": [
+  "0x6b7030",
+  "0x829420",
+  "0x829770",
+  "0x8297f0"
+ ],
+ "firewall: ": [
+  "0x6b82c0"
+ ],
+ "USB;": [
+  "0x6b9020"
+ ],
+ "port://usb": [
+  "0x6b9020"
+ ],
+ "8080": [
+  "0x6b9e40",
+  "0xa6d960"
+ ],
+ "GetFreeSystemResources32": [
+  "0x6bb130"
+ ],
+ "freres32.dll": [
+  "0x6bb130"
+ ],
+ " <HTTP CONNECT>": [
+  "0x6be680"
+ ],
+ " <HTTP>": [
+  "0x6be680"
+ ],
+ " <SOCKS4>": [
+  "0x6be680"
+ ],
+ " <SOCKS5>": [
+  "0x6be680"
+ ],
+ "<EMPTY>": [
+  "0x6be680"
+ ],
+ "TimeZone": [
+  "0x6bf0f0"
+ ],
+ "Template1": [
+  "0x6c1430"
+ ],
+ "%temp%\\tcicolog.txt": [
+  "0x6c4480"
+ ],
+ "(----------------------------------------": [
+  "0x6c4480",
+  "0x835dc0"
+ ],
+ "Configuration": [
+  "0x6c4480"
+ ],
+ "DebugIconThread": [
+  "0x6c4480"
+ ],
+ "RARCloseArchive": [
+  "0x6ce4d0"
+ ],
+ "RAROpenArchive": [
+  "0x6ce4d0"
+ ],
+ "RAROpenArchiveEx": [
+  "0x6ce4d0"
+ ],
+ "RARProcessFile": [
+  "0x6ce4d0"
+ ],
+ "RARProcessFileW": [
+  "0x6ce4d0"
+ ],
+ "RARReadHeaderEx": [
+  "0x6ce4d0"
+ ],
+ "RARSetCallback": [
+  "0x6ce4d0"
+ ],
+ "RARSetPassword": [
+  "0x6ce4d0"
+ ],
+ "unRAR64.dll": [
+  "0x6ce4d0"
+ ],
+ ".rar": [
+  "0x6ceb40",
+  "0x6ced10",
+  "0x9b7570",
+  "0x9d3c80"
+ ],
+ "Next RAR file:": [
+  "0x6ceb40",
+  "0x6ced10"
+ ],
+ "UnRAR": [
+  "0x6ceb40",
+  "0x6ced10"
+ ],
+ "Topic": [
+  "0x6d1a20"
+ ],
+ "ddeexec\\": [
+  "0x6d1a20"
+ ],
+ "ifexec": [
+  "0x6d1a20",
+  "0x6d5cc0"
+ ],
+ "command": [
+  "0x6d27c0"
+ ],
+ "open\\command": [
+  "0x6d27c0"
+ ],
+ "open\\ddeexec": [
+  "0x6d27c0"
+ ],
+ "\\shell": [
+  "0x6d3480"
+ ],
+ ".icon=": [
+  "0x6d3ff0"
+ ],
+ "@dummy": [
+  "0x6d4440"
+ ],
+ "\\command": [
+  "0x6d5cc0"
+ ],
+ "\\ddeexec": [
+  "0x6d5cc0"
+ ],
+ "topic": [
+  "0x6d5cc0"
+ ],
+ "Compare contents": [
+  "0x6d7910"
+ ],
+ "CompareBytesPerLine": [
+  "0x6d7910"
+ ],
+ "ANSI(00)": [
+  "0x6ea8f0"
+ ],
+ "SYSTEM\\CurrentControlSet\\Control\\FontAssoc\\Associated Charset": [
+  "0x6ea8f0"
+ ],
+ "COMPSAVE": [
+  "0x6eb6d0"
+ ],
+ "COMPVERT": [
+  "0x6eb6d0"
+ ],
+ "FIND": [
+  "0x6eb6d0"
+ ],
+ "FINDNEXT": [
+  "0x6eb6d0"
+ ],
+ "&Resync comparison from here": [
+  "0x6ee100"
+ ],
+ "Buffer too small!": [
+  "0x6ee340"
+ ],
+ "Error": [
+  "0x6ee340",
+  "0x709360",
+  "0x709850",
+  "0x709a80",
+  "0x7879b0",
+  "0x7ba920",
+  "0x7de450",
+  "0x84b920",
+  "0x8e1c20",
+  "0xa84b20"
+ ],
+ "%li.%li %%": [
+  "0x6f14f0",
+  "0x7f09b0"
+ ],
+ ".bk1": [
+  "0x6fb720"
+ ],
+ ".bk2": [
+  "0x6fb720"
+ ],
+ "<&->": [
+  "0x704a40"
+ ],
+ "ANSI": [
+  "0x704a40"
+ ],
+ "MacOS": [
+  "0x704a40"
+ ],
+ "Unicode": [
+  "0x704a40"
+ ],
+ " for\r\"": [
+  "0x709360",
+  "0x709850"
+ ],
+ "\" !\r\rPlease report this error to the plugin author!": [
+  "0x709360"
+ ],
+ "\" calling ": [
+  "0x709360",
+  "0x709850"
+ ],
+ "#13#13The reported error is:\r": [
+  "0x709360"
+ ],
+ "Error in packer plugin \"": [
+  "0x709360",
+  "0x709850"
+ ],
+ "\" !\rPlease report this error to the plugin author!\r\r": [
+  "0x709850"
+ ],
+ "Invalid crypto number, possible security breach!": [
+  "0x709a80"
+ ],
+ "|PKPlugin|": [
+  "0x709a80"
+ ],
+ "CanYouHandleThisFile": [
+  "0x70a4c0",
+  "0x70d020"
+ ],
+ "CanYouHandleThisFileW": [
+  "0x70a4c0",
+  "0x70d020"
+ ],
+ "CloseArchive": [
+  "0x70a4c0",
+  "0x70d470"
+ ],
+ "ConfigurePacker": [
+  "0x70a4c0"
+ ],
+ "DeleteFiles": [
+  "0x70a4c0"
+ ],
+ "DeleteFilesW": [
+  "0x70a4c0"
+ ],
+ "DiskDir Extended version too old! Please get version 1.7.6 or newer from www.ghisler.com!": [
+  "0x70a4c0"
+ ],
+ "DoneMemPack": [
+  "0x70a4c0"
+ ],
+ "GetBackgroundFlags": [
+  "0x70a4c0"
+ ],
+ "GetPackerCaps": [
+  "0x70a4c0"
+ ],
+ "OpenArchive": [
+  "0x70a4c0",
+  "0x70b360"
+ ],
+ "OpenArchiveW": [
+  "0x70a4c0",
+  "0x70b360"
+ ],
+ "PackFiles": [
+  "0x70a4c0",
+  "0x7108c0",
+  "0x711b20"
+ ],
+ "PackFilesW": [
+  "0x70a4c0",
+  "0x7108c0",
+  "0x711b20",
+  "0x714ba0",
+  "0x7158a0"
+ ],
+ "PackSetDefaultParams": [
+  "0x70a4c0"
+ ],
+ "PackToMem": [
+  "0x70a4c0"
+ ],
+ "PkSetCryptCallback": [
+  "0x70a4c0"
+ ],
+ "PkSetCryptCallbackW": [
+  "0x70a4c0"
+ ],
+ "ProcessFile": [
+  "0x70a4c0",
+  "0x70d870"
+ ],
+ "ProcessFileW": [
+  "0x70a4c0",
+  "0x70d870"
+ ],
+ "ReadHeader": [
+  "0x70a4c0",
+  "0x70acd0"
+ ],
+ "ReadHeaderEx": [
+  "0x70a4c0",
+  "0x70acd0"
+ ],
+ "ReadHeaderExW": [
+  "0x70a4c0",
+  "0x70acd0"
+ ],
+ "SetChangeVolProc": [
+  "0x70a4c0"
+ ],
+ "SetChangeVolProcW": [
+  "0x70a4c0"
+ ],
+ "SetProcessDataProc": [
+  "0x70a4c0"
+ ],
+ "SetProcessDataProcW": [
+  "0x70a4c0"
+ ],
+ "StartMemPack": [
+  "0x70a4c0"
+ ],
+ "StartMemPackW": [
+  "0x70a4c0"
+ ],
+ "diskdirextended": [
+  "0x70a4c0"
+ ],
+ "pkplugin.ini": [
+  "0x70a4c0"
+ ],
+ "$checksum$": [
+  "0x70c610",
+  "0x78c660",
+  "0xa243c0",
+  "0xa32280"
+ ],
+ "dummy.7z": [
+  "0x70d020"
+ ],
+ ".tar": [
+  "0x70d870",
+  "0x70eba0",
+  "0x9d5030",
+  "0x9d5550",
+  "0x9d5850",
+  "0xa6a600",
+  "0xb58a90"
+ ],
+ "OpenArchive(unpack)": [
+  "0x70d870"
+ ],
+ "OpenArchiveW(unpack)": [
+  "0x70d870"
+ ],
+ "SetChangeVolProc(unpack)": [
+  "0x70d870"
+ ],
+ "SetChangeVolProcW(unpack)": [
+  "0x70d870"
+ ],
+ "SetProcessDataProc(unpack)": [
+  "0x70d870"
+ ],
+ "SetProcessDataProcW(unpack)": [
+  "0x70d870"
+ ],
+ "OpenArchive(FindName)": [
+  "0x70eba0"
+ ],
+ "OpenArchiveW(FindName)": [
+  "0x70eba0"
+ ],
+ "ProcessFile(FindName)": [
+  "0x70eba0"
+ ],
+ "SetChangeVolProc(FindName)": [
+  "0x70eba0"
+ ],
+ "SetChangeVolProcW(FindName)": [
+  "0x70eba0"
+ ],
+ "SetProcessDataProc(FindName)": [
+  "0x70eba0"
+ ],
+ "SetProcessDataProcW(FindName)": [
+  "0x70eba0"
+ ],
+ "SetChangeVolProc(pack)": [
+  "0x7108c0"
+ ],
+ "SetChangeVolProcW(pack)": [
+  "0x7108c0"
+ ],
+ "SetProcessDataProc(pack)": [
+  "0x7108c0"
+ ],
+ "SetProcessDataProcW(pack)": [
+  "0x7108c0"
+ ],
+ "SetChangeVolProc(pack1)": [
+  "0x711b20"
+ ],
+ "SetChangeVolProc(pack1a)": [
+  "0x711b20"
+ ],
+ "SetChangeVolProcW(pack1)": [
+  "0x711b20"
+ ],
+ "SetProcessDataProc(pack1)": [
+  "0x711b20"
+ ],
+ "SetProcessDataProc(pack1a)": [
+  "0x711b20"
+ ],
+ "SetProcessDataProcW(pack1)": [
+  "0x711b20"
+ ],
+ "SetChangeVolProc(delete)": [
+  "0x712750"
+ ],
+ "SetChangeVolProcW(delete)": [
+  "0x712750"
+ ],
+ "SetProcessDataProc(delete)": [
+  "0x712750"
+ ],
+ "SetProcessDataProcW(delete)": [
+  "0x712750"
+ ],
+ "tc7z.sfx": [
+  "0x714280",
+  "0x714550",
+  "0x714ba0"
+ ],
+ "7zip": [
+  "0x714ba0",
+  "0x7158a0",
+  "0x9c9f00"
+ ],
+ "&Show hints from all matching filters": [
+  "0x716900"
+ ],
+ "HintsCustomField": [
+  "0x716900",
+  "0x80e660"
+ ],
+ "OverwriteCustomField": [
+  "0x716900",
+  "0x80eb20"
+ ],
+ "CompareCustomField": [
+  "0x716ab0",
+  "0x80e8c0"
+ ],
+ "error": [
+  "0x71b9b0",
+  "0xa23730",
+  "0xa252d0",
+  "0xa25c30",
+  "0xa26020",
+  "0xa26720",
+  "0xa26b60",
+  "0xa26fc0",
+  "0xa32c10",
+  "0xa33120",
+  "0xa33460",
+  "0xa33730",
+  "0xa33ff0",
+  "0xab0f80",
+  "0xb3b4e0"
+ ],
+ ",a,an,the,at,by,for,in,of,on,to,from,up,and,as,but,or,nor,yet,so,vs,": [
+  "0x722a70"
+ ],
+ "LowercaseStrings": [
+  "0x722a70"
+ ],
+ "FoldStringW": [
+  "0x724d50"
+ ],
+ "(?-i)": [
+  "0x728490"
+ ],
+ " !#$%&()+,-.;=@[]^_{}~": [
+  "0x7292a0",
+  "0xa4dc10"
+ ],
+ " !#$%&()+,-.;=@[]^_{}~\\/": [
+  "0x7293c0"
+ ],
+ "Out of memory, continue without undo?": [
+  "0x72a680"
+ ],
+ " (Exif)": [
+  "0x7357b0"
+ ],
+ ";;;;;": [
+  "0x7357b0"
+ ],
+ "Exif": [
+  "0x737070"
+ ],
+ "FUJIFILMCCD-RAW ": [
+  "0x737070",
+  "0xa36ee0"
+ ],
+ "ftyp": [
+  "0x737070"
+ ],
+ "heic": [
+  "0x737070"
+ ],
+ "iinf": [
+  "0x737070"
+ ],
+ "iloc": [
+  "0x737070"
+ ],
+ "infe": [
+  "0x737070"
+ ],
+ "meta": [
+  "0x737070",
+  "0xa3e670",
+  "0xa3e9e0"
+ ],
+ "moov": [
+  "0x737070",
+  "0xa35620",
+  "0xa3e9e0"
+ ],
+ "uuid": [
+  "0x737070",
+  "0xa35620"
+ ],
+ "TargetList": [
+  "0x7418e0",
+  "0x745cb0"
+ ],
+ "1.2 MB (5.25\")": [
+  "0x746c80"
+ ],
+ "1.44 MB (3.5\")": [
+  "0x746c80"
+ ],
+ "100 MB (ZIP)": [
+  "0x746c80"
+ ],
+ "250 MB (ZIP)": [
+  "0x746c80"
+ ],
+ "360 k (5.25\")": [
+  "0x746c80"
+ ],
+ "650 MB (CD-R)": [
+  "0x746c80"
+ ],
+ "700 MB (CD-R)": [
+  "0x746c80"
+ ],
+ "720 k (3.5\")": [
+  "0x746c80"
+ ],
+ "cmpbmpsprn": [
+  "0x74c100"
+ ],
+ "aaaa": [
+  "0x74f170"
+ ],
+ "MDTM": [
+  "0x754d10",
+  "0x75f420",
+  "0xa941e0"
+ ],
+ "SyncSelBack": [
+  "0x754d10"
+ ],
+ "|MLSD": [
+  "0x754d10",
+  "0x75e370",
+  "0x781160"
+ ],
+ " %d/": [
+  "0x75f420"
+ ],
+ "HASH ": [
+  "0x7628c0",
+  "0xa941e0"
+ ],
+ "MD5 ": [
+  "0x7628c0"
+ ],
+ "XCRC ": [
+  "0x7628c0"
+ ],
+ "XMD5 ": [
+  "0x7628c0",
+  "0xb22680"
+ ],
+ "XSHA1 ": [
+  "0x7628c0"
+ ],
+ "SHA1: ": [
+  "0x764cf0"
+ ],
+ "\r\n+\r\n": [
+  "0x767a20"
+ ],
+ "Search text": [
+  "0x767a20"
+ ],
+ "cmpbmps": [
+  "0x76aa10"
+ ],
+ "cmpbmps15": [
+  "0x76aa10"
+ ],
+ "cmpbmps2": [
+  "0x76aa10"
+ ],
+ "Duplicates": [
+  "0x76e820"
+ ],
+ "L to R": [
+  "0x76e820"
+ ],
+ "NOT-EQ": [
+  "0x76e820"
+ ],
+ "R to L": [
+  "0x76e820"
+ ],
+ "Singles": [
+  "0x76e820"
+ ],
+ "EQICON": [
+  "0x76ecd0"
+ ],
+ "LRICON": [
+  "0x76ecd0"
+ ],
+ "RLICON": [
+  "0x76ecd0"
+ ],
+ "SYNCHISTORY": [
+  "0x76ecd0"
+ ],
+ "UNICON": [
+  "0x76ecd0"
+ ],
+ "WARNING": [
+  "0x76ecd0"
+ ],
+ " UTC": [
+  "0x772b40"
+ ],
+ "MDTM ": [
+  "0x772b40"
+ ],
+ "MFMT ": [
+  "0x772b40"
+ ],
+ "SITE UTIME ": [
+  "0x772b40"
+ ],
+ "sync": [
+  "0x778850"
+ ],
+ "\rFsSetAttr: ": [
+  "0x77ef80"
+ ],
+ "\rFsSetTime: ": [
+  "0x77ef80"
+ ],
+ " <- ": [
+  "0x77ef80"
+ ],
+ "ftp:": [
+  "0x780f70",
+  "0x781e30",
+  "0x801bf0",
+  "0xa6d960",
+  "0xae0bd0",
+  "0xae0de0"
+ ],
+ "(in main window)": [
+  "0x781160"
+ ],
+ "_Flags": [
+  "0x781160",
+  "0x781e30",
+  "0x782a30"
+ ],
+ "_List": [
+  "0x781160",
+  "0x781e30",
+  "0x782a30"
+ ],
+ "_Wcs": [
+  "0x781160",
+  "0x781e30",
+  "0x782a30"
+ ],
+ "DEL ": [
+  "0x783280",
+  "0xb22680"
+ ],
+ "DIR ": [
+  "0x783280"
+ ],
+ "L to R ": [
+  "0x783280"
+ ],
+ "OFF ": [
+  "0x783280"
+ ],
+ "R to L ": [
+  "0x783280"
+ ],
+ "UNEQ ": [
+  "0x783280"
+ ],
+ "UNKNOWN ": [
+  "0x783280"
+ ],
+ "Invalid plugin number, possible security breach!": [
+  "0x7879b0"
+ ],
+ "|FSPlugin|": [
+  "0x7879b0"
+ ],
+ " (Firewall)": [
+  "0x7894e0",
+  "0xa70f40"
+ ],
+ "URL:": [
+  "0x7894e0",
+  "0xa70f40"
+ ],
+ "          ": [
+  "0x789a30",
+  "0xb854f0"
+ ],
+ " Byte, ": [
+  "0x789a30"
+ ],
+ "FsDeleteFile": [
+  "0x78a380"
+ ],
+ "FsDeleteFileW": [
+  "0x78a380"
+ ],
+ "FsDisconnect": [
+  "0x78a380"
+ ],
+ "FsDisconnectW": [
+  "0x78a380"
+ ],
+ "FsExecuteFile": [
+  "0x78a380"
+ ],
+ "FsExecuteFileW": [
+  "0x78a380"
+ ],
+ "FsExtractCustomIcon": [
+  "0x78a380"
+ ],
+ "FsExtractCustomIconW": [
+  "0x78a380"
+ ],
+ "FsFindClose": [
+  "0x78a380"
+ ],
+ "FsFindFirst": [
+  "0x78a380"
+ ],
+ "FsFindFirstW": [
+  "0x78a380"
+ ],
+ "FsFindNext": [
+  "0x78a380"
+ ],
+ "FsFindNextW": [
+  "0x78a380"
+ ],
+ "FsGetBackgroundFlags": [
+  "0x78a380"
+ ],
+ "FsGetFile": [
+  "0x78a380"
+ ],
+ "FsGetFileChecksumResult": [
+  "0x78a380"
+ ],
+ "FsGetFileChecksumResultW": [
+  "0x78a380"
+ ],
+ "FsGetFileW": [
+  "0x78a380"
+ ],
+ "FsGetLocalName": [
+  "0x78a380"
+ ],
+ "FsGetLocalNameW": [
+  "0x78a380"
+ ],
+ "FsGetPreviewBitmap": [
+  "0x78a380"
+ ],
+ "FsGetPreviewBitmapW": [
+  "0x78a380"
+ ],
+ "FsInit": [
+  "0x78a380"
+ ],
+ "FsInitW": [
+  "0x78a380"
+ ],
+ "FsLinksToLocalFiles": [
+  "0x78a380"
+ ],
+ "FsMkDir": [
+  "0x78a380"
+ ],
+ "FsMkDirW": [
+  "0x78a380"
+ ],
+ "FsPutFile": [
+  "0x78a380"
+ ],
+ "FsPutFileW": [
+  "0x78a380"
+ ],
+ "FsRemoveDir": [
+  "0x78a380"
+ ],
+ "FsRemoveDirW": [
+  "0x78a380"
+ ],
+ "FsRenMovFile": [
+  "0x78a380"
+ ],
+ "FsRenMovFileW": [
+  "0x78a380"
+ ],
+ "FsServerSupportsChecksums": [
+  "0x78a380"
+ ],
+ "FsServerSupportsChecksumsW": [
+  "0x78a380"
+ ],
+ "FsSetAttr": [
+  "0x78a380"
+ ],
+ "FsSetAttrW": [
+  "0x78a380"
+ ],
+ "FsSetCryptCallback": [
+  "0x78a380"
+ ],
+ "FsSetCryptCallbackW": [
+  "0x78a380"
+ ],
+ "FsSetDefaultParams": [
+  "0x78a380"
+ ],
+ "FsSetTime": [
+  "0x78a380"
+ ],
+ "FsSetTimeW": [
+  "0x78a380"
+ ],
+ "FsStartFileChecksum": [
+  "0x78a380"
+ ],
+ "FsStartFileChecksumW": [
+  "0x78a380"
+ ],
+ "FsStatusInfo": [
+  "0x78a380"
+ ],
+ "FsStatusInfoW": [
+  "0x78a380"
+ ],
+ "fsplugin.ini": [
+  "0x78aa90"
+ ],
+ ":FsGetFile!": [
+  "0x78ae80"
+ ],
+ ":FsGetFileW!": [
+  "0x78ae80"
+ ],
+ "Exception in ": [
+  "0x78ae80",
+  "0x78b2b0",
+  "0x78d2f0",
+  "0x78ed90"
+ ],
+ ":FsPutFile!": [
+  "0x78b2b0"
+ ],
+ ":FsPutFileW!": [
+  "0x78b2b0"
+ ],
+ "FsGetDefRootName": [
+  "0x78c020"
+ ],
+ "MODE ": [
+  "0x78c1e0"
+ ],
+ ":FsFindClose!": [
+  "0x78d2f0"
+ ],
+ ":FsFindFirst!": [
+  "0x78d2f0"
+ ],
+ ":FsFindFirstW!": [
+  "0x78d2f0"
+ ],
+ ":FsFindNext(W)!": [
+  "0x78d2f0"
+ ],
+ ":FsExecuteFile!": [
+  "0x78ed90"
+ ],
+ "TXT: ": [
+  "0x790e60",
+  "0xa73d70"
+ ],
+ "..\\*.*": [
+  "0x796930"
+ ],
+ "chmod 0000": [
+  "0x7988f0"
+ ],
+ "\r\rContinue?": [
+  "0x7994f0"
+ ],
+ "Error setting the following attribute:\r": [
+  "0x7994f0"
+ ],
+ "quote ": [
+  "0x799f00"
+ ],
+ "\r\n                               | ": [
+  "0x7a14a0"
+ ],
+ "Fatal error, comment too big!": [
+  "0x7a22c0",
+  "0x7a2cd0"
+ ],
+ " (2025-02-19)": [
+  "0x7a80e0"
+ ],
+ "FontCharsetTip": [
+  "0x7ab7f0"
+ ],
+ "FontNameTip": [
+  "0x7ab7f0"
+ ],
+ "FontSizeTip": [
+  "0x7ab7f0"
+ ],
+ "FontWeightTip": [
+  "0x7ab7f0"
+ ],
+ "wwwwwwww.www": [
+  "0x7aba60"
+ ],
+ "W_TreeList1": [
+  "0x7af260",
+  "0x957b80"
+ ],
+ "W_TreeList2": [
+  "0x7af260",
+  "0x957b80"
+ ],
+ "W_tableft": [
+  "0x7af260"
+ ],
+ "W_tabright": [
+  "0x7af260"
+ ],
+ "] Total Commander": [
+  "0x7b4260"
+ ],
+ "GHISLER_TOTALCOMMANDER_INSTANCE": [
+  "0x7b4600"
+ ],
+ "\\\\tsclient": [
+  "0x7b5f30"
+ ],
+ "Windows 10 menu bug detected! Please close and restart Total Commander.": [
+  "0x7ba920"
+ ],
+ "Drive combobox": [
+  "0x7bb5f0"
+ ],
+ "%$PERSONAL%": [
+  "0x7c85a0"
+ ],
+ "Deleting image to save space, index= ": [
+  "0x7d4310",
+  "0x7d4480"
+ ],
+ ", bmp=": [
+  "0x7d46b0"
+ ],
+ "Adding image to item list, index=": [
+  "0x7d46b0"
+ ],
+ "RefreshBitmap notification received, index=": [
+  "0x7d46b0"
+ ],
+ "SetLayeredWindowAttributes": [
+  "0x7dacc0",
+  "0x92cd70"
+ ],
+ "rubberbandwindow": [
+  "0x7dacc0"
+ ],
+ "viewmode": [
+  "0x7dd8e0"
+ ],
+ "tcunzlib.dll": [
+  "0x7de450"
+ ],
+ "wcmzip32.dll": [
+  "0x7de450"
+ ],
+ "\r\nwincmd.key": [
+  "0x7dfad0"
+ ],
+ "cm_DirectoryHistory received!": [
+  "0x7dfad0"
+ ],
+ " (ssl: unverified)": [
+  "0x7f6010"
+ ],
+ " (ssl: verified)": [
+  "0x7f6010"
+ ],
+ "locked": [
+  "0x7f6010"
+ ],
+ "unlocked": [
+  "0x7f6010"
+ ],
+ "&ANSI (local code page) (0)": [
+  "0x7fb590"
+ ],
+ "&Baltic (1257)": [
+  "0x7fb590"
+ ],
+ "&Cyrillic Windows (1251)": [
+  "0x7fb590"
+ ],
+ "&DOS-USA (437)": [
+  "0x7fb590"
+ ],
+ "&Eastern Europe (1250)": [
+  "0x7fb590"
+ ],
+ "&Greek (1253)": [
+  "0x7fb590"
+ ],
+ "&Hebrew (1255)": [
+  "0x7fb590"
+ ],
+ "&Japanese (932)": [
+  "0x7fb590"
+ ],
+ "&Korean (949)": [
+  "0x7fb590"
+ ],
+ "&MacOS (2)": [
+  "0x7fb590"
+ ],
+ "&Other (enter code page manually)": [
+  "0x7fb590"
+ ],
+ "&Vietnamese (1258)": [
+  "0x7fb590"
+ ],
+ "&Western Latin1 (1252)": [
+  "0x7fb590"
+ ],
+ "A&SCII/DOS (local code page) (1)": [
+  "0x7fb590"
+ ],
+ "A&rabic (1256)": [
+  "0x7fb590"
+ ],
+ "Auto-detect": [
+  "0x7fb590"
+ ],
+ "C&yrillic KOI8-R (20866)": [
+  "0x7fb590"
+ ],
+ "Chi&nese Taiwan (950)": [
+  "0x7fb590"
+ ],
+ "Chinese Main &Land (936)": [
+  "0x7fb590"
+ ],
+ "DOS-LA&TIN1 (850)": [
+  "0x7fb590"
+ ],
+ "T&urkish (1254)": [
+  "0x7fb590"
+ ],
+ "Tha&i (874)": [
+  "0x7fb590"
+ ],
+ "UTF-&8": [
+  "0x7fb590"
+ ],
+ "\n\n\n\n": [
+  "0x7fc890"
+ ],
+ "<DIR>": [
+  "0x7fc890",
+  "0xb26020",
+  "0xb273c0",
+  "0xb275b0",
+  "0xb27b90"
+ ],
+ "Comment": [
+  "0x7fc890"
+ ],
+ "msctls_updown32": [
+  "0x7fece0",
+  "0xb11ae0"
+ ],
+ "ftp://": [
+  "0x7ff610",
+  "0xb6b230"
+ ],
+ "ftps://": [
+  "0x7ff610",
+  "0xa6ff30",
+  "0xa73d70",
+  "0xa772f0",
+  "0xa78320",
+  "0xa7ac40",
+  "0xa95bf0",
+  "0xab4d30",
+  "0xb439b0",
+  "0xb6b230"
+ ],
+ "c:\\test.txt": [
+  "0x800950",
+  "0xaad670",
+  "0xadca80"
+ ],
+ "activecaption": [
+  "0x807640",
+  "0x809140"
+ ],
+ "activetabcolor": [
+  "0x807640",
+  "0x809140"
+ ],
+ "activetabs": [
+  "0x807640",
+  "0x809140"
+ ],
+ "caption": [
+  "0x807640",
+  "0x809140"
+ ],
+ "filter": [
+  "0x807640",
+  "0x809140"
+ ],
+ "session": [
+  "0x807640",
+  "0x809140"
+ ],
+ "TabDir": [
+  "0x80d9e0",
+  "0x80da60"
+ ],
+ "%$LOCAL_APPDATA%\\GHISLER": [
+  "0x80f590",
+  "0x9cb0c0",
+  "0xae13b0"
+ ],
+ "tcthumbs.db": [
+  "0x80f590"
+ ],
+ "*.* | *.htm *.html": [
+  "0x80f6b0"
+ ],
+ "*.txt *.ini": [
+  "0x80f6b0"
+ ],
+ "ThumbHeightNoCache": [
+  "0x80f830",
+  "0x80f9f0"
+ ],
+ "ThumbWidthNoCache": [
+  "0x80f830",
+  "0x80f9f0"
+ ],
+ "AlphaBlend": [
+  "0x8101a0",
+  "0x92cd70",
+  "0xb11540"
+ ],
+ "Msimg32": [
+  "0x8101a0",
+  "0xb11540"
+ ],
+ "\b\b\b\b\u000b\b": [
+  "0x813520"
+ ],
+ "%ld.%ld.%ld.%ld": [
+  "0x813520"
+ ],
+ "ZoneId": [
+  "0x813520"
+ ],
+ "DecryptFileW": [
+  "0x815770"
+ ],
+ "EncryptFileW": [
+  "0x815770"
+ ],
+ "FileEncryptionStatusW": [
+  "0x815770"
+ ],
+ "CancelIo": [
+  "0x81ee40"
+ ],
+ "ReadDirectoryChangesW": [
+  "0x81ee40"
+ ],
+ ".GID": [
+  "0x825530"
+ ],
+ ".HLP": [
+  "0x825530"
+ ],
+ "\\_tc": [
+  "0x825530"
+ ],
+ "WAITBACKGNDDLG2": [
+  "0x827570"
+ ],
+ "GetUserNameExA": [
+  "0x828940"
+ ],
+ "secur32.dll": [
+  "0x828940"
+ ],
+ "CREATEDATAPIPE": [
+  "0x828a10"
+ ],
+ "Failed to connect to tcmdadmin!": [
+  "0x828a10"
+ ],
+ "\\\\.\\pipe\\TcDataPipe": [
+  "0x828a10"
+ ],
+ "\\\\.\\pipe\\TcPipe": [
+  "0x828a10"
+ ],
+ "tcmadm64.exe": [
+  "0x828a10"
+ ],
+ ";$$$": [
+  "0x829c40"
+ ],
+ "\\\\.\\pipe\\TcPipeX64": [
+  "0x829e20"
+ ],
+ "tcmdx32.exe": [
+  "0x829e20"
+ ],
+ "GETPROCESSID": [
+  "0x82a240"
+ ],
+ "OPENFILE\t": [
+  "0x82a650"
+ ],
+ "OPENHANDLE\t": [
+  "0x82a830"
+ ],
+ "CLOSEHANDLE\t": [
+  "0x82aae0"
+ ],
+ "SEEK\t": [
+  "0x82aba0"
+ ],
+ "READFILE\t": [
+  "0x82ae10"
+ ],
+ "LINKTARGET\t": [
+  "0x82b260"
+ ],
+ "FINDFIRST\t": [
+  "0x82b380"
+ ],
+ "FINDNEXT\t": [
+  "0x82b5a0"
+ ],
+ "FINDCLOSE\t": [
+  "0x82b6e0"
+ ],
+ "\\ftp\\": [
+  "0x831d10",
+  "0xb31750"
+ ],
+ "\r\nWindows Hello: ": [
+  "0x834040"
+ ],
+ "Windows Hello:\r\n\r\n": [
+  "0x834040"
+ ],
+ "ncrypt.dll": [
+  "0x834040",
+  "0xb81cf0"
+ ],
+ "allowhook": [
+  "0x834320"
+ ],
+ " bit": [
+  "0x834b20"
+ ],
+ "SetThreadStackGuarantee": [
+  "0x835ad0"
+ ],
+ "Main thread: id=": [
+  "0x835dc0"
+ ],
+ "tcthreads.txt": [
+  "0x835dc0"
+ ],
+ ", id=": [
+  "0x836440"
+ ],
+ "Creating new thread: ": [
+  "0x836440"
+ ],
+ "GetThreadId": [
+  "0x836440"
+ ],
+ "SetupDiDestroyDeviceInfoList": [
+  "0x836c50",
+  "0x9881b0"
+ ],
+ "SetupDiEnumDeviceInterfaces": [
+  "0x836c50",
+  "0x9881b0"
+ ],
+ "SetupDiGetClassDevsA": [
+  "0x836c50",
+  "0x9881b0"
+ ],
+ "SetupDiGetDeviceInterfaceDetailA": [
+  "0x836c50"
+ ],
+ "WinUsb_AbortPipe": [
+  "0x836c50"
+ ],
+ "WinUsb_FlushPipe": [
+  "0x836c50"
+ ],
+ "WinUsb_Free": [
+  "0x836c50"
+ ],
+ "WinUsb_GetOverlappedResult": [
+  "0x836c50"
+ ],
+ "WinUsb_Initialize": [
+  "0x836c50"
+ ],
+ "WinUsb_QueryDeviceInformation": [
+  "0x836c50"
+ ],
+ "WinUsb_QueryInterfaceSettings": [
+  "0x836c50"
+ ],
+ "WinUsb_QueryPipe": [
+  "0x836c50"
+ ],
+ "WinUsb_ReadPipe": [
+  "0x836c50"
+ ],
+ "WinUsb_WritePipe": [
+  "0x836c50"
+ ],
+ "setupapi.dll": [
+  "0x836c50",
+  "0x9881b0"
+ ],
+ "winusb.dll": [
+  "0x836c50"
+ ],
+ "ClassGUID": [
+  "0x836f60"
+ ],
+ "Device Parameters": [
+  "0x836f60"
+ ],
+ "DeviceInterfaceGUID": [
+  "0x836f60"
+ ],
+ "{BC103702-DD72-406F-9B28-95C868337B59}": [
+  "0x836f60"
+ ],
+ "\",cm_": [
+  "0x83a190"
+ ],
+ "\",em_": [
+  "0x83a190"
+ ],
+ "%P%N": [
+  "0x83a190"
+ ],
+ "%p%n": [
+  "0x83a190"
+ ],
+ "*.tab": [
+  "0x83a190"
+ ],
+ ".lng": [
+  "0x83a190",
+  "0xa22b40"
+ ],
+ ".tab": [
+  "0x83a190"
+ ],
+ "APPENDTABS": [
+  "0x83a190"
+ ],
+ "APPENDTABS ": [
+  "0x83a190"
+ ],
+ "APPENDTABSL ": [
+  "0x83a190"
+ ],
+ "APPENDTABSR ": [
+  "0x83a190"
+ ],
+ "LOADLIST ": [
+  "0x83a190"
+ ],
+ "LOADLIST0 ": [
+  "0x83a190"
+ ],
+ "LOADSEARCH": [
+  "0x83a190"
+ ],
+ "LOADSELECTION ": [
+  "0x83a190"
+ ],
+ "MULTIRENAME": [
+  "0x83a190"
+ ],
+ "OPENATTRIBUTES": [
+  "0x83a190"
+ ],
+ "OPENLANGUAGEFILE": [
+  "0x83a190"
+ ],
+ "OPENTABS": [
+  "0x83a190"
+ ],
+ "OPENTABS ": [
+  "0x83a190"
+ ],
+ "OPENTABSL ": [
+  "0x83a190"
+ ],
+ "OPENTABSR ": [
+  "0x83a190"
+ ],
+ "PpTt": [
+  "0x83a190"
+ ],
+ "SAVESELECTION": [
+  "0x83a190"
+ ],
+ "SAVETABS": [
+  "0x83a190"
+ ],
+ "SAVETABS ": [
+  "0x83a190"
+ ],
+ "SAVETABS2 ": [
+  "0x83a190"
+ ],
+ "SAVETABS2L ": [
+  "0x83a190"
+ ],
+ "SAVETABS2R ": [
+  "0x83a190"
+ ],
+ "SAVETABSL ": [
+  "0x83a190"
+ ],
+ "SAVETABSR ": [
+  "0x83a190"
+ ],
+ "SYNCOPEN": [
+  "0x83a190"
+ ],
+ "ZIPFROMLIST": [
+  "0x83a190"
+ ],
+ "none": [
+  "0x83a190"
+ ],
+ "plugin:": [
+  "0x83a190"
+ ],
+ "CM_COPY /": [
+  "0x843b10",
+  "0x843e30"
+ ],
+ "CM_CREATESHORTCUT /": [
+  "0x843b10",
+  "0x843e30"
+ ],
+ "CM_EDIT /": [
+  "0x843b10",
+  "0x843e30"
+ ],
+ "CM_LEFTACTIVATETAB": [
+  "0x843b10"
+ ],
+ "CM_PACKFILES /": [
+  "0x843b10",
+  "0x843e30"
+ ],
+ "CM_RENMOV /": [
+  "0x843b10",
+  "0x843e30"
+ ],
+ "CM_RIGHTACTIVATETAB": [
+  "0x843b10"
+ ],
+ "CM_SRCACTIVATETAB": [
+  "0x843b10"
+ ],
+ "CM_TRGACTIVATETAB": [
+  "0x843b10"
+ ],
+ "CM_UNPACKFILES /": [
+  "0x843b10",
+  "0x843e30"
+ ],
+ "CM_VIS": [
+  "0x843b10"
+ ],
+ "CM_COPY": [
+  "0x843e30"
+ ],
+ "CM_CREATESHORTCUT": [
+  "0x843e30"
+ ],
+ "CM_EDIT": [
+  "0x843e30"
+ ],
+ "CM_LIST": [
+  "0x843e30"
+ ],
+ "CM_LIST ": [
+  "0x843e30"
+ ],
+ "CM_LISTEXTERNAL": [
+  "0x843e30"
+ ],
+ "CM_LISTEXTERNAL ": [
+  "0x843e30"
+ ],
+ "CM_LISTINTERNALMULTI": [
+  "0x843e30"
+ ],
+ "CM_LISTINTERNALMULTI /": [
+  "0x843e30"
+ ],
+ "CM_LISTINTERNALONLY": [
+  "0x843e30"
+ ],
+ "CM_LISTINTERNALONLY ": [
+  "0x843e30"
+ ],
+ "CM_LISTMULTI": [
+  "0x843e30"
+ ],
+ "CM_LISTMULTI /": [
+  "0x843e30"
+ ],
+ "CM_LISTONLY": [
+  "0x843e30"
+ ],
+ "CM_LISTONLY ": [
+  "0x843e30"
+ ],
+ "CM_PACKFILES": [
+  "0x843e30"
+ ],
+ "CM_RENMOV": [
+  "0x843e30"
+ ],
+ "CM_UNPACKFILES": [
+  "0x843e30"
+ ],
+ "CM_WAIT": [
+  "0x843e30"
+ ],
+ "CM_WAIT ": [
+  "0x843e30"
+ ],
+ "Debug": [
+  "0x8456f0",
+  "0x845ca0"
+ ],
+ "Error: String with ID Nr %i not found, please contact author!": [
+  "0x8456f0",
+  "0x845ca0"
+ ],
+ " ====": [
+  "0x8480c0"
+ ],
+ "==== ": [
+  "0x8480c0"
+ ],
+ "Error loading mpr.dll, closing!": [
+  "0x84b920"
+ ],
+ "GetFileVersionInfoA": [
+  "0x84b920"
+ ],
+ "GetFileVersionInfoSizeA": [
+  "0x84b920"
+ ],
+ "GetFileVersionInfoSizeW": [
+  "0x84b920"
+ ],
+ "GetFileVersionInfoW": [
+  "0x84b920"
+ ],
+ "PlaySoundA": [
+  "0x84b920"
+ ],
+ "VerQueryValueA": [
+  "0x84b920"
+ ],
+ "WNetAddConnection3A": [
+  "0x84b920"
+ ],
+ "WNetAddConnection3W": [
+  "0x84b920"
+ ],
+ "WNetCancelConnectionA": [
+  "0x84b920"
+ ],
+ "WNetCloseEnum": [
+  "0x84b920"
+ ],
+ "WNetConnectionDialog": [
+  "0x84b920"
+ ],
+ "WNetDisconnectDialog": [
+  "0x84b920"
+ ],
+ "WNetEnumResourceA": [
+  "0x84b920"
+ ],
+ "WNetEnumResourceW": [
+  "0x84b920"
+ ],
+ "WNetGetConnectionA": [
+  "0x84b920"
+ ],
+ "WNetGetConnectionW": [
+  "0x84b920"
+ ],
+ "WNetGetUserA": [
+  "0x84b920"
+ ],
+ "WNetOpenEnumA": [
+  "0x84b920"
+ ],
+ "WNetOpenEnumW": [
+  "0x84b920"
+ ],
+ "mpr.dll": [
+  "0x84b920"
+ ],
+ "sspicli.dll": [
+  "0x84b920"
+ ],
+ "timeGetTime": [
+  "0x84b920"
+ ],
+ "version.dll": [
+  "0x84b920"
+ ],
+ "winmm.dll": [
+  "0x84b920"
+ ],
+ "winsta.dll": [
+  "0x84b920"
+ ],
+ "(OleVariant)": [
+  "0x854ab0"
+ ],
+ "Array of ": [
+  "0x8557e0"
+ ],
+ "Ref to ": [
+  "0x8557e0"
+ ],
+ "String": [
+  "0x8557e0"
+ ],
+ "  Stack trace:": [
+  "0x863ae0"
+ ],
+ "--debug-log=": [
+  "0x8642e0"
+ ],
+ "_debuglog": [
+  "0x8642e0"
+ ],
+ "?unknown variant?": [
+  "0x8646a0"
+ ],
+ "Wrong image format": [
+  "0x86e230"
+ ],
+ "Could not create a %s.": [
+  "0x86fdb0",
+  "0x86fe60",
+  "0x86ff10"
+ ],
+ "Font": [
+  "0x86fdb0"
+ ],
+ "Brush": [
+  "0x86ff10"
+ ],
+ "Canvas not locked.": [
+  "0x870390"
+ ],
+ "Invalid color depth": [
+  "0x870a10"
+ ],
+ "Image palette is too big or absent": [
+  "0x870a80"
+ ],
+ "Doesn't have a chunktype to write": [
+  "0x872a60"
+ ],
+ "IHDRcHRMgAMAsBITPLTEbKGDhISTtRNSoFFspHYsIDATtIMEsCALtEXtzTXtIENDsRGBiCCPiTXtsPLTUnkn": [
+  "0x872a60",
+  "0x872c50"
+ ],
+ "255\n": [
+  "0x875ff0"
+ ],
+ " at position ": [
+  "0x878080"
+ ],
+ "(TiffPosition=": [
+  "0x878080"
+ ],
+ "Offset outside of stream": [
+  "0x878240"
+ ],
+ "SubFileType expected, but found ": [
+  "0x878730"
+ ],
+ "Tags must be in ascending order": [
+  "0x878730"
+ ],
+ "expected Compression, but found ": [
+  "0x878730"
+ ],
+ "expected FillOrder, but found ": [
+  "0x878730"
+ ],
+ "expected Orientation, but found ": [
+  "0x878730"
+ ],
+ "expected PhotometricInterpretation, but found ": [
+  "0x878730"
+ ],
+ "expected PlanarConfiguration, but found ": [
+  "0x878730"
+ ],
+ "expected Predictor, but found ": [
+  "0x878730"
+ ],
+ "expected ResolutionUnit, but found ": [
+  "0x878730"
+ ],
+ "expected RowsPerStrip, but found ": [
+  "0x878730"
+ ],
+ "expected Treshholding, but found ": [
+  "0x878730"
+ ],
+ "EntryCount=1 expected, but found ": [
+  "0x879980"
+ ],
+ "expected single unsigned value, but found type=": [
+  "0x879980"
+ ],
+ "EntryCount+1 expected, but found ": [
+  "0x879dc0"
+ ],
+ "expected rational unsigned value, but found type=": [
+  "0x879dc0"
+ ],
+ "asciiz expected, but found ": [
+  "0x87a010"
+ ],
+ "invalid EntryType ": [
+  "0x87a230"
+ ],
+ "only short or long allowed": [
+  "0x87a500"
+ ],
+ "only short allowed, but found ": [
+  "0x87a700"
+ ],
+ " <> SamplesPerPixel=": [
+  "0x87a980"
+ ],
+ " ExtraSampleCnt=": [
+  "0x87a980"
+ ],
+ " expected=": [
+  "0x87a980"
+ ],
+ " not supported": [
+  "0x87a980"
+ ],
+ " not supported yet": [
+  "0x87a980"
+ ],
+ "CMYK image only supported with alpha BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "CMYK image only supported with black BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "CMYK image only supported with cyan BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "CMYK image only supported with magenta BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "CMYK image only supported with yellow BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "FillOrder unsupported: ": [
+  "0x87a980"
+ ],
+ "Only samples of 8 and 16 bit supported": [
+  "0x87a980"
+ ],
+ "PhotometricInterpretation=": [
+  "0x87a980"
+ ],
+ "RGB image only supported with alpha BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "RGB image only supported with blue BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "RGB image only supported with green BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "RGB image only supported with red BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "SampleBits unsupported: ": [
+  "0x87a980"
+ ],
+ "Samples bigger than 64 bit not supported": [
+  "0x87a980"
+ ],
+ "Samples=": [
+  "0x87a980"
+ ],
+ "TFPReaderTiff.ReadImage Strip too short ByteCnt=": [
+  "0x87a980"
+ ],
+ "TiffAlphaBits": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffArtist": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffBlueBits": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffCopyright": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffDateTime": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffDocumentName": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffGrayBits": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffGreenBits": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffImageDescription": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffOrientation": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffPhotoMetricInterpretation": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffRedBits": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffResolutionUnit": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffXResolution": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "TiffYResolution": [
+  "0x87a980",
+  "0x8c8ce0"
+ ],
+ "cmyk images expect four samples per pixel, but found ": [
+  "0x87a980"
+ ],
+ "compression ": [
+  "0x87a980"
+ ],
+ "gray image only supported with alpha BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "gray image only supported with gray BitsPerSample 8 or 16": [
+  "0x87a980"
+ ],
+ "gray images expect one sample per pixel, but found ": [
+  "0x87a980"
+ ],
+ "mask images expect one sample per pixel, but found ": [
+  "0x87a980"
+ ],
+ "missing BitsPerSample": [
+  "0x87a980"
+ ],
+ "missing PhotometricInterpretation": [
+  "0x87a980"
+ ],
+ "missing RowsPerStrip": [
+  "0x87a980"
+ ],
+ "number of StripByteCounts is wrong": [
+  "0x87a980"
+ ],
+ "number of StripCounts is wrong": [
+  "0x87a980"
+ ],
+ "palette images expect one sample per pixel, but found ": [
+  "0x87a980"
+ ],
+ "rgb images expect three samples per pixel, but found ": [
+  "0x87a980"
+ ],
+ "LZW code out of bounds": [
+  "0x87d930",
+  "0x87dbc0"
+ ],
+ "LZW too many codes": [
+  "0x87d930"
+ ],
+ "LZW stream overrun": [
+  "0x87ddd0"
+ ],
+ "Tiff": [
+  "0x87e6a0"
+ ],
+ "Unknown/Unsupported GIF image type": [
+  "0x87ed30"
+ ],
+ "Invalid Size": [
+  "0x886aa0"
+ ],
+ "TLazIntfImage.CheckDescription: ": [
+  "0x886b60"
+ ],
+ "invalid color": [
+  "0x887a10"
+ ],
+ "line too short": [
+  "0x887a10"
+ ],
+ "reading XPM pixels": [
+  "0x887a10"
+ ],
+ "\"c\" expected": [
+  "0x887cb0"
+ ],
+ "hexnumber expected": [
+  "0x8884a0"
+ ],
+ "number expected": [
+  "0x888800"
+ ],
+ "Unexpected end of xpm stream": [
+  "0x8888e0"
+ ],
+ "syntax error": [
+  "0x8888e0"
+ ],
+ " column ": [
+  "0x888b70"
+ ],
+ " in xpm stream at line ": [
+  "0x888b70"
+ ],
+ "TLazWriterXPM.InternalWrite consistency ERROR SrcPos<>length(s)": [
+  "0x889b60",
+  "0x889f20"
+ ],
+ "writing XPM pixels": [
+  "0x889b60"
+ ],
+ "/* XPM */": [
+  "0x88a1e0"
+ ],
+ "static char *graphic[] = {": [
+  "0x88a1e0"
+ ],
+ "N.,-*abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#;:=+%$()[]": [
+  "0x88a510"
+ ],
+ "None": [
+  "0x88a510"
+ ],
+ "RLE code #2 is not supported": [
+  "0x88b9d0",
+  "0x88bb60"
+ ],
+ "Wrong bitmap bit count: %d": [
+  "0x88d950"
+ ],
+ " DUPLICATE RESOURCE FOUND: ": [
+  "0x891140"
+ ],
+ "TLResourceList.Sort ": [
+  "0x891140"
+ ],
+ "Error: TLRSObjectReader.Pop stack is empty": [
+  "0x892390"
+ ],
+ "TResourceCacheItem.DecreaseRefCount=0 ": [
+  "0x894700"
+ ],
+ "TResourceCache.RemoveItem": [
+  "0x894de0"
+ ],
+ "TResourceCache.ItemUnused": [
+  "0x894f30"
+ ],
+ "TBlockResourceCache.AddResource Descriptor Already Added \r": [
+  "0x895790"
+ ],
+ "RawImage_IsMasked - Invalid MaskSize": [
+  "0x8969e0"
+ ],
+ "ToDo: ExtractRawImageRect DestLineStartPosition.Bit>0": [
+  "0x897820"
+ ],
+ "ic08": [
+  "0x8985e0",
+  "0x8987b0"
+ ],
+ "ic09": [
+  "0x8985e0",
+  "0x8987b0"
+ ],
+ "ih32": [
+  "0x8985e0",
+  "0x8987b0"
+ ],
+ "il32": [
+  "0x8985e0",
+  "0x8987b0"
+ ],
+ "is32": [
+  "0x8985e0",
+  "0x8987b0"
+ ],
+ "it32": [
+  "0x8985e0",
+  "0x8987b0"
+ ],
+ "h8mk": [
+  "0x8986f0",
+  "0x8987b0"
+ ],
+ "l8mk": [
+  "0x8986f0",
+  "0x8987b0"
+ ],
+ "s8mk": [
+  "0x8986f0",
+  "0x8987b0"
+ ],
+ "t8mk": [
+  "0x8986f0",
+  "0x8987b0"
+ ],
+ "ICN#": [
+  "0x8987b0"
+ ],
+ "ich#": [
+  "0x8987b0"
+ ],
+ "ich4": [
+  "0x8987b0"
+ ],
+ "ich8": [
+  "0x8987b0"
+ ],
+ "icl4": [
+  "0x8987b0"
+ ],
+ "icl8": [
+  "0x8987b0"
+ ],
+ "icm#": [
+  "0x8987b0"
+ ],
+ "icm4": [
+  "0x8987b0"
+ ],
+ "icm8": [
+  "0x8987b0"
+ ],
+ "ics#": [
+  "0x8987b0"
+ ],
+ "ics4": [
+  "0x8987b0"
+ ],
+ "ics8": [
+  "0x8987b0"
+ ],
+ "1.1.2     ": [
+  "0x89c670",
+  "0x89e350"
+ ],
+ "\u0007@\u0007 \u0007`\u0007": [
+  "0x8a00b0"
+ ],
+ "#too many length or distance symbols": [
+  "0x8a0aa0"
+ ],
+ " empty distance tree with lengths": [
+  "0x8a3b70"
+ ],
+ "\"oversubscribed literal/length tree": [
+  "0x8a3b70"
+ ],
+ "\u001binvalid literal/length code": [
+  "0x8a4190"
+ ],
+ ", col ": [
+  "0x8c5440"
+ ],
+ ", file offset $": [
+  "0x8c5440"
+ ],
+ "Bad BMP RLE chunk at row ": [
+  "0x8c5440"
+ ],
+ "Out of memory": [
+  "0x8c5440"
+ ],
+ "To much alpha values for palette": [
+  "0x8c6690"
+ ],
+ " not recognized": [
+  "0x8c8140"
+ ],
+ "Critical chunk ": [
+  "0x8c8140"
+ ],
+ "\" not supported": [
+  "0x8c8ce0"
+ ],
+ "PhotoMetricInterpretation=\"": [
+  "0x8c8ce0"
+ ],
+ "Duplicate ID: %s": [
+  "0x8d1cf0"
+ ],
+ "Current item removed": [
+  "0x8d28f0"
+ ],
+ "No current item": [
+  "0x8d28f0"
+ ],
+ "UªUªUªUª": [
+  "0x8d2f70"
+ ],
+ "IsWow64Process": [
+  "0x8d5450",
+  "0xa844b0"
+ ],
+ "Wow64DisableWow64FsRedirection": [
+  "0x8d54f0"
+ ],
+ "Wow64RevertWow64FsRedirection": [
+  "0x8d54f0"
+ ],
+ "WinVerifyTrust": [
+  "0x8d5f30"
+ ],
+ "wintrust.dll": [
+  "0x8d5f30"
+ ],
+ "CertFindCertificateInStore": [
+  "0x8d6100"
+ ],
+ "CryptDecodeObject": [
+  "0x8d6100"
+ ],
+ "CryptMsgClose": [
+  "0x8d6100"
+ ],
+ "CryptMsgGetParam": [
+  "0x8d6100"
+ ],
+ "CryptQueryObject": [
+  "0x8d6100"
+ ],
+ "ghisler": [
+  "0x8d6100"
+ ],
+ "Abort": [
+  "0x8d69e0"
+ ],
+ "Menu inserted twice": [
+  "0x8db340"
+ ],
+ "Error in WideCharList!": [
+  "0x8e1c20"
+ ],
+ "TCustomImageList.AddImages not implemented yet for other Width/Height": [
+  "0x8e4ae0"
+ ],
+ "TCustomImageList.AddMasked ": [
+  "0x8e4cc0"
+ ],
+ "TCustomImageList.CreateImagesFromRawImage Create bitmaps": [
+  "0x8e6f20"
+ ],
+ "WARNING: TLCLComponent.Destroy with LCLRefCount>0. Hint: Maybe the component is processing an event?": [
+  "0x8e7de0"
+ ],
+ "TLCLHandleComponent: Reference creation failed": [
+  "0x8e80c0"
+ ],
+ "TLCLReferenceComponent: Circulair reference creation": [
+  "0x8e80c0"
+ ],
+ "\" not found in \"": [
+  "0x8e86a0"
+ ],
+ "[WARNING] Missing VClass for: ": [
+  "0x8e86a0"
+ ],
+ "[WARNING] VMT entry \"": [
+  "0x8e86a0"
+ ],
+ "[WARNING] %s called without reference for %s(%s)": [
+  "0x8e9aa0"
+ ],
+ "[WARNING] %s called without handle for %s(%s)": [
+  "0x8e9b60",
+  "0x8e9c20"
+ ],
+ "WARNING: obsolete call to RecreateWnd for %s": [
+  "0x8ea0a0"
+ ],
+ "WinControlTC": [
+  "0x8ea1b0",
+  "0x8ff360",
+  "0x8ff5e0"
+ ],
+ "TAutoSizeCtrlData.GetChilds": [
+  "0x8edd20"
+ ],
+ "TAutoSizeCtrlData.ComputePositions Failed to compute LeftTop ": [
+  "0x8ee600"
+ ],
+ "TAutoSizeCtrlData.ComputePositions Failed to compute RightBottom ": [
+  "0x8ee600"
+ ],
+ "\fassddLeftTop                                                                                                                                                                                                                                                   ": [
+  "0x8ee900"
+ ],
+ " Direction=": [
+  "0x8ee900"
+ ],
+ " Side=": [
+  "0x8ee900"
+ ],
+ "ComputePosition FAILED opposite side: ": [
+  "0x8ee900"
+ ],
+ "ComputePosition FAILED sibling dependency: ": [
+  "0x8ee900"
+ ],
+ "ComputePosition breaking CIRCLE ": [
+  "0x8ee900"
+ ],
+ "TAutoSizeCtrlData.ComputePositions.ComputePosition ": [
+  "0x8ee900"
+ ],
+ "TAutoSizeCtrlData.ComputePositions.ComputePosition <>assdfInvalid": [
+  "0x8ee900"
+ ],
+ "TAutoSizeCtrlData.ComputePositions.ComputePosition CIRCLE detected ": [
+  "0x8ee900"
+ ],
+ "TAutoSizeCtrlData.ComputePositions.ComputePosition assdfValid,assdfUncomputable": [
+  "0x8ee900"
+ ],
+ "TAutoSizeBox.SetTableControls TODO": [
+  "0x8f2020"
+ ],
+ "TAutoSizeBox.ResizeChilds consistency error": [
+  "0x8f2bd0"
+ ],
+ "TAutoSizeBox.ResizeChilds": [
+  "0x8f3220",
+  "0x8f39d0"
+ ],
+ " Now=": [
+  "0x8f4c00"
+ ],
+ " Old=": [
+  "0x8f4c00"
+ ],
+ "TWinControl.AlignControls ENDLESS LOOP STOPPED ": [
+  "0x8f4c00"
+ ],
+ "TWinControl.AlignControls LAST CHANGED: ": [
+  "0x8f4c00"
+ ],
+ "WARNING: TWinControl.SetChildZPosition: Child = nil": [
+  "0x8f80b0"
+ ],
+ "WARNING: TWinControl.SetChildZPosition: Not a child": [
+  "0x8f80b0"
+ ],
+ "WARNING: TWinControl.SetChildZPosition: Unknown child": [
+  "0x8f80b0"
+ ],
+ ", Showing reset to ": [
+  "0x8f8730"
+ ],
+ "TWinControl.UpdateShowing.ChangeShowing failed for ": [
+  "0x8f8730"
+ ],
+ "TMyPanel": [
+  "0x8f8d30"
+ ],
+ "TPanel": [
+  "0x8f8d30"
+ ],
+ " Handle not Allocated": [
+  "0x8fa550"
+ ],
+ "Warning: TWinControl.DestroyHandle ": [
+  "0x8fa550"
+ ],
+ "TWinControl.DoRemoveDockClient ": [
+  "0x8facb0"
+ ],
+ "TOTAL_CMD": [
+  "0x8fb790"
+ ],
+ " BoundsRealized=": [
+  "0x8fdbd0"
+ ],
+ " NewBoundsRealized=": [
+  "0x8fdbd0"
+ ],
+ "TWinControl.WMMove loop detected: ": [
+  "0x8fdbd0"
+ ],
+ " ERROR WndParent=0": [
+  "0x8fe8e0"
+ ],
+ " Parent=": [
+  "0x8fe8e0"
+ ],
+ " csDesigning=": [
+  "0x8fe8e0"
+ ],
+ " while creating children": [
+  "0x8fe8e0"
+ ],
+ " while creating handle": [
+  "0x8fe8e0"
+ ],
+ " while initializing": [
+  "0x8fe8e0"
+ ],
+ "TWinControl.CreateWnd ": [
+  "0x8fe8e0"
+ ],
+ "TWinControl.CreateWnd: Handle creation failed creating ": [
+  "0x8fe8e0"
+ ],
+ "TWinControl.CreateWnd: The nogui widgetset does not support visual controls.": [
+  "0x8fe8e0"
+ ],
+ "WARNING: TWinControl.CreateWnd: parent created handles, but not ours": [
+  "0x8fe8e0"
+ ],
+ "[HINT] TWinControl.CreateWnd creating Handle during loading ": [
+  "0x8fe8e0"
+ ],
+ "[TWinControl.CreateWnd] NOTE: csDestroying ": [
+  "0x8fe8e0"
+ ],
+ "[WARNING] Recursive call to CreateWnd for ": [
+  "0x8fe8e0"
+ ],
+ "TWinControl.FinalizeWnd Handle already destroyed": [
+  "0x8ff5e0"
+ ],
+ "UnlockRealizeBounds": [
+  "0x8fff90"
+ ],
+ "TWinControl.SetBounds (%s): Negative height %d not allowed.": [
+  "0x900960"
+ ],
+ "TWinControl.SetBounds (%s): Negative width %d not allowed.": [
+  "0x900960"
+ ],
+ " Bounds=": [
+  "0x9022a0",
+  "0x909bc0",
+  "0x90d830"
+ ],
+ "TControl.AdjustSize loop detected ": [
+  "0x9022a0"
+ ],
+ " Left=": [
+  "0x9030b0"
+ ],
+ " NewLeft=": [
+  "0x9030b0"
+ ],
+ ",Height=": [
+  "0x9030b0"
+ ],
+ ",NewHeight=": [
+  "0x9030b0"
+ ],
+ ",NewTop=": [
+  "0x9030b0"
+ ],
+ ",NewWidth=": [
+  "0x9030b0"
+ ],
+ ",Top=": [
+  "0x9030b0"
+ ],
+ ",Width=": [
+  "0x9030b0"
+ ],
+ "TControl.ChangeBounds loop detected ": [
+  "0x9030b0"
+ ],
+ "TControl.CreateFloatingDockSite A ": [
+  "0x903970"
+ ],
+ "TControl.DoAllAutoSize Parent <> nil": [
+  "0x9073c0"
+ ],
+ " Floating=": [
+  "0x908240"
+ ],
+ "TControl.DoFloatMsg ": [
+  "0x908240"
+ ],
+ "Note: GetTextBuf is overridden for: ": [
+  "0x9085a0"
+ ],
+ " Align=": [
+  "0x909bc0"
+ ],
+ " Anchors=[": [
+  "0x909bc0"
+ ],
+ "TControl.WriteLayoutDebugReport ": [
+  "0x909bc0"
+ ],
+ " not allowed.": [
+  "0x90a0c0",
+  "0x90a480"
+ ],
+ "): Negative width ": [
+  "0x90a0c0"
+ ],
+ "): Width ": [
+  "0x90a0c0"
+ ],
+ "TWinControl.SetBounds (": [
+  "0x90a0c0",
+  "0x90a480"
+ ],
+ "): Height ": [
+  "0x90a480"
+ ],
+ "): Negative height ": [
+  "0x90a480"
+ ],
+ "TWinControl.SetHeight (": [
+  "0x90a480"
+ ],
+ " csDocking in FControlState": [
+  "0x90b660"
+ ],
+ "TControl.Dock ": [
+  "0x90b660"
+ ],
+ "Note: SetTextBuf is overridden for: ": [
+  "0x90c0a0"
+ ],
+ "TControl.InvalidatePreferredSize loop detected ": [
+  "0x90d830"
+ ],
+ " FOwner=": [
+  "0x912040"
+ ],
+ "RaiseOwnerCircle AValue=": [
+  "0x912040"
+ ],
+ "TAnchorSide.SetControl AValue=FOwner": [
+  "0x912040"
+ ],
+ "TAnchorSide.GetSidePosition Circle, ": [
+  "0x912520"
+ ],
+ "TAnchorSide.GetSidePosition invalid anchor control, ": [
+  "0x912520"
+ ],
+ "TAnchorSide.CheckSidePosition invalid Side": [
+  "0x913370"
+ ],
+ "IndexOfCachedFormatID: Internal Error: invalid FormatID 0 for ": [
+  "0x914750"
+ ],
+ "Unable to get clipboard ownership for ": [
+  "0x914750"
+ ],
+ "TClipboard.EndUpdate": [
+  "0x914ee0"
+ ],
+ "Help not found": [
+  "0x916f20",
+  "0xa858c0"
+ ],
+ "TCustomScrollBar.CreateWnd HandleAllocated=false": [
+  "0x920f10"
+ ],
+ "BevelInner": [
+  "0x926f20",
+  "0x926ff0",
+  "0x955240"
+ ],
+ "BevelKind": [
+  "0x926f20",
+  "0x954b90"
+ ],
+ "BevelOuter": [
+  "0x926f20",
+  "0x926ff0"
+ ],
+ "VCL compatibility property": [
+  "0x926f20",
+  "0x926ff0",
+  "0x927140",
+  "0x954b90",
+  "0x954d20",
+  "0x955240"
+ ],
+ "AlignWithMargins": [
+  "0x926ff0"
+ ],
+ "BevelEdges": [
+  "0x926ff0",
+  "0x954b90"
+ ],
+ "Margins": [
+  "0x926ff0"
+ ],
+ "Removed in 0.9.27. It was an old workaround which is not needed anymore.": [
+  "0x9270d0"
+ ],
+ "UseOnChange": [
+  "0x9270d0"
+ ],
+ "Alignment": [
+  "0x927140"
+ ],
+ "WordWrap": [
+  "0x927140"
+ ],
+ "AllowGrayed": [
+  "0x9271d0"
+ ],
+ "Removed in 0.9.29. Grayed state is not supported by TRadioButton": [
+  "0x9271d0"
+ ],
+ "Removed in 0.9.29. It should not be allowed to set the State directly": [
+  "0x9271d0"
+ ],
+ "State": [
+  "0x9271d0"
+ ],
+ "Getinfo": [
+  "0x9283a0"
+ ],
+ "OrgPixel": [
+  "0x9283a0"
+ ],
+ "TstPixel": [
+  "0x9283a0"
+ ],
+ " failed: ": [
+  "0x9286a0"
+ ],
+ "GetBitmapOrder - GetDIBits ": [
+  "0x9286a0"
+ ],
+ "WindowInfoTC": [
+  "0x929490"
+ ],
+ "EnableNonClientDpiScaling": [
+  "0x92a5b0"
+ ],
+ "GetDpiForMonitor": [
+  "0x92a5b0",
+  "0x94c010"
+ ],
+ "LogicalToPhysicalPointForPerMonitorDPI": [
+  "0x92a5b0"
+ ],
+ "PhysicalToLogicalPointForPerMonitorDPI": [
+  "0x92a5b0"
+ ],
+ "shcore.dll": [
+  "0x92a5b0"
+ ],
+ "GetComboBoxInfo": [
+  "0x92cd70"
+ ],
+ "GetWindowInfo": [
+  "0x92cd70"
+ ],
+ "GradientFill": [
+  "0x92cd70"
+ ],
+ "IsProcessDPIAware": [
+  "0x92cd70"
+ ],
+ "SHGetStockIconInfo": [
+  "0x92cd70"
+ ],
+ "SetLayout": [
+  "0x92cd70"
+ ],
+ "TaskDialog": [
+  "0x92cd70"
+ ],
+ "TaskDialogIndirect": [
+  "0x92cd70"
+ ],
+ "UpdateLayeredWindow": [
+  "0x92cd70"
+ ],
+ "WindowsCodecs.dll": [
+  "0x92cd70"
+ ],
+ "comctl32.dll": [
+  "0x92cd70"
+ ],
+ "msimg32.dll": [
+  "0x92cd70"
+ ],
+ "TNotebook.GetCustomPage Index out of bounds. AIndex=%d": [
+  "0x931f80"
+ ],
+ "HiddenRadioButton": [
+  "0x936310"
+ ],
+ "RadioButton": [
+  "0x936310"
+ ],
+ "TTreeNode.InternalMove AddMode=taInsert but ANode=nil": [
+  "0x940220"
+ ],
+ "TTreeNodes.InternalAddObject Owner=nil": [
+  "0x941f30"
+ ],
+ "TTreeNodes.GetNodeFromIndex: Consistency Error - Count too big": [
+  "0x9423e0"
+ ],
+ "TTreeNodes.GetNodeFromIndex: Consistency error - invalid SubTreeCount": [
+  "0x942400"
+ ],
+ "TTreeNodes.GetNodeFromIndex: Consistency error - SubTreeCount=0": [
+  "0x942420"
+ ],
+ " out of bounds (Count=": [
+  "0x942440"
+ ],
+ "TTreeNodes.GetNodeFromIndex Index ": [
+  "0x942440"
+ ],
+ "TTreeNodes.ShrinkTopLvlItems FTopLvlCapacity>0": [
+  "0x9426f0"
+ ],
+ "TTreeNodes.MoveTopLvlNode FTopLvlCount<0": [
+  "0x942800"
+ ],
+ "TTreeNodes.MoveTopLvlNode TopLvlFromIndex>FTopLvlCount": [
+  "0x942800"
+ ],
+ "TTreeNodes.MoveTopLvlNode inserting nil": [
+  "0x942800"
+ ],
+ "TCustomTreeView.EndUpdate": [
+  "0x943990"
+ ],
+ "TCustomTreeView.UnlockSelectionChangeEvent": [
+  "0x949b90"
+ ],
+ "AdjustWindowRectExForDpi": [
+  "0x94c010"
+ ],
+ "OpenThemeDataForDpi": [
+  "0x94c010"
+ ],
+ "shcore": [
+  "0x94c010"
+ ],
+ "GetScrollBarInfo": [
+  "0x94c460"
+ ],
+ "Bevel": [
+  "0x952c00"
+ ],
+ "ExplicitWidth": [
+  "0x954b90"
+ ],
+ "ParentBackground": [
+  "0x954b90"
+ ],
+ "ShowCaption": [
+  "0x954b90"
+ ],
+ "VerticalAlignment": [
+  "0x954b90"
+ ],
+ "Ctl3D": [
+  "0x954d20"
+ ],
+ "MultiSelect": [
+  "0x955240"
+ ],
+ "BeginBufferedAnimation": [
+  "0x955670"
+ ],
+ "BeginBufferedPaint": [
+  "0x955670"
+ ],
+ "BeginPanningFeedback": [
+  "0x955670"
+ ],
+ "BufferedPaintClear": [
+  "0x955670"
+ ],
+ "BufferedPaintInit": [
+  "0x955670"
+ ],
+ "BufferedPaintRenderAnimation": [
+  "0x955670"
+ ],
+ "BufferedPaintSetAlpha": [
+  "0x955670"
+ ],
+ "BufferedPaintStopAllAnimations": [
+  "0x955670"
+ ],
+ "BufferedPaintUnInit": [
+  "0x955670"
+ ],
+ "CloseThemeData": [
+  "0x955670"
+ ],
+ "DrawThemeBackground": [
+  "0x955670"
+ ],
+ "DrawThemeBackgroundEx": [
+  "0x955670"
+ ],
+ "DrawThemeEdge": [
+  "0x955670"
+ ],
+ "DrawThemeIcon": [
+  "0x955670"
+ ],
+ "DrawThemeParentBackground": [
+  "0x955670"
+ ],
+ "DrawThemeParentBackgroundEx": [
+  "0x955670"
+ ],
+ "DrawThemeText": [
+  "0x955670"
+ ],
+ "DrawThemeTextEx": [
+  "0x955670"
+ ],
+ "EnableThemeDialogTexture": [
+  "0x955670"
+ ],
+ "EnableTheming": [
+  "0x955670"
+ ],
+ "EndBufferedAnimation": [
+  "0x955670"
+ ],
+ "EndBufferedPaint": [
+  "0x955670"
+ ],
+ "EndPanningFeedback": [
+  "0x955670"
+ ],
+ "GetBufferedPaintBits": [
+  "0x955670"
+ ],
+ "GetBufferedPaintDC": [
+  "0x955670"
+ ],
+ "GetBufferedPaintTargetDC": [
+  "0x955670"
+ ],
+ "GetBufferedPaintTargetRect": [
+  "0x955670"
+ ],
+ "GetCurrentThemeName": [
+  "0x955670"
+ ],
+ "GetThemeAppProperties": [
+  "0x955670"
+ ],
+ "GetThemeBackgroundContentRect": [
+  "0x955670"
+ ],
+ "GetThemeBackgroundExtent": [
+  "0x955670"
+ ],
+ "GetThemeBackgroundRegion": [
+  "0x955670"
+ ],
+ "GetThemeBitmap": [
+  "0x955670"
+ ],
+ "GetThemeBool": [
+  "0x955670"
+ ],
+ "GetThemeColor": [
+  "0x955670"
+ ],
+ "GetThemeDocumentationProperty": [
+  "0x955670"
+ ],
+ "GetThemeEnumValue": [
+  "0x955670"
+ ],
+ "GetThemeFilename": [
+  "0x955670"
+ ],
+ "GetThemeFont": [
+  "0x955670"
+ ],
+ "GetThemeInt": [
+  "0x955670"
+ ],
+ "GetThemeIntList": [
+  "0x955670"
+ ],
+ "GetThemeMargins": [
+  "0x955670"
+ ],
+ "GetThemeMetric": [
+  "0x955670"
+ ],
+ "GetThemePartSize": [
+  "0x955670"
+ ],
+ "GetThemePosition": [
+  "0x955670"
+ ],
+ "GetThemePropertyOrigin": [
+  "0x955670"
+ ],
+ "GetThemeRect": [
+  "0x955670"
+ ],
+ "GetThemeStream": [
+  "0x955670"
+ ],
+ "GetThemeString": [
+  "0x955670"
+ ],
+ "GetThemeSysBool": [
+  "0x955670"
+ ],
+ "GetThemeSysColor": [
+  "0x955670"
+ ],
+ "GetThemeSysColorBrush": [
+  "0x955670"
+ ],
+ "GetThemeSysFont": [
+  "0x955670"
+ ],
+ "GetThemeSysInt": [
+  "0x955670"
+ ],
+ "GetThemeSysSize": [
+  "0x955670"
+ ],
+ "GetThemeSysString": [
+  "0x955670"
+ ],
+ "GetThemeTextExtent": [
+  "0x955670"
+ ],
+ "GetThemeTextMetrics": [
+  "0x955670"
+ ],
+ "GetThemeTransitionDuration": [
+  "0x955670"
+ ],
+ "GetWindowTheme": [
+  "0x955670"
+ ],
+ "HitTestThemeBackground": [
+  "0x955670"
+ ],
+ "IsAppThemed": [
+  "0x955670"
+ ],
+ "IsCompositionActive": [
+  "0x955670"
+ ],
+ "IsThemeActive": [
+  "0x955670"
+ ],
+ "IsThemeBackgroundPartiallyTransparent": [
+  "0x955670"
+ ],
+ "IsThemeDialogTextureEnabled": [
+  "0x955670"
+ ],
+ "IsThemePartDefined": [
+  "0x955670"
+ ],
+ "OpenThemeData": [
+  "0x955670"
+ ],
+ "OpenThemeDataEx": [
+  "0x955670"
+ ],
+ "SetThemeAppProperties": [
+  "0x955670"
+ ],
+ "SetWindowTheme": [
+  "0x955670"
+ ],
+ "SetWindowThemeAttribute": [
+  "0x955670"
+ ],
+ "UpdatePanningFeedback": [
+  "0x955670"
+ ],
+ "uxtheme.dll": [
+  "0x955670"
+ ],
+ "Unspecified list window": [
+  "0x955f10"
+ ],
+ "LCLComboBox": [
+  "0x9576f0"
+ ],
+ "Edit": [
+  "0x957b80"
+ ],
+ "WM_MEASUREITEM for a menuitem catched but menuitem is not TmenuItem": [
+  "0x957b80"
+ ],
+ "HintWindow": [
+  "0x95d090",
+  "0x95ede0"
+ ],
+ "UªUª": [
+  "0x95f430"
+ ],
+ " DataSize=": [
+  "0x961020"
+ ],
+ "TWin32WidgetSet.ClipboardGetOwnerShip DataHandle=": [
+  "0x961020"
+ ],
+ "Windows.CreateDIBSection returns 0. Reason = ": [
+  "0x969710"
+ ],
+ " - lock failed!!!!!!!!!!!!!!!!!": [
+  "0x96a860"
+ ],
+ " - locked": [
+  "0x96a860"
+ ],
+ " - request lock": [
+  "0x96a860"
+ ],
+ "------------------------------Initialize": [
+  "0x96a860"
+ ],
+ " - unlocked": [
+  "0x96ab50"
+ ],
+ "\r\n(= ": [
+  "0x9742f0"
+ ],
+ " :  ": [
+  "0x9747a0"
+ ],
+ "Wincmd32to16App": [
+  "0x975200",
+  "0x975840"
+ ],
+ "Wrw\t33554432": [
+  "0x975200"
+ ],
+ "wincmd32": [
+  "0x975200"
+ ],
+ "Change attributes": [
+  "0x976e50"
+ ],
+ "ADDRWUSER\t": [
+  "0x978ff0"
+ ],
+ "HLINK1\t": [
+  "0x979090"
+ ],
+ "CPACL1\t": [
+  "0x979160"
+ ],
+ "CPACL2\t": [
+  "0x979160"
+ ],
+ "RMDIR\t": [
+  "0x979230"
+ ],
+ "<>*?|\"": [
+  "0x9792a0"
+ ],
+ "LABEL\t": [
+  "0x979320"
+ ],
+ "SETCASESENSITIVE\t": [
+  "0x9793c0"
+ ],
+ "DELETE\t": [
+  "0x97a4a0"
+ ],
+ "RECYCLE\t": [
+  "0x97a4a0"
+ ],
+ "SysNative": [
+  "0x97a4a0",
+  "0x9890e0"
+ ],
+ "\\system32\\": [
+  "0x97a4a0",
+  "0x9890e0"
+ ],
+ "\n%s\n\n": [
+  "0x97a630"
+ ],
+ "hidden": [
+  "0x97a630"
+ ],
+ "GetVolumeNameForVolumeMountPointA": [
+  "0x97eef0"
+ ],
+ "MaxCapacity": [
+  "0x97eef0"
+ ],
+ "NukeOnDelete": [
+  "0x97eef0"
+ ],
+ "RelativePath": [
+  "0x97eef0"
+ ],
+ "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FolderDescriptions\\": [
+  "0x97eef0"
+ ],
+ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\BitBucket\\KnownFolder": [
+  "0x97eef0"
+ ],
+ "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\BitBucket\\Volume": [
+  "0x97eef0"
+ ],
+ "%i.%i.%i.%i": [
+  "0x980ac0"
+ ],
+ ", Version ": [
+  "0x980ac0"
+ ],
+ "\r\n-> ": [
+  "0x981ca0"
+ ],
+ "SeSecurityPrivilege": [
+  "0x985fc0"
+ ],
+ "ADVAPI32.DLL": [
+  "0x9863d0"
+ ],
+ "GetNamedSecurityInfoW": [
+  "0x9863d0"
+ ],
+ "SeRestorePrivilege": [
+  "0x9863d0",
+  "0x986ce0"
+ ],
+ "SetNamedSecurityInfoW": [
+  "0x9863d0"
+ ],
+ "::$DATA": [
+  "0x987200"
+ ],
+ "{4c8cc155-6c1e-11d1-8e41-00c04fb9386d}": [
+  "0x987200"
+ ],
+ "SYSTEM\\MountedDevices": [
+  "0x988060"
+ ],
+ "\\DosDevices\\c:": [
+  "0x988060"
+ ],
+ "CM_Get_Device_IDW": [
+  "0x9881b0"
+ ],
+ "CM_Get_Parent": [
+  "0x9881b0"
+ ],
+ "SetupDiGetDeviceInterfaceDetailW": [
+  "0x9881b0"
+ ],
+ "USB\\": [
+  "0x9881b0"
+ ],
+ "_??_": [
+  "0x9881b0"
+ ],
+ "_??_USBSTOR": [
+  "0x9881b0"
+ ],
+ "COPY\t": [
+  "0x9890e0"
+ ],
+ "MOVE\t": [
+  "0x9890e0"
+ ],
+ ", blake3 trg=": [
+  "0x98a540",
+  "0x98dcb0"
+ ],
+ ", md5 trg=": [
+  "0x98a540",
+  "0x98dcb0"
+ ],
+ "CopyFileExW": [
+  "0x98a540"
+ ],
+ "Drive changed during copy, will not delete! Continue?": [
+  "0x98a540",
+  "0x98dcb0"
+ ],
+ "Trg hash error: ": [
+  "0x98a540",
+  "0x98dcb0"
+ ],
+ "b, blake3 src=": [
+  "0x98a540",
+  "0x98dcb0"
+ ],
+ "b, md5 src=": [
+  "0x98a540",
+  "0x98dcb0"
+ ],
+ "MoveFileExW": [
+  "0x98d8e0"
+ ],
+ "Fatal error: background window not found!": [
+  "0x99fce0",
+  "0xa73060"
+ ],
+ "*.*.lnk": [
+  "0x9a0710"
+ ],
+ "*.lnk": [
+  "0x9a0710"
+ ],
+ "Packer": [
+  "0x9a32a0"
+ ],
+ "UNZIP": [
+  "0x9a32a0"
+ ],
+ "ACE32": [
+  "0x9a3c60",
+  "0x9a3d10"
+ ],
+ "WINACE": [
+  "0x9a3c60"
+ ],
+ "pack": [
+  "0x9a5a80",
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ ".tar.": [
+  "0x9a6eb0"
+ ],
+ ".plugin": [
+  "0x9a71e0"
+ ],
+ "PATH": [
+  "0x9a83b0"
+ ],
+ "Error ": [
+  "0x9a8f20"
+ ],
+ "~wcmdzip.": [
+  "0x9aa210",
+  "0x9aa4f0"
+ ],
+ "ZIP:": [
+  "0x9aa780"
+ ],
+ ".tar.plugin": [
+  "0x9ac900"
+ ],
+ "TAR.GZ:": [
+  "0x9ac900"
+ ],
+ "TAR:": [
+  "0x9ac900"
+ ],
+ "GZIP": [
+  "0x9adf30"
+ ],
+ "GZIP:": [
+  "0x9adf30"
+ ],
+ "winrar": [
+  "0x9aefa0"
+ ],
+ " ##\\": [
+  "0x9afbe0"
+ ],
+ " -ap": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -ep": [
+  "0x9afbe0"
+ ],
+ " -je1": [
+  "0x9afbe0"
+ ],
+ " -m0=": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -md=": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mem=": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mem=AES128": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mem=AES192": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mem=AES256": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mem=ZipCrypto": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mfb=": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mhe=on": [
+  "0x9afbe0"
+ ],
+ " -mmt=": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -ms=": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -ms=off": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -ms=on": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mx=": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mx=0": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -mx=9 -mm=LZMA": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -scsUTF-16LE": [
+  "0x9afbe0"
+ ],
+ " -sdel": [
+  "0x9afbe0"
+ ],
+ " -stl": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -tl": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " -whs -Jhrs": [
+  "0x9afbe0"
+ ],
+ " /C ": [
+  "0x9afbe0",
+  "0x9c4300"
+ ],
+ " /x1": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " a -c-": [
+  "0x9afbe0",
+  "0x9c63f0"
+ ],
+ " m -c-": [
+  "0x9afbe0"
+ ],
+ "-sfx": [
+  "0x9afbe0"
+ ],
+ "Explorer:\r\n": [
+  "0x9b4cc0"
+ ],
+ ".RAR": [
+  "0x9b7570"
+ ],
+ ".part": [
+  "0x9b7570",
+  "0x9d3ab0",
+  "0xb543a0",
+  "0xb55900"
+ ],
+ " -jyc": [
+  "0x9bc850"
+ ],
+ " -jyo": [
+  "0x9bc850",
+  "0x9c2bd0"
+ ],
+ " -m0 -c": [
+  "0x9bc850",
+  "0x9c2bd0"
+ ],
+ " -m1 -c1": [
+  "0x9bc850",
+  "0x9c2bd0"
+ ],
+ " -o+": [
+  "0x9bc850",
+  "0x9c2bd0"
+ ],
+ " -p1": [
+  "0x9bc850",
+  "0x9c4300"
+ ],
+ " -r -f": [
+  "0x9bc850"
+ ],
+ " -r2": [
+  "0x9bc850",
+  "0x9c2bd0",
+  "0x9c4300"
+ ],
+ " -x1": [
+  "0x9bc850",
+  "0x9c2bd0"
+ ],
+ " -y -o": [
+  "0x9bc850",
+  "0x9c2bd0"
+ ],
+ " e -c-": [
+  "0x9bc850"
+ ],
+ " x -c-": [
+  "0x9bc850"
+ ],
+ "unpack": [
+  "0x9bc850",
+  "0x9bf660",
+  "0x9c2bd0"
+ ],
+ "\becho off": [
+  "0x9bf660"
+ ],
+ " -g?": [
+  "0x9c2bd0"
+ ],
+ " -jyc -p1": [
+  "0x9c2bd0"
+ ],
+ "\u0007& $RED ": [
+  "0x9c4300"
+ ],
+ " d -c-": [
+  "0x9c4300"
+ ],
+ " d -f ": [
+  "0x9c4300"
+ ],
+ " d -scsUTF-16LE": [
+  "0x9c4300"
+ ],
+ "CMD.EXE": [
+  "0x9c4300"
+ ],
+ " a ##\\": [
+  "0x9c63f0"
+ ],
+ "7-zip": [
+  "0x9c9f00"
+ ],
+ "treeinfo": [
+  "0x9cb0c0"
+ ],
+ "treeinfo.wc": [
+  "0x9cb0c0"
+ ],
+ "treeinfoX.wc": [
+  "0x9cb0c0"
+ ],
+ "Desktop": [
+  "0x9ced80"
+ ],
+ "PK\u0007\b": [
+  "0x9cf5f0"
+ ],
+ "Unzip": [
+  "0x9d0210",
+  "0x9d0e30",
+  "0x9dad50"
+ ],
+ "-lhd-": [
+  "0x9d2d30",
+  "0xb53650"
+ ],
+ "-com-": [
+  "0x9d3540",
+  "0x9d8620"
+ ],
+ ".tgz": [
+  "0x9d5030"
+ ],
+ ".tzst": [
+  "0x9d5550"
+ ],
+ ".tbr": [
+  "0x9d5850"
+ ],
+ " path=": [
+  "0x9d5ab0"
+ ],
+ "      ATTRIB": [
+  "0x9d6cc0"
+ ],
+ "      DATE(MDY)": [
+  "0x9d6cc0"
+ ],
+ "      NAME": [
+  "0x9d6cc0"
+ ],
+ "      SIZE": [
+  "0x9d6cc0"
+ ],
+ "      TIME(HMS)": [
+  "0x9d6cc0"
+ ],
+ "      VERSION": [
+  "0x9d6cc0"
+ ],
+ "   DIR": [
+  "0x9d71c0"
+ ],
+ "   FILE": [
+  "0x9d71c0"
+ ],
+ "LIST": [
+  "0x9d71c0",
+  "0xa39fe0",
+  "0xa8eb40"
+ ],
+ " /c ": [
+  "0x9d73d0"
+ ],
+ " ~D ": [
+  "0x9d73d0"
+ ],
+ "COMSPEC": [
+  "0x9d73d0"
+ ],
+ "command.com": [
+  "0x9d73d0"
+ ],
+ "**ACE**": [
+  "0x9d8620",
+  "0x9d8ee0"
+ ],
+ "MSCF": [
+  "0x9d8620",
+  "0xa650c0"
+ ],
+ "WinRAR": [
+  "0x9d8ee0"
+ ],
+ "BrotliDecoderCreateInstance": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "BrotliDecoderDecompressStream": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "BrotliDecoderDestroyInstance": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaDec_Allocate": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaDec_Constr": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaDec_DecodeToBuf": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaDec_Free": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaDec_Init": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaEncProps_Init": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaEnc_Create": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaEnc_Destroy": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaEnc_Encode": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaEnc_SetProps": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "LzmaEnc_WriteProperties": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "XzUnpacker_Code": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "XzUnpacker_Create": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "XzUnpacker_Free": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "tclzma64.dll": [
+  "0x9db8a0",
+  "0xa133b0"
+ ],
+ "ZSTD_DStreamInSize": [
+  "0x9dbac0"
+ ],
+ "ZSTD_DStreamOutSize": [
+  "0x9dbac0"
+ ],
+ "ZSTD_createDCtx": [
+  "0x9dbac0"
+ ],
+ "ZSTD_decompressStream": [
+  "0x9dbac0"
+ ],
+ "ZSTD_isError": [
+  "0x9dbac0"
+ ],
+ "tczstd64.dll": [
+  "0x9dbac0"
+ ],
+ "TLister": [
+  "0x9e59f0"
+ ],
+ "W_GR": [
+  "0x9eb5c0"
+ ],
+ "id_FontExample": [
+  "0x9eb5c0"
+ ],
+ "\n\nStack trace (x64):": [
+  "0x9ed700"
+ ],
+ "\nContinue execution?": [
+  "0x9ed700"
+ ],
+ "\nPress Ctrl+C to copy this report!": [
+  "0x9ed700"
+ ],
+ ", base: ": [
+  "0x9ed700"
+ ],
+ "C0000006": [
+  "0x9ed700"
+ ],
+ "SplitPanel.Cursor": [
+  "0x9ed700"
+ ],
+ "Total Commander ": [
+  "0x9ed700"
+ ],
+ "AESVerify": [
+  "0x9ef360",
+  "0x9efab0"
+ ],
+ "EnumDisplayMonitors": [
+  "0x9f1ad0"
+ ],
+ "GetSystemMetrics": [
+  "0x9f1ad0"
+ ],
+ "MonitorFromPoint": [
+  "0x9f1ad0"
+ ],
+ "USER32": [
+  "0x9f1ad0"
+ ],
+ "Failed to create win32 control, error: ": [
+  "0xa09dd0"
+ ],
+ "righttoleft": [
+  "0xa0e360"
+ ],
+ "Command Line": [
+  "0xa0ee70"
+ ],
+ "CommandLine": [
+  "0xa0ee70"
+ ],
+ "File Operations": [
+  "0xa0ee70"
+ ],
+ "FileOperations": [
+  "0xa0ee70"
+ ],
+ "Parallel Port": [
+  "0xa0ee70"
+ ],
+ "ParallelPort": [
+  "0xa0ee70"
+ ],
+ "wincmd.pem": [
+  "0xa0fd40"
+ ],
+ "libcrypto": [
+  "0xa0fff0"
+ ],
+ "-x64": [
+  "0xa10170"
+ ],
+ "BIO_ctrl": [
+  "0xa102a0"
+ ],
+ "BIO_free": [
+  "0xa102a0"
+ ],
+ "BIO_new": [
+  "0xa102a0"
+ ],
+ "BIO_read": [
+  "0xa102a0"
+ ],
+ "BIO_s_mem": [
+  "0xa102a0"
+ ],
+ "CRYPTO_free": [
+  "0xa102a0"
+ ],
+ "CRYPTO_num_locks": [
+  "0xa102a0"
+ ],
+ "CRYPTO_set_locking_callback": [
+  "0xa102a0"
+ ],
+ "ERR_get_error": [
+  "0xa102a0"
+ ],
+ "ERR_get_error_line_data": [
+  "0xa102a0"
+ ],
+ "ERR_print_errors": [
+  "0xa102a0"
+ ],
+ "EVP_sha1": [
+  "0xa102a0"
+ ],
+ "EVP_sha256": [
+  "0xa102a0"
+ ],
+ "OPENSSL_sk_num": [
+  "0xa102a0"
+ ],
+ "OPENSSL_sk_pop": [
+  "0xa102a0"
+ ],
+ "OPENSSL_sk_push": [
+  "0xa102a0"
+ ],
+ "OpenSSL_add_all_ciphers": [
+  "0xa102a0"
+ ],
+ "OpenSSL_add_all_digests": [
+  "0xa102a0"
+ ],
+ "PEM_write_bio_X509": [
+  "0xa102a0"
+ ],
+ "RAND_seed": [
+  "0xa102a0"
+ ],
+ "SSL: Libraries loaded OK! ": [
+  "0xa102a0"
+ ],
+ "SSL: Loaded, but libeay32 was already loaded from: ": [
+  "0xa102a0"
+ ],
+ "SSL: libeay32 already loaded!": [
+  "0xa102a0"
+ ],
+ "SSL_CTX_ctrl": [
+  "0xa102a0"
+ ],
+ "SSL_CTX_free": [
+  "0xa102a0"
+ ],
+ "SSL_CTX_load_verify_locations": [
+  "0xa102a0"
+ ],
+ "SSL_CTX_new": [
+  "0xa102a0"
+ ],
+ "SSL_CTX_set_default_verify_paths": [
+  "0xa102a0"
+ ],
+ "SSL_CTX_set_session_id_context": [
+  "0xa102a0"
+ ],
+ "SSL_CTX_set_verify": [
+  "0xa102a0"
+ ],
+ "SSL_CTX_set_verify_depth": [
+  "0xa102a0"
+ ],
+ "SSL_connect": [
+  "0xa102a0"
+ ],
+ "SSL_copy_session_id": [
+  "0xa102a0"
+ ],
+ "SSL_ctrl": [
+  "0xa102a0"
+ ],
+ "SSL_free": [
+  "0xa102a0"
+ ],
+ "SSL_get1_peer_certificate": [
+  "0xa102a0"
+ ],
+ "SSL_get_error": [
+  "0xa102a0"
+ ],
+ "SSL_get_peer_cert_chain": [
+  "0xa102a0"
+ ],
+ "SSL_get_peer_certificate": [
+  "0xa102a0"
+ ],
+ "SSL_get_session": [
+  "0xa102a0"
+ ],
+ "SSL_get_ssl_method": [
+  "0xa102a0"
+ ],
+ "SSL_get_verify_result": [
+  "0xa102a0"
+ ],
+ "SSL_library_init": [
+  "0xa102a0"
+ ],
+ "SSL_load_error_strings": [
+  "0xa102a0"
+ ],
+ "SSL_new": [
+  "0xa102a0"
+ ],
+ "SSL_pending": [
+  "0xa102a0"
+ ],
+ "SSL_read": [
+  "0xa102a0"
+ ],
+ "SSL_set_fd": [
+  "0xa102a0"
+ ],
+ "SSL_set_session": [
+  "0xa102a0"
+ ],
+ "SSL_set_session_id_context": [
+  "0xa102a0"
+ ],
+ "SSL_set_verify_result": [
+  "0xa102a0"
+ ],
+ "SSL_shutdown": [
+  "0xa102a0"
+ ],
+ "SSL_write": [
+  "0xa102a0"
+ ],
+ "SSLv23_client_method": [
+  "0xa102a0"
+ ],
+ "SSLv2_client_method": [
+  "0xa102a0"
+ ],
+ "SSLv3_client_method": [
+  "0xa102a0"
+ ],
+ "TLS_client_method": [
+  "0xa102a0"
+ ],
+ "TLSv1_1_client_method": [
+  "0xa102a0"
+ ],
+ "TLSv1_2_client_method": [
+  "0xa102a0"
+ ],
+ "TLSv1_3_client_method": [
+  "0xa102a0"
+ ],
+ "TLSv1_client_method": [
+  "0xa102a0"
+ ],
+ "X509_NAME_oneline": [
+  "0xa102a0"
+ ],
+ "X509_digest": [
+  "0xa102a0"
+ ],
+ "X509_get0_notAfter": [
+  "0xa102a0"
+ ],
+ "X509_get0_notBefore": [
+  "0xa102a0"
+ ],
+ "X509_get_ext_d2i": [
+  "0xa102a0"
+ ],
+ "X509_get_issuer_name": [
+  "0xa102a0"
+ ],
+ "X509_get_subject_name": [
+  "0xa102a0"
+ ],
+ "i2d_X509": [
+  "0xa102a0"
+ ],
+ "libeay32": [
+  "0xa102a0"
+ ],
+ "libeay32.dll": [
+  "0xa102a0"
+ ],
+ "libssl-*.dll": [
+  "0xa102a0"
+ ],
+ "libssl32.dll": [
+  "0xa102a0"
+ ],
+ "sk_num": [
+  "0xa102a0"
+ ],
+ "sk_pop": [
+  "0xa102a0"
+ ],
+ "sk_push": [
+  "0xa102a0"
+ ],
+ "ssleay32.dll": [
+  "0xa102a0"
+ ],
+ "SSL: Error loading function ": [
+  "0xa113b0"
+ ],
+ "pkback# %03i": [
+  "0xa14570"
+ ],
+ "CryptAcquireContextA": [
+  "0xa18460"
+ ],
+ "CryptCreateHash": [
+  "0xa18460"
+ ],
+ "CryptDecrypt": [
+  "0xa18460"
+ ],
+ "CryptDestroyHash": [
+  "0xa18460"
+ ],
+ "CryptDestroyKey": [
+  "0xa18460"
+ ],
+ "CryptEncrypt": [
+  "0xa18460"
+ ],
+ "CryptGenRandom": [
+  "0xa18460"
+ ],
+ "CryptGetHashParam": [
+  "0xa18460"
+ ],
+ "CryptHashData": [
+  "0xa18460"
+ ],
+ "CryptImportKey": [
+  "0xa18460"
+ ],
+ "CryptReleaseContext": [
+  "0xa18460"
+ ],
+ "CryptSetKeyParam": [
+  "0xa18460"
+ ],
+ "libdeflate_alloc_compressor": [
+  "0xa1b810"
+ ],
+ "libdeflate_alloc_decompressor": [
+  "0xa1b810"
+ ],
+ "libdeflate_crc32": [
+  "0xa1b810"
+ ],
+ "libdeflate_deflate_compress": [
+  "0xa1b810"
+ ],
+ "libdeflate_deflate_compress_bound": [
+  "0xa1b810"
+ ],
+ "libdeflate_deflate_compress_with_callback": [
+  "0xa1b810"
+ ],
+ "libdeflate_deflate_decompress_ex": [
+  "0xa1b810"
+ ],
+ "libdeflate_deflate_decompress_with_callback": [
+  "0xa1b810"
+ ],
+ "libdeflate_free_compressor": [
+  "0xa1b810"
+ ],
+ "libdeflate_free_decompressor": [
+  "0xa1b810"
+ ],
+ "DecryptAESMemoryCBC": [
+  "0xa1ba00"
+ ],
+ "DecryptZipAES": [
+  "0xa1ba00"
+ ],
+ "DeflateChunk": [
+  "0xa1ba00"
+ ],
+ "DoneDeflate": [
+  "0xa1ba00"
+ ],
+ "EnableSetDpi": [
+  "0xa1ba00"
+ ],
+ "EncryptAESMemoryCBC": [
+  "0xa1ba00"
+ ],
+ "EncryptZipAES": [
+  "0xa1ba00"
+ ],
+ "EndZipAES": [
+  "0xa1ba00"
+ ],
+ "GetKeys": [
+  "0xa1ba00"
+ ],
+ "GetRandomData": [
+  "0xa1ba00"
+ ],
+ "InitZipAES": [
+  "0xa1ba00"
+ ],
+ "SetPassCryptAES": [
+  "0xa1ba00"
+ ],
+ "SetProtectedScrollInfo": [
+  "0xa1ba00"
+ ],
+ "SetProtectedScrollPos": [
+  "0xa1ba00"
+ ],
+ "StartDeflate": [
+  "0xa1ba00"
+ ],
+ "UpdateOnlyCrc": [
+  "0xa1ba00"
+ ],
+ "DoneInflate": [
+  "0xa1bcf0"
+ ],
+ "InflateChunk": [
+  "0xa1bcf0"
+ ],
+ "StartInflate": [
+  "0xa1bcf0"
+ ],
+ "UnzipBzip2": [
+  "0xa1bcf0"
+ ],
+ "UnzipPpmd": [
+  "0xa1bcf0"
+ ],
+ "sfxhead.sfx": [
+  "0xa1f1a0"
+ ],
+ "\r\nInvalid character ": [
+  "0xa21460"
+ ],
+ " in Plugin field \"!": [
+  "0xa21460"
+ ],
+ "\"\r\nPlease change!": [
+  "0xa21460"
+ ],
+ "Note to plugin translator of plugin ": [
+  "0xa21460"
+ ],
+ "Note to plugin writer of plugin ": [
+  "0xa21460"
+ ],
+ "regex": [
+  "0xa218b0"
+ ],
+ " at offset ": [
+  "0xa21c70",
+  "0xa31570"
+ ],
+ ".wdx": [
+  "0xa21c70"
+ ],
+ "ContentGetDetectString": [
+  "0xa21c70",
+  "0xa23730"
+ ],
+ "Plugin detect string error ": [
+  "0xa21c70",
+  "0xa31570"
+ ],
+ "SIZE": [
+  "0xa21c70",
+  "0xa41b30",
+  "0xa941e0"
+ ],
+ "Compare as text|Random number|": [
+  "0xa226a0"
+ ],
+ "Tag Present|Title|Artist|Album|Release Year|Description|Track Nr|Genre|": [
+  "0xa226a0"
+ ],
+ "decode html characters (text)|decode html characters (utf-8)|decode html characters (utf-16)|": [
+  "0xa226a0"
+ ],
+ "fullname|name|ext|comment|size|creationdate|creationtime|writedate|writetime|accessdate|accesstime|attributes|attributestr|archive|read only|hidden|system|compressed": [
+  "0xa226a0"
+ ],
+ "partner file with other extension|ZoneId|HostUrl|ReferrerUrl|": [
+  "0xa226a0"
+ ],
+ "path length|case sensitive name|case sensitive in folder|": [
+  "0xa226a0"
+ ],
+ "|encrypted|sparse|versionstring|versionnr|file type|bytes|kbytes|Mbytes|Gbytes|file|folder|reparse point|dosname|path|directory|offline|": [
+  "0xa226a0"
+ ],
+ "_date": [
+  "0xa231f0"
+ ],
+ "_flags": [
+  "0xa231f0"
+ ],
+ "ContentCompareFiles": [
+  "0xa23730"
+ ],
+ "ContentCompareFilesW": [
+  "0xa23730"
+ ],
+ "ContentEditValue": [
+  "0xa23730"
+ ],
+ "ContentFindValue": [
+  "0xa23730"
+ ],
+ "ContentFindValueW": [
+  "0xa23730"
+ ],
+ "ContentGetDefaultSortOrder": [
+  "0xa23730"
+ ],
+ "ContentGetDefaultView": [
+  "0xa23730"
+ ],
+ "ContentGetDefaultViewW": [
+  "0xa23730"
+ ],
+ "ContentGetSupportedField": [
+  "0xa23730"
+ ],
+ "ContentGetSupportedFieldFlags": [
+  "0xa23730"
+ ],
+ "ContentGetSupportedOperators": [
+  "0xa23730"
+ ],
+ "ContentGetValue": [
+  "0xa23730"
+ ],
+ "ContentGetValueW": [
+  "0xa23730"
+ ],
+ "ContentPluginUnloading": [
+  "0xa23730"
+ ],
+ "ContentSendStateInformation": [
+  "0xa23730"
+ ],
+ "ContentSendStateInformationW": [
+  "0xa23730"
+ ],
+ "ContentSetDefaultParams": [
+  "0xa23730"
+ ],
+ "ContentSetValue": [
+  "0xa23730"
+ ],
+ "ContentSetValueW": [
+  "0xa23730"
+ ],
+ "ContentStopGetValue": [
+  "0xa23730"
+ ],
+ "ContentStopGetValueW": [
+  "0xa23730"
+ ],
+ "Crash in plugin ": [
+  "0xa23730",
+  "0xa252d0",
+  "0xa25c30",
+  "0xa26020",
+  "0xa26720",
+  "0xa26b60",
+  "0xa26fc0",
+  "0xa32c10",
+  "0xa33120",
+  "0xa33730",
+  "0xa33ff0",
+  "0xa37fa0"
+ ],
+ "contplug.ini": [
+  "0xa23730"
+ ],
+ " function ContentSetValueW:\r\n": [
+  "0xa26fc0"
+ ],
+ "bkM2": [
+  "0xa27650"
+ ],
+ "bkMG": [
+  "0xa27650",
+  "0xa2fdd0"
+ ],
+ "bkMG2": [
+  "0xa27650"
+ ],
+ "bkMG3": [
+  "0xa27650"
+ ],
+ "bkMGT": [
+  "0xa27650",
+  "0xa2fdd0"
+ ],
+ "bkMGT2": [
+  "0xa27650"
+ ],
+ "bkMGT3": [
+  "0xa27650"
+ ],
+ "D-M-Y": [
+  "0xa2fdd0"
+ ],
+ "D-M-Y h:m:s": [
+  "0xa2fdd0"
+ ],
+ "D.M.Y": [
+  "0xa2fdd0"
+ ],
+ "D.M.Y h.m.s": [
+  "0xa2fdd0"
+ ],
+ "D.M.Y h:m:s": [
+  "0xa2fdd0"
+ ],
+ "D/M/Y": [
+  "0xa2fdd0"
+ ],
+ "D/M/Y h:m:s": [
+  "0xa2fdd0"
+ ],
+ "M-D-Y": [
+  "0xa2fdd0"
+ ],
+ "M-D-Y h-m-s": [
+  "0xa2fdd0"
+ ],
+ "M/D/Y": [
+  "0xa2fdd0"
+ ],
+ "M/D/Y h:m:s": [
+  "0xa2fdd0"
+ ],
+ "Y-M-D": [
+  "0xa2fdd0"
+ ],
+ "Y-M-D h-m-s": [
+  "0xa2fdd0"
+ ],
+ "Y/M/D": [
+  "0xa2fdd0"
+ ],
+ "Y/M/D h:m:s": [
+  "0xa2fdd0"
+ ],
+ "YMD hms": [
+  "0xa2fdd0"
+ ],
+ "a.m.sP": [
+  "0xa2fdd0"
+ ],
+ "attributestr": [
+  "0xa2fdd0"
+ ],
+ "bkM2\t (x.x)": [
+  "0xa2fdd0"
+ ],
+ "bkMG2\t (x.x)": [
+  "0xa2fdd0"
+ ],
+ "bkMG3\t (x.xx)": [
+  "0xa2fdd0"
+ ],
+ "bkMGT2\t (x.x)": [
+  "0xa2fdd0"
+ ],
+ "bkMGT3\t (x.xx)": [
+  "0xa2fdd0"
+ ],
+ "h.m.s": [
+  "0xa2fdd0"
+ ],
+ "h:m:s": [
+  "0xa2fdd0"
+ ],
+ "kbytes": [
+  "0xa2fdd0"
+ ],
+ "writedate": [
+  "0xa2fdd0"
+ ],
+ "writetime": [
+  "0xa2fdd0"
+ ],
+ "ListGetDetectString": [
+  "0xa31570"
+ ],
+ "ListCloseWindow": [
+  "0xa31d30"
+ ],
+ "ListGetPreviewBitmap": [
+  "0xa31d30"
+ ],
+ "ListGetPreviewBitmapW": [
+  "0xa31d30"
+ ],
+ "ListLoad": [
+  "0xa31d30"
+ ],
+ "ListLoadNext": [
+  "0xa31d30"
+ ],
+ "ListLoadNextW": [
+  "0xa31d30"
+ ],
+ "ListLoadW": [
+  "0xa31d30"
+ ],
+ "ListNotificationReceived": [
+  "0xa31d30"
+ ],
+ "ListPrint": [
+  "0xa31d30"
+ ],
+ "ListPrintW": [
+  "0xa31d30"
+ ],
+ "ListSearchDialog": [
+  "0xa31d30"
+ ],
+ "ListSearchText": [
+  "0xa31d30"
+ ],
+ "ListSearchTextW": [
+  "0xa31d30"
+ ],
+ "ListSendCommand": [
+  "0xa31d30"
+ ],
+ "ListSetDefaultParams": [
+  "0xa31d30"
+ ],
+ "lsplugin.ini": [
+  "0xa31d30"
+ ],
+ ":ListLoad:\r\n": [
+  "0xa32c10"
+ ],
+ ":ListLoadW:\r\n": [
+  "0xa32c10"
+ ],
+ "Crash when closing window of plugin ": [
+  "0xa33460"
+ ],
+ ":ListNotificationReceived:\r\n": [
+  "0xa33730"
+ ],
+ ":ListPrint:\r\n": [
+  "0xa33ff0"
+ ],
+ ":ListPrintW:\r\n": [
+  "0xa33ff0"
+ ],
+ "CMT1": [
+  "0xa348b0"
+ ],
+ "PRVW": [
+  "0xa35620"
+ ],
+ "Nikon": [
+  "0xa35f70"
+ ],
+ "OLYMP": [
+  "0xa35f70"
+ ],
+ "OLYMPUS": [
+  "0xa35f70"
+ ],
+ "HEAPCCDR": [
+  "0xa36ee0"
+ ],
+ "ftypcrx ": [
+  "0xa36ee0"
+ ],
+ "jpeg": [
+  "0xa37200",
+  "0xa3a5c0",
+  "0xa3bff0"
+ ],
+ "*.bmp": [
+  "0xa375e0"
+ ],
+ "Loaded via plugin: ": [
+  "0xa37fa0"
+ ],
+ "No plugin supported this file": [
+  "0xa37fa0"
+ ],
+ "Trying with plugin: ": [
+  "0xa37fa0"
+ ],
+ "ALBUM": [
+  "0xa395a0",
+  "0xa3a5c0"
+ ],
+ "ARTIST": [
+  "0xa395a0",
+  "0xa3a5c0"
+ ],
+ "DATE": [
+  "0xa395a0",
+  "0xa3a5c0"
+ ],
+ "DESCRIPTION": [
+  "0xa395a0",
+  "0xa3a5c0"
+ ],
+ "GENRE": [
+  "0xa395a0",
+  "0xa3a5c0"
+ ],
+ "METADATA_BLOCK_PICTURE=": [
+  "0xa395a0"
+ ],
+ "Release time": [
+  "0xa395a0"
+ ],
+ "TITLE": [
+  "0xa395a0",
+  "0xa3a5c0",
+  "0xb01960"
+ ],
+ "TRACKNUMBER": [
+  "0xa395a0",
+  "0xa3a5c0"
+ ],
+ "image/gif": [
+  "0xa395a0"
+ ],
+ "image/jpg": [
+  "0xa395a0"
+ ],
+ "vorbis": [
+  "0xa395a0"
+ ],
+ "IART": [
+  "0xa39fe0"
+ ],
+ "ICMT": [
+  "0xa39fe0"
+ ],
+ "ICRD": [
+  "0xa39fe0"
+ ],
+ "IGNR": [
+  "0xa39fe0"
+ ],
+ "INAM": [
+  "0xa39fe0"
+ ],
+ "INFO": [
+  "0xa39fe0"
+ ],
+ "IPRD": [
+  "0xa39fe0"
+ ],
+ "ITRK": [
+  "0xa39fe0"
+ ],
+ "APIC": [
+  "0xa3bff0"
+ ],
+ "COMM": [
+  "0xa3bff0"
+ ],
+ "TALB": [
+  "0xa3bff0"
+ ],
+ "TCON": [
+  "0xa3bff0"
+ ],
+ "TDRC": [
+  "0xa3bff0"
+ ],
+ "TIT2": [
+  "0xa3bff0"
+ ],
+ "TPE1": [
+  "0xa3bff0"
+ ],
+ "TRCK": [
+  "0xa3bff0"
+ ],
+ "TYER": [
+  "0xa3bff0"
+ ],
+ " (front)": [
+  "0xa3d080"
+ ],
+ "album": [
+  "0xa3d080"
+ ],
+ "artist": [
+  "0xa3d080"
+ ],
+ "comment": [
+  "0xa3d080"
+ ],
+ "cover art": [
+  "0xa3d080"
+ ],
+ "genre": [
+  "0xa3d080"
+ ],
+ "title": [
+  "0xa3d080"
+ ],
+ "track": [
+  "0xa3d080"
+ ],
+ "year": [
+  "0xa3d080"
+ ],
+ "APETAGEX": [
+  "0xa3d8e0"
+ ],
+ "covr": [
+  "0xa3ddd0",
+  "0xa3e3d0"
+ ],
+ "data": [
+  "0xa3ddd0"
+ ],
+ "gnre": [
+  "0xa3ddd0",
+  "0xa3e3d0"
+ ],
+ "trkn": [
+  "0xa3ddd0",
+  "0xa3e3d0"
+ ],
+ "ilst": [
+  "0xa3e670"
+ ],
+ "mvhd": [
+  "0xa3e670"
+ ],
+ "trak": [
+  "0xa3e670"
+ ],
+ "udta": [
+  "0xa3e670"
+ ],
+ "AGEX": [
+  "0xa3e9e0"
+ ],
+ "MPCKSH": [
+  "0xa3eeb0"
+ ],
+ "OggS": [
+  "0xa3eeb0"
+ ],
+ "RIFF": [
+  "0xa3eeb0"
+ ],
+ "fLaC": [
+  "0xa3eeb0"
+ ],
+ "wvpk": [
+  "0xa3eeb0"
+ ],
+ "cover.jpg": [
+  "0xa3f930"
+ ],
+ "cover.png": [
+  "0xa3f930"
+ ],
+ "folder.jpg": [
+  "0xa3f930"
+ ],
+ "folder.png": [
+  "0xa3f930"
+ ],
+ "\r\btreenode0": [
+  "0xa40ca0",
+  "0xa40d40"
+ ],
+ "MULTIMEDIA": [
+  "0xa41510"
+ ],
+ "\r\ntstackitem": [
+  "0xa415b0",
+  "0xa41660",
+  "0xa417f0",
+  "0xa41900",
+  "0xa41b30",
+  "0xa42200",
+  "0xa42350"
+ ],
+ "FORCE": [
+  "0xa41b30"
+ ],
+ "LuLlLtLmLoMnMcMeNdNlNoPcPdPsPePiPfPoSmScSkSoZsZlZpCcCfCsCoCn": [
+  "0xa43da0",
+  "0xa43e00"
+ ],
+ "ANYBUT": [
+  "0xa5ae30"
+ ],
+ "ANYBUT/CI": [
+  "0xa5ae30"
+ ],
+ "ANYCATEG": [
+  "0xa5ae30"
+ ],
+ "ANYDIGIT": [
+  "0xa5ae30"
+ ],
+ "ANYHORZSEP": [
+  "0xa5ae30"
+ ],
+ "ANYLETTER": [
+  "0xa5ae30"
+ ],
+ "ANYML": [
+  "0xa5ae30"
+ ],
+ "ANYOF": [
+  "0xa5ae30"
+ ],
+ "ANYOF/CI": [
+  "0xa5ae30"
+ ],
+ "ANYSPACE": [
+  "0xa5ae30"
+ ],
+ "ANYVERTSEP": [
+  "0xa5ae30"
+ ],
+ "BACK": [
+  "0xa5ae30"
+ ],
+ "BOLML": [
+  "0xa5ae30"
+ ],
+ "BOUND": [
+  "0xa5ae30"
+ ],
+ "BRACES": [
+  "0xa5ae30"
+ ],
+ "BRACESNG": [
+  "0xa5ae30"
+ ],
+ "BRACES_POSS": [
+  "0xa5ae30"
+ ],
+ "BRANCH": [
+  "0xa5ae30"
+ ],
+ "BSUBEXP": [
+  "0xa5ae30"
+ ],
+ "BSUBEXP/CI": [
+  "0xa5ae30"
+ ],
+ "CLOSE[%d]": [
+  "0xa5ae30"
+ ],
+ "COMMENT": [
+  "0xa5ae30"
+ ],
+ "EOL2": [
+  "0xa5ae30"
+ ],
+ "EOLML": [
+  "0xa5ae30"
+ ],
+ "EXACTLY": [
+  "0xa5ae30"
+ ],
+ "EXACTLY/CI": [
+  "0xa5ae30"
+ ],
+ "LOOP": [
+  "0xa5ae30"
+ ],
+ "LOOPENTRY": [
+  "0xa5ae30"
+ ],
+ "LOOPNG": [
+  "0xa5ae30"
+ ],
+ "NOTBOUND": [
+  "0xa5ae30"
+ ],
+ "NOTCATEG": [
+  "0xa5ae30"
+ ],
+ "NOTDIGIT": [
+  "0xa5ae30"
+ ],
+ "NOTHING": [
+  "0xa5ae30"
+ ],
+ "NOTHORZSEP": [
+  "0xa5ae30"
+ ],
+ "NOTLETTER": [
+  "0xa5ae30"
+ ],
+ "NOTSPACE": [
+  "0xa5ae30"
+ ],
+ "NOTVERTSEP": [
+  "0xa5ae30"
+ ],
+ "OPEN[%d]": [
+  "0xa5ae30"
+ ],
+ "PLUS": [
+  "0xa5ae30"
+ ],
+ "PLUSNG": [
+  "0xa5ae30"
+ ],
+ "PLUS_POSS": [
+  "0xa5ae30"
+ ],
+ "RECURSION": [
+  "0xa5ae30"
+ ],
+ "STAR": [
+  "0xa5ae30"
+ ],
+ "STARNG": [
+  "0xa5ae30"
+ ],
+ "STAR_POSS": [
+  "0xa5ae30"
+ ],
+ "SUBCALL[%d]": [
+  "0xa5ae30"
+ ],
+ "GHISLER\\redirect\\": [
+  "0xa5bc20"
+ ],
+ "tcwr": [
+  "0xa5d870"
+ ],
+ "CreateFileA": [
+  "0xa5dda0"
+ ],
+ "CreateFileW": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileIntA": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileIntW": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileSectionA": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileSectionNamesA": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileSectionNamesW": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileSectionW": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileStringA": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileStringW": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileStructA": [
+  "0xa5dda0"
+ ],
+ "GetPrivateProfileStructW": [
+  "0xa5dda0"
+ ],
+ "WritePrivateProfileSectionA": [
+  "0xa5dda0"
+ ],
+ "WritePrivateProfileSectionW": [
+  "0xa5dda0"
+ ],
+ "WritePrivateProfileStringA": [
+  "0xa5dda0"
+ ],
+ "WritePrivateProfileStringW": [
+  "0xa5dda0"
+ ],
+ "WritePrivateProfileStructA": [
+  "0xa5dda0"
+ ],
+ "WritePrivateProfileStructW": [
+  "0xa5dda0"
+ ],
+ "\n\ntXGNE^P_C": [
+  "0xa5e6c0"
+ ],
+ "cXCV[": [
+  "0xa5e6c0"
+ ],
+ "g~evcrs": [
+  "0xa5e6c0"
+ ],
+ "vUXBC": [
+  "0xa5e6c0"
+ ],
+ ".rsrc": [
+  "0xa650c0"
+ ],
+ "FDICopy": [
+  "0xa676a0"
+ ],
+ "FDICreate": [
+  "0xa676a0"
+ ],
+ "FDIDestroy": [
+  "0xa676a0"
+ ],
+ "FDIIsCabinet": [
+  "0xa676a0"
+ ],
+ "_zFCIFDIGetErrno": [
+  "0xa676a0"
+ ],
+ "_zFCIFDISetErrno": [
+  "0xa676a0"
+ ],
+ "_zFDICopy": [
+  "0xa676a0"
+ ],
+ "_zFDICreate": [
+  "0xa676a0"
+ ],
+ "_zFDIDestroy": [
+  "0xa676a0"
+ ],
+ "_zFDIIsCabinet": [
+  "0xa676a0"
+ ],
+ "cabinet.dll": [
+  "0xa676a0"
+ ],
+ "xLink: ": [
+  "0xa694b0"
+ ],
+ ".t7z": [
+  "0xa6a600"
+ ],
+ "noname": [
+  "0xa6a600"
+ ],
+ "delete7zFiles2": [
+  "0xa6b9b0"
+ ],
+ "get7zSupportedMethods": [
+  "0xa6b9b0"
+ ],
+ "pack7zFiles": [
+  "0xa6b9b0"
+ ],
+ "rename7zFile2": [
+  "0xa6b9b0"
+ ],
+ "tcbit7z64.dll": [
+  "0xa6b9b0"
+ ],
+ ".7z.001": [
+  "0xa6bb50"
+ ],
+ "7-Zip": [
+  "0xa6bb50",
+  "0xa6bf00",
+  "0xa6c070"
+ ],
+ "Error creating archive!": [
+  "0xa6bb50"
+ ],
+ "Error delting from archive!": [
+  "0xa6bf00"
+ ],
+ "Error renaming in archive!": [
+  "0xa6c070"
+ ],
+ "Http": [
+  "0xa6ca80"
+ ],
+ "http": [
+  "0xa6d960"
+ ],
+ "PORT://": [
+  "0xa6ff30"
+ ],
+ "ftpes://": [
+  "0xa6ff30",
+  "0xa95bf0"
+ ],
+ "ftpis://": [
+  "0xa6ff30",
+  "0xa95bf0"
+ ],
+ "firewall:": [
+  "0xa723c0",
+  "0xb41e80"
+ ],
+ "header:": [
+  "0xa723c0",
+  "0xb41e80"
+ ],
+ "put:": [
+  "0xa723c0",
+  "0xb39d90",
+  "0xb41e80",
+  "0xb44770"
+ ],
+ "../*.*": [
+  "0xa791a0"
+ ],
+ "SITE chmod 0000 ": [
+  "0xa798d0"
+ ],
+ "PROT C": [
+  "0xa7ac40",
+  "0xa7b6a0",
+  "0xa95bf0"
+ ],
+ "PROT C\r\n": [
+  "0xa7ac40",
+  "0xa7b6a0"
+ ],
+ "PROT P\r\n": [
+  "0xa7ac40",
+  "0xa7b6a0",
+  "0xa95bf0"
+ ],
+ "ANONYMOUS": [
+  "0xa7e7c0",
+  "0xa7e960",
+  "0xa95bf0",
+  "0xab9140"
+ ],
+ "ImageLoad": [
+  "0xa82290"
+ ],
+ "ImageUnload": [
+  "0xa82290"
+ ],
+ "imagehlp.dll": [
+  "0xa82290"
+ ],
+ "InitSecurityInterfaceA": [
+  "0xa82340"
+ ],
+ "CertFindChainInStore": [
+  "0xa82490"
+ ],
+ "**** Error building issuer name: ": [
+  "0xa831e0"
+ ],
+ "**** Error building subject name: ": [
+  "0xa831e0"
+ ],
+ "HH Parent": [
+  "0xa84400"
+ ],
+ "winhlp32.exe": [
+  "0xa84520"
+ ],
+ "#IVB": [
+  "0xa845e0"
+ ],
+ "#STRINGS": [
+  "0xa845e0"
+ ],
+ ".hlp": [
+  "0xa84b20"
+ ],
+ "HtmlHelpA": [
+  "0xa84b20"
+ ],
+ "dark.chm": [
+  "0xa84b20"
+ ],
+ "hhctrl.ocx": [
+  "0xa84b20"
+ ],
+ "totalcmd": [
+  "0xa84b20"
+ ],
+ "winhelp.exe": [
+  "0xa84b20"
+ ],
+ "ABOR\r\n": [
+  "0xa8ba10",
+  "0xaa0660"
+ ],
+ "CPSV\r\n": [
+  "0xa8ba10"
+ ],
+ "MODE S\r\n": [
+  "0xa8ba10",
+  "0xa8c7b0"
+ ],
+ "MODE Z\r\n": [
+  "0xa8ba10",
+  "0xa9d780"
+ ],
+ "PASV\r\n": [
+  "0xa8ba10",
+  "0xa9d780"
+ ],
+ "PORT ": [
+  "0xa8ba10",
+  "0xa9d780"
+ ],
+ "SSCN OFF\r\n": [
+  "0xa8ba10"
+ ],
+ "SSCN ON\r\n": [
+  "0xa8ba10"
+ ],
+ "OFFLINE11, error=": [
+  "0xa8c7b0"
+ ],
+ "RETR ": [
+  "0xa8c7b0"
+ ],
+ "STOR ": [
+  "0xa8c7b0"
+ ],
+ " *.not": [
+  "0xa8eb40"
+ ],
+ "CWD .": [
+  "0xa8eb40"
+ ],
+ "FEAT": [
+  "0xa8eb40"
+ ],
+ "NOOP": [
+  "0xa8eb40"
+ ],
+ "RANDOM": [
+  "0xa8eb40"
+ ],
+ "SYST": [
+  "0xa8eb40"
+ ],
+ "c:\\NUL": [
+  "0xa8eb40"
+ ],
+ "PWD\r\n": [
+  "0xa8f0a0"
+ ],
+ "XPWD\r\n": [
+  "0xa8f0a0"
+ ],
+ ", SSL_get_error=": [
+  "0xa90760"
+ ],
+ ", SSL_get_error=5, ERR_get_error=": [
+  "0xa90760"
+ ],
+ "SSL_read returned ": [
+  "0xa90760"
+ ],
+ "Socket error: ": [
+  "0xa91050"
+ ],
+ "OFFLINE1, error=": [
+  "0xa917c0"
+ ],
+ " NOOP": [
+  "0xa91ce0"
+ ],
+ "213 ": [
+  "0xa91ce0"
+ ],
+ "213-STAT": [
+  "0xa91ce0"
+ ],
+ "OFFLINE2, error=": [
+  "0xa91ce0"
+ ],
+ "OFFLINE3, error=": [
+  "0xa91ce0"
+ ],
+ "OFFLINE4, no reply": [
+  "0xa91ce0"
+ ],
+ "WAR-FTPD": [
+  "0xa91ce0"
+ ],
+ "type=dir": [
+  "0xa91ce0"
+ ],
+ "type=file": [
+  "0xa91ce0"
+ ],
+ "HTTP/": [
+  "0xa92910"
+ ],
+ "OFFLINE4, error=": [
+  "0xa92910"
+ ],
+ "OFFLINE5, error=": [
+  "0xa93070"
+ ],
+ "OFFLINE6, error=": [
+  "0xa93220"
+ ],
+ "***********": [
+  "0xa934d0"
+ ],
+ "ACCT ": [
+  "0xa934d0",
+  "0xa95bf0"
+ ],
+ "ACCT ***********": [
+  "0xa934d0"
+ ],
+ "BLABLA": [
+  "0xa934d0",
+  "0xaa0730"
+ ],
+ "OFFLINE7, error=": [
+  "0xa934d0"
+ ],
+ "PASS ***********": [
+  "0xa934d0"
+ ],
+ "Proxy-Authorization:": [
+  "0xa934d0"
+ ],
+ "OFFLINE8, error=": [
+  "0xa93960"
+ ],
+ " CP:": [
+  "0xa93bd0"
+ ],
+ "BS-2000": [
+  "0xa93bd0"
+ ],
+ "CHAMELEON": [
+  "0xa93bd0"
+ ],
+ "CLIX": [
+  "0xa93bd0"
+ ],
+ "MSDOS": [
+  "0xa93bd0"
+ ],
+ "NCSA": [
+  "0xa93bd0"
+ ],
+ "OS/400": [
+  "0xa93bd0"
+ ],
+ "SYST\r\n": [
+  "0xa93bd0"
+ ],
+ "ULTRIX": [
+  "0xa93bd0"
+ ],
+ "UNIX": [
+  "0xa93bd0"
+ ],
+ "WINDOWS_NT": [
+  "0xa93bd0"
+ ],
+ "UTIME": [
+  "0xa93e80"
+ ],
+ " MLSD ": [
+  "0xa93eb0"
+ ],
+ "MLST ": [
+  "0xa93eb0"
+ ],
+ "OPTS MLST ": [
+  "0xa93eb0"
+ ],
+ "UNIX.group": [
+  "0xa93eb0"
+ ],
+ "UNIX.mode": [
+  "0xa93eb0",
+  "0xb29e40"
+ ],
+ "UNIX.owner": [
+  "0xa93eb0"
+ ],
+ "modify": [
+  "0xa93eb0",
+  "0xb29e40"
+ ],
+ "perm": [
+  "0xa93eb0"
+ ],
+ " HASH ": [
+  "0xa941e0"
+ ],
+ " MD5": [
+  "0xa941e0"
+ ],
+ " MLSD": [
+  "0xa941e0"
+ ],
+ " MLST ": [
+  "0xa941e0"
+ ],
+ " UTF8": [
+  "0xa941e0"
+ ],
+ " XCRC": [
+  "0xa941e0"
+ ],
+ " XMD5": [
+  "0xa941e0"
+ ],
+ " XSHA1": [
+  "0xa941e0"
+ ],
+ "-HASH ": [
+  "0xa941e0"
+ ],
+ "-MLSD": [
+  "0xa941e0"
+ ],
+ "-MLST ": [
+  "0xa941e0"
+ ],
+ "211-MD5": [
+  "0xa941e0"
+ ],
+ "211-UTF8": [
+  "0xa941e0"
+ ],
+ "211-XCRC": [
+  "0xa941e0"
+ ],
+ "211-XMD5": [
+  "0xa941e0"
+ ],
+ "211-XSHA1": [
+  "0xa941e0"
+ ],
+ "CLNT": [
+  "0xa941e0"
+ ],
+ "LIST -laT": [
+  "0xa941e0"
+ ],
+ "MDTM YYYYMMDDHHMMSS": [
+  "0xa941e0"
+ ],
+ "MFMT": [
+  "0xa941e0"
+ ],
+ "MODE Z": [
+  "0xa941e0"
+ ],
+ "REST STREAM": [
+  "0xa941e0"
+ ],
+ "SHA-1": [
+  "0xa941e0"
+ ],
+ "SSCN": [
+  "0xa941e0"
+ ],
+ " sec": [
+  "0xa94780",
+  "0xb193e0"
+ ],
+ "Retry: Wait ": [
+  "0xa94780",
+  "0xb193e0"
+ ],
+ "Address type not supported": [
+  "0xa94b40"
+ ],
+ "Command not supported": [
+  "0xa94b40"
+ ],
+ "Connection not allowed": [
+  "0xa94b40"
+ ],
+ "Connection refused": [
+  "0xa94b40"
+ ],
+ "General server failure": [
+  "0xa94b40"
+ ],
+ "Host unreachable": [
+  "0xa94b40"
+ ],
+ "Identd reports different UserID": [
+  "0xa94b40"
+ ],
+ "Network unreachable": [
+  "0xa94b40"
+ ],
+ "No Identd server running on client": [
+  "0xa94b40"
+ ],
+ "Request rejected or failed": [
+  "0xa94b40"
+ ],
+ "TTL expired": [
+  "0xa94b40"
+ ],
+ "Unknown error": [
+  "0xa94b40"
+ ],
+ "Error!": [
+  "0xa94ea0",
+  "0xa95bf0",
+  "0xab3590"
+ ],
+ "Socks4 error: ": [
+  "0xa94ea0"
+ ],
+ "Socks5 error: ": [
+  "0xa94ea0"
+ ],
+ "Socks5 error: Authentication failed!": [
+  "0xa94ea0"
+ ],
+ "Socks5 error: Authentication method not supported!": [
+  "0xa94ea0"
+ ],
+ "GetIpAddrTable": [
+  "0xa959c0"
+ ],
+ "iphlpapi.dll": [
+  "0xa959c0"
+ ],
+ " ERR error!": [
+  "0xa95bf0"
+ ],
+ " GetError: ": [
+  "0xa95bf0"
+ ],
+ " HTTP/1.1\r\n": [
+  "0xa95bf0",
+  "0xa9f110"
+ ],
+ " WSAGetLastError: ": [
+  "0xa95bf0"
+ ],
+ " connect...": [
+  "0xa95bf0"
+ ],
+ " password...": [
+  "0xa95bf0"
+ ],
+ " ssl error!": [
+  "0xa95bf0"
+ ],
+ "----------": [
+  "0xa95bf0",
+  "0xab0f80",
+  "0xab29a0",
+  "0xab2f10",
+  "0xab3230"
+ ],
+ "AUTH SSL\r\n": [
+  "0xa95bf0"
+ ],
+ "AUTH TLS\r\n": [
+  "0xa95bf0"
+ ],
+ "Account not accepted!": [
+  "0xa95bf0"
+ ],
+ "CCC error: ": [
+  "0xa95bf0"
+ ],
+ "CLNT Total Commander (UTF-8)\r\n": [
+  "0xa95bf0"
+ ],
+ "CONNECT ": [
+  "0xa95bf0",
+  "0xa9f110",
+  "0xab4d30"
+ ],
+ "Client handshake failed: ": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "Client handshake...": [
+  "0xa95bf0"
+ ],
+ "Connect ok!": [
+  "0xa95bf0"
+ ],
+ "Connect to: (": [
+  "0xa95bf0",
+  "0xab0f80",
+  "0xab29a0",
+  "0xab2f10",
+  "0xab3230"
+ ],
+ "Could not get server certificate!": [
+  "0xa95bf0"
+ ],
+ "CreateCredentials failed: ": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "Exception in SSL functions, DLLs may be outdated!": [
+  "0xa95bf0"
+ ],
+ "FAILED": [
+  "0xa95bf0"
+ ],
+ "FEAT\r\n": [
+  "0xa95bf0"
+ ],
+ "Firewall": [
+  "0xa95bf0"
+ ],
+ "Firewall user name=": [
+  "0xa95bf0"
+ ],
+ "Firewall=": [
+  "0xa95bf0",
+  "0xab0f80",
+  "0xab29a0",
+  "0xab2f10",
+  "0xab3230"
+ ],
+ "HELP SITE\r\n": [
+  "0xa95bf0"
+ ],
+ "Host: ": [
+  "0xa95bf0",
+  "0xa9f110"
+ ],
+ "Method: ": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "Microsoft FTP": [
+  "0xa95bf0"
+ ],
+ "OFFLINE": [
+  "0xa95bf0",
+  "0xab0590",
+  "0xb18f80"
+ ],
+ "OPEN ": [
+  "0xa95bf0"
+ ],
+ "OPTS UTF8 OFF": [
+  "0xa95bf0"
+ ],
+ "OPTS UTF8 ON\r\n": [
+  "0xa95bf0"
+ ],
+ "PASS ": [
+  "0xa95bf0"
+ ],
+ "PBSZ 0\r\n": [
+  "0xa95bf0"
+ ],
+ "Password not accepted!": [
+  "0xa95bf0"
+ ],
+ "Proxy-Authorization: Basic ": [
+  "0xa95bf0",
+  "0xa9f110",
+  "0xab4d30"
+ ],
+ "SITE ": [
+  "0xa95bf0"
+ ],
+ "SOCKS": [
+  "0xa95bf0"
+ ],
+ "SSLv2": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "SSLv3": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "Sending ": [
+  "0xa95bf0"
+ ],
+ "TLSv1": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "TLSv1.1": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "TLSv1.2": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "TLSv1.3": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "USER ": [
+  "0xa95bf0"
+ ],
+ "Unknown: ": [
+  "0xa95bf0",
+  "0xab0f80"
+ ],
+ "User name not accepted!": [
+  "0xa95bf0"
+ ],
+ "Using client certificate...": [
+  "0xa95bf0"
+ ],
+ "hostname=": [
+  "0xa95bf0",
+  "0xab0f80",
+  "0xab29a0",
+  "0xab2f10",
+  "0xab3230"
+ ],
+ "otp-md": [
+  "0xa95bf0"
+ ],
+ "otp-sha": [
+  "0xa95bf0"
+ ],
+ "startdir=": [
+  "0xa95bf0"
+ ],
+ "username=": [
+  "0xa95bf0",
+  "0xab0f80",
+  "0xab29a0",
+  "0xab2f10",
+  "0xab3230"
+ ],
+ "QUIT\r\n": [
+  "0xa9bcc0"
+ ],
+ "\r\nUser-Agent: Mozilla/4.0 (compatible; Totalcmd;)\r\nConnection: close\r\n\r\n": [
+  "0xa9cd40"
+ ],
+ " HTTP/1.0\r\nHost: ": [
+  "0xa9cd40"
+ ],
+ "Connect to Web server failed!": [
+  "0xa9cd40"
+ ],
+ "Connecting to Web server: ": [
+  "0xa9cd40"
+ ],
+ "External IP: ": [
+  "0xa9cd40"
+ ],
+ "Getting external IP address: ": [
+  "0xa9cd40"
+ ],
+ "EPRT |2": [
+  "0xa9d780"
+ ],
+ "EPSV\r\n": [
+  "0xa9d780"
+ ],
+ "Server reports local IP -> Redirect to: ": [
+  "0xa9d780"
+ ],
+ "Connected to PASV port": [
+  "0xa9f110"
+ ],
+ "Data handshake failed: ": [
+  "0xa9fa50"
+ ],
+ "SSL data connection error: ": [
+  "0xa9fa50"
+ ],
+ "SSL data connection error: 5, ERR_get_error=": [
+  "0xa9fa50"
+ ],
+ " BYTES": [
+  "0xaa01e0"
+ ],
+ "Data connection lost!": [
+  "0xaa0730"
+ ],
+ "OFFLINE9, error=": [
+  "0xaa0730"
+ ],
+ "Shutdown": [
+  "0xaa0730"
+ ],
+ "Warning: Operating system does not support session re-use! Use OpenSSL DLLs!": [
+  "0xaa0730"
+ ],
+ "SIZE ": [
+  "0xaa5560",
+  "0xb1fc40",
+  "0xb20c80",
+  "0xb22680"
+ ],
+ "TRASH": [
+  "0xaa6660",
+  "0xb1d280"
+ ],
+ "WSACancelBlockingCall": [
+  "0xaa9b10"
+ ],
+ "WSACleanup": [
+  "0xaa9b10"
+ ],
+ "WSAGetLastError": [
+  "0xaa9b10"
+ ],
+ "WSAIsBlocking": [
+  "0xaa9b10"
+ ],
+ "WSASetBlockingHook": [
+  "0xaa9b10"
+ ],
+ "WSASetLastError": [
+  "0xaa9b10"
+ ],
+ "WSAStartup": [
+  "0xaa9b10"
+ ],
+ "WSAUnhookBlockingHook": [
+  "0xaa9b10"
+ ],
+ "accept": [
+  "0xaa9b10"
+ ],
+ "bind": [
+  "0xaa9b10"
+ ],
+ "closesocket": [
+  "0xaa9b10"
+ ],
+ "connect": [
+  "0xaa9b10"
+ ],
+ "freeaddrinfo": [
+  "0xaa9b10"
+ ],
+ "getaddrinfo": [
+  "0xaa9b10"
+ ],
+ "gethostbyaddr": [
+  "0xaa9b10"
+ ],
+ "gethostbyname": [
+  "0xaa9b10"
+ ],
+ "gethostname": [
+  "0xaa9b10"
+ ],
+ "getpeername": [
+  "0xaa9b10"
+ ],
+ "getservbyname": [
+  "0xaa9b10"
+ ],
+ "getsockname": [
+  "0xaa9b10"
+ ],
+ "htons": [
+  "0xaa9b10"
+ ],
+ "inet_addr": [
+  "0xaa9b10"
+ ],
+ "ioctlsocket": [
+  "0xaa9b10"
+ ],
+ "listen": [
+  "0xaa9b10"
+ ],
+ "ntohl": [
+  "0xaa9b10"
+ ],
+ "recv": [
+  "0xaa9b10"
+ ],
+ "select": [
+  "0xaa9b10"
+ ],
+ "send": [
+  "0xaa9b10"
+ ],
+ "setsockopt": [
+  "0xaa9b10"
+ ],
+ "shutdown": [
+  "0xaa9b10"
+ ],
+ "socket": [
+  "0xaa9b10"
+ ],
+ "ws2_32.dll": [
+  "0xaa9b10"
+ ],
+ "wship6.dll": [
+  "0xaa9b10"
+ ],
+ "wsock32.dll": [
+  "0xaa9b10"
+ ],
+ "0123456789ABCDEF::": [
+  "0xaaa300"
+ ],
+ "fe80": [
+  "0xaaa4e0"
+ ],
+ "\\\\tsclient\\c": [
+  "0xaaa8c0"
+ ],
+ "CD-ROM": [
+  "0xaac720"
+ ],
+ "abcdefghijklmnopqrstuvwxyz": [
+  "0xaac720"
+ ],
+ "disk35": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "disk525": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "diskcdrom": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "diskcomputer": [
+  "0xaad880"
+ ],
+ "diskdocuments": [
+  "0xaad880"
+ ],
+ "diskftp": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "diskhdd": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "disknet": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "disknethood": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "disknetx": [
+  "0xaad880"
+ ],
+ "diskram": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "diskremove": [
+  "0xaad880",
+  "0xaeac60"
+ ],
+ "overlayremove": [
+  "0xaad880",
+  "0xaae7a0",
+  "0xaeac60",
+  "0xaecac0"
+ ],
+ "Authorization": [
+  "0xab0590"
+ ],
+ "DELETE ": [
+  "0xab0590",
+  "0xab4d30"
+ ],
+ "HTTP/1.": [
+  "0xab08e0",
+  "0xab5920"
+ ],
+ "OFFLINE: ": [
+  "0xab08e0"
+ ],
+ "Auto-resume, reconnecting (": [
+  "0xab0f80"
+ ],
+ "Connect": [
+  "0xab0f80",
+  "0xab29a0",
+  "0xab2f10",
+  "0xab3230"
+ ],
+ "Connect error": [
+  "0xab0f80",
+  "0xab2f10",
+  "0xab3230"
+ ],
+ "Could not get server certificate: ": [
+  "0xab0f80"
+ ],
+ "No server certificate available! Continue anyway?": [
+  "0xab0f80"
+ ],
+ "[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=": [
+  "0xab0f80"
+ ],
+ "password=******": [
+  "0xab0f80",
+  "0xab29a0",
+  "0xab2f10",
+  "0xab3230"
+ ],
+ "Connect error ": [
+  "0xab29a0"
+ ],
+ "Delete complete": [
+  "0xab2f10"
+ ],
+ "HEAD complete": [
+  "0xab3230"
+ ],
+ ";:@&=+\"#%<>": [
+  "0xab4860",
+  "0xab4b90"
+ ],
+ "\r\nHost: ": [
+  "0xab4d30"
+ ],
+ "\r\nUser-Agent: ": [
+  "0xab4d30"
+ ],
+ "\r\nUser-Agent: Mozilla/4.0 (compatible; Totalcmd; Windows ": [
+  "0xab4d30"
+ ],
+ " HTTP/": [
+  "0xab4d30"
+ ],
+ "2000": [
+  "0xab4d30"
+ ],
+ ":443": [
+  "0xab4d30"
+ ],
+ "Authorization: Basic ": [
+  "0xab4d30"
+ ],
+ "Connection: close\r\n": [
+  "0xab4d30"
+ ],
+ "Content-Length: ": [
+  "0xab4d30"
+ ],
+ "Content-Type: application/octet-stream\r\n": [
+  "0xab4d30"
+ ],
+ "HEAD ": [
+  "0xab4d30"
+ ],
+ "Pragma: no-cache\r\nCache-Control: no-cache\r\n": [
+  "0xab4d30"
+ ],
+ "Range:bytes=": [
+  "0xab4d30"
+ ],
+ "Vista": [
+  "0xab4d30"
+ ],
+ "ftps": [
+  "0xab4d30"
+ ],
+ "CHUNKED": [
+  "0xab5920"
+ ],
+ "UNKNOWN": [
+  "0xab5920"
+ ],
+ "content-length": [
+  "0xab5920"
+ ],
+ "content-range": [
+  "0xab5920"
+ ],
+ "location": [
+  "0xab5920"
+ ],
+ "transfer-encoding": [
+  "0xab5920"
+ ],
+ "</head>": [
+  "0xab9e90"
+ ],
+ "<body>": [
+  "0xab9e90"
+ ],
+ "a href=\"": [
+  "0xaba020",
+  "0xb2a270"
+ ],
+ "</pre": [
+  "0xaba360",
+  "0xad3990"
+ ],
+ "</tt": [
+  "0xaba360",
+  "0xad3990"
+ ],
+ "<pre": [
+  "0xaba360",
+  "0xad3990"
+ ],
+ "Button bar: Different checksums: %d->%d": [
+  "0xabed80"
+ ],
+ "Button bar: Different image dll:": [
+  "0xabed80"
+ ],
+ "Button bar: Different image size: %d->%d": [
+  "0xabed80"
+ ],
+ "Button bar: Image bigger than cache: %d->%d": [
+  "0xabed80"
+ ],
+ "Button bar: error reading from br2 file!": [
+  "0xabed80"
+ ],
+ "OPENBARMENU": [
+  "0xabfd10",
+  "0xac26d0",
+  "0xac4270",
+  "0xac74f0",
+  "0xad0c70"
+ ],
+ "Button bar (ScaleDpi): Different button count loaded: %d<->%d": [
+  "0xac03f0"
+ ],
+ "Button bar (create2): Different button count loaded: %d<->%d": [
+  "0xac09a0"
+ ],
+ "PopupOverlay": [
+  "0xac09a0"
+ ],
+ "TOTALCMD#BAR#DATA": [
+  "0xac2640",
+  "0xac3eb0",
+  "0xac4270"
+ ],
+ "OPENBAR": [
+  "0xac4ac0",
+  "0xad0c70"
+ ],
+ ".url": [
+  "0xac58b0"
+ ],
+ "bar\"": [
+  "0xac58b0"
+ ],
+ "cd \\\\": [
+  "0xac58b0"
+ ],
+ "POPUPARROW1": [
+  "0xac8840",
+  "0xacf7d0"
+ ],
+ "POPUPARROW2": [
+  "0xac8840",
+  "0xacf7d0"
+ ],
+ "POPUPARROW3": [
+  "0xac8840",
+  "0xacf7d0"
+ ],
+ "POPUPARROW4": [
+  "0xac8840",
+  "0xacf7d0"
+ ],
+ ".TotalCommanderDummyExt": [
+  "0xacc1f0"
+ ],
+ "Button bar (ReloadAll): Different button count loaded: %d<->%d": [
+  "0xacd910"
+ ],
+ ".pif": [
+  "0xad0c70"
+ ],
+ "PopupIconSize": [
+  "0xad0c70"
+ ],
+ "AaAaAaCcCcCcCcDdDdEeEeEeEeEeGgGgGgGgHhHhIiIiIiIiIiJjJjKkkLlLlLlLlLlNnNnNnnNnOoOoOoOoRrRrRrSsSsSsSsTtTtTtUuUuUuUuUuUuWwYyYZzZzZzf": [
+  "0xad2e10"
+ ],
+ "<?xml": [
+  "0xad3760",
+  "0xad3990"
+ ],
+ "<meta": [
+  "0xad3760",
+  "0xad3990"
+ ],
+ "@charset \"utf-8\"": [
+  "0xad3760"
+ ],
+ "Content-Type": [
+  "0xad3760",
+  "0xad3990"
+ ],
+ "charset=": [
+  "0xad3760",
+  "0xad3990"
+ ],
+ "encoding=": [
+  "0xad3760",
+  "0xad3990"
+ ],
+ "http-equiv=": [
+  "0xad3760",
+  "0xad3990"
+ ],
+ "\r\n------------------------------------\r\n": [
+  "0xad3990"
+ ],
+ "<!--": [
+  "0xad3990"
+ ],
+ "</blockquote": [
+  "0xad3990"
+ ],
+ "</center": [
+  "0xad3990"
+ ],
+ "</dd": [
+  "0xad3990"
+ ],
+ "</dir": [
+  "0xad3990"
+ ],
+ "</div": [
+  "0xad3990"
+ ],
+ "</dl": [
+  "0xad3990"
+ ],
+ "</dt": [
+  "0xad3990"
+ ],
+ "</head": [
+  "0xad3990"
+ ],
+ "</menu": [
+  "0xad3990"
+ ],
+ "</ol": [
+  "0xad3990"
+ ],
+ "</script": [
+  "0xad3990"
+ ],
+ "</style": [
+  "0xad3990"
+ ],
+ "</table": [
+  "0xad3990"
+ ],
+ "</text:p": [
+  "0xad3990"
+ ],
+ "</ul": [
+  "0xad3990"
+ ],
+ "</w:p": [
+  "0xad3990"
+ ],
+ "</xmp": [
+  "0xad3990"
+ ],
+ "<area": [
+  "0xad3990"
+ ],
+ "<blockquote": [
+  "0xad3990"
+ ],
+ "<center": [
+  "0xad3990"
+ ],
+ "<dir": [
+  "0xad3990"
+ ],
+ "<div": [
+  "0xad3990"
+ ],
+ "<frame": [
+  "0xad3990"
+ ],
+ "<frameset": [
+  "0xad3990"
+ ],
+ "<img": [
+  "0xad3990",
+  "0xb2a270"
+ ],
+ "<map": [
+  "0xad3990"
+ ],
+ "<menu": [
+  "0xad3990"
+ ],
+ "<script": [
+  "0xad3990"
+ ],
+ "<style": [
+  "0xad3990"
+ ],
+ "<table": [
+  "0xad3990"
+ ],
+ "<w:br": [
+  "0xad3990"
+ ],
+ "<xmp": [
+  "0xad3990"
+ ],
+ "TXT->HTML": [
+  "0xad3990"
+ ],
+ "alt=": [
+  "0xad3990"
+ ],
+ "frame": [
+  "0xad3990"
+ ],
+ "href": [
+  "0xad3990"
+ ],
+ "image": [
+  "0xad3990"
+ ],
+ "imagemap": [
+  "0xad3990"
+ ],
+ "name=": [
+  "0xad3990",
+  "0xb854f0"
+ ],
+ "nohref": [
+  "0xad3990"
+ ],
+ "src=": [
+  "0xad3990",
+  "0xb2a270"
+ ],
+ "start=": [
+  "0xad3990"
+ ],
+ "usemap=": [
+  "0xad3990"
+ ],
+ "\\\\* !\\\\*\\*\\*": [
+  "0xadf940"
+ ],
+ "root:": [
+  "0xadf940"
+ ],
+ "EVERYTHING_TASKBAR_NOTIFICATION": [
+  "0xadfff0"
+ ],
+ "frequentlyusedwindow": [
+  "0xae0730",
+  "0xae08c0"
+ ],
+ "ftps:": [
+  "0xae0bd0",
+  "0xae0de0"
+ ],
+ "tcDirFrq.txt": [
+  "0xae13e0"
+ ],
+ "MININUMBERS": [
+  "0xae5790"
+ ],
+ "W_DriveInfo": [
+  "0xaeac60"
+ ],
+ "disknetX": [
+  "0xaeac60"
+ ],
+ "ScriptApplyDigitSubstitution": [
+  "0xaf2f90"
+ ],
+ "ScriptFreeCache": [
+  "0xaf2f90"
+ ],
+ "ScriptGetFontAlternateGlyphs": [
+  "0xaf2f90"
+ ],
+ "ScriptItemize": [
+  "0xaf2f90"
+ ],
+ "ScriptLayout": [
+  "0xaf2f90"
+ ],
+ "ScriptPlace": [
+  "0xaf2f90"
+ ],
+ "ScriptRecordDigitSubstitution": [
+  "0xaf2f90"
+ ],
+ "ScriptShape": [
+  "0xaf2f90"
+ ],
+ "ScriptStringAnalyse": [
+  "0xaf2f90"
+ ],
+ "ScriptStringCPtoX": [
+  "0xaf2f90"
+ ],
+ "ScriptStringFree": [
+  "0xaf2f90"
+ ],
+ "ScriptStringGetLogicalWidths": [
+  "0xaf2f90"
+ ],
+ "ScriptStringGetOrder": [
+  "0xaf2f90"
+ ],
+ "ScriptStringOut": [
+  "0xaf2f90"
+ ],
+ "ScriptStringXtoCP": [
+  "0xaf2f90"
+ ],
+ "ScriptString_pSize": [
+  "0xaf2f90"
+ ],
+ "ScriptTextOut": [
+  "0xaf2f90"
+ ],
+ "USP10.DLL": [
+  "0xaf2f90"
+ ],
+ "ROM ": [
+  "0xaf33a0"
+ ],
+ "latn": [
+  "0xaf33a0"
+ ],
+ "tnum": [
+  "0xaf33a0"
+ ],
+ "tc_preview_host_window": [
+  "0xaf4550"
+ ],
+ "CoCreateInstance failed": [
+  "0xaf4640"
+ ],
+ "DoPreview failed": [
+  "0xaf4640"
+ ],
+ "IObjectWithSite not received": [
+  "0xaf4640"
+ ],
+ "No interface to load file": [
+  "0xaf4640"
+ ],
+ "Open file stream failed": [
+  "0xaf4640"
+ ],
+ "SetWindow failed": [
+  "0xaf4640"
+ ],
+ "_WwB": [
+  "0xaf4640"
+ ],
+ "RICHED32.DLL": [
+  "0xaf56e0"
+ ],
+ "Riched20.dll": [
+  "0xaf56e0"
+ ],
+ "GetRunningObjectTable": [
+  "0xaf6260"
+ ],
+ "ole32.dll": [
+  "0xaf6260"
+ ],
+ " pid ": [
+  "0xaf62c0"
+ ],
+ "FilterGraph ": [
+  "0xaf62c0"
+ ],
+ "filter64\\": [
+  "0xaf69c0"
+ ],
+ "filter64dir": [
+  "0xaf69c0"
+ ],
+ " (DLL)": [
+  "0xaf6aa0"
+ ],
+ "(not installed)": [
+  "0xaf6aa0"
+ ],
+ "CLSID\\{083863F1-70DE-11D0-BD40-00A0C911CE86}\\Instance\\": [
+  "0xaf6aa0",
+  "0xaf7340"
+ ],
+ "DirectVobSub": [
+  "0xaf6aa0"
+ ],
+ "FriendlyName": [
+  "0xaf6aa0",
+  "0xaf7340"
+ ],
+ "LAV Audio Decoder": [
+  "0xaf6aa0"
+ ],
+ "LAV Splitter Source": [
+  "0xaf6aa0"
+ ],
+ "LAV Video Decoder": [
+  "0xaf6aa0"
+ ],
+ "LAVAudio.ax": [
+  "0xaf6aa0",
+  "0xaf7340"
+ ],
+ "LAVSplitter.ax": [
+  "0xaf6aa0",
+  "0xaf7340"
+ ],
+ "LAVVideo.ax": [
+  "0xaf6aa0",
+  "0xaf7340"
+ ],
+ "VSFilter": [
+  "0xaf6aa0"
+ ],
+ "VSFilter.dll": [
+  "0xaf6aa0",
+  "0xaf7340"
+ ],
+ "Apartment": [
+  "0xaf6e10"
+ ],
+ "InprocServer32": [
+  "0xaf6e10"
+ ],
+ "Software\\Classes\\CLSID\\": [
+  "0xaf6e10"
+ ],
+ "ThreadingModel": [
+  "0xaf6e10"
+ ],
+ "Software\\Classes\\CLSID": [
+  "0xaf7260"
+ ],
+ "\\InprocServer32": [
+  "0xaf7260"
+ ],
+ "AutoPitch (from dll)": [
+  "0xaf7340"
+ ],
+ "AutoPitch.dll": [
+  "0xaf7340"
+ ],
+ "DirectVobSub (from dll)": [
+  "0xaf7340"
+ ],
+ "DllGetClassObject": [
+  "0xaf7340"
+ ],
+ "LAV Audio Decoder (from dll)": [
+  "0xaf7340"
+ ],
+ "LAV Splitter Source (from dll)": [
+  "0xaf7340"
+ ],
+ "LAV Video Decoder (from dll)": [
+  "0xaf7340"
+ ],
+ "VSFilter (from dll)": [
+  "0xaf7340"
+ ],
+ "LoadVrm9Rotator": [
+  "0xaf8260"
+ ],
+ "RotatorResize": [
+  "0xaf8260"
+ ],
+ "vmr9rotator.dll": [
+  "0xaf8260"
+ ],
+ "\r\bTPinInfo": [
+  "0xafa7b0",
+  "0xafa9c0",
+  "0xaff590",
+  "0xb00ad0"
+ ],
+ "ActiveMovieGraph": [
+  "0xafa9c0"
+ ],
+ "CLOCK": [
+  "0xafa9c0"
+ ],
+ "CONNECTIONS": [
+  "0xafa9c0"
+ ],
+ "FILTERS": [
+  "0xafa9c0"
+ ],
+ "Lister: ": [
+  "0xafa9c0",
+  "0xafde80"
+ ],
+ "Lister: Connect: ": [
+  "0xafa9c0"
+ ],
+ "Lister: IFileSourceFilter.Load: ": [
+  "0xafa9c0"
+ ],
+ "Lister: Load: ": [
+  "0xafa9c0"
+ ],
+ "Lister: Render: ": [
+  "0xafa9c0"
+ ],
+ "SINK": [
+  "0xafa9c0"
+ ],
+ "SOURCE": [
+  "0xafa9c0"
+ ],
+ "Audio Renderer": [
+  "0xafde80"
+ ],
+ "Lister: RenderStreams: ": [
+  "0xafde80"
+ ],
+ "Subtitle": [
+  "0xafde80"
+ ],
+ "Video": [
+  "0xafde80",
+  "0xaff590"
+ ],
+ "rotation": [
+  "0xafe950"
+ ],
+ "Input": [
+  "0xaff590"
+ ],
+ "\r\u000b_FilterInfo\b": [
+  "0xb00620",
+  "0xb02de0"
+ ],
+ "\t-> ": [
+  "0xb00ad0"
+ ],
+ "<unknown>": [
+  "0xb00ad0"
+ ],
+ "Enhanced Video Renderer (EVR)": [
+  "0xb00ad0"
+ ],
+ "VMR-7": [
+  "0xb00ad0"
+ ],
+ "VMR-9": [
+  "0xb00ad0"
+ ],
+ "Video Renderer 7 (VMR-7)": [
+  "0xb00ad0"
+ ],
+ "Video Renderer 9 (VMR-9)": [
+  "0xb00ad0"
+ ],
+ ".cue": [
+  "0xb01960"
+ ],
+ "FILE": [
+  "0xb01960"
+ ],
+ "INDEX": [
+  "0xb01960"
+ ],
+ "PERFORMER": [
+  "0xb01960"
+ ],
+ "TRACK": [
+  "0xb01960"
+ ],
+ "OleAut32": [
+  "0xb02de0"
+ ],
+ "OleCreatePropertyFrame": [
+  "0xb02de0"
+ ],
+ "unknown": [
+  "0xb02de0"
+ ],
+ "Totalcmd Notification Window": [
+  "0xb03860"
+ ],
+ "TotalcmdNotificationwindow": [
+  "0xb03860"
+ ],
+ "CreateDC Exception:\"%s\" (Error:\"%s\", DC=%d Driver=\"%s\" Device=\"%s\" Port=\"%s\")": [
+  "0xb06220"
+ ],
+ "Invalid printer (Error:%s, DC=%d Driver=\"%s\" Device=\"%s\" Port=\"%s\")": [
+  "0xb06220"
+ ],
+ "WINSPOOL": [
+  "0xb06220"
+ ],
+ "GetDefaultPrinterA": [
+  "0xb06dc0"
+ ],
+ "winspool.drv": [
+  "0xb06dc0",
+  "0xb09360"
+ ],
+ "AbortPrinter": [
+  "0xb09360"
+ ],
+ "ClosePrinter": [
+  "0xb09360"
+ ],
+ "DeviceCapabilitiesA": [
+  "0xb09360"
+ ],
+ "DocumentPropertiesA": [
+  "0xb09360"
+ ],
+ "EndDocPrinter": [
+  "0xb09360"
+ ],
+ "EndPagePrinter": [
+  "0xb09360"
+ ],
+ "EnumPrintersA": [
+  "0xb09360"
+ ],
+ "GetPrinter": [
+  "0xb09360"
+ ],
+ "OpenPrinterA": [
+  "0xb09360"
+ ],
+ "StartDocPrinter": [
+  "0xb09360"
+ ],
+ "StartPagePrinter": [
+  "0xb09360"
+ ],
+ "WritePrinter": [
+  "0xb09360"
+ ],
+ "GdipCreateBitmapFromHBITMAP": [
+  "0xb0a230"
+ ],
+ "GdipCreateFromHDC": [
+  "0xb0a230"
+ ],
+ "GdipDeleteGraphics": [
+  "0xb0a230"
+ ],
+ "GdipDisposeImage": [
+  "0xb0a230"
+ ],
+ "GdipDrawImageRectI": [
+  "0xb0a230"
+ ],
+ "GdipDrawImageRectRect": [
+  "0xb0a230"
+ ],
+ "GdipDrawImageRectRectI": [
+  "0xb0a230"
+ ],
+ "GdipGetImageHeight": [
+  "0xb0a230"
+ ],
+ "GdipGetImageWidth": [
+  "0xb0a230"
+ ],
+ "GdipGetPropertyItem": [
+  "0xb0a230"
+ ],
+ "GdipGetPropertyItemSize": [
+  "0xb0a230"
+ ],
+ "GdipImageGetFrameCount": [
+  "0xb0a230"
+ ],
+ "GdipImageGetFrameDimensionsCount": [
+  "0xb0a230"
+ ],
+ "GdipImageGetFrameDimensionsList": [
+  "0xb0a230"
+ ],
+ "GdipImageRotateFlip": [
+  "0xb0a230"
+ ],
+ "GdipImageSelectActiveFrame": [
+  "0xb0a230"
+ ],
+ "GdipLoadImageFromStream": [
+  "0xb0a230"
+ ],
+ "GdipLoadImageFromStreamICM": [
+  "0xb0a230"
+ ],
+ "GdipSetInterpolationMode": [
+  "0xb0a230"
+ ],
+ "GdiplusShutdown": [
+  "0xb0a230"
+ ],
+ "GdiplusStartup": [
+  "0xb0a230"
+ ],
+ "gdiplus.dll": [
+  "0xb0a230"
+ ],
+ "GDIPLus not loaded!": [
+  "0xb0a940",
+  "0xb0ac00"
+ ],
+ "Bad index": [
+  "0xb0e650"
+ ],
+ "wcmicon*.dll": [
+  "0xb0e6e0"
+ ],
+ "wcmicon2": [
+  "0xb0e6e0"
+ ],
+ "wcmicon2.dll": [
+  "0xb0e6e0"
+ ],
+ "InitCommonControlsEx": [
+  "0xb147f0"
+ ],
+ "comctl32": [
+  "0xb147f0"
+ ],
+ "Clear too big error": [
+  "0xb14fa0"
+ ],
+ "\ndϨ✐": [
+  "0xb15040"
+ ],
+ " Arithmetic Error": [
+  "0xb154d0",
+  "0xb16150"
+ ],
+ "Shift Left too far": [
+  "0xb154d0"
+ ],
+ "shl too big error": [
+  "0xb15630"
+ ],
+ "copy too big error": [
+  "0xb159b0"
+ ],
+ "Add Abs too big error": [
+  "0xb15cc0"
+ ],
+ "Sub Abs too big error": [
+  "0xb15ec0"
+ ],
+ "multiply too big": [
+  "0xb16150"
+ ],
+ "Too Big Error": [
+  "0xb175e0"
+ ],
+ "VLN Error": [
+  "0xb175e0"
+ ],
+ "518ADE2F1C2980989DB3F235AB6E85EAFD307822305B22F110B7579F3ACABB0A4475A1474C395D03B8A4102352B719008C27C4BB92DD084F14F2DC18114704FC0679FAC7B583DF3933F7DC203B59ED62805F3DD8DB8F16DC16AE1157C413FD71C1863911EC8E10C2": [
+  "0xb17bd0"
+ ],
+ "9A1A11672FEFA6E74124E85B5FD286C23D1E57DEAAEF8ECBC11AB4260E4C41B3FFB753D46A930670AED4AFFA021CBAEA0F982F808531D05167B362D66C4088CCA53298F47AF10ECF": [
+  "0xb17bd0"
+ ],
+ "F62C0A573EA1B1F835AC71ED0726DABB42687F823C9AC380A0E4990BCF853E8468F82F7B0471AA5162D3794C9485054453B7FFB7C833E59F325FC12319532C5DB580D20FDE771587E2F11CC715FD086FA5BF0470EBF02BC888EDDF41B3C797D1AC44ECF570B05545": [
+  "0xb17bd0"
+ ],
+ "\\\\.\\LPT": [
+  "0xb17d30"
+ ],
+ "\\\\.\\LPTGHISLER": [
+  "0xb17d30",
+  "0xb195d0"
+ ],
+ "CONNECT": [
+  "0xb19010",
+  "0xb22680"
+ ],
+ "USB CABLE UNPLUGGED!": [
+  "0xb19010"
+ ],
+ "port addr: ": [
+  "0xb195d0"
+ ],
+ " bytes": [
+  "0xb1a5c0"
+ ],
+ "CRC Error, retrying at: ": [
+  "0xb1a5c0",
+  "0xb20c80"
+ ],
+ "Disk write error!": [
+  "0xb1a5c0"
+ ],
+ "Download error: ": [
+  "0xb1a5c0"
+ ],
+ "Resume failed!": [
+  "0xb1a5c0"
+ ],
+ "Resume failed, data skipped!": [
+  "0xb1a5c0"
+ ],
+ "\t0\t-2\t16\r\n": [
+  "0xb1fc40"
+ ],
+ "CRC Error: Retrying!": [
+  "0xb1fc40"
+ ],
+ "DIR ERROR ": [
+  "0xb1fc40",
+  "0xb216e0",
+  "0xb21af0"
+ ],
+ "DIR ERROR: Access denied!": [
+  "0xb1fc40"
+ ],
+ "FILE ERROR ": [
+  "0xb1fc40",
+  "0xb20c80",
+  "0xb218d0"
+ ],
+ "WAIT": [
+  "0xb1fc40",
+  "0xb22140"
+ ],
+ "ATTR ": [
+  "0xb20c80",
+  "0xb22680"
+ ],
+ "DETAILS ": [
+  "0xb20c80",
+  "0xb22680"
+ ],
+ "REST ": [
+  "0xb20c80",
+  "0xb22680"
+ ],
+ "TIME ": [
+  "0xb20c80",
+  "0xb22680"
+ ],
+ "ERROR: ": [
+  "0xb22140"
+ ],
+ "MD5=": [
+  "0xb22140"
+ ],
+ "OPEN": [
+  "0xb22140"
+ ],
+ "READ": [
+  "0xb22140"
+ ],
+ "RENAME ERROR ": [
+  "0xb22480"
+ ],
+ "AGET ": [
+  "0xb22680"
+ ],
+ "APUT ": [
+  "0xb22680"
+ ],
+ "Connection established!": [
+  "0xb22680"
+ ],
+ "DOWNLOAD FAILED": [
+  "0xb22680"
+ ],
+ "DOWNLOAD OK": [
+  "0xb22680"
+ ],
+ "GETMD5": [
+  "0xb22680"
+ ],
+ "LIST ": [
+  "0xb22680"
+ ],
+ "LIST FAILED": [
+  "0xb22680"
+ ],
+ "LIST OK": [
+  "0xb22680"
+ ],
+ "REST ?": [
+  "0xb22680"
+ ],
+ "REST ERROR ": [
+  "0xb22680"
+ ],
+ "REST=": [
+  "0xb22680"
+ ],
+ "RNFR ": [
+  "0xb22680"
+ ],
+ "RNTO ": [
+  "0xb22680"
+ ],
+ "UPLOAD FAILED": [
+  "0xb22680"
+ ],
+ "UPLOAD OK": [
+  "0xb22680"
+ ],
+ "CABLE UNPLUGGED!": [
+  "0xb23a70"
+ ],
+ " <-> ": [
+  "0xb23e10"
+ ],
+ "Data received:": [
+  "0xb23e10"
+ ],
+ ".DIR": [
+  "0xb25e80",
+  "0xb28240"
+ ],
+ "<dir>": [
+  "0xb26020",
+  "0xb273c0",
+  "0xb275b0"
+ ],
+ "-DLFBCP|": [
+  "0xb265c0"
+ ],
+ "total": [
+  "0xb273c0",
+  "0xb27720"
+ ],
+ "*MEM": [
+  "0xb27720"
+ ],
+ "unknown format": [
+  "0xb28220"
+ ],
+ "UUUUU": [
+  "0xb28b10"
+ ],
+ "cdir": [
+  "0xb29e40"
+ ],
+ "link": [
+  "0xb29e40",
+  "0xb2a270"
+ ],
+ "pdir": [
+  "0xb29e40"
+ ],
+ "&nbsp;": [
+  "0xb2a270"
+ ],
+ "</A>": [
+  "0xb2a270"
+ ],
+ "alt=\"": [
+  "0xb2a270"
+ ],
+ "href=\"": [
+  "0xb2a270"
+ ],
+ "LINK": [
+  "0xb2a9a0"
+ ],
+ "*.ACE": [
+  "0xb2af30",
+  "0xb2b070"
+ ],
+ "ACEExtract": [
+  "0xb2ba90"
+ ],
+ "ACEInitDll": [
+  "0xb2ba90"
+ ],
+ "ACEList": [
+  "0xb2ba90"
+ ],
+ "ACEReadArchiveData": [
+  "0xb2ba90"
+ ],
+ "ACETest": [
+  "0xb2ba90"
+ ],
+ "UnAceV2.Dll": [
+  "0xb2ba90"
+ ],
+ "Blake3Finalize": [
+  "0xb2cc90"
+ ],
+ "Blake3Init": [
+  "0xb2cc90"
+ ],
+ "Blake3Update": [
+  "0xb2cc90"
+ ],
+ "Program Manager": [
+  "0xb2cf90",
+  "0xb2ec70"
+ ],
+ "TMySpeedButton": [
+  "0xb2cf90"
+ ],
+ "progman": [
+  "0xb2cf90",
+  "0xb2ec70"
+ ],
+ "shell_traywnd": [
+  "0xb2cf90"
+ ],
+ "DOWNDLG": [
+  "0xb38e00"
+ ],
+ "copyflags:": [
+  "0xb39b70",
+  "0xb41e80"
+ ],
+ "mode:": [
+  "0xb39ca0"
+ ],
+ "MODE:I": [
+  "0xb39d90",
+  "0xb3b4e0"
+ ],
+ "copy:": [
+  "0xb39d90",
+  "0xb44770"
+ ],
+ "move:": [
+  "0xb39d90",
+  "0xb44770"
+ ],
+ "editlistfile": [
+  "0xb3b4e0"
+ ],
+ "sleep:": [
+  "0xb3b4e0",
+  "0xb41e80"
+ ],
+ "crc32=": [
+  "0xb553e0"
+ ],
+ "filename=": [
+  "0xb553e0"
+ ],
+ "filenameutf8=": [
+  "0xb553e0"
+ ],
+ "size=": [
+  "0xb553e0"
+ ],
+ ".o00": [
+  "0xb55900"
+ ],
+ ".out": [
+  "0xb55900"
+ ],
+ ".001": [
+  "0xb55eb0"
+ ],
+ ".crc": [
+  "0xb55eb0"
+ ],
+ "././@LongLink": [
+  "0xb56d70"
+ ],
+ ".SYS": [
+  "0xb5b3c0"
+ ],
+ "*.*.": [
+  "0xb61e90"
+ ],
+ ".blake3": [
+  "0xb61e90"
+ ],
+ ".md5": [
+  "0xb61e90"
+ ],
+ ".sfv": [
+  "0xb61e90"
+ ],
+ ".sha": [
+  "0xb61e90"
+ ],
+ ".sha224": [
+  "0xb61e90"
+ ],
+ ".sha256": [
+  "0xb61e90"
+ ],
+ ".sha3": [
+  "0xb61e90"
+ ],
+ ".sha348": [
+  "0xb61e90"
+ ],
+ ".sha512": [
+  "0xb61e90"
+ ],
+ "MD5 (": [
+  "0xb62990"
+ ],
+ "MD5(": [
+  "0xb62990"
+ ],
+ "SHA1 (": [
+  "0xb62990"
+ ],
+ "SHA1(": [
+  "0xb62990"
+ ],
+ "SHA224 (": [
+  "0xb62990"
+ ],
+ "SHA224(": [
+  "0xb62990"
+ ],
+ "SHA256 (": [
+  "0xb62990"
+ ],
+ "SHA256(": [
+  "0xb62990"
+ ],
+ "SHA3-224 (": [
+  "0xb62990"
+ ],
+ "SHA3-224(": [
+  "0xb62990"
+ ],
+ "SHA3-256 (": [
+  "0xb62990"
+ ],
+ "SHA3-256(": [
+  "0xb62990"
+ ],
+ "SHA3-384 (": [
+  "0xb62990"
+ ],
+ "SHA3-384(": [
+  "0xb62990"
+ ],
+ "SHA3-512 (": [
+  "0xb62990"
+ ],
+ "SHA3-512(": [
+  "0xb62990"
+ ],
+ "SHA384 (": [
+  "0xb62990"
+ ],
+ "SHA384(": [
+  "0xb62990"
+ ],
+ "SHA512 (": [
+  "0xb62990"
+ ],
+ "SHA512(": [
+  "0xb62990"
+ ],
+ "sha3sum": [
+  "0xb63460"
+ ],
+ "sha3sums": [
+  "0xb63460"
+ ],
+ "md5sum": [
+  "0xb635c0",
+  "0xb63790"
+ ],
+ "md5sums": [
+  "0xb635c0",
+  "0xb63790"
+ ],
+ "sha1sum": [
+  "0xb635c0",
+  "0xb63790"
+ ],
+ "sha1sums": [
+  "0xb635c0",
+  "0xb63790"
+ ],
+ "sha2sum": [
+  "0xb635c0"
+ ],
+ "sha2sums": [
+  "0xb635c0"
+ ],
+ "md5sum.txt": [
+  "0xb63790"
+ ],
+ "sha1sum.txt": [
+  "0xb63790"
+ ],
+ "sha256sum": [
+  "0xb63790"
+ ],
+ "sha256sums": [
+  "0xb63790"
+ ],
+ "sha512sum": [
+  "0xb63790"
+ ],
+ "sha512sums": [
+  "0xb63790"
+ ],
+ "**internal_sha": [
+  "0xb67ba0"
+ ],
+ "BEGIN": [
+  "0xb68210"
+ ],
+ "END_POPUP": [
+  "0xb68210"
+ ],
+ "HELP_BREAK": [
+  "0xb68210"
+ ],
+ "MENUITEM": [
+  "0xb68210"
+ ],
+ "POPUP": [
+  "0xb68210"
+ ],
+ "SEPARATOR": [
+  "0xb68210"
+ ],
+ "STARTMENU": [
+  "0xb68210"
+ ],
+ "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789": [
+  "0xb6c280"
+ ],
+ "WWWWWWWW.WWW": [
+  "0xb6c280"
+ ],
+ "ENTER": [
+  "0xb72d40"
+ ],
+ "tc7z64.dll": [
+  "0xb74460"
+ ],
+ "7zxa.dll": [
+  "0xb759d0"
+ ],
+ "\u000b\nOleVariant": [
+  "0xb75fd0"
+ ],
+ "W_TwoLineList": [
+  "0xb7abb0"
+ ],
+ " line ": [
+  "0xb7f290"
+ ],
+ " of ": [
+  "0xb7f290"
+ ],
+ "\u000b.debug_line": [
+  "0xb7f660"
+ ],
+ "ConvertSidToStringSidW": [
+  "0xb81cf0",
+  "0xb81ef0"
+ ],
+ "LoadLibrary('ncrypt.dll')": [
+  "0xb81cf0"
+ ],
+ "NCryptCreatePersistedKey": [
+  "0xb81cf0",
+  "0xb821d0"
+ ],
+ "NCryptDecrypt": [
+  "0xb81cf0",
+  "0xb825a0"
+ ],
+ "NCryptDeleteKey": [
+  "0xb81cf0"
+ ],
+ "NCryptEncrypt": [
+  "0xb81cf0",
+  "0xb821d0"
+ ],
+ "NCryptFinalizeKey": [
+  "0xb81cf0",
+  "0xb821d0"
+ ],
+ "NCryptFreeObject": [
+  "0xb81cf0"
+ ],
+ "NCryptOpenKey": [
+  "0xb81cf0",
+  "0xb820e0",
+  "0xb821d0",
+  "0xb825a0"
+ ],
+ "NCryptOpenStorageProvider": [
+  "0xb81cf0",
+  "0xb820e0"
+ ],
+ "NCryptSetProperty": [
+  "0xb81cf0"
+ ],
+ "//totalcommander//totalcommander": [
+  "0xb81ef0"
+ ],
+ "GetTokenInformation": [
+  "0xb81ef0"
+ ],
+ "OpenProcessToken": [
+  "0xb81ef0"
+ ],
+ "NCryptSetProperty(NCRYPT_KEY_USAGE_PROPERTY)": [
+  "0xb821d0"
+ ],
+ "NCryptSetProperty(NCRYPT_LENGTH_PROPERTY)": [
+  "0xb821d0"
+ ],
+ "NCryptSetProperty(NCRYPT_NGC_CACHE_TYPE_PROPERTY)": [
+  "0xb821d0"
+ ],
+ "%s is not a 7z library": [
+  "0xb83220"
+ ],
+ "CreateObject": [
+  "0xb83220"
+ ],
+ "Error loading library %s": [
+  "0xb83220"
+ ],
+ "%s is not a Format library": [
+  "0xb83640"
+ ],
+ "GetHandlerProperty": [
+  "0xb83640"
+ ],
+ "=ybegin ": [
+  "0xb854f0"
+ ],
+ "BASE64": [
+  "0xb854f0"
+ ],
+ "BEGIN ": [
+  "0xb854f0"
+ ],
+ "BOUNDARY=": [
+  "0xb854f0"
+ ],
+ "CONTENT-TRANSFER-ENCODING:": [
+  "0xb854f0"
+ ],
+ "CONTENT-TYPE:": [
+  "0xb854f0"
+ ],
+ "MESSAGE/PARTIAL": [
+  "0xb854f0"
+ ],
+ "MIME-VERSION:": [
+  "0xb854f0"
+ ],
+ "MULTIPART": [
+  "0xb854f0"
+ ],
+ "NAME*": [
+  "0xb854f0"
+ ],
+ "NAME=": [
+  "0xb854f0"
+ ],
+ "PART=": [
+  "0xb854f0"
+ ],
+ "QUOTED-PRINTABLE": [
+  "0xb854f0"
+ ],
+ "SIZE=": [
+  "0xb854f0"
+ ],
+ "UUENCODE": [
+  "0xb854f0"
+ ],
+ "XXENCODE": [
+  "0xb854f0"
+ ],
+ "section": [
+  "0xb854f0"
+ ],
+ "sum -r": [
+  "0xb854f0"
+ ],
+ "text/html": [
+  "0xb854f0"
+ ],
+ "text/plain": [
+  "0xb854f0"
+ ],
+ "NUMBER=": [
+  "0xb86d20"
+ ],
+ "TOTAL=": [
+  "0xb86d20"
+ ],
+ "=yend": [
+  "0xb87bf0"
+ ],
+ "=ypart ": [
+  "0xb87bf0"
+ ],
+ "BEGIN=": [
+  "0xb87bf0"
+ ],
+ "CRC32=": [
+  "0xb87bf0"
+ ],
+ "PCRC32=": [
+  "0xb87bf0"
+ ],
+ "%03i": [
+  "0xb88990"
+ ],
+ ".bin": [
+  "0xb88990"
+ ],
+ "code": [
+  "0xb88990"
+ ],
+ "mime": [
+  "0xb88990"
+ ],
+ "yenc": [
+  "0xb88990"
+ ],
+ "end\r\nsum -r/size ": [
+  "0xb8af10"
+ ],
+ "\"\r\n\r\n": [
+  "0xb8baf0"
+ ],
+ "\"\r\nContent-Transfer-Encoding: base64\r\n": [
+  "0xb8baf0"
+ ],
+ "\";\r\n  number=": [
+  "0xb8baf0"
+ ],
+ "; total=": [
+  "0xb8baf0"
+ ],
+ "=?UTF-8?Q?": [
+  "0xb8baf0",
+  "0xb8be20"
+ ],
+ "Content-Disposition: attachment; filename=\"": [
+  "0xb8baf0"
+ ],
+ "Content-Type: application/octet-stream; name=\"": [
+  "0xb8baf0"
+ ],
+ "Content-Type: message/partial;\r\n  id=\"": [
+  "0xb8baf0"
+ ],
+ "MIME-Version: 1.0\r\n": [
+  "0xb8baf0"
+ ],
+ "begin 644 ": [
+  "0xb8be20"
+ ],
+ ".b64": [
+  "0xb8c130"
+ ],
+ ".uue": [
+  "0xb8c130"
+ ],
+ ".xxe": [
+  "0xb8c130"
+ ],
+ "\r\ncrc32=": [
+  "0xb8d340"
+ ],
+ "\r\nfilenameutf8=": [
+  "0xb8d340"
+ ],
+ "\r\nsize=": [
+  "0xb8d340"
+ ]
+}

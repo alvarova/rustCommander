@@ -1,0 +1,6422 @@
+{
+ "0": {
+  "id": 0,
+  "block": 1,
+  "index": 0,
+  "text": "Access denied on file\n%s!"
+ },
+ "1": {
+  "id": 1,
+  "block": 1,
+  "index": 1,
+  "text": "Enter file types (e.g. *.doc;*.txt)"
+ },
+ "2": {
+  "id": 2,
+  "block": 1,
+  "index": 2,
+  "text": "New folder (directory)"
+ },
+ "3": {
+  "id": 3,
+  "block": 1,
+  "index": 3,
+  "text": "Command line parameters"
+ },
+ "4": {
+  "id": 4,
+  "block": 1,
+  "index": 4,
+  "text": "&Delete;&All;&Skip;&Cancel"
+ },
+ "5": {
+  "id": 5,
+  "block": 1,
+  "index": 5,
+  "text": "&Overwrite;&All;&Skip;&Cancel"
+ },
+ "6": {
+  "id": 6,
+  "block": 1,
+  "index": 6,
+  "text": "Do you really want to delete the selected file %s?"
+ },
+ "7": {
+  "id": 7,
+  "block": 1,
+  "index": 7,
+  "text": "Do you really want to delete the selected directory %s?"
+ },
+ "8": {
+  "id": 8,
+  "block": 1,
+  "index": 8,
+  "text": "Do you really want to delete the %i selected files/directories?"
+ },
+ "9": {
+  "id": 9,
+  "block": 1,
+  "index": 9,
+  "text": "Do you really want to remove the selected file %s from archive?"
+ },
+ "10": {
+  "id": 10,
+  "block": 1,
+  "index": 10,
+  "text": "Do you really want to remove the %i selected files from archive?"
+ },
+ "11": {
+  "id": 11,
+  "block": 1,
+  "index": 11,
+  "text": "The directory %s is not empty!\rDo you want to delete it with all its files and subdirectories?"
+ },
+ "12": {
+  "id": 12,
+  "block": 1,
+  "index": 12,
+  "text": "Target already exists:\r%s\rDo you want to overwrite it?"
+ },
+ "13": {
+  "id": 13,
+  "block": 1,
+  "index": 13,
+  "text": "&Overwrite;Overwrite &all;&Skip\t&Cancel;Overwrite all ol&der;S&kip all"
+ },
+ "14": {
+  "id": 14,
+  "block": 1,
+  "index": 14,
+  "text": "User abort!"
+ },
+ "15": {
+  "id": 15,
+  "block": 1,
+  "index": 15,
+  "text": "&Skip;&Cancel"
+ },
+ "16": {
+  "id": 16,
+  "block": 2,
+  "index": 0,
+  "text": "Specify file type, e.g. *.txt, or RegEx with leading '<', like <(a|b)"
+ },
+ "17": {
+  "id": 17,
+  "block": 2,
+  "index": 1,
+  "text": "No matches found!"
+ },
+ "18": {
+  "id": 18,
+  "block": 2,
+  "index": 2,
+  "text": "Expand selection"
+ },
+ "19": {
+  "id": 19,
+  "block": 2,
+  "index": 3,
+  "text": "Shrink selection"
+ },
+ "20": {
+  "id": 20,
+  "block": 2,
+  "index": 4,
+  "text": "Enter file name to edit:"
+ },
+ "21": {
+  "id": 21,
+  "block": 2,
+  "index": 5,
+  "text": "Overwrite: "
+ },
+ "22": {
+  "id": 22,
+  "block": 2,
+  "index": 6,
+  "text": "With file: "
+ },
+ "23": {
+  "id": 23,
+  "block": 2,
+  "index": 7,
+  "text": "Comparison: "
+ },
+ "24": {
+  "id": 24,
+  "block": 2,
+  "index": 8,
+  "text": "Removable disk"
+ },
+ "25": {
+  "id": 25,
+  "block": 2,
+  "index": 9,
+  "text": "&Thumbnails"
+ },
+ "26": {
+  "id": 26,
+  "block": 2,
+  "index": 10,
+  "text": "Custom &fields"
+ },
+ "27": {
+  "id": 27,
+  "block": 2,
+  "index": 11,
+  "text": "As Ad&ministrator"
+ },
+ "28": {
+  "id": 28,
+  "block": 2,
+  "index": 12,
+  "text": "A&ll as Administrator"
+ },
+ "32": {
+  "id": 32,
+  "block": 3,
+  "index": 0,
+  "text": "Start path not found!"
+ },
+ "33": {
+  "id": 33,
+  "block": 3,
+  "index": 1,
+  "text": " [No files found]"
+ },
+ "34": {
+  "id": 34,
+  "block": 3,
+  "index": 2,
+  "text": " [%i files and %i directories found]"
+ },
+ "35": {
+  "id": 35,
+  "block": 3,
+  "index": 3,
+  "text": " - search aborted"
+ },
+ "36": {
+  "id": 36,
+  "block": 3,
+  "index": 4,
+  "text": "Not enough memory,\rsearch aborted."
+ },
+ "37": {
+  "id": 37,
+  "block": 3,
+  "index": 5,
+  "text": "No item selected!"
+ },
+ "38": {
+  "id": 38,
+  "block": 3,
+  "index": 6,
+  "text": "Nothing found!"
+ },
+ "39": {
+  "id": 39,
+  "block": 3,
+  "index": 7,
+  "text": "This will end your Windows session!"
+ },
+ "48": {
+  "id": 48,
+  "block": 4,
+  "index": 0,
+  "text": "Cannot create directory [%s]!\rPlease remove the write protection!"
+ },
+ "49": {
+  "id": 49,
+  "block": 4,
+  "index": 1,
+  "text": "Error: Directory [%s]\rnot created!"
+ },
+ "50": {
+  "id": 50,
+  "block": 4,
+  "index": 2,
+  "text": "No source directory!"
+ },
+ "51": {
+  "id": 51,
+  "block": 4,
+  "index": 3,
+  "text": "No files selected!"
+ },
+ "52": {
+  "id": 52,
+  "block": 4,
+  "index": 4,
+  "text": "No program associated with\r%s!"
+ },
+ "53": {
+  "id": 53,
+  "block": 4,
+  "index": 5,
+  "text": "Drive not found!"
+ },
+ "54": {
+  "id": 54,
+  "block": 4,
+  "index": 6,
+  "text": "File %s not found!"
+ },
+ "55": {
+  "id": 55,
+  "block": 4,
+  "index": 7,
+  "text": "Error: %s cannot be deleted!\r\rPlease remove the write protection!"
+ },
+ "56": {
+  "id": 56,
+  "block": 4,
+  "index": 8,
+  "text": "The directory\r%s\rcould not be deleted!"
+ },
+ "57": {
+  "id": 57,
+  "block": 4,
+  "index": 9,
+  "text": "You cannot copy a file to itself!"
+ },
+ "64": {
+  "id": 64,
+  "block": 5,
+  "index": 0,
+  "text": "Error: Cannot read %s!"
+ },
+ "65": {
+  "id": 65,
+  "block": 5,
+  "index": 1,
+  "text": "Error: Cannot write %s!\r\rPlease remove the write protection!"
+ },
+ "66": {
+  "id": 66,
+  "block": 5,
+  "index": 2,
+  "text": "Disk is full!"
+ },
+ "67": {
+  "id": 67,
+  "block": 5,
+  "index": 3,
+  "text": "No target directory!"
+ },
+ "68": {
+  "id": 68,
+  "block": 5,
+  "index": 4,
+  "text": "You cannot move or copy more than one file\rto a single file!"
+ },
+ "69": {
+  "id": 69,
+  "block": 5,
+  "index": 5,
+  "text": "The given target path\r%s\ris invalid!"
+ },
+ "80": {
+  "id": 80,
+  "block": 6,
+  "index": 0,
+  "text": "File %s\ris READ ONLY!\rDelete anyway?"
+ },
+ "81": {
+  "id": 81,
+  "block": 6,
+  "index": 1,
+  "text": "File %s\rhas either the attribute HIDDEN or SYSTEM!\rDelete anyway?"
+ },
+ "82": {
+  "id": 82,
+  "block": 6,
+  "index": 2,
+  "text": "The file %s\ris READ ONLY!\rDo you want to overwrite it anyway?"
+ },
+ "83": {
+  "id": 83,
+  "block": 6,
+  "index": 3,
+  "text": "The file %s\rhas either the attribute HIDDEN or SYSTEM!\rDo you want to overwrite it anyway?"
+ },
+ "96": {
+  "id": 96,
+  "block": 7,
+  "index": 0,
+  "text": "Copy %i file(s) to "
+ },
+ "97": {
+  "id": 97,
+  "block": 7,
+  "index": 1,
+  "text": "Rename/Move %i file(s) to "
+ },
+ "98": {
+  "id": 98,
+  "block": 7,
+  "index": 2,
+  "text": "Unpack selected %i file(s) to "
+ },
+ "99": {
+  "id": 99,
+  "block": 7,
+  "index": 3,
+  "text": "Pack %i file(s) to the archive"
+ },
+ "100": {
+  "id": 100,
+  "block": 7,
+  "index": 4,
+  "text": "Add %i file(s) to archive "
+ },
+ "101": {
+  "id": 101,
+  "block": 7,
+  "index": 5,
+  "text": "Unpack specific files from archive to"
+ },
+ "102": {
+  "id": 102,
+  "block": 7,
+  "index": 6,
+  "text": "Move (Pack & DELETE) %i file(s) to archive"
+ },
+ "103": {
+  "id": 103,
+  "block": 7,
+  "index": 7,
+  "text": "Browse"
+ },
+ "104": {
+  "id": 104,
+  "block": 7,
+  "index": 8,
+  "text": "Unpack files"
+ },
+ "105": {
+  "id": 105,
+  "block": 7,
+  "index": 9,
+  "text": "Pack files"
+ },
+ "106": {
+  "id": 106,
+  "block": 7,
+  "index": 10,
+  "text": "Copy \"%s\" to"
+ },
+ "107": {
+  "id": 107,
+  "block": 7,
+  "index": 11,
+  "text": "Rename/Move \"%s\" to"
+ },
+ "112": {
+  "id": 112,
+  "block": 8,
+  "index": 0,
+  "text": "You cannot copy/move/make shortcut of - a directory\r[here: %s]\rto its own subdirectory \r["
+ },
+ "113": {
+  "id": 113,
+  "block": 8,
+  "index": 1,
+  "text": "!!!"
+ },
+ "114": {
+  "id": 114,
+  "block": 8,
+  "index": 2,
+  "text": "!!!"
+ },
+ "115": {
+  "id": 115,
+  "block": 8,
+  "index": 3,
+  "text": "Too many files selected!"
+ },
+ "116": {
+  "id": 116,
+  "block": 8,
+  "index": 4,
+  "text": "Unable to create window!"
+ },
+ "117": {
+  "id": 117,
+  "block": 8,
+  "index": 5,
+  "text": "The files in the source and target directories look identical!"
+ },
+ "118": {
+  "id": 118,
+  "block": 8,
+  "index": 6,
+  "text": "Total space occupied:\r%s bytes in %s file(s),\rin %s directories"
+ },
+ "119": {
+  "id": 119,
+  "block": 8,
+  "index": 7,
+  "text": "Total space occupied:\r%s bytes in %s file(s)"
+ },
+ "120": {
+  "id": 120,
+  "block": 8,
+  "index": 8,
+  "text": "\r\rActual space used (considering cluster size)\ron source drive: %s Bytes\r"
+ },
+ "121": {
+  "id": 121,
+  "block": 8,
+  "index": 9,
+  "text": "Required on target drive: %s Bytes"
+ },
+ "122": {
+  "id": 122,
+  "block": 8,
+  "index": 10,
+  "text": "Cannot copy/move, since the content of the directory was changed by another application!"
+ },
+ "123": {
+  "id": 123,
+  "block": 8,
+  "index": 11,
+  "text": "You can print only one file at a time!"
+ },
+ "124": {
+  "id": 124,
+  "block": 8,
+  "index": 12,
+  "text": "You cannot print programs!"
+ },
+ "125": {
+  "id": 125,
+  "block": 8,
+  "index": 13,
+  "text": "Error: in order to get printed the file needs to be associated with an application!\r\rLoad the file into an appropriate editor and print from there."
+ },
+ "126": {
+  "id": 126,
+  "block": 8,
+  "index": 14,
+  "text": "Reading directories: %3i  (Esc to abort)"
+ },
+ "128": {
+  "id": 128,
+  "block": 9,
+  "index": 0,
+  "text": "Change &Start Menu..."
+ },
+ "129": {
+  "id": 129,
+  "block": 9,
+  "index": 1,
+  "text": "&Start"
+ },
+ "130": {
+  "id": 130,
+  "block": 9,
+  "index": 2,
+  "text": "A search is currently performed in a lister window. Please terminate it before closing the program!"
+ },
+ "131": {
+  "id": 131,
+  "block": 9,
+  "index": 3,
+  "text": "New title for menu entry:"
+ },
+ "132": {
+  "id": 132,
+  "block": 9,
+  "index": 4,
+  "text": "No program selected!\rSelect a program ending with\r.exe, .com, .bat or .pif."
+ },
+ "133": {
+  "id": 133,
+  "block": 9,
+  "index": 5,
+  "text": "A program cannot be associated with another program!"
+ },
+ "134": {
+  "id": 134,
+  "block": 9,
+  "index": 6,
+  "text": "Program not found!"
+ },
+ "135": {
+  "id": 135,
+  "block": 9,
+  "index": 7,
+  "text": "The volume label cannot start with a space!"
+ },
+ "136": {
+  "id": 136,
+  "block": 9,
+  "index": 8,
+  "text": "The volume label contains inadmissible characters like *?/¦.,;:+=<>[ ]( )&^!"
+ },
+ "137": {
+  "id": 137,
+  "block": 9,
+  "index": 9,
+  "text": "Change &Main Menu..."
+ },
+ "138": {
+  "id": 138,
+  "block": 9,
+  "index": 10,
+  "text": "Button bar %s was changed!\nSave?"
+ },
+ "139": {
+  "id": 139,
+  "block": 9,
+  "index": 11,
+  "text": "&Delete"
+ },
+ "140": {
+  "id": 140,
+  "block": 9,
+  "index": 12,
+  "text": "&Change..."
+ },
+ "141": {
+  "id": 141,
+  "block": 9,
+  "index": 13,
+  "text": "Do you want to make this button bar permanent?\nIt will then be loaded each time Totalcmd is started."
+ },
+ "142": {
+  "id": 142,
+  "block": 9,
+  "index": 14,
+  "text": "You cannot open the button bar %s twice for editing!"
+ },
+ "143": {
+  "id": 143,
+  "block": 9,
+  "index": 15,
+  "text": "The association for the extension %s was changed. Save?"
+ },
+ "144": {
+  "id": 144,
+  "block": 10,
+  "index": 0,
+  "text": "Unregistered evaluation copy."
+ },
+ "145": {
+  "id": 145,
+  "block": 10,
+  "index": 1,
+  "text": "Please register!"
+ },
+ "148": {
+  "id": 148,
+  "block": 10,
+  "index": 4,
+  "text": "HINT:\n\nIf you only want to unpack a part of the files, just DOUBLE CLICK on the archive like on a directory to show the archive's contents!\nNow you can select the files you want to extract and extract them with F5 to the other file window."
+ },
+ "149": {
+  "id": 149,
+  "block": 10,
+  "index": 5,
+  "text": "Edit linked button bar..."
+ },
+ "160": {
+  "id": 160,
+  "block": 11,
+  "index": 0,
+  "text": "This function cannot be used with packed files!"
+ },
+ "161": {
+  "id": 161,
+  "block": 11,
+  "index": 1,
+  "text": "The destination file is not a valid packed file or is corrupted!"
+ },
+ "162": {
+  "id": 162,
+  "block": 11,
+  "index": 2,
+  "text": "Files are being unpacked, please wait..."
+ },
+ "163": {
+  "id": 163,
+  "block": 11,
+  "index": 3,
+  "text": "Files are being packed, please wait..."
+ },
+ "164": {
+  "id": 164,
+  "block": 11,
+  "index": 4,
+  "text": "Files are being removed, please wait..."
+ },
+ "165": {
+  "id": 165,
+  "block": 11,
+  "index": 5,
+  "text": "Error in packed file "
+ },
+ "166": {
+  "id": 166,
+  "block": 11,
+  "index": 6,
+  "text": "Do you really want to unpack %i files to a temporary directory and show them with lister?"
+ },
+ "167": {
+  "id": 167,
+  "block": 11,
+  "index": 7,
+  "text": "Do you really want to unpack the selected file to a temporary directory and show it with a file viewer?"
+ },
+ "168": {
+  "id": 168,
+  "block": 11,
+  "index": 8,
+  "text": "Warning: If you close Total Commander NOW\rsome temporary files extracted with Totalcmd\rwill not be deleted, since the programs started with them still run!\rClose anyway?"
+ },
+ "169": {
+  "id": 169,
+  "block": 11,
+  "index": 9,
+  "text": "Unpack:"
+ },
+ "170": {
+  "id": 170,
+  "block": 11,
+  "index": 10,
+  "text": "The file %s has changed. Do you want to repack it into %s?"
+ },
+ "171": {
+  "id": 171,
+  "block": 11,
+  "index": 11,
+  "text": "Do you really want to unpack the selected file to a temporary directory and edit it?"
+ },
+ "172": {
+  "id": 172,
+  "block": 11,
+  "index": 12,
+  "text": "Password required!"
+ },
+ "173": {
+  "id": 173,
+  "block": 11,
+  "index": 13,
+  "text": "Password:"
+ },
+ "174": {
+  "id": 174,
+  "block": 11,
+  "index": 14,
+  "text": "You need UC2 version 2 or newer to perform this operation. Please update!"
+ },
+ "175": {
+  "id": 175,
+  "block": 11,
+  "index": 15,
+  "text": "Please enter size of each archive in bytes (abbrevs are 1440, 1200, 720 and 360):"
+ },
+ "176": {
+  "id": 176,
+  "block": 12,
+  "index": 0,
+  "text": "CRC error unpacking %s, file deleted!"
+ },
+ "177": {
+  "id": 177,
+  "block": 12,
+  "index": 1,
+  "text": "Pack method not supported, file %s cannot be unpacked!"
+ },
+ "178": {
+  "id": 178,
+  "block": 12,
+  "index": 2,
+  "text": "Error writing %s!"
+ },
+ "179": {
+  "id": 179,
+  "block": 12,
+  "index": 3,
+  "text": "The file %s is encrypted and is skipped!"
+ },
+ "180": {
+  "id": 180,
+  "block": 12,
+  "index": 4,
+  "text": "Unfortunately, unpacking directories from a ZIP subdirectory cannot be realised with PKUNZIP with reasonable expense!\nPlease use the built-in unzipper or unzip from the ZIP file's ROOT directory!"
+ },
+ "181": {
+  "id": 181,
+  "block": 12,
+  "index": 5,
+  "text": "You cannot add files to a subdirectory of an archive file!"
+ },
+ "182": {
+  "id": 182,
+  "block": 12,
+  "index": 6,
+  "text": "Another program is currently using the unpacking library, please try again when it has finished!"
+ },
+ "183": {
+  "id": 183,
+  "block": 12,
+  "index": 7,
+  "text": "Unfortunately, unpacking directories containing other dirs from a RAR subdirectory cannot be realised with RAR with reasonable expense!\nPlease unpack from the archive file's ROOT directory or unpack single files!"
+ },
+ "184": {
+  "id": 184,
+  "block": 12,
+  "index": 8,
+  "text": "Please insert disk number %i!"
+ },
+ "185": {
+  "id": 185,
+  "block": 12,
+  "index": 9,
+  "text": "Please insert the LAST disk of the backup set!"
+ },
+ "186": {
+  "id": 186,
+  "block": 12,
+  "index": 10,
+  "text": "You can only pack multi-volume ZIP files to removable disks!"
+ },
+ "187": {
+  "id": 187,
+  "block": 12,
+  "index": 11,
+  "text": "Please specify the files you want to unpack (names containing spaces in \" \"):"
+ },
+ "188": {
+  "id": 188,
+  "block": 12,
+  "index": 12,
+  "text": "Please click the OK button when the archiver has finished!"
+ },
+ "189": {
+  "id": 189,
+  "block": 12,
+  "index": 13,
+  "text": "Cannot modify multi-volume archive!"
+ },
+ "190": {
+  "id": 190,
+  "block": 12,
+  "index": 14,
+  "text": "This is a multi-volume ARJ archive. You can only see and unpack the contents of the currently open part of the archive (however, files stretching over multiple parts are correctly unpacked).\n\nPlease use 'Unpack specific files' to unpack from all parts!"
+ },
+ "192": {
+  "id": 192,
+  "block": 13,
+  "index": 0,
+  "text": "Create shortcut:"
+ },
+ "193": {
+  "id": 193,
+  "block": 13,
+  "index": 1,
+  "text": "Create shortcut of \"%s\" as"
+ },
+ "194": {
+  "id": 194,
+  "block": 13,
+  "index": 2,
+  "text": "Create shortcuts of %i files in"
+ },
+ "195": {
+  "id": 195,
+  "block": 13,
+  "index": 3,
+  "text": "!!!"
+ },
+ "197": {
+  "id": 197,
+  "block": 13,
+  "index": 5,
+  "text": "Couldn't create shortcut!"
+ },
+ "401": {
+  "id": 401,
+  "block": 26,
+  "index": 1,
+  "text": "You need ZIP-NT 2.0.1 (from ftp://ftp.uu.net/pub/archiving/zip/) to pack file names containing spaces! Do you want to try to use this version anyway? (Later versions of ZIP-NT will work fine)"
+ },
+ "402": {
+  "id": 402,
+  "block": 26,
+  "index": 2,
+  "text": "Total Commander needs to patch ZIP-NT to successfully pack file names containing spaces. The packer will be copied to wcmdzip.exe and patched (The original is left unchanged).\n\nProceed?"
+ },
+ "403": {
+  "id": 403,
+  "block": 26,
+  "index": 3,
+  "text": "ZIP-NT successfully patched!"
+ },
+ "404": {
+  "id": 404,
+  "block": 26,
+  "index": 4,
+  "text": "Patch failed!"
+ },
+ "608": {
+  "id": 608,
+  "block": 39,
+  "index": 0,
+  "text": "Invalid file name specified!"
+ },
+ "609": {
+  "id": 609,
+  "block": 39,
+  "index": 1,
+  "text": "Error in archive file!"
+ },
+ "610": {
+  "id": 610,
+  "block": 39,
+  "index": 2,
+  "text": "Not enough memory!"
+ },
+ "611": {
+  "id": 611,
+  "block": 39,
+  "index": 3,
+  "text": "No files found!"
+ },
+ "612": {
+  "id": 612,
+  "block": 39,
+  "index": 4,
+  "text": "File not found!"
+ },
+ "613": {
+  "id": 613,
+  "block": 39,
+  "index": 5,
+  "text": "Error writing, disk probably full!"
+ },
+ "614": {
+  "id": 614,
+  "block": 39,
+  "index": 6,
+  "text": "Archive is read only!"
+ },
+ "615": {
+  "id": 615,
+  "block": 39,
+  "index": 7,
+  "text": "Wrong parameters specified!"
+ },
+ "616": {
+  "id": 616,
+  "block": 39,
+  "index": 8,
+  "text": "Too many files opened!"
+ },
+ "617": {
+  "id": 617,
+  "block": 39,
+  "index": 9,
+  "text": "Cannot open file!"
+ },
+ "618": {
+  "id": 618,
+  "block": 39,
+  "index": 10,
+  "text": "User abort!"
+ },
+ "619": {
+  "id": 619,
+  "block": 39,
+  "index": 11,
+  "text": "Warning! Possible CRC error! (This error is also reported by PKUNZIP when overwriting files!)"
+ },
+ "620": {
+  "id": 620,
+  "block": 39,
+  "index": 12,
+  "text": "Error unpacking files!"
+ },
+ "621": {
+  "id": 621,
+  "block": 39,
+  "index": 13,
+  "text": "Error packing files!"
+ },
+ "622": {
+  "id": 622,
+  "block": 39,
+  "index": 14,
+  "text": "CRC error, archive file corrupted!"
+ },
+ "623": {
+  "id": 623,
+  "block": 39,
+  "index": 15,
+  "text": "Security envelope error!"
+ },
+ "624": {
+  "id": 624,
+  "block": 40,
+  "index": 0,
+  "text": "Read error!"
+ },
+ "625": {
+  "id": 625,
+  "block": 40,
+  "index": 1,
+  "text": "Write error!"
+ },
+ "626": {
+  "id": 626,
+  "block": 40,
+  "index": 2,
+  "text": "Too many files!"
+ },
+ "627": {
+  "id": 627,
+  "block": 40,
+  "index": 3,
+  "text": "Cannot find external pack program! You need to install and configure an external packer to handle this specific archive."
+ },
+ "640": {
+  "id": 640,
+  "block": 41,
+  "index": 0,
+  "text": "Syntax error in line %i of menu file:"
+ },
+ "641": {
+  "id": 641,
+  "block": 41,
+  "index": 1,
+  "text": "Identifier not found in line %i of menu file:"
+ },
+ "642": {
+  "id": 642,
+  "block": 41,
+  "index": 2,
+  "text": "Unknown identifier in line %i of menu file:"
+ },
+ "643": {
+  "id": 643,
+  "block": 41,
+  "index": 3,
+  "text": "Missing END_POPUP after line %i of menu file!"
+ },
+ "656": {
+  "id": 656,
+  "block": 42,
+  "index": 0,
+  "text": "Search result:"
+ },
+ "657": {
+  "id": 657,
+  "block": 42,
+  "index": 1,
+  "text": " k free"
+ },
+ "658": {
+  "id": 658,
+  "block": 42,
+  "index": 2,
+  "text": "_none_"
+ },
+ "659": {
+  "id": 659,
+  "block": 42,
+  "index": 3,
+  "text": " of "
+ },
+ "660": {
+  "id": 660,
+  "block": 42,
+  "index": 4,
+  "text": " k in %i of %i file selected"
+ },
+ "661": {
+  "id": 661,
+  "block": 42,
+  "index": 5,
+  "text": " k in %i of %i files selected"
+ },
+ "662": {
+  "id": 662,
+  "block": 42,
+  "index": 6,
+  "text": "From: "
+ },
+ "663": {
+  "id": 663,
+  "block": 42,
+  "index": 7,
+  "text": "To:  "
+ },
+ "664": {
+  "id": 664,
+  "block": 42,
+  "index": 8,
+  "text": "Copy:"
+ },
+ "665": {
+  "id": 665,
+  "block": 42,
+  "index": 9,
+  "text": "Rename/Move:"
+ },
+ "666": {
+  "id": 666,
+  "block": 42,
+  "index": 10,
+  "text": "Delete:"
+ },
+ "667": {
+  "id": 667,
+  "block": 42,
+  "index": 11,
+  "text": "(none)"
+ },
+ "668": {
+  "id": 668,
+  "block": 42,
+  "index": 12,
+  "text": "present"
+ },
+ "669": {
+  "id": 669,
+  "block": 42,
+  "index": 13,
+  "text": "absent"
+ },
+ "672": {
+  "id": 672,
+  "block": 43,
+  "index": 0,
+  "text": "\n"
+ },
+ "673": {
+  "id": 673,
+  "block": 43,
+  "index": 1,
+  "text": "\n"
+ },
+ "674": {
+  "id": 674,
+  "block": 43,
+  "index": 2,
+  "text": "\n"
+ },
+ "675": {
+  "id": 675,
+  "block": 43,
+  "index": 3,
+  "text": "\n"
+ },
+ "676": {
+  "id": 676,
+  "block": 43,
+  "index": 4,
+  "text": "\n"
+ },
+ "677": {
+  "id": 677,
+  "block": 43,
+  "index": 5,
+  "text": "<DIR>"
+ },
+ "678": {
+  "id": 678,
+  "block": 43,
+  "index": 6,
+  "text": "<LNK>"
+ },
+ "679": {
+  "id": 679,
+  "block": 43,
+  "index": 7,
+  "text": "Deleting:"
+ },
+ "680": {
+  "id": 680,
+  "block": 43,
+  "index": 8,
+  "text": "Confirm delete"
+ },
+ "700": {
+  "id": 700,
+  "block": 44,
+  "index": 12,
+  "text": "Directory"
+ },
+ "701": {
+  "id": 701,
+  "block": 44,
+  "index": 13,
+  "text": "With drive letter"
+ },
+ "702": {
+  "id": 702,
+  "block": 44,
+  "index": 14,
+  "text": "UNC path: \\Server"
+ },
+ "703": {
+  "id": 703,
+  "block": 44,
+  "index": 15,
+  "text": "Virtual folder"
+ },
+ "704": {
+  "id": 704,
+  "block": 45,
+  "index": 0,
+  "text": "FTP connection"
+ },
+ "705": {
+  "id": 705,
+  "block": 45,
+  "index": 1,
+  "text": "Archive"
+ },
+ "706": {
+  "id": 706,
+  "block": 45,
+  "index": 2,
+  "text": "File System Plugin"
+ },
+ "707": {
+  "id": 707,
+  "block": 45,
+  "index": 3,
+  "text": "Search result"
+ },
+ "720": {
+  "id": 720,
+  "block": 46,
+  "index": 0,
+  "text": "Must match"
+ },
+ "721": {
+  "id": 721,
+  "block": 46,
+  "index": 1,
+  "text": "Must not match"
+ },
+ "722": {
+  "id": 722,
+  "block": 46,
+  "index": 2,
+  "text": "At least 50% match"
+ },
+ "723": {
+  "id": 723,
+  "block": 46,
+  "index": 3,
+  "text": "At least one match"
+ },
+ "1008": {
+  "id": 1008,
+  "block": 64,
+  "index": 0,
+  "text": "Do NOT translate!"
+ },
+ "1009": {
+  "id": 1009,
+  "block": 64,
+  "index": 1,
+  "text": "\\VarFileInfo\\Translation"
+ },
+ "1010": {
+  "id": 1010,
+  "block": 64,
+  "index": 2,
+  "text": "\\StringFileInfo\\"
+ },
+ "1011": {
+  "id": 1011,
+  "block": 64,
+  "index": 3,
+  "text": "\\CompanyName"
+ },
+ "1012": {
+  "id": 1012,
+  "block": 64,
+  "index": 4,
+  "text": "\\FileDescription"
+ },
+ "1013": {
+  "id": 1013,
+  "block": 64,
+  "index": 5,
+  "text": "\\FileVersion"
+ },
+ "1014": {
+  "id": 1014,
+  "block": 64,
+  "index": 6,
+  "text": "\\ProductName"
+ },
+ "1015": {
+  "id": 1015,
+  "block": 64,
+  "index": 7,
+  "text": "\\ProductVersion"
+ },
+ "1016": {
+  "id": 1016,
+  "block": 64,
+  "index": 8,
+  "text": "\\LegalCopyright"
+ },
+ "1017": {
+  "id": 1017,
+  "block": 64,
+  "index": 9,
+  "text": "Network\\Logon/UserName"
+ },
+ "1018": {
+  "id": 1018,
+  "block": 64,
+  "index": 10,
+  "text": "System\\CurrentControlSet\\Services\\VxD\\VNETSUP/Workgroup"
+ },
+ "1019": {
+  "id": 1019,
+  "block": 64,
+  "index": 11,
+  "text": "System\\CurrentControlSet\\Services\\VxD\\VNETSUP/ComputerName"
+ },
+ "1020": {
+  "id": 1020,
+  "block": 64,
+  "index": 12,
+  "text": "System\\CurrentControlSet\\Services\\VxD\\VNETSUP/Comment"
+ },
+ "1021": {
+  "id": 1021,
+  "block": 64,
+  "index": 13,
+  "text": "Network\\Logon/PrimaryProvider"
+ },
+ "1024": {
+  "id": 1024,
+  "block": 65,
+  "index": 0,
+  "text": "system.ini"
+ },
+ "1025": {
+  "id": 1025,
+  "block": 65,
+  "index": 1,
+  "text": "boot.description"
+ },
+ "1026": {
+  "id": 1026,
+  "block": 65,
+  "index": 2,
+  "text": "network.drv"
+ },
+ "1027": {
+  "id": 1027,
+  "block": 65,
+  "index": 3,
+  "text": "secondnet.drv"
+ },
+ "1028": {
+  "id": 1028,
+  "block": 65,
+  "index": 4,
+  "text": "network"
+ },
+ "1029": {
+  "id": 1029,
+  "block": 65,
+  "index": 5,
+  "text": "username"
+ },
+ "1030": {
+  "id": 1030,
+  "block": 65,
+  "index": 6,
+  "text": "workgroup"
+ },
+ "1031": {
+  "id": 1031,
+  "block": 65,
+  "index": 7,
+  "text": "computername"
+ },
+ "1032": {
+  "id": 1032,
+  "block": 65,
+  "index": 8,
+  "text": "comment"
+ },
+ "1033": {
+  "id": 1033,
+  "block": 65,
+  "index": 9,
+  "text": "nwnetapi.dll"
+ },
+ "1034": {
+  "id": 1034,
+  "block": 65,
+  "index": 10,
+  "text": "GetConnectionNumber"
+ },
+ "1035": {
+  "id": 1035,
+  "block": 65,
+  "index": 11,
+  "text": "GetInternetAddress"
+ },
+ "1036": {
+  "id": 1036,
+  "block": 65,
+  "index": 12,
+  "text": "GetStationAddress"
+ },
+ "1037": {
+  "id": 1037,
+  "block": 65,
+  "index": 13,
+  "text": "LongSwap"
+ },
+ "1038": {
+  "id": 1038,
+  "block": 65,
+  "index": 14,
+  "text": "IntSwap"
+ },
+ "1039": {
+  "id": 1039,
+  "block": 65,
+  "index": 15,
+  "text": "display.drv"
+ },
+ "1040": {
+  "id": 1040,
+  "block": 66,
+  "index": 0,
+  "text": "standard"
+ },
+ "1041": {
+  "id": 1041,
+  "block": 66,
+  "index": 1,
+  "text": "enhanced"
+ },
+ "1042": {
+  "id": 1042,
+  "block": 66,
+  "index": 2,
+  "text": "real"
+ },
+ "1043": {
+  "id": 1043,
+  "block": 66,
+  "index": 3,
+  "text": "386enh"
+ },
+ "1044": {
+  "id": 1044,
+  "block": 66,
+  "index": 4,
+  "text": "Paging"
+ },
+ "1045": {
+  "id": 1045,
+  "block": 66,
+  "index": 5,
+  "text": "PermSwapSizek"
+ },
+ "1046": {
+  "id": 1046,
+  "block": 66,
+  "index": 6,
+  "text": "PermSwapDOSDrive"
+ },
+ "1047": {
+  "id": 1047,
+  "block": 66,
+  "index": 7,
+  "text": "Pagingdrive"
+ },
+ "1048": {
+  "id": 1048,
+  "block": 66,
+  "index": 8,
+  "text": "MaxPagingFileSize"
+ },
+ "1049": {
+  "id": 1049,
+  "block": 66,
+  "index": 9,
+  "text": " k max. (%c:, temp.)"
+ },
+ "1050": {
+  "id": 1050,
+  "block": 66,
+  "index": 10,
+  "text": " k (%c:, perm.)"
+ },
+ "1051": {
+  "id": 1051,
+  "block": 66,
+  "index": 11,
+  "text": "%i%% (G=%i%%,U=%li%%)"
+ },
+ "1052": {
+  "id": 1052,
+  "block": 66,
+  "index": 12,
+  "text": "%ih %02im %02lis"
+ },
+ "1056": {
+  "id": 1056,
+  "block": 67,
+  "index": 0,
+  "text": "menu%i"
+ },
+ "1057": {
+  "id": 1057,
+  "block": 67,
+  "index": 1,
+  "text": "cmd%i"
+ },
+ "1058": {
+  "id": 1058,
+  "block": 67,
+  "index": 2,
+  "text": "param%i"
+ },
+ "1059": {
+  "id": 1059,
+  "block": 67,
+  "index": 3,
+  "text": "path%i"
+ },
+ "1060": {
+  "id": 1060,
+  "block": 67,
+  "index": 4,
+  "text": "button%i"
+ },
+ "1061": {
+  "id": 1061,
+  "block": 67,
+  "index": 5,
+  "text": "iconic%i"
+ },
+ "1072": {
+  "id": 1072,
+  "block": 68,
+  "index": 0,
+  "text": "F3 View"
+ },
+ "1073": {
+  "id": 1073,
+  "block": 68,
+  "index": 1,
+  "text": "F4 Edit"
+ },
+ "1074": {
+  "id": 1074,
+  "block": 68,
+  "index": 2,
+  "text": "F5 Copy"
+ },
+ "1075": {
+  "id": 1075,
+  "block": 68,
+  "index": 3,
+  "text": "F6 Move"
+ },
+ "1076": {
+  "id": 1076,
+  "block": 68,
+  "index": 4,
+  "text": "F7 NewFolder"
+ },
+ "1077": {
+  "id": 1077,
+  "block": 68,
+  "index": 5,
+  "text": "F8 Delete"
+ },
+ "1078": {
+  "id": 1078,
+  "block": 68,
+  "index": 6,
+  "text": "Alt+F4 Exit"
+ },
+ "1088": {
+  "id": 1088,
+  "block": 69,
+  "index": 0,
+  "text": "%i files"
+ },
+ "1089": {
+  "id": 1089,
+  "block": 69,
+  "index": 1,
+  "text": "&View"
+ },
+ "1090": {
+  "id": 1090,
+  "block": 69,
+  "index": 2,
+  "text": "&Edit"
+ },
+ "1091": {
+  "id": 1091,
+  "block": 69,
+  "index": 3,
+  "text": "&Copy..."
+ },
+ "1092": {
+  "id": 1092,
+  "block": 69,
+  "index": 4,
+  "text": "Ren&ame..."
+ },
+ "1093": {
+  "id": 1093,
+  "block": 69,
+  "index": 5,
+  "text": "&Move..."
+ },
+ "1094": {
+  "id": 1094,
+  "block": 69,
+  "index": 6,
+  "text": "&Delete"
+ },
+ "1095": {
+  "id": 1095,
+  "block": 69,
+  "index": 7,
+  "text": "&Properties"
+ },
+ "1096": {
+  "id": 1096,
+  "block": 69,
+  "index": 8,
+  "text": "Prin&t"
+ },
+ "1097": {
+  "id": 1097,
+  "block": 69,
+  "index": 9,
+  "text": "Create &Shortcut"
+ },
+ "1098": {
+  "id": 1098,
+  "block": 69,
+  "index": 10,
+  "text": "Add to download list"
+ },
+ "1120": {
+  "id": 1120,
+  "block": 71,
+  "index": 0,
+  "text": "Error reading original ZIP file!"
+ },
+ "1121": {
+  "id": 1121,
+  "block": 71,
+  "index": 1,
+  "text": "Error writing new ZIP file, disk may be full!"
+ },
+ "1122": {
+  "id": 1122,
+  "block": 71,
+  "index": 2,
+  "text": "ZIP file contains errors or has unknown format, cannot change!"
+ },
+ "1123": {
+  "id": 1123,
+  "block": 71,
+  "index": 3,
+  "text": "Out of memory!"
+ },
+ "1124": {
+  "id": 1124,
+  "block": 71,
+  "index": 4,
+  "text": "Pack aborted!"
+ },
+ "1125": {
+  "id": 1125,
+  "block": 71,
+  "index": 5,
+  "text": "Cannot read file!"
+ },
+ "1126": {
+  "id": 1126,
+  "block": 71,
+  "index": 6,
+  "text": "Cannot open file for reading!"
+ },
+ "1127": {
+  "id": 1127,
+  "block": 71,
+  "index": 7,
+  "text": "Internal error compressing file!"
+ },
+ "1129": {
+  "id": 1129,
+  "block": 71,
+  "index": 9,
+  "text": "Cannot create temporary file for packing. Check your temp variable in control panel!"
+ },
+ "1130": {
+  "id": 1130,
+  "block": 71,
+  "index": 10,
+  "text": "Could not delete one or more of the files - they might be write protected!"
+ },
+ "1131": {
+  "id": 1131,
+  "block": 71,
+  "index": 11,
+  "text": "&Skip;R&etry;&Abort"
+ },
+ "1132": {
+  "id": 1132,
+  "block": 71,
+  "index": 12,
+  "text": "Unknown error: %i"
+ },
+ "1133": {
+  "id": 1133,
+  "block": 71,
+  "index": 13,
+  "text": "Error creating ZIP!"
+ },
+ "1134": {
+  "id": 1134,
+  "block": 71,
+  "index": 14,
+  "text": "Cannot rename new ZIP file %s to original name!"
+ },
+ "1135": {
+  "id": 1135,
+  "block": 71,
+  "index": 15,
+  "text": "Cannot delete old ZIP file %s, it may be read-only or locked by another application!"
+ },
+ "1136": {
+  "id": 1136,
+  "block": 72,
+  "index": 0,
+  "text": "New file is larger than old ZIP file + free space - cannot copy!"
+ },
+ "1137": {
+  "id": 1137,
+  "block": 72,
+  "index": 1,
+  "text": "Cannot convert an old archive to a multi-volume archive!"
+ },
+ "1138": {
+  "id": 1138,
+  "block": 72,
+  "index": 2,
+  "text": "Verify aborted!"
+ },
+ "1139": {
+  "id": 1139,
+  "block": 72,
+  "index": 3,
+  "text": "Verify (CRC check):"
+ },
+ "1140": {
+  "id": 1140,
+  "block": 72,
+  "index": 4,
+  "text": "Name\nExt\nSize\nDate\nAttr"
+ },
+ "1141": {
+  "id": 1141,
+  "block": 72,
+  "index": 5,
+  "text": "Not enough free space on target drive. Continue?"
+ },
+ "1142": {
+  "id": 1142,
+  "block": 72,
+  "index": 6,
+  "text": "Stop"
+ },
+ "1143": {
+  "id": 1143,
+  "block": 72,
+  "index": 7,
+  "text": "C&opy"
+ },
+ "1144": {
+  "id": 1144,
+  "block": 72,
+  "index": 8,
+  "text": "&Paste"
+ },
+ "1145": {
+  "id": 1145,
+  "block": 72,
+  "index": 9,
+  "text": "Cu&t"
+ },
+ "1146": {
+  "id": 1146,
+  "block": 72,
+  "index": 10,
+  "text": "&Add current dir"
+ },
+ "1147": {
+  "id": 1147,
+  "block": 72,
+  "index": 11,
+  "text": "&Remove current dir"
+ },
+ "1148": {
+  "id": 1148,
+  "block": 72,
+  "index": 12,
+  "text": "&Configure..."
+ },
+ "1149": {
+  "id": 1149,
+  "block": 72,
+  "index": 13,
+  "text": "Change directory menu"
+ },
+ "1150": {
+  "id": 1150,
+  "block": 72,
+  "index": 14,
+  "text": "Directory &menu:"
+ },
+ "1151": {
+  "id": 1151,
+  "block": 72,
+  "index": 15,
+  "text": "Network Neighborhood"
+ },
+ "1152": {
+  "id": 1152,
+  "block": 73,
+  "index": 0,
+  "text": "Target path:"
+ },
+ "1153": {
+  "id": 1153,
+  "block": 73,
+  "index": 1,
+  "text": "Seeking..."
+ },
+ "1154": {
+  "id": 1154,
+  "block": 73,
+  "index": 2,
+  "text": "Create self extracting ZIP file?"
+ },
+ "1155": {
+  "id": 1155,
+  "block": 73,
+  "index": 3,
+  "text": "Transfer mode"
+ },
+ "1156": {
+  "id": 1156,
+  "block": 73,
+  "index": 4,
+  "text": "Connect"
+ },
+ "1157": {
+  "id": 1157,
+  "block": 73,
+  "index": 5,
+  "text": "Disconnect"
+ },
+ "1158": {
+  "id": 1158,
+  "block": 73,
+  "index": 6,
+  "text": "Connect failed!"
+ },
+ "1159": {
+  "id": 1159,
+  "block": 73,
+  "index": 7,
+  "text": "Host not found!"
+ },
+ "1160": {
+  "id": 1160,
+  "block": 73,
+  "index": 8,
+  "text": "IP Address not found!"
+ },
+ "1161": {
+  "id": 1161,
+  "block": 73,
+  "index": 9,
+  "text": "Create socket failed!"
+ },
+ "1162": {
+  "id": 1162,
+  "block": 73,
+  "index": 10,
+  "text": "Connect call failed!"
+ },
+ "1163": {
+  "id": 1163,
+  "block": 73,
+  "index": 11,
+  "text": "Connection aborted!"
+ },
+ "1164": {
+  "id": 1164,
+  "block": 73,
+  "index": 12,
+  "text": "No response (timeout)!"
+ },
+ "1165": {
+  "id": 1165,
+  "block": 73,
+  "index": 13,
+  "text": "Already connected!"
+ },
+ "1166": {
+  "id": 1166,
+  "block": 73,
+  "index": 14,
+  "text": "Could not load Winsock library, no Internet access installed!"
+ },
+ "1167": {
+  "id": 1167,
+  "block": 73,
+  "index": 15,
+  "text": "FTP busy, please wait"
+ },
+ "1168": {
+  "id": 1168,
+  "block": 74,
+  "index": 0,
+  "text": "Current session not saved, save?"
+ },
+ "1169": {
+  "id": 1169,
+  "block": 74,
+  "index": 1,
+  "text": "You need to open a second connection to have 2 FTP panels side by side!"
+ },
+ "1170": {
+  "id": 1170,
+  "block": 74,
+  "index": 2,
+  "text": "You must use two different connections!"
+ },
+ "1171": {
+  "id": 1171,
+  "block": 74,
+  "index": 3,
+  "text": "Connect to (host or URL):"
+ },
+ "1172": {
+  "id": 1172,
+  "block": 74,
+  "index": 4,
+  "text": "anonymous connection"
+ },
+ "1173": {
+  "id": 1173,
+  "block": 74,
+  "index": 5,
+  "text": "Your e-mail address as password:"
+ },
+ "1174": {
+  "id": 1174,
+  "block": 74,
+  "index": 6,
+  "text": "Disconnect aborted!"
+ },
+ "1175": {
+  "id": 1175,
+  "block": 74,
+  "index": 7,
+  "text": "Disconnect call failed!"
+ },
+ "1176": {
+  "id": 1176,
+  "block": 74,
+  "index": 8,
+  "text": "Not connected!"
+ },
+ "1177": {
+  "id": 1177,
+  "block": 74,
+  "index": 9,
+  "text": "User name:"
+ },
+ "1178": {
+  "id": 1178,
+  "block": 74,
+  "index": 10,
+  "text": "Password:"
+ },
+ "1179": {
+  "id": 1179,
+  "block": 74,
+  "index": 11,
+  "text": "Account:"
+ },
+ "1180": {
+  "id": 1180,
+  "block": 74,
+  "index": 12,
+  "text": "Cannot create file, change name:"
+ },
+ "1181": {
+  "id": 1181,
+  "block": 74,
+  "index": 13,
+  "text": "&Overwrite;Overwrite &all;&Skip\t&Cancel;S&kip all;&Rename"
+ },
+ "1182": {
+  "id": 1182,
+  "block": 74,
+  "index": 14,
+  "text": "New name:"
+ },
+ "1183": {
+  "id": 1183,
+  "block": 74,
+  "index": 15,
+  "text": "Download to:"
+ },
+ "1184": {
+  "id": 1184,
+  "block": 75,
+  "index": 0,
+  "text": "Download"
+ },
+ "1185": {
+  "id": 1185,
+  "block": 75,
+  "index": 1,
+  "text": "&Download in background (separate thread)"
+ },
+ "1186": {
+  "id": 1186,
+  "block": 75,
+  "index": 2,
+  "text": "Error downloading file!"
+ },
+ "1187": {
+  "id": 1187,
+  "block": 75,
+  "index": 3,
+  "text": "Upload as:"
+ },
+ "1188": {
+  "id": 1188,
+  "block": 75,
+  "index": 4,
+  "text": "Upload"
+ },
+ "1189": {
+  "id": 1189,
+  "block": 75,
+  "index": 5,
+  "text": "&Upload in background (separate thread)"
+ },
+ "1190": {
+  "id": 1190,
+  "block": 75,
+  "index": 6,
+  "text": "&Delete in background (separate thread)"
+ },
+ "1191": {
+  "id": 1191,
+  "block": 75,
+  "index": 7,
+  "text": "Delete"
+ },
+ "1192": {
+  "id": 1192,
+  "block": 75,
+  "index": 8,
+  "text": "Delete non-empty dir?\nWARNING: Make sure there are no links to other dirs in the subdir!!!"
+ },
+ "1193": {
+  "id": 1193,
+  "block": 75,
+  "index": 9,
+  "text": "Could not delete file:"
+ },
+ "1194": {
+  "id": 1194,
+  "block": 75,
+  "index": 10,
+  "text": "You can only resume a download with a single file!"
+ },
+ "1195": {
+  "id": 1195,
+  "block": 75,
+  "index": 11,
+  "text": "Local filename:"
+ },
+ "1196": {
+  "id": 1196,
+  "block": 75,
+  "index": 12,
+  "text": "Sorry, server doesn't support resume mode!"
+ },
+ "1197": {
+  "id": 1197,
+  "block": 75,
+  "index": 13,
+  "text": "Local file not found, cannot resume!"
+ },
+ "1198": {
+  "id": 1198,
+  "block": 75,
+  "index": 14,
+  "text": "Rename failed!"
+ },
+ "1199": {
+  "id": 1199,
+  "block": 75,
+  "index": 15,
+  "text": "Rename file to:"
+ },
+ "1200": {
+  "id": 1200,
+  "block": 76,
+  "index": 0,
+  "text": "Remote copy"
+ },
+ "1201": {
+  "id": 1201,
+  "block": 76,
+  "index": 1,
+  "text": "Target directory not found!"
+ },
+ "1202": {
+  "id": 1202,
+  "block": 76,
+  "index": 2,
+  "text": "Transfer failed, continue operation?"
+ },
+ "1203": {
+  "id": 1203,
+  "block": 76,
+  "index": 3,
+  "text": "Could not read target directory!"
+ },
+ "1204": {
+  "id": 1204,
+  "block": 76,
+  "index": 4,
+  "text": "Copy to dir/new name:"
+ },
+ "1205": {
+  "id": 1205,
+  "block": 76,
+  "index": 5,
+  "text": "Command to send:"
+ },
+ "1206": {
+  "id": 1206,
+  "block": 76,
+  "index": 6,
+  "text": "Send command"
+ },
+ "1207": {
+  "id": 1207,
+  "block": 76,
+  "index": 7,
+  "text": "Get directory"
+ },
+ "1208": {
+  "id": 1208,
+  "block": 76,
+  "index": 8,
+  "text": "Transfer the following files in ASCII mode"
+ },
+ "1209": {
+  "id": 1209,
+  "block": 76,
+  "index": 9,
+  "text": "Abort"
+ },
+ "1210": {
+  "id": 1210,
+  "block": 76,
+  "index": 10,
+  "text": "Close"
+ },
+ "1211": {
+  "id": 1211,
+  "block": 76,
+  "index": 11,
+  "text": "You MUST at least specify a session and host name!"
+ },
+ "1212": {
+  "id": 1212,
+  "block": 76,
+  "index": 12,
+  "text": "The name is already used for another session or server type, please choose a different name!"
+ },
+ "1213": {
+  "id": 1213,
+  "block": 76,
+  "index": 13,
+  "text": "No host selected!"
+ },
+ "1214": {
+  "id": 1214,
+  "block": 76,
+  "index": 14,
+  "text": "Thread download"
+ },
+ "1215": {
+  "id": 1215,
+  "block": 76,
+  "index": 15,
+  "text": "Thread upload"
+ },
+ "1216": {
+  "id": 1216,
+  "block": 77,
+  "index": 0,
+  "text": "Waiting for server..."
+ },
+ "1217": {
+  "id": 1217,
+  "block": 77,
+  "index": 1,
+  "text": "Download aborted!"
+ },
+ "1218": {
+  "id": 1218,
+  "block": 77,
+  "index": 2,
+  "text": "Upload aborted!"
+ },
+ "1219": {
+  "id": 1219,
+  "block": 77,
+  "index": 3,
+  "text": "TYPE command failed!"
+ },
+ "1220": {
+  "id": 1220,
+  "block": 77,
+  "index": 4,
+  "text": "Bind failed!"
+ },
+ "1221": {
+  "id": 1221,
+  "block": 77,
+  "index": 5,
+  "text": "GetSockName failed!"
+ },
+ "1222": {
+  "id": 1222,
+  "block": 77,
+  "index": 6,
+  "text": "Listen failed!"
+ },
+ "1223": {
+  "id": 1223,
+  "block": 77,
+  "index": 7,
+  "text": "PORT command failed!"
+ },
+ "1224": {
+  "id": 1224,
+  "block": 77,
+  "index": 8,
+  "text": "Source and target different!"
+ },
+ "1225": {
+  "id": 1225,
+  "block": 77,
+  "index": 9,
+  "text": "Command in progress!"
+ },
+ "1226": {
+  "id": 1226,
+  "block": 77,
+  "index": 10,
+  "text": "Cannot create remote directory!"
+ },
+ "1227": {
+  "id": 1227,
+  "block": 77,
+  "index": 11,
+  "text": "Cancel pressed!"
+ },
+ "1228": {
+  "id": 1228,
+  "block": 77,
+  "index": 12,
+  "text": "Cannot change attributes of remote files!"
+ },
+ "1229": {
+  "id": 1229,
+  "block": 77,
+  "index": 13,
+  "text": "The file %s has changed. Do you want to upload it back to '%s'?"
+ },
+ "1230": {
+  "id": 1230,
+  "block": 77,
+  "index": 14,
+  "text": "Could not re-upload file - do you want to keep the changed file '%s'?"
+ },
+ "1231": {
+  "id": 1231,
+  "block": 77,
+  "index": 15,
+  "text": "The file %s already exists in the target dir, but has different case.\nThe target file will be overwritten on non-UNIX servers!"
+ },
+ "1232": {
+  "id": 1232,
+  "block": 78,
+  "index": 0,
+  "text": "Automatic\nBinary (archives, doc etc.)\nText (plain text, html, etc.)"
+ },
+ "1233": {
+  "id": 1233,
+  "block": 78,
+  "index": 1,
+  "text": "&Overwrite;Resume aborted &download\t&Cancel;&Rename"
+ },
+ "1234": {
+  "id": 1234,
+  "block": 78,
+  "index": 2,
+  "text": "Connection lost, reconnect?"
+ },
+ "1235": {
+  "id": 1235,
+  "block": 78,
+  "index": 3,
+  "text": "Transfer aborted!"
+ },
+ "1236": {
+  "id": 1236,
+  "block": 78,
+  "index": 4,
+  "text": "Remote transfer failed - probably NOT supported by server!"
+ },
+ "1237": {
+  "id": 1237,
+  "block": 78,
+  "index": 5,
+  "text": "WARNING: %i operations active in background!\nTerminate anyway?"
+ },
+ "1238": {
+  "id": 1238,
+  "block": 78,
+  "index": 6,
+  "text": "Do you want to close the connection to '%s'?\n\nNOTE: You can have up to 10 connections open at the same time, and\nswitch between them as if they were drives (numbered 0..9)!"
+ },
+ "1239": {
+  "id": 1239,
+  "block": 78,
+  "index": 7,
+  "text": "Sorry, Total Commander could not understand the file listing from this FTP server.\nYou should try a pure FTP client like ws_ftp with this site."
+ },
+ "1240": {
+  "id": 1240,
+  "block": 78,
+  "index": 8,
+  "text": "&Convert file names to lowercase"
+ },
+ "1241": {
+  "id": 1241,
+  "block": 78,
+  "index": 9,
+  "text": "&Preserve file dates"
+ },
+ "1242": {
+  "id": 1242,
+  "block": 78,
+  "index": 10,
+  "text": "Download &later (add to download list)"
+ },
+ "1243": {
+  "id": 1243,
+  "block": 78,
+  "index": 11,
+  "text": "File name of download list:"
+ },
+ "1244": {
+  "id": 1244,
+  "block": 78,
+  "index": 12,
+  "text": "File already exists, cannot download!"
+ },
+ "1245": {
+  "id": 1245,
+  "block": 78,
+  "index": 13,
+  "text": "File write error!"
+ },
+ "1246": {
+  "id": 1246,
+  "block": 78,
+  "index": 14,
+  "text": "Remote file not found!"
+ },
+ "1247": {
+  "id": 1247,
+  "block": 78,
+  "index": 15,
+  "text": "Authorization required!"
+ },
+ "1248": {
+  "id": 1248,
+  "block": 79,
+  "index": 0,
+  "text": "Internal server error!"
+ },
+ "1249": {
+  "id": 1249,
+  "block": 79,
+  "index": 1,
+  "text": "Local file name invalid!"
+ },
+ "1250": {
+  "id": 1250,
+  "block": 79,
+  "index": 2,
+  "text": "Unknown download error!"
+ },
+ "1251": {
+  "id": 1251,
+  "block": 79,
+  "index": 3,
+  "text": "WARNING! Binary file transferred in Text mode!"
+ },
+ "1252": {
+  "id": 1252,
+  "block": 79,
+  "index": 4,
+  "text": "WARNING! You try to transfer a binary file in text mode!\nThe target file will probably be unusable! Abort transfer?"
+ },
+ "1253": {
+  "id": 1253,
+  "block": 79,
+  "index": 5,
+  "text": "Local file already exists!"
+ },
+ "1254": {
+  "id": 1254,
+  "block": 79,
+  "index": 6,
+  "text": "Overwrite;Resume\tAbort"
+ },
+ "1255": {
+  "id": 1255,
+  "block": 79,
+  "index": 7,
+  "text": "Resume"
+ },
+ "1256": {
+  "id": 1256,
+  "block": 79,
+  "index": 8,
+  "text": "Resume all"
+ },
+ "1264": {
+  "id": 1264,
+  "block": 80,
+  "index": 0,
+  "text": "Automatic"
+ },
+ "1265": {
+  "id": 1265,
+  "block": 80,
+  "index": 1,
+  "text": "Split"
+ },
+ "1266": {
+  "id": 1266,
+  "block": 80,
+  "index": 2,
+  "text": "Combine"
+ },
+ "1267": {
+  "id": 1267,
+  "block": 80,
+  "index": 3,
+  "text": "Split the file '%s' to directory:"
+ },
+ "1268": {
+  "id": 1268,
+  "block": 80,
+  "index": 4,
+  "text": "Split of %s succeeded!"
+ },
+ "1269": {
+  "id": 1269,
+  "block": 80,
+  "index": 5,
+  "text": "Cannot open input file %s!"
+ },
+ "1270": {
+  "id": 1270,
+  "block": 80,
+  "index": 6,
+  "text": "Unable to create output file!"
+ },
+ "1271": {
+  "id": 1271,
+  "block": 80,
+  "index": 7,
+  "text": "Error reading file %s!"
+ },
+ "1272": {
+  "id": 1272,
+  "block": 80,
+  "index": 8,
+  "text": "Error writing to output file!"
+ },
+ "1274": {
+  "id": 1274,
+  "block": 80,
+  "index": 10,
+  "text": "Split aborted!"
+ },
+ "1275": {
+  "id": 1275,
+  "block": 80,
+  "index": 11,
+  "text": "Too many parts - max. 999 allowed!"
+ },
+ "1276": {
+  "id": 1276,
+  "block": 80,
+  "index": 12,
+  "text": "Could not delete all files in target directory!"
+ },
+ "1277": {
+  "id": 1277,
+  "block": 80,
+  "index": 13,
+  "text": "Unknown splitting error!"
+ },
+ "1278": {
+  "id": 1278,
+  "block": 80,
+  "index": 14,
+  "text": "Combine %s and all files with ascending names to the following directory:"
+ },
+ "1279": {
+  "id": 1279,
+  "block": 80,
+  "index": 15,
+  "text": "Combine of %s succeeded (no CRC file available)!"
+ },
+ "1280": {
+  "id": 1280,
+  "block": 81,
+  "index": 0,
+  "text": "Combine of %s succeeded (CRC checksum OK)!"
+ },
+ "1282": {
+  "id": 1282,
+  "block": 81,
+  "index": 2,
+  "text": "Combine aborted!"
+ },
+ "1283": {
+  "id": 1283,
+  "block": 81,
+  "index": 3,
+  "text": "Warning: Created file fails CRC check!"
+ },
+ "1284": {
+  "id": 1284,
+  "block": 81,
+  "index": 4,
+  "text": "Warning: Created file has different size!"
+ },
+ "1285": {
+  "id": 1285,
+  "block": 81,
+  "index": 5,
+  "text": "Unknown combine error!"
+ },
+ "1286": {
+  "id": 1286,
+  "block": 81,
+  "index": 6,
+  "text": "idle"
+ },
+ "1287": {
+  "id": 1287,
+  "block": 81,
+  "index": 7,
+  "text": "unknown"
+ },
+ "1288": {
+  "id": 1288,
+  "block": 81,
+  "index": 8,
+  "text": "File exists, overwrite or rename:"
+ },
+ "1289": {
+  "id": 1289,
+  "block": 81,
+  "index": 9,
+  "text": "Please insert next disk, or give different location:"
+ },
+ "1290": {
+  "id": 1290,
+  "block": 81,
+  "index": 10,
+  "text": "Erase the following files and directories?\nPress NO for different disk, CANCEL to abort:\n\n"
+ },
+ "1291": {
+  "id": 1291,
+  "block": 81,
+  "index": 11,
+  "text": "Decode"
+ },
+ "1292": {
+  "id": 1292,
+  "block": 81,
+  "index": 12,
+  "text": "Encode"
+ },
+ "1293": {
+  "id": 1293,
+  "block": 81,
+  "index": 13,
+  "text": "Decode the file %s to directory:"
+ },
+ "1295": {
+  "id": 1295,
+  "block": 81,
+  "index": 15,
+  "text": "Decode aborted!"
+ },
+ "1296": {
+  "id": 1296,
+  "block": 82,
+  "index": 0,
+  "text": "WARNING: Nothing decoded!"
+ },
+ "1297": {
+  "id": 1297,
+  "block": 82,
+  "index": 1,
+  "text": "CRC error decoding file, decoded file probably defective!"
+ },
+ "1298": {
+  "id": 1298,
+  "block": 82,
+  "index": 2,
+  "text": "ERROR: Premature end of file! If this is a multipart encoded file,\nthe parts MUST be numbered like this: name01.uue, name02.uue, ..."
+ },
+ "1299": {
+  "id": 1299,
+  "block": 82,
+  "index": 3,
+  "text": "WARNING: Illegal char(s) in input file!"
+ },
+ "1300": {
+  "id": 1300,
+  "block": 82,
+  "index": 4,
+  "text": "Unknown decoding error!"
+ },
+ "1301": {
+  "id": 1301,
+  "block": 82,
+  "index": 5,
+  "text": "Encode the file %s to directory:"
+ },
+ "1302": {
+  "id": 1302,
+  "block": 82,
+  "index": 6,
+  "text": "Encode aborted!"
+ },
+ "1303": {
+  "id": 1303,
+  "block": 82,
+  "index": 7,
+  "text": "Unknown encoding error!"
+ },
+ "1304": {
+  "id": 1304,
+  "block": 82,
+  "index": 8,
+  "text": "You must select only the FIRST file to be combined! The files must be named or numbered in ascending order."
+ },
+ "1305": {
+  "id": 1305,
+  "block": 82,
+  "index": 9,
+  "text": "Totalcmd (press ENTER after Alt+Tab)"
+ },
+ "1306": {
+  "id": 1306,
+  "block": 82,
+  "index": 10,
+  "text": "IMPORTANT: If Total Commander doesn't reappear from the system tray after you press Alt+Tab, you need to press Enter to reactivate it."
+ },
+ "1308": {
+  "id": 1308,
+  "block": 82,
+  "index": 12,
+  "text": "&Rename"
+ },
+ "1309": {
+  "id": 1309,
+  "block": 82,
+  "index": 13,
+  "text": "A&ppend"
+ },
+ "1310": {
+  "id": 1310,
+  "block": 82,
+  "index": 14,
+  "text": "Yes;No;Skip"
+ },
+ "1311": {
+  "id": 1311,
+  "block": 82,
+  "index": 15,
+  "text": "Left file not found!"
+ },
+ "1312": {
+  "id": 1312,
+  "block": 83,
+  "index": 0,
+  "text": "Right file not found!"
+ },
+ "1313": {
+  "id": 1313,
+  "block": 83,
+  "index": 1,
+  "text": "The two files have the same content!"
+ },
+ "1314": {
+  "id": 1314,
+  "block": 83,
+  "index": 2,
+  "text": "%i differences found"
+ },
+ "1315": {
+  "id": 1315,
+  "block": 83,
+  "index": 3,
+  "text": "Name;Size;Date;<=>;Date;Size;Name"
+ },
+ "1316": {
+  "id": 1316,
+  "block": 83,
+  "index": 4,
+  "text": "Files to copy from left to right"
+ },
+ "1317": {
+  "id": 1317,
+  "block": 83,
+  "index": 5,
+  "text": "Equal files"
+ },
+ "1318": {
+  "id": 1318,
+  "block": 83,
+  "index": 6,
+  "text": "Files to copy from right to left"
+ },
+ "1319": {
+  "id": 1319,
+  "block": 83,
+  "index": 7,
+  "text": "Files which exist on both sides"
+ },
+ "1320": {
+  "id": 1320,
+  "block": 83,
+  "index": 8,
+  "text": "Files which exist on one side only"
+ },
+ "1321": {
+  "id": 1321,
+  "block": 83,
+  "index": 9,
+  "text": "Files found:"
+ },
+ "1322": {
+  "id": 1322,
+  "block": 83,
+  "index": 10,
+  "text": "Left path invalid!"
+ },
+ "1323": {
+  "id": 1323,
+  "block": 83,
+  "index": 11,
+  "text": "Right path invalid!"
+ },
+ "1324": {
+  "id": 1324,
+  "block": 83,
+  "index": 12,
+  "text": "Left -> Right"
+ },
+ "1325": {
+  "id": 1325,
+  "block": 83,
+  "index": 13,
+  "text": "Right -> Left"
+ },
+ "1326": {
+  "id": 1326,
+  "block": 83,
+  "index": 14,
+  "text": "Cannot copy files from ZIP to ZIP!"
+ },
+ "1327": {
+  "id": 1327,
+  "block": 83,
+  "index": 15,
+  "text": "Synchronize"
+ },
+ "1328": {
+  "id": 1328,
+  "block": 84,
+  "index": 0,
+  "text": "Left to right: Copy %i files, total size: "
+ },
+ "1329": {
+  "id": 1329,
+  "block": 84,
+  "index": 1,
+  "text": "Right to left: Copy %i files, total size: "
+ },
+ "1330": {
+  "id": 1330,
+  "block": 84,
+  "index": 2,
+  "text": " bytes"
+ },
+ "1331": {
+  "id": 1331,
+  "block": 84,
+  "index": 3,
+  "text": "LEFT: "
+ },
+ "1332": {
+  "id": 1332,
+  "block": 84,
+  "index": 4,
+  "text": "RIGHT: "
+ },
+ "1333": {
+  "id": 1333,
+  "block": 84,
+  "index": 5,
+  "text": "Select directory:"
+ },
+ "1334": {
+  "id": 1334,
+  "block": 84,
+  "index": 6,
+  "text": "&Confirm overwrites"
+ },
+ "1335": {
+  "id": 1335,
+  "block": 84,
+  "index": 7,
+  "text": "Error copying files!"
+ },
+ "1336": {
+  "id": 1336,
+  "block": 84,
+  "index": 8,
+  "text": "Error moving files!"
+ },
+ "1337": {
+  "id": 1337,
+  "block": 84,
+  "index": 9,
+  "text": "The two files are DIFFERENT!"
+ },
+ "1338": {
+  "id": 1338,
+  "block": 84,
+  "index": 10,
+  "text": "Compare"
+ },
+ "1339": {
+  "id": 1339,
+  "block": 84,
+  "index": 11,
+  "text": "Or select predefined selection type:"
+ },
+ "1340": {
+  "id": 1340,
+  "block": 84,
+  "index": 12,
+  "text": "&Define..."
+ },
+ "1341": {
+  "id": 1341,
+  "block": 84,
+  "index": 13,
+  "text": "Define selection"
+ },
+ "1342": {
+  "id": 1342,
+  "block": 84,
+  "index": 14,
+  "text": "Only files of this t&ype:"
+ },
+ "1343": {
+  "id": 1343,
+  "block": 84,
+  "index": 15,
+  "text": "Print in progress!"
+ },
+ "1344": {
+  "id": 1344,
+  "block": 85,
+  "index": 0,
+  "text": "Page"
+ },
+ "1345": {
+  "id": 1345,
+  "block": 85,
+  "index": 1,
+  "text": "Print"
+ },
+ "1346": {
+  "id": 1346,
+  "block": 85,
+  "index": 2,
+  "text": "WARNING: The resulting file may be unreadable, e.g. if you append to a .doc file.\nContinue?"
+ },
+ "1347": {
+  "id": 1347,
+  "block": 85,
+  "index": 3,
+  "text": "Please insert disk containing:"
+ },
+ "1348": {
+  "id": 1348,
+  "block": 85,
+  "index": 4,
+  "text": "Function not supported!"
+ },
+ "1349": {
+  "id": 1349,
+  "block": 85,
+  "index": 5,
+  "text": "File(s) modified, recompare?"
+ },
+ "1350": {
+  "id": 1350,
+  "block": 85,
+  "index": 6,
+  "text": "Plugin"
+ },
+ "1351": {
+  "id": 1351,
+  "block": 85,
+  "index": 7,
+  "text": "mm"
+ },
+ "1352": {
+  "id": 1352,
+  "block": 85,
+  "index": 8,
+  "text": "in"
+ },
+ "1353": {
+  "id": 1353,
+  "block": 85,
+  "index": 9,
+  "text": "Unequal files"
+ },
+ "1354": {
+  "id": 1354,
+  "block": 85,
+  "index": 10,
+  "text": "Cannot pack! One of the files is > 2 GB, the upper limit to packed files!"
+ },
+ "1355": {
+  "id": 1355,
+  "block": 85,
+  "index": 11,
+  "text": "Warning: The total size of all selected files (unpacked) is > 2 GB.\nIf the resulting archive is larger than 2 GB, it will be unreadable by some ZIP unpackers.\nContinue anyway?"
+ },
+ "1356": {
+  "id": 1356,
+  "block": 85,
+  "index": 12,
+  "text": "Default command (no remapping)"
+ },
+ "1357": {
+  "id": 1357,
+  "block": 85,
+  "index": 13,
+  "text": "No printers configured! Please add a printer first in Control Panel - Printers!"
+ },
+ "1358": {
+  "id": 1358,
+  "block": 85,
+  "index": 14,
+  "text": "Time zone difference (hours): >0 if server to the WEST of your location"
+ },
+ "1359": {
+  "id": 1359,
+  "block": 85,
+  "index": 15,
+  "text": "Synchronize with FTP:\n\nWARNING: This function changes the local file date/time even when uploading!\nPlease read the help about it before proceeding!"
+ },
+ "1360": {
+  "id": 1360,
+  "block": 86,
+  "index": 0,
+  "text": "Error - Synchronize only supports the following combinations:\ndirectory<->directory\ndirectory<->zip archive\ndirectory<->ftp server\nzip archive<->zip archive (compare only)"
+ },
+ "1361": {
+  "id": 1361,
+  "block": 86,
+  "index": 1,
+  "text": "Error, two files with the same name but different case exist on the remote server!\nBecause Windows doesn't support this on local drives, you need to delete one of the duplicates before proceeding!"
+ },
+ "1362": {
+  "id": 1362,
+  "block": 86,
+  "index": 2,
+  "text": "Press ESC to abort"
+ },
+ "1363": {
+  "id": 1363,
+  "block": 86,
+  "index": 3,
+  "text": "Retry with same user name/password, or re-enter them?"
+ },
+ "1364": {
+  "id": 1364,
+  "block": 86,
+  "index": 4,
+  "text": "&Retry;Re-&enter;&Abort"
+ },
+ "1365": {
+  "id": 1365,
+  "block": 86,
+  "index": 5,
+  "text": "Auto detect"
+ },
+ "1366": {
+  "id": 1366,
+  "block": 86,
+  "index": 6,
+  "text": "Define new type (for exotic servers)"
+ },
+ "1367": {
+  "id": 1367,
+  "block": 86,
+  "index": 7,
+  "text": "You must specify at least the first definition string!"
+ },
+ "1368": {
+  "id": 1368,
+  "block": 86,
+  "index": 8,
+  "text": "Save server type as:"
+ },
+ "1369": {
+  "id": 1369,
+  "block": 86,
+  "index": 9,
+  "text": "A server type with this name already exists! Overwrite definition?"
+ },
+ "1370": {
+  "id": 1370,
+  "block": 86,
+  "index": 10,
+  "text": "This server type was not recognized! Do you want to define it as a new server type?"
+ },
+ "1371": {
+  "id": 1371,
+  "block": 86,
+  "index": 11,
+  "text": "Click OK when program terminates!"
+ },
+ "1372": {
+  "id": 1372,
+  "block": 86,
+  "index": 12,
+  "text": "Access denied!"
+ },
+ "1373": {
+  "id": 1373,
+  "block": 86,
+  "index": 13,
+  "text": "File locked by:"
+ },
+ "1374": {
+  "id": 1374,
+  "block": 86,
+  "index": 14,
+  "text": "File not locked over the net (may be locked locally)!"
+ },
+ "1375": {
+  "id": 1375,
+  "block": 86,
+  "index": 15,
+  "text": "&Rename each file separately"
+ },
+ "1376": {
+  "id": 1376,
+  "block": 87,
+  "index": 0,
+  "text": "Import from file..."
+ },
+ "1377": {
+  "id": 1377,
+  "block": 87,
+  "index": 1,
+  "text": "sample"
+ },
+ "1378": {
+  "id": 1378,
+  "block": 87,
+  "index": 2,
+  "text": "You need to be logged on as an administrator to load/unload the parallel port driver!\nIf you cannot do this, you can ask your admin to start\nTotal Commander with the parameter /INSTALLDRIVER or /REMOVEDRIVER"
+ },
+ "1379": {
+  "id": 1379,
+  "block": 87,
+  "index": 3,
+  "text": "Should this machine be the client or the server?\nExplanation: One machine is the client and one the server.\nThe client is the machine on which you work."
+ },
+ "1380": {
+  "id": 1380,
+  "block": 87,
+  "index": 4,
+  "text": " &Client ; &Server ; &Test ; Cancel "
+ },
+ "1381": {
+  "id": 1381,
+  "block": 87,
+  "index": 5,
+  "text": "Select the port on which the cable is connected!"
+ },
+ "1382": {
+  "id": 1382,
+  "block": 87,
+  "index": 6,
+  "text": "PORT"
+ },
+ "1383": {
+  "id": 1383,
+  "block": 87,
+  "index": 7,
+  "text": "Could not load port driver!"
+ },
+ "1384": {
+  "id": 1384,
+  "block": 87,
+  "index": 8,
+  "text": "Sending data, waiting for response..."
+ },
+ "1385": {
+  "id": 1385,
+  "block": 87,
+  "index": 9,
+  "text": "Please also start test on other computer!"
+ },
+ "1386": {
+  "id": 1386,
+  "block": 87,
+  "index": 10,
+  "text": "Receiving data..."
+ },
+ "1387": {
+  "id": 1387,
+  "block": 87,
+  "index": 11,
+  "text": "This side of cable OK (Pin 10-15)!"
+ },
+ "1388": {
+  "id": 1388,
+  "block": 87,
+  "index": 12,
+  "text": "Cable not OK!"
+ },
+ "1389": {
+  "id": 1389,
+  "block": 87,
+  "index": 13,
+  "text": "Bad pin numbers (this side of cable <-> other side):"
+ },
+ "1390": {
+  "id": 1390,
+  "block": 87,
+  "index": 14,
+  "text": "Received data:"
+ },
+ "1391": {
+  "id": 1391,
+  "block": 87,
+  "index": 15,
+  "text": "No data received! Either you have the wrong cable, or it's connected to the wrong port."
+ },
+ "1392": {
+  "id": 1392,
+  "block": 88,
+  "index": 0,
+  "text": "Port is already in use!"
+ },
+ "1393": {
+  "id": 1393,
+  "block": 88,
+  "index": 1,
+  "text": "Could not lock port for exclusive use!"
+ },
+ "1396": {
+  "id": 1396,
+  "block": 88,
+  "index": 4,
+  "text": "Invalid input!"
+ },
+ "1397": {
+  "id": 1397,
+  "block": 88,
+  "index": 5,
+  "text": "English in Titles"
+ },
+ "1400": {
+  "id": 1400,
+  "block": 88,
+  "index": 8,
+  "text": "Old name;Ext.;New name;Size;Date;Location"
+ },
+ "1401": {
+  "id": 1401,
+  "block": 88,
+  "index": 9,
+  "text": "Error in definition string!"
+ },
+ "1402": {
+  "id": 1402,
+  "block": 88,
+  "index": 10,
+  "text": "<Error!>"
+ },
+ "1403": {
+  "id": 1403,
+  "block": 88,
+  "index": 11,
+  "text": "<Clear>"
+ },
+ "1404": {
+  "id": 1404,
+  "block": 88,
+  "index": 12,
+  "text": "Warning, duplicate names! Continue anyway?"
+ },
+ "1405": {
+  "id": 1405,
+  "block": 88,
+  "index": 13,
+  "text": "Error, could not rename the files shown in bold!"
+ },
+ "1406": {
+  "id": 1406,
+  "block": 88,
+  "index": 14,
+  "text": "Error, a file with this name already exists in the directory!"
+ },
+ "1407": {
+  "id": 1407,
+  "block": 88,
+  "index": 15,
+  "text": "Undo the following rename action:"
+ },
+ "1408": {
+  "id": 1408,
+  "block": 89,
+  "index": 0,
+  "text": "Error, could not rename some files!"
+ },
+ "1410": {
+  "id": 1410,
+  "block": 89,
+  "index": 2,
+  "text": "Copy &NTFS permissions (may need administrator rights)"
+ },
+ "1411": {
+  "id": 1411,
+  "block": 89,
+  "index": 3,
+  "text": "<Transparent>"
+ },
+ "1412": {
+  "id": 1412,
+  "block": 89,
+  "index": 4,
+  "text": "Error, you need to fill out at least the 'Action' and 'Command' fields!"
+ },
+ "1413": {
+  "id": 1413,
+  "block": 89,
+  "index": 5,
+  "text": "Really delete action?"
+ },
+ "1414": {
+  "id": 1414,
+  "block": 89,
+  "index": 6,
+  "text": "Error, name too long, or contains illegal characters!\nMust be max. 8 letters name and 3 letters extension!"
+ },
+ "1415": {
+  "id": 1415,
+  "block": 89,
+  "index": 7,
+  "text": "Auto-rename to 'name (2).ext', 'name (3).ext' etc."
+ },
+ "1420": {
+  "id": 1420,
+  "block": 89,
+  "index": 12,
+  "text": "Define new..."
+ },
+ "1430": {
+  "id": 1430,
+  "block": 90,
+  "index": 6,
+  "text": "Please re-enter password for verification!"
+ },
+ "1431": {
+  "id": 1431,
+  "block": 90,
+  "index": 7,
+  "text": "Save destination dir in list file"
+ },
+ "1432": {
+  "id": 1432,
+  "block": 90,
+  "index": 8,
+  "text": "Minute(s)"
+ },
+ "1433": {
+  "id": 1433,
+  "block": 90,
+  "index": 9,
+  "text": "Print directory:"
+ },
+ "1434": {
+  "id": 1434,
+  "block": 90,
+  "index": 10,
+  "text": "Number of directory levels (-1=all)"
+ },
+ "1435": {
+  "id": 1435,
+  "block": 90,
+  "index": 11,
+  "text": " k in "
+ },
+ "1436": {
+  "id": 1436,
+  "block": 90,
+  "index": 12,
+  "text": "files"
+ },
+ "1437": {
+  "id": 1437,
+  "block": 90,
+  "index": 13,
+  "text": "%d - Page %p/%t"
+ },
+ "1438": {
+  "id": 1438,
+  "block": 90,
+  "index": 14,
+  "text": "WARNING: You have changed the printer settings!\nThe page layout has probably changed.\nPrint anyway?"
+ },
+ "1439": {
+  "id": 1439,
+  "block": 90,
+  "index": 15,
+  "text": "New"
+ },
+ "1440": {
+  "id": 1440,
+  "block": 91,
+  "index": 0,
+  "text": "Right: Delete %i file(s)"
+ },
+ "1441": {
+  "id": 1441,
+  "block": 91,
+  "index": 1,
+  "text": "Click OK to print the front pages. Click Cancel to proceed to the back pages."
+ },
+ "1442": {
+  "id": 1442,
+  "block": 91,
+  "index": 2,
+  "text": "Please insert the just printed pages into the printer, so the page which was printed first will again be printed first, but this time on its back!"
+ },
+ "1443": {
+  "id": 1443,
+  "block": 91,
+  "index": 3,
+  "text": "Duplex print"
+ },
+ "1444": {
+  "id": 1444,
+  "block": 91,
+  "index": 4,
+  "text": "Cannot modify TGZ files! Please open the TAR file inside the TGZ file, and add files to it instead."
+ },
+ "1445": {
+  "id": 1445,
+  "block": 91,
+  "index": 5,
+  "text": "Search"
+ },
+ "1449": {
+  "id": 1449,
+  "block": 91,
+  "index": 9,
+  "text": "T"
+ },
+ "1450": {
+  "id": 1450,
+  "block": 91,
+  "index": 10,
+  "text": "b"
+ },
+ "1451": {
+  "id": 1451,
+  "block": 91,
+  "index": 11,
+  "text": "k"
+ },
+ "1452": {
+  "id": 1452,
+  "block": 91,
+  "index": 12,
+  "text": "M"
+ },
+ "1453": {
+  "id": 1453,
+  "block": 91,
+  "index": 13,
+  "text": "G"
+ },
+ "1454": {
+  "id": 1454,
+  "block": 91,
+  "index": 14,
+  "text": "Yes"
+ },
+ "1455": {
+  "id": 1455,
+  "block": 91,
+  "index": 15,
+  "text": "No"
+ },
+ "1456": {
+  "id": 1456,
+  "block": 92,
+  "index": 0,
+  "text": "This function cannot be used with directories!"
+ },
+ "1457": {
+  "id": 1457,
+  "block": 92,
+  "index": 1,
+  "text": "Save CRC file(s) to:"
+ },
+ "1458": {
+  "id": 1458,
+  "block": 92,
+  "index": 2,
+  "text": "Create CRC-checksum file"
+ },
+ "1459": {
+  "id": 1459,
+  "block": 92,
+  "index": 3,
+  "text": "Create &separate checksum files for each file"
+ },
+ "1460": {
+  "id": 1460,
+  "block": 92,
+  "index": 4,
+  "text": "Please select only SFV, MD5 or SHA files!"
+ },
+ "1461": {
+  "id": 1461,
+  "block": 92,
+  "index": 5,
+  "text": "Wrong CRC:"
+ },
+ "1462": {
+  "id": 1462,
+  "block": 92,
+  "index": 6,
+  "text": "OK:"
+ },
+ "1463": {
+  "id": 1463,
+  "block": 92,
+  "index": 7,
+  "text": "Errors:"
+ },
+ "1464": {
+  "id": 1464,
+  "block": 92,
+  "index": 8,
+  "text": "OK: %i, not found: %i, read error: %i, wrong checksum: %i"
+ },
+ "1465": {
+  "id": 1465,
+  "block": 92,
+  "index": 9,
+  "text": "Checksum method:"
+ },
+ "1470": {
+  "id": 1470,
+  "block": 92,
+  "index": 14,
+  "text": "PAUSED"
+ },
+ "1471": {
+  "id": 1471,
+  "block": 92,
+  "index": 15,
+  "text": "READY"
+ },
+ "1472": {
+  "id": 1472,
+  "block": 93,
+  "index": 0,
+  "text": "Add URL to download"
+ },
+ "1473": {
+  "id": 1473,
+  "block": 93,
+  "index": 1,
+  "text": "Add selected items for downloading"
+ },
+ "1474": {
+  "id": 1474,
+  "block": 93,
+  "index": 2,
+  "text": "Add selected items for copying"
+ },
+ "1475": {
+  "id": 1475,
+  "block": 93,
+  "index": 3,
+  "text": "Add selected items for moving"
+ },
+ "1476": {
+  "id": 1476,
+  "block": 93,
+  "index": 4,
+  "text": "Add selected items for uploading"
+ },
+ "1477": {
+  "id": 1477,
+  "block": 93,
+  "index": 5,
+  "text": "Remove selected items from list?"
+ },
+ "1478": {
+  "id": 1478,
+  "block": 93,
+  "index": 6,
+  "text": "Main program is busy, please wait!"
+ },
+ "1479": {
+  "id": 1479,
+  "block": 93,
+  "index": 7,
+  "text": "Edit list file"
+ },
+ "1480": {
+  "id": 1480,
+  "block": 93,
+  "index": 8,
+  "text": "Pause"
+ },
+ "1481": {
+  "id": 1481,
+  "block": 93,
+  "index": 9,
+  "text": "Start"
+ },
+ "1482": {
+  "id": 1482,
+  "block": 93,
+  "index": 10,
+  "text": "Speed limit"
+ },
+ "1483": {
+  "id": 1483,
+  "block": 93,
+  "index": 11,
+  "text": "Do you want to abort the current transfer and continue with the next?"
+ },
+ "1490": {
+  "id": 1490,
+  "block": 94,
+  "index": 2,
+  "text": "Find (F7)"
+ },
+ "1491": {
+  "id": 1491,
+  "block": 94,
+  "index": 3,
+  "text": "Find next (F3)"
+ },
+ "1492": {
+  "id": 1492,
+  "block": 94,
+  "index": 4,
+  "text": "Vertical arrangement"
+ },
+ "1499": {
+  "id": 1499,
+  "block": 94,
+  "index": 11,
+  "text": "Sounds are configured in Control Panel - Sounds and Multimedia, section 'Total Commander'."
+ },
+ "1500": {
+  "id": 1500,
+  "block": 94,
+  "index": 12,
+  "text": "Transfer complete"
+ },
+ "1501": {
+  "id": 1501,
+  "block": 94,
+  "index": 13,
+  "text": "Connected (FTP)"
+ },
+ "1502": {
+  "id": 1502,
+  "block": 94,
+  "index": 14,
+  "text": "Copy/Move complete"
+ },
+ "1503": {
+  "id": 1503,
+  "block": 94,
+  "index": 15,
+  "text": "Delete complete"
+ },
+ "1504": {
+  "id": 1504,
+  "block": 95,
+  "index": 0,
+  "text": "Pack complete"
+ },
+ "1505": {
+  "id": 1505,
+  "block": 95,
+  "index": 1,
+  "text": "Unpack complete"
+ },
+ "1506": {
+  "id": 1506,
+  "block": 95,
+  "index": 2,
+  "text": "Search complete"
+ },
+ "1510": {
+  "id": 1510,
+  "block": 95,
+  "index": 6,
+  "text": "F2 Load/save settings"
+ },
+ "1511": {
+  "id": 1511,
+  "block": 95,
+  "index": 7,
+  "text": "<default>"
+ },
+ "1512": {
+  "id": 1512,
+  "block": 95,
+  "index": 8,
+  "text": "Save settings"
+ },
+ "1513": {
+  "id": 1513,
+  "block": 95,
+  "index": 9,
+  "text": "Delete entry"
+ },
+ "1514": {
+  "id": 1514,
+  "block": 95,
+  "index": 10,
+  "text": "Select an item from the list first!"
+ },
+ "1515": {
+  "id": 1515,
+  "block": 95,
+  "index": 11,
+  "text": "Delete item: "
+ },
+ "1516": {
+  "id": 1516,
+  "block": 95,
+  "index": 12,
+  "text": "Save settings as:"
+ },
+ "1517": {
+  "id": 1517,
+  "block": 95,
+  "index": 13,
+  "text": "Right: Delete all empty directories"
+ },
+ "1518": {
+  "id": 1518,
+  "block": 95,
+  "index": 14,
+  "text": "in the active panel\nin the left panel\nin the right panel"
+ },
+ "1519": {
+  "id": 1519,
+  "block": 95,
+  "index": 15,
+  "text": "%s / %s in %s / %s file(s)"
+ },
+ "1520": {
+  "id": 1520,
+  "block": 96,
+  "index": 0,
+  "text": " of "
+ },
+ "1521": {
+  "id": 1521,
+  "block": 96,
+  "index": 1,
+  "text": " free"
+ },
+ "1522": {
+  "id": 1522,
+  "block": 96,
+  "index": 2,
+  "text": ", %s / %s dir(s)"
+ },
+ "1523": {
+  "id": 1523,
+  "block": 96,
+  "index": 3,
+  "text": "in the target panel"
+ },
+ "1530": {
+  "id": 1530,
+  "block": 96,
+  "index": 10,
+  "text": "&Ask user"
+ },
+ "1531": {
+  "id": 1531,
+  "block": 96,
+  "index": 11,
+  "text": "&Overwrite all"
+ },
+ "1532": {
+  "id": 1532,
+  "block": 96,
+  "index": 12,
+  "text": "&Skip all"
+ },
+ "1533": {
+  "id": 1533,
+  "block": 96,
+  "index": 13,
+  "text": "Overwrite all ol&der"
+ },
+ "1534": {
+  "id": 1534,
+  "block": 96,
+  "index": 14,
+  "text": "Overwrite/Delete &read only/hidden/system"
+ },
+ "1535": {
+  "id": 1535,
+  "block": 96,
+  "index": 15,
+  "text": "Warning: The left and right side show the same directory!"
+ },
+ "1536": {
+  "id": 1536,
+  "block": 97,
+  "index": 0,
+  "text": "&Also save the target dir"
+ },
+ "1537": {
+  "id": 1537,
+  "block": 97,
+  "index": 1,
+  "text": "History (Alt+Down)"
+ },
+ "1538": {
+  "id": 1538,
+  "block": 97,
+  "index": 2,
+  "text": "Directory hotlist (Ctrl+D)"
+ },
+ "1539": {
+  "id": 1539,
+  "block": 97,
+  "index": 3,
+  "text": "Duplicate this tab\tCtrl+T"
+ },
+ "1540": {
+  "id": 1540,
+  "block": 97,
+  "index": 4,
+  "text": "Close this tab\tCtrl+W"
+ },
+ "1541": {
+  "id": 1541,
+  "block": 97,
+  "index": 5,
+  "text": "Close all tabs\tCtrl+Shift+W"
+ },
+ "1542": {
+  "id": 1542,
+  "block": 97,
+  "index": 6,
+  "text": "Copy tab to other panel"
+ },
+ "1543": {
+  "id": 1543,
+  "block": 97,
+  "index": 7,
+  "text": "Rename/Lock tab"
+ },
+ "1544": {
+  "id": 1544,
+  "block": 97,
+  "index": 8,
+  "text": "Lock this tab"
+ },
+ "1545": {
+  "id": 1545,
+  "block": 97,
+  "index": 9,
+  "text": "Save tabs to file"
+ },
+ "1546": {
+  "id": 1546,
+  "block": 97,
+  "index": 10,
+  "text": "Load tabs from file, keep current"
+ },
+ "1547": {
+  "id": 1547,
+  "block": 97,
+  "index": 11,
+  "text": "Load tabs from file, replace tabs"
+ },
+ "1548": {
+  "id": 1548,
+  "block": 97,
+  "index": 12,
+  "text": "Auto-rename &copied"
+ },
+ "1549": {
+  "id": 1549,
+  "block": 97,
+  "index": 13,
+  "text": "Auto-rename tar&get files"
+ },
+ "1550": {
+  "id": 1550,
+  "block": 97,
+  "index": 14,
+  "text": "Close all inactive tabs?"
+ },
+ "1551": {
+  "id": 1551,
+  "block": 97,
+  "index": 15,
+  "text": "This tab is locked! Close anyway?"
+ },
+ "1552": {
+  "id": 1552,
+  "block": 98,
+  "index": 0,
+  "text": "Lister:"
+ },
+ "1553": {
+  "id": 1553,
+  "block": 98,
+  "index": 1,
+  "text": "Text color"
+ },
+ "1554": {
+  "id": 1554,
+  "block": 98,
+  "index": 2,
+  "text": "Background color"
+ },
+ "1555": {
+  "id": 1555,
+  "block": 98,
+  "index": 3,
+  "text": "Selected text"
+ },
+ "1556": {
+  "id": 1556,
+  "block": 98,
+  "index": 4,
+  "text": "Selected background"
+ },
+ "1557": {
+  "id": 1557,
+  "block": 98,
+  "index": 5,
+  "text": "Link color"
+ },
+ "1558": {
+  "id": 1558,
+  "block": 98,
+  "index": 6,
+  "text": "Compare by contents:"
+ },
+ "1559": {
+  "id": 1559,
+  "block": 98,
+  "index": 7,
+  "text": "Differences - text mode"
+ },
+ "1560": {
+  "id": 1560,
+  "block": 98,
+  "index": 8,
+  "text": "Differences - text mode (selected)"
+ },
+ "1561": {
+  "id": 1561,
+  "block": 98,
+  "index": 9,
+  "text": "Differences - binary mode"
+ },
+ "1562": {
+  "id": 1562,
+  "block": 98,
+  "index": 10,
+  "text": "Differences - binary mode (selected)"
+ },
+ "1563": {
+  "id": 1563,
+  "block": 98,
+  "index": 11,
+  "text": "This directory contains file names from a different code page. Not all operations are possible (e.g. ZIP, FTP)."
+ },
+ "1564": {
+  "id": 1564,
+  "block": 98,
+  "index": 12,
+  "text": "If this is your main language, change the options for non-Unicode programs in Control Panel - Regional Settings - Extended."
+ },
+ "1565": {
+  "id": 1565,
+  "block": 98,
+  "index": 13,
+  "text": "Don't show this message in future sessions"
+ },
+ "1566": {
+  "id": 1566,
+  "block": 98,
+  "index": 14,
+  "text": "Select the characters to insert:"
+ },
+ "1567": {
+  "id": 1567,
+  "block": 98,
+  "index": 15,
+  "text": "WARNING!"
+ },
+ "1568": {
+  "id": 1568,
+  "block": 99,
+  "index": 0,
+  "text": "Save tabs on both sides to file"
+ },
+ "1569": {
+  "id": 1569,
+  "block": 99,
+  "index": 1,
+  "text": "Locked, but directory changes allowed"
+ },
+ "1570": {
+  "id": 1570,
+  "block": 99,
+  "index": 2,
+  "text": "Load rename results for next step"
+ },
+ "1571": {
+  "id": 1571,
+  "block": 99,
+  "index": 3,
+  "text": "Close duplicate tabs"
+ },
+ "1572": {
+  "id": 1572,
+  "block": 99,
+  "index": 4,
+  "text": "Custom columns"
+ },
+ "1573": {
+  "id": 1573,
+  "block": 99,
+  "index": 5,
+  "text": "Custom columns order changed, save?"
+ },
+ "1574": {
+  "id": 1574,
+  "block": 99,
+  "index": 6,
+  "text": "New database saved!"
+ },
+ "1575": {
+  "id": 1575,
+  "block": 99,
+  "index": 7,
+  "text": "Error, cannot find file %s! Please delete all links to Total Commander, run tcuninst.exe and choose 'repair'!"
+ },
+ "1576": {
+  "id": 1576,
+  "block": 99,
+  "index": 8,
+  "text": "WARNING: Changing the thumbnail size will delete your thumbnail database!\nAll images will have to be extracted again.\nContinue?"
+ },
+ "1577": {
+  "id": 1577,
+  "block": 99,
+  "index": 9,
+  "text": "contains"
+ },
+ "1578": {
+  "id": 1578,
+  "block": 99,
+  "index": 10,
+  "text": "case sensitive"
+ },
+ "1579": {
+  "id": 1579,
+  "block": 99,
+  "index": 11,
+  "text": " "
+ },
+ "1580": {
+  "id": 1580,
+  "block": 99,
+  "index": 12,
+  "text": " "
+ },
+ "1581": {
+  "id": 1581,
+  "block": 99,
+  "index": 13,
+  "text": "Configure custom columns..."
+ },
+ "1582": {
+  "id": 1582,
+  "block": 99,
+  "index": 14,
+  "text": "This archive contains the following Total Commander plugin/addon:"
+ },
+ "1583": {
+  "id": 1583,
+  "block": 99,
+  "index": 15,
+  "text": "Do you want to install it?"
+ },
+ "1584": {
+  "id": 1584,
+  "block": 100,
+  "index": 0,
+  "text": "Install to:"
+ },
+ "1585": {
+  "id": 1585,
+  "block": 100,
+  "index": 1,
+  "text": "Please close all lister windows first!"
+ },
+ "1586": {
+  "id": 1586,
+  "block": 100,
+  "index": 2,
+  "text": "An existing plugin was found with the same name, but is installed in a different directory.\nDo you want to remove it?"
+ },
+ "1587": {
+  "id": 1587,
+  "block": 100,
+  "index": 3,
+  "text": "Re-load selected thumbnails"
+ },
+ "1588": {
+  "id": 1588,
+  "block": 100,
+  "index": 4,
+  "text": "(Identical: %d, Different: %d, Unique left: %d, Unique right: %d)"
+ },
+ "1589": {
+  "id": 1589,
+  "block": 100,
+  "index": 5,
+  "text": "Custom fields by file type"
+ },
+ "1590": {
+  "id": 1590,
+  "block": 100,
+  "index": 6,
+  "text": "Please enter custom fields:"
+ },
+ "1591": {
+  "id": 1591,
+  "block": 100,
+  "index": 7,
+  "text": "default"
+ },
+ "1592": {
+  "id": 1592,
+  "block": 100,
+  "index": 8,
+  "text": "Add custom fields by file type"
+ },
+ "1593": {
+  "id": 1593,
+  "block": 100,
+  "index": 9,
+  "text": "Lister plugins"
+ },
+ "1594": {
+  "id": 1594,
+  "block": 100,
+  "index": 10,
+  "text": "ENTER"
+ },
+ "1595": {
+  "id": 1595,
+  "block": 100,
+  "index": 11,
+  "text": "Content plugins"
+ },
+ "1596": {
+  "id": 1596,
+  "block": 100,
+  "index": 12,
+  "text": "A plugin with this name is already installed in the following directory:"
+ },
+ "1597": {
+  "id": 1597,
+  "block": 100,
+  "index": 13,
+  "text": "Do you want to overwrite it?\nChoose 'No' to select a different location."
+ },
+ "1598": {
+  "id": 1598,
+  "block": 100,
+  "index": 14,
+  "text": "Configure this custom columns view..."
+ },
+ "1599": {
+  "id": 1599,
+  "block": 100,
+  "index": 15,
+  "text": "More Options &>>"
+ },
+ "1600": {
+  "id": 1600,
+  "block": 101,
+  "index": 0,
+  "text": "Rename existing target file"
+ },
+ "1601": {
+  "id": 1601,
+  "block": 101,
+  "index": 1,
+  "text": "Both files have been changed!"
+ },
+ "1602": {
+  "id": 1602,
+  "block": 101,
+  "index": 2,
+  "text": "The left file has changed!"
+ },
+ "1603": {
+  "id": 1603,
+  "block": 101,
+  "index": 3,
+  "text": "The right file has changed!"
+ },
+ "1604": {
+  "id": 1604,
+  "block": 101,
+  "index": 4,
+  "text": "Save &both;Save &left;Save &right\tSave both &as...;Save left as...;Save right as...\t&Don't save;Cancel"
+ },
+ "1605": {
+  "id": 1605,
+  "block": 101,
+  "index": 5,
+  "text": "Save &left;Save left &as...\t&Don't save;Cancel"
+ },
+ "1606": {
+  "id": 1606,
+  "block": 101,
+  "index": 6,
+  "text": "Save &right;Save right &as...\t&Don't save;Cancel"
+ },
+ "1607": {
+  "id": 1607,
+  "block": 101,
+  "index": 7,
+  "text": "The upper file has changed!"
+ },
+ "1608": {
+  "id": 1608,
+  "block": 101,
+  "index": 8,
+  "text": "The lower file has changed!"
+ },
+ "1609": {
+  "id": 1609,
+  "block": 101,
+  "index": 9,
+  "text": "Save &both;Save &upper;Save &lower\tSave both &as...;Save upper as...;Save lower as...\t&Don't save;Cancel"
+ },
+ "1610": {
+  "id": 1610,
+  "block": 101,
+  "index": 10,
+  "text": "Save &upper;Save upper &as...\t&Don't save;Cancel"
+ },
+ "1611": {
+  "id": 1611,
+  "block": 101,
+  "index": 11,
+  "text": "Save &lower;Save lower &as...\t&Don't save;Cancel"
+ },
+ "1612": {
+  "id": 1612,
+  "block": 101,
+  "index": 12,
+  "text": "Save"
+ },
+ "1613": {
+  "id": 1613,
+  "block": 101,
+  "index": 13,
+  "text": "You need to select one line in each panel from which recomparison should start!\nThis is useful to compare specific paragraphs not detected by auto-compare."
+ },
+ "1614": {
+  "id": 1614,
+  "block": 101,
+  "index": 14,
+  "text": "Use command MDTM to set the file time of uploaded files."
+ },
+ "1615": {
+  "id": 1615,
+  "block": 101,
+  "index": 15,
+  "text": "Send the file time in universal time (UTC=GMT=Greenwich mean time)."
+ },
+ "1616": {
+  "id": 1616,
+  "block": 102,
+  "index": 0,
+  "text": "Overwrite all older and of the same age"
+ },
+ "1617": {
+  "id": 1617,
+  "block": 102,
+  "index": 1,
+  "text": "Copy all &larger files (overwrite smaller)"
+ },
+ "1618": {
+  "id": 1618,
+  "block": 102,
+  "index": 2,
+  "text": "Copy all s&maller files (overwrite larger)"
+ },
+ "1619": {
+  "id": 1619,
+  "block": 102,
+  "index": 3,
+  "text": "Add current directories and settings to list..."
+ },
+ "1620": {
+  "id": 1620,
+  "block": 102,
+  "index": 4,
+  "text": "Delete selected entry from list..."
+ },
+ "1621": {
+  "id": 1621,
+  "block": 102,
+  "index": 5,
+  "text": "Can only add saved FTP connections!"
+ },
+ "1622": {
+  "id": 1622,
+  "block": 102,
+  "index": 6,
+  "text": "Save &sync options (Asymmetric, Subdirs, etc.)"
+ },
+ "1623": {
+  "id": 1623,
+  "block": 102,
+  "index": 7,
+  "text": "Save &display options (->, <-, dupes, etc.)"
+ },
+ "1624": {
+  "id": 1624,
+  "block": 102,
+  "index": 8,
+  "text": "Error, extension too long! Max. 15 characters supported!"
+ },
+ "1625": {
+  "id": 1625,
+  "block": 102,
+  "index": 9,
+  "text": "Error, could not load plugin!"
+ },
+ "1626": {
+  "id": 1626,
+  "block": 102,
+  "index": 10,
+  "text": "Click OK when you have closed the editor to load the changed names!"
+ },
+ "1627": {
+  "id": 1627,
+  "block": 102,
+  "index": 11,
+  "text": "File contains wrong number of lines: %i, should be %i!"
+ },
+ "1628": {
+  "id": 1628,
+  "block": 102,
+  "index": 12,
+  "text": "Error uploading file!"
+ },
+ "1629": {
+  "id": 1629,
+  "block": 102,
+  "index": 13,
+  "text": "%d level(s)"
+ },
+ "1630": {
+  "id": 1630,
+  "block": 102,
+  "index": 14,
+  "text": "Open list of saved sync directories+options"
+ },
+ "1631": {
+  "id": 1631,
+  "block": 102,
+  "index": 15,
+  "text": "Error: Directory [%s]\ralready exists!\rPlease specify a different name."
+ },
+ "1632": {
+  "id": 1632,
+  "block": 103,
+  "index": 0,
+  "text": "Please enter size of each archive in kbytes (1 kbyte=1024 Bytes):"
+ },
+ "1633": {
+  "id": 1633,
+  "block": 103,
+  "index": 1,
+  "text": "OpenSSL library not found!\nTo use SSL connections, please download the OpenSSL DLLs from the Internet and put them in the Total Commander directory!"
+ },
+ "1634": {
+  "id": 1634,
+  "block": 103,
+  "index": 2,
+  "text": "Foreground"
+ },
+ "1635": {
+  "id": 1635,
+  "block": 103,
+  "index": 3,
+  "text": "A directory with the name\n%s\nalready exists.\n\nDo you want to move the file/dir to this subdirectory?"
+ },
+ "1636": {
+  "id": 1636,
+  "block": 103,
+  "index": 4,
+  "text": "HTML Help not supported! Please download the help file in HLP format from www.ghisler.com."
+ },
+ "1637": {
+  "id": 1637,
+  "block": 103,
+  "index": 5,
+  "text": "New command name (em_xyz):"
+ },
+ "1638": {
+  "id": 1638,
+  "block": 103,
+  "index": 6,
+  "text": "Keep copy of existing command"
+ },
+ "1639": {
+  "id": 1639,
+  "block": 103,
+  "index": 7,
+  "text": "Change user command: %s"
+ },
+ "1640": {
+  "id": 1640,
+  "block": 103,
+  "index": 8,
+  "text": "Error setting the following attribute:"
+ },
+ "1641": {
+  "id": 1641,
+  "block": 103,
+  "index": 9,
+  "text": "Continue?"
+ },
+ "1642": {
+  "id": 1642,
+  "block": 103,
+  "index": 10,
+  "text": "This plugin does not support custom columns"
+ },
+ "1643": {
+  "id": 1643,
+  "block": 103,
+  "index": 11,
+  "text": "Save &paths"
+ },
+ "1644": {
+  "id": 1644,
+  "block": 103,
+  "index": 12,
+  "text": "|"
+ },
+ "1645": {
+  "id": 1645,
+  "block": 103,
+  "index": 13,
+  "text": "&Save"
+ },
+ "1646": {
+  "id": 1646,
+  "block": 103,
+  "index": 14,
+  "text": "Save parameters"
+ },
+ "1647": {
+  "id": 1647,
+  "block": 103,
+  "index": 15,
+  "text": "&Template name:"
+ },
+ "1648": {
+  "id": 1648,
+  "block": 104,
+  "index": 0,
+  "text": "This tab is locked! Open new Tab?"
+ },
+ "1649": {
+  "id": 1649,
+  "block": 104,
+  "index": 1,
+  "text": "Error loading plugin file!\n\nThe plugin probably needs some DLLs missing on your system."
+ },
+ "1650": {
+  "id": 1650,
+  "block": 104,
+  "index": 2,
+  "text": "This is not a valid plugin!\n\nYou can find valid plugin files on www.ghisler.com under section 'Addons'."
+ },
+ "1651": {
+  "id": 1651,
+  "block": 104,
+  "index": 3,
+  "text": "bytes/s"
+ },
+ "1652": {
+  "id": 1652,
+  "block": 104,
+  "index": 4,
+  "text": "kbytes/s"
+ },
+ "1653": {
+  "id": 1653,
+  "block": 104,
+  "index": 5,
+  "text": "h|m|s"
+ },
+ "1654": {
+  "id": 1654,
+  "block": 104,
+  "index": 6,
+  "text": "Preparing to pack:"
+ },
+ "1655": {
+  "id": 1655,
+  "block": 104,
+  "index": 7,
+  "text": "Function not implemented!"
+ },
+ "1656": {
+  "id": 1656,
+  "block": 104,
+  "index": 8,
+  "text": "Run as"
+ },
+ "1657": {
+  "id": 1657,
+  "block": 104,
+  "index": 9,
+  "text": "kB/s"
+ },
+ "1658": {
+  "id": 1658,
+  "block": 104,
+  "index": 10,
+  "text": "Refresh"
+ },
+ "1659": {
+  "id": 1659,
+  "block": 104,
+  "index": 11,
+  "text": "Error unpacking the following file (wrong password?):"
+ },
+ "1660": {
+  "id": 1660,
+  "block": 104,
+  "index": 12,
+  "text": "Please re-enter the password:"
+ },
+ "1661": {
+  "id": 1661,
+  "block": 104,
+  "index": 13,
+  "text": "Please enter the password for unpacking:"
+ },
+ "1662": {
+  "id": 1662,
+  "block": 104,
+  "index": 14,
+  "text": "Please enter the password for packing to the following archive:"
+ },
+ "1670": {
+  "id": 1670,
+  "block": 105,
+  "index": 6,
+  "text": "A directory with the name\n%s\nalready exists.\n\nDo you want to copy the file/dir to this subdirectory?"
+ },
+ "1671": {
+  "id": 1671,
+  "block": 105,
+  "index": 7,
+  "text": "The target name length (%d) is more than 259 characters!"
+ },
+ "1672": {
+  "id": 1672,
+  "block": 105,
+  "index": 8,
+  "text": "Most programs will not be able to access a file/directory with such a long name!"
+ },
+ "1673": {
+  "id": 1673,
+  "block": 105,
+  "index": 9,
+  "text": "&Keep name;&Abort"
+ },
+ "1674": {
+  "id": 1674,
+  "block": 105,
+  "index": 10,
+  "text": "&Keep name;Keep &all;Abort\t&Skip;Ski&p all"
+ },
+ "1675": {
+  "id": 1675,
+  "block": 105,
+  "index": 11,
+  "text": "S&kip all which cannot be opened for reading"
+ },
+ "1676": {
+  "id": 1676,
+  "block": 105,
+  "index": 12,
+  "text": "Copy to all selected folders/links in the target &panel"
+ },
+ "1677": {
+  "id": 1677,
+  "block": 105,
+  "index": 13,
+  "text": "Please choose the operation you want to perform:"
+ },
+ "1678": {
+  "id": 1678,
+  "block": 105,
+  "index": 14,
+  "text": "Change &master password...;&Remove encryption (selected)...\t&Protect connections with master password...;&Cancel"
+ },
+ "1679": {
+  "id": 1679,
+  "block": 105,
+  "index": 15,
+  "text": "Protect this connection?"
+ },
+ "1680": {
+  "id": 1680,
+  "block": 106,
+  "index": 0,
+  "text": "Encoding (code page) number:"
+ },
+ "1681": {
+  "id": 1681,
+  "block": 106,
+  "index": 1,
+  "text": "Fatal error! Cannot find AES protection key!\nwcx_ftp.ini is damaged!"
+ },
+ "1682": {
+  "id": 1682,
+  "block": 106,
+  "index": 2,
+  "text": "Please enter the master password:"
+ },
+ "1683": {
+  "id": 1683,
+  "block": 106,
+  "index": 3,
+  "text": "Please enter the _NEW_ master password:"
+ },
+ "1684": {
+  "id": 1684,
+  "block": 106,
+  "index": 4,
+  "text": "Master Password"
+ },
+ "1685": {
+  "id": 1685,
+  "block": 106,
+  "index": 5,
+  "text": "WRONG PASSWORD!\nPlease try again!"
+ },
+ "1686": {
+  "id": 1686,
+  "block": 106,
+  "index": 6,
+  "text": "Please CONFIRM (re-enter) the master password:"
+ },
+ "1687": {
+  "id": 1687,
+  "block": 106,
+  "index": 7,
+  "text": "This function requires the latest wcmzip32.dll containing AES encryption!"
+ },
+ "1688": {
+  "id": 1688,
+  "block": 106,
+  "index": 8,
+  "text": "Failed to encrypt the password!"
+ },
+ "1689": {
+  "id": 1689,
+  "block": 106,
+  "index": 9,
+  "text": "Failed to decrypt the password!"
+ },
+ "1690": {
+  "id": 1690,
+  "block": 106,
+  "index": 10,
+  "text": "Copy these file properties:"
+ },
+ "1691": {
+  "id": 1691,
+  "block": 106,
+  "index": 11,
+  "text": "Copy file properties"
+ },
+ "1692": {
+  "id": 1692,
+  "block": 106,
+  "index": 12,
+  "text": "&Timestamp (date+time)"
+ },
+ "1693": {
+  "id": 1693,
+  "block": 106,
+  "index": 13,
+  "text": "File &attributes"
+ },
+ "1694": {
+  "id": 1694,
+  "block": 106,
+  "index": 14,
+  "text": "NTFS &permissions"
+ },
+ "1695": {
+  "id": 1695,
+  "block": 106,
+  "index": 15,
+  "text": "WARNING!\n\nIf you forget the master password, there will be NO way (not even for us) to get your encrypted passwords!"
+ },
+ "1696": {
+  "id": 1696,
+  "block": 107,
+  "index": 0,
+  "text": "We recommend that you write down the password on a sheet of paper, and store it in a SAFE place, e.g. in your wallet/purse or in a safe.\n\nContinue?"
+ },
+ "1697": {
+  "id": 1697,
+  "block": 107,
+  "index": 1,
+  "text": "Could not get the external IP address of the router!"
+ },
+ "1698": {
+  "id": 1698,
+  "block": 107,
+  "index": 2,
+  "text": "Show as menu"
+ },
+ "1699": {
+  "id": 1699,
+  "block": 107,
+  "index": 3,
+  "text": "Additionally, the last part of the name is %d characters long, which is longer than the maximum possible 256 characters!"
+ },
+ "1700": {
+  "id": 1700,
+  "block": 107,
+  "index": 4,
+  "text": "The file name is longer than the maximum possible %d characters and was cut!"
+ },
+ "1701": {
+  "id": 1701,
+  "block": 107,
+  "index": 5,
+  "text": "The file name contains characters ("
+ },
+ "1702": {
+  "id": 1702,
+  "block": 107,
+  "index": 6,
+  "text": "), which are not supported by the target!"
+ },
+ "1703": {
+  "id": 1703,
+  "block": 107,
+  "index": 7,
+  "text": "Would you like to convert these characters to not accented characters and underscores (_)?"
+ },
+ "1704": {
+  "id": 1704,
+  "block": 107,
+  "index": 8,
+  "text": "C&onvert;Convert &all;&Cancel\t&Skip;S&kip all\t&Rename;Rename a&ll"
+ },
+ "1705": {
+  "id": 1705,
+  "block": 107,
+  "index": 9,
+  "text": "The source file contains Unicode characters (even the alternative DOS name), so no access is possible! Continue with next file?"
+ },
+ "1706": {
+  "id": 1706,
+  "block": 107,
+  "index": 10,
+  "text": "Warning: You are trying to pack one or more files with Unicode names from a different code page!\nMost other ZIP packers like the Explorer cannot unpack such names!"
+ },
+ "1707": {
+  "id": 1707,
+  "block": 107,
+  "index": 11,
+  "text": "&Store these names as UTF-8 Unicode;Store &ALL names as UTF-8 Unicode\tStore these names in e&xtra field;Store all names with a&ccents in extra field\tStore &non-ANSI characters as question marks (?);A&bort packing"
+ },
+ "1708": {
+  "id": 1708,
+  "block": 107,
+  "index": 12,
+  "text": "Unfortunately this function doesn't support Unicode characters!"
+ },
+ "1709": {
+  "id": 1709,
+  "block": 107,
+  "index": 13,
+  "text": "Not supported"
+ },
+ "1710": {
+  "id": 1710,
+  "block": 107,
+  "index": 14,
+  "text": "&Skip;Skip &all\tA&bort"
+ },
+ "1711": {
+  "id": 1711,
+  "block": 107,
+  "index": 15,
+  "text": "Please enter a code page number. To add it to the menu, give a menu title, like this: ISO Latin1 (28591)"
+ },
+ "1712": {
+  "id": 1712,
+  "block": 108,
+  "index": 0,
+  "text": "This code page is not installed (Control Panel)!"
+ },
+ "1713": {
+  "id": 1713,
+  "block": 108,
+  "index": 1,
+  "text": "Delete selected encoding..."
+ },
+ "1714": {
+  "id": 1714,
+  "block": 108,
+  "index": 2,
+  "text": "Cannot delete folders with connections, please delete the connections first!"
+ },
+ "1715": {
+  "id": 1715,
+  "block": 108,
+  "index": 3,
+  "text": "Cannot delete directories which contain files or subdirectories! Please select them for deletion too!"
+ },
+ "1716": {
+  "id": 1716,
+  "block": 108,
+  "index": 4,
+  "text": "Cannot delete directories when option 'empty directories' is disabled!"
+ },
+ "1717": {
+  "id": 1717,
+  "block": 108,
+  "index": 5,
+  "text": "Change?"
+ },
+ "1718": {
+  "id": 1718,
+  "block": 108,
+  "index": 6,
+  "text": "Configure..."
+ },
+ "1719": {
+  "id": 1719,
+  "block": 108,
+  "index": 7,
+  "text": "Note: Cannot encrypt folders, please select the connections directly!"
+ },
+ "1720": {
+  "id": 1720,
+  "block": 108,
+  "index": 8,
+  "text": "%d connection(s) didn't have a password stored. Their selection was removed."
+ },
+ "1721": {
+  "id": 1721,
+  "block": 108,
+  "index": 9,
+  "text": "Remove encryption from all selected connections?"
+ },
+ "1722": {
+  "id": 1722,
+  "block": 108,
+  "index": 10,
+  "text": "Internal Associations"
+ },
+ "1723": {
+  "id": 1723,
+  "block": 108,
+  "index": 11,
+  "text": "This action name (%s) is not allowed!\n\n1. Actions must not start or end with spaces or dots\n2. They must not contain the equal sign '=' or Unicode characters\n3. Actions cannot be duplicated."
+ },
+ "1724": {
+  "id": 1724,
+  "block": 108,
+  "index": 12,
+  "text": "This action name (%s) already exists! Do you want to overwrite it?"
+ },
+ "1725": {
+  "id": 1725,
+  "block": 108,
+  "index": 13,
+  "text": "Open"
+ },
+ "1726": {
+  "id": 1726,
+  "block": 108,
+  "index": 14,
+  "text": "Internal"
+ },
+ "1727": {
+  "id": 1727,
+  "block": 108,
+  "index": 15,
+  "text": "Warning: Files packed with strength 10 (LZMA) can not be unpacked by all ZIP unpackers! Continue?"
+ },
+ "1728": {
+  "id": 1728,
+  "block": 109,
+  "index": 0,
+  "text": "Secure Input (keyboard hook)"
+ },
+ "1729": {
+  "id": 1729,
+  "block": 109,
+  "index": 1,
+  "text": "drop"
+ },
+ "1730": {
+  "id": 1730,
+  "block": 109,
+  "index": 2,
+  "text": "Copying new user rights to all contained files, please WAIT!"
+ },
+ "1731": {
+  "id": 1731,
+  "block": 109,
+  "index": 3,
+  "text": "User-defined compare functions by file type"
+ },
+ "1732": {
+  "id": 1732,
+  "block": 109,
+  "index": 4,
+  "text": "Compare as text|Random number"
+ },
+ "1733": {
+  "id": 1733,
+  "block": 109,
+  "index": 5,
+  "text": "&Auto-rename decoded files"
+ },
+ "1734": {
+  "id": 1734,
+  "block": 109,
+  "index": 6,
+  "text": "Pack files"
+ },
+ "1735": {
+  "id": 1735,
+  "block": 109,
+  "index": 7,
+  "text": "Renaming"
+ },
+ "1736": {
+  "id": 1736,
+  "block": 109,
+  "index": 8,
+  "text": "Rename"
+ },
+ "1737": {
+  "id": 1737,
+  "block": 109,
+  "index": 9,
+  "text": "Replace only once per file"
+ },
+ "1738": {
+  "id": 1738,
+  "block": 109,
+  "index": 10,
+  "text": "Replace also in file extensions"
+ },
+ "1739": {
+  "id": 1739,
+  "block": 109,
+  "index": 11,
+  "text": "Error!\nThis plugin is 32-bit only, but you are using the 64-bit version of Total Commander. Please look for a 64-bit version of this plugin on www.ghisler.com or other plugin sites!"
+ },
+ "1740": {
+  "id": 1740,
+  "block": 109,
+  "index": 12,
+  "text": "Could not access %d folder(s):"
+ },
+ "1741": {
+  "id": 1741,
+  "block": 109,
+  "index": 13,
+  "text": "Add to &submenu"
+ },
+ "1742": {
+  "id": 1742,
+  "block": 109,
+  "index": 14,
+  "text": "decode html characters (text)|decode html characters (utf-8)|decode html characters (utf-16)"
+ },
+ "1743": {
+  "id": 1743,
+  "block": 109,
+  "index": 15,
+  "text": "Drive combobox"
+ },
+ "1744": {
+  "id": 1744,
+  "block": 110,
+  "index": 0,
+  "text": "Rename"
+ },
+ "1745": {
+  "id": 1745,
+  "block": 110,
+  "index": 1,
+  "text": "View"
+ },
+ "1746": {
+  "id": 1746,
+  "block": 110,
+  "index": 2,
+  "text": "Edit"
+ },
+ "1747": {
+  "id": 1747,
+  "block": 110,
+  "index": 3,
+  "text": "Copy"
+ },
+ "1748": {
+  "id": 1748,
+  "block": 110,
+  "index": 4,
+  "text": "Move"
+ },
+ "1749": {
+  "id": 1749,
+  "block": 110,
+  "index": 5,
+  "text": "New folder"
+ },
+ "1750": {
+  "id": 1750,
+  "block": 110,
+  "index": 6,
+  "text": "Delete"
+ },
+ "1751": {
+  "id": 1751,
+  "block": 110,
+  "index": 7,
+  "text": "Main menu"
+ },
+ "1752": {
+  "id": 1752,
+  "block": 110,
+  "index": 8,
+  "text": "Tab menu"
+ },
+ "1753": {
+  "id": 1753,
+  "block": 110,
+  "index": 9,
+  "text": "Context menu"
+ },
+ "1754": {
+  "id": 1754,
+  "block": 110,
+  "index": 10,
+  "text": "Properties"
+ },
+ "1760": {
+  "id": 1760,
+  "block": 111,
+  "index": 0,
+  "text": "Title bar for file panels:"
+ },
+ "1761": {
+  "id": 1761,
+  "block": 111,
+  "index": 1,
+  "text": "Active side: Text"
+ },
+ "1762": {
+  "id": 1762,
+  "block": 111,
+  "index": 2,
+  "text": "Active side: Background"
+ },
+ "1763": {
+  "id": 1763,
+  "block": 111,
+  "index": 3,
+  "text": "Inactive Side: Text"
+ },
+ "1764": {
+  "id": 1764,
+  "block": 111,
+  "index": 4,
+  "text": "Inactive Side: Background"
+ },
+ "1765": {
+  "id": 1765,
+  "block": 111,
+  "index": 5,
+  "text": "Synchronize directories:"
+ },
+ "1766": {
+  "id": 1766,
+  "block": 111,
+  "index": 6,
+  "text": "Selection: Background"
+ },
+ "1767": {
+  "id": 1767,
+  "block": 111,
+  "index": 7,
+  "text": "Text with no differences"
+ },
+ "1768": {
+  "id": 1768,
+  "block": 111,
+  "index": 8,
+  "text": "Text background (no differences)"
+ },
+ "1769": {
+  "id": 1769,
+  "block": 111,
+  "index": 9,
+  "text": "Text background (lines with differences)"
+ },
+ "1770": {
+  "id": 1770,
+  "block": 111,
+  "index": 10,
+  "text": "Selected lines: Text"
+ },
+ "1771": {
+  "id": 1771,
+  "block": 111,
+  "index": 11,
+  "text": "Selected lines: Background"
+ },
+ "1772": {
+  "id": 1772,
+  "block": 111,
+  "index": 12,
+  "text": "Unchanged"
+ },
+ "1773": {
+  "id": 1773,
+  "block": 111,
+  "index": 13,
+  "text": "Add new view mode"
+ },
+ "1774": {
+  "id": 1774,
+  "block": 111,
+  "index": 14,
+  "text": "Parent folder"
+ },
+ "1775": {
+  "id": 1775,
+  "block": 111,
+  "index": 15,
+  "text": "Grandparent folder"
+ },
+ "1776": {
+  "id": 1776,
+  "block": 112,
+  "index": 0,
+  "text": "Name with extension"
+ },
+ "1777": {
+  "id": 1777,
+  "block": 112,
+  "index": 1,
+  "text": "Date (country settings)"
+ },
+ "1778": {
+  "id": 1778,
+  "block": 112,
+  "index": 2,
+  "text": "Time (country settings)"
+ },
+ "1779": {
+  "id": 1779,
+  "block": 112,
+  "index": 3,
+  "text": "All characters after this position in uppercase"
+ },
+ "1780": {
+  "id": 1780,
+  "block": 112,
+  "index": 4,
+  "text": "All characters after this position in lowercase"
+ },
+ "1781": {
+  "id": 1781,
+  "block": 112,
+  "index": 5,
+  "text": "First letter of each word uppercase after this position"
+ },
+ "1782": {
+  "id": 1782,
+  "block": 112,
+  "index": 6,
+  "text": "All characters after this position again as in original name"
+ },
+ "1783": {
+  "id": 1783,
+  "block": 112,
+  "index": 7,
+  "text": "Square bracket: open"
+ },
+ "1784": {
+  "id": 1784,
+  "block": 112,
+  "index": 8,
+  "text": "Square bracket: close"
+ },
+ "1785": {
+  "id": 1785,
+  "block": 112,
+  "index": 9,
+  "text": "Extension"
+ },
+ "1786": {
+  "id": 1786,
+  "block": 112,
+  "index": 10,
+  "text": "Full path+name"
+ },
+ "1787": {
+  "id": 1787,
+  "block": 112,
+  "index": 11,
+  "text": "Measure first character from the end"
+ },
+ "1788": {
+  "id": 1788,
+  "block": 112,
+  "index": 12,
+  "text": "Measure last character from the end"
+ },
+ "1789": {
+  "id": 1789,
+  "block": 112,
+  "index": 13,
+  "text": "Use [first,length] instead of [first-last]"
+ },
+ "1790": {
+  "id": 1790,
+  "block": 112,
+  "index": 14,
+  "text": "An update is available:"
+ },
+ "1791": {
+  "id": 1791,
+  "block": 112,
+  "index": 15,
+  "text": "Visit homepage to download?"
+ },
+ "1792": {
+  "id": 1792,
+  "block": 113,
+  "index": 0,
+  "text": "Total Commander is up to date."
+ },
+ "1793": {
+  "id": 1793,
+  "block": 113,
+  "index": 1,
+  "text": "Setting date/time"
+ },
+ "1794": {
+  "id": 1794,
+  "block": 113,
+  "index": 2,
+  "text": "Configure view modes"
+ },
+ "1795": {
+  "id": 1795,
+  "block": 113,
+  "index": 3,
+  "text": "Warning: Currently the Explorer is hiding extensions of known file types. This also affects virtual folders in Total Commander."
+ },
+ "1796": {
+  "id": 1796,
+  "block": 113,
+  "index": 4,
+  "text": "Do you want to always show all extensions? This setting works in ALL Windows programs."
+ },
+ "1797": {
+  "id": 1797,
+  "block": 113,
+  "index": 5,
+  "text": "Do you want to enable automatic update checks?"
+ },
+ "1798": {
+  "id": 1798,
+  "block": 113,
+  "index": 6,
+  "text": "Set default icon library"
+ },
+ "1799": {
+  "id": 1799,
+  "block": 113,
+  "index": 7,
+  "text": "Automatic update checks are enabled. Do you want to DISABLE automatic update checks?"
+ },
+ "1800": {
+  "id": 1800,
+  "block": 113,
+  "index": 8,
+  "text": "Program start"
+ },
+ "1801": {
+  "id": 1801,
+  "block": 113,
+  "index": 9,
+  "text": "Program shutdown"
+ },
+ "1802": {
+  "id": 1802,
+  "block": 113,
+  "index": 10,
+  "text": "Copy"
+ },
+ "1803": {
+  "id": 1803,
+  "block": 113,
+  "index": 11,
+  "text": "Move"
+ },
+ "1804": {
+  "id": 1804,
+  "block": 113,
+  "index": 12,
+  "text": "Shortcut"
+ },
+ "1805": {
+  "id": 1805,
+  "block": 113,
+  "index": 13,
+  "text": "NewFolder"
+ },
+ "1806": {
+  "id": 1806,
+  "block": 113,
+  "index": 14,
+  "text": "Delete"
+ },
+ "1807": {
+  "id": 1807,
+  "block": 113,
+  "index": 15,
+  "text": "DeleteFolder"
+ },
+ "1808": {
+  "id": 1808,
+  "block": 114,
+  "index": 0,
+  "text": "Pack"
+ },
+ "1809": {
+  "id": 1809,
+  "block": 114,
+  "index": 1,
+  "text": "Unpack"
+ },
+ "1810": {
+  "id": 1810,
+  "block": 114,
+  "index": 2,
+  "text": "Test"
+ },
+ "1811": {
+  "id": 1811,
+  "block": 114,
+  "index": 3,
+  "text": "CreateFile"
+ },
+ "1812": {
+  "id": 1812,
+  "block": 114,
+  "index": 4,
+  "text": "Lister"
+ },
+ "1900": {
+  "id": 1900,
+  "block": 119,
+  "index": 12,
+  "text": "Error:"
+ },
+ "1901": {
+  "id": 1901,
+  "block": 119,
+  "index": 13,
+  "text": "Failed"
+ },
+ "1902": {
+  "id": 1902,
+  "block": 119,
+  "index": 14,
+  "text": "Aborted"
+ },
+ "1903": {
+  "id": 1903,
+  "block": 119,
+  "index": 15,
+  "text": "Skipped"
+ },
+ "1904": {
+  "id": 1904,
+  "block": 120,
+  "index": 0,
+  "text": "Not found"
+ },
+ "1905": {
+  "id": 1905,
+  "block": 120,
+  "index": 1,
+  "text": "Identical"
+ },
+ "1906": {
+  "id": 1906,
+  "block": 120,
+  "index": 2,
+  "text": "Read error"
+ },
+ "1907": {
+  "id": 1907,
+  "block": 120,
+  "index": 3,
+  "text": "Write error"
+ },
+ "1908": {
+  "id": 1908,
+  "block": 120,
+  "index": 4,
+  "text": "Invalid name"
+ },
+ "1909": {
+  "id": 1909,
+  "block": 120,
+  "index": 5,
+  "text": "Packer not found"
+ },
+ "1910": {
+  "id": 1910,
+  "block": 120,
+  "index": 6,
+  "text": "Temp file error"
+ },
+ "1911": {
+  "id": 1911,
+  "block": 120,
+  "index": 7,
+  "text": "Delete failed"
+ },
+ "1912": {
+  "id": 1912,
+  "block": 120,
+  "index": 8,
+  "text": "CRC error"
+ },
+ "1913": {
+  "id": 1913,
+  "block": 120,
+  "index": 9,
+  "text": "No files"
+ },
+ "1914": {
+  "id": 1914,
+  "block": 120,
+  "index": 10,
+  "text": "Too big"
+ },
+ "1915": {
+  "id": 1915,
+  "block": 120,
+  "index": 11,
+  "text": "Too many files"
+ },
+ "1916": {
+  "id": 1916,
+  "block": 120,
+  "index": 12,
+  "text": "Bad parameter(s)"
+ },
+ "1917": {
+  "id": 1917,
+  "block": 120,
+  "index": 13,
+  "text": "Archive bad"
+ },
+ "1918": {
+  "id": 1918,
+  "block": 120,
+  "index": 14,
+  "text": "Not supported"
+ },
+ "1919": {
+  "id": 1919,
+  "block": 120,
+  "index": 15,
+  "text": "Encrypted"
+ },
+ "1920": {
+  "id": 1920,
+  "block": 121,
+  "index": 0,
+  "text": "Module in use"
+ },
+ "1921": {
+  "id": 1921,
+  "block": 121,
+  "index": 1,
+  "text": "File exists"
+ },
+ "1922": {
+  "id": 1922,
+  "block": 121,
+  "index": 2,
+  "text": "Postponed"
+ },
+ "2001": {
+  "id": 2001,
+  "block": 126,
+  "index": 1,
+  "text": "Computer (drive overview)"
+ },
+ "2002": {
+  "id": 2002,
+  "block": 126,
+  "index": 2,
+  "text": "My Documents (directory)"
+ },
+ "2003": {
+  "id": 2003,
+  "block": 126,
+  "index": 3,
+  "text": "The following files/folders could not be deleted:"
+ },
+ "2004": {
+  "id": 2004,
+  "block": 126,
+  "index": 4,
+  "text": "Try again?"
+ },
+ "2005": {
+  "id": 2005,
+  "block": 126,
+  "index": 5,
+  "text": "Do you want to skip searching in the following directory:"
+ },
+ "2006": {
+  "id": 2006,
+  "block": 126,
+  "index": 6,
+  "text": "K&eep relative paths (relative to current directory)"
+ },
+ "2007": {
+  "id": 2007,
+  "block": 126,
+  "index": 7,
+  "text": "Foreground"
+ },
+ "2008": {
+  "id": 2008,
+  "block": 126,
+  "index": 8,
+  "text": "Error in plugin search string!"
+ },
+ "2009": {
+  "id": 2009,
+  "block": 126,
+  "index": 9,
+  "text": "ESC is pressed - operation aborted!\nThe ESC key seems to be stuck - press to release!"
+ },
+ "2010": {
+  "id": 2010,
+  "block": 126,
+  "index": 10,
+  "text": "Search for selected text with Google"
+ },
+ "2011": {
+  "id": 2011,
+  "block": 126,
+  "index": 11,
+  "text": "Warning: No UNDO possible before that point!"
+ },
+ "2012": {
+  "id": 2012,
+  "block": 126,
+  "index": 12,
+  "text": "No folders selected!"
+ },
+ "2013": {
+  "id": 2013,
+  "block": 126,
+  "index": 13,
+  "text": "Total Commander can re-upload edited files automatically (without confirmation) to the server, as soon as they are saved.\n\nWould you like to enable that function?"
+ },
+ "2014": {
+  "id": 2014,
+  "block": 126,
+  "index": 14,
+  "text": "Warning: The file %s has been downloaded only partially. Do you still want to re-upload the changed file to the server?"
+ },
+ "2015": {
+  "id": 2015,
+  "block": 126,
+  "index": 15,
+  "text": "The file %s was stored as a reference to a different file in this archive. It cannot be unpacked separately!"
+ },
+ "2016": {
+  "id": 2016,
+  "block": 127,
+  "index": 0,
+  "text": "&Verify"
+ },
+ "2017": {
+  "id": 2017,
+  "block": 127,
+  "index": 1,
+  "text": "Remember &position"
+ },
+ "2018": {
+  "id": 2018,
+  "block": 127,
+  "index": 2,
+  "text": "&Ignore;Ignore &all\tA&bort"
+ },
+ "2019": {
+  "id": 2019,
+  "block": 127,
+  "index": 3,
+  "text": "Verifying"
+ },
+ "2020": {
+  "id": 2020,
+  "block": 127,
+  "index": 4,
+  "text": "Text search in plugins"
+ },
+ "2021": {
+  "id": 2021,
+  "block": 127,
+  "index": 5,
+  "text": "Enter a name for this search:"
+ },
+ "2022": {
+  "id": 2022,
+  "block": 127,
+  "index": 6,
+  "text": "Plugins:"
+ },
+ "2023": {
+  "id": 2023,
+  "block": 127,
+  "index": 7,
+  "text": "Too many plugin fields! You can either define one field of type 'full text' (shown with '!'), or multiple other fields."
+ },
+ "2024": {
+  "id": 2024,
+  "block": 127,
+  "index": 8,
+  "text": "All plugins"
+ },
+ "2025": {
+  "id": 2025,
+  "block": 127,
+  "index": 9,
+  "text": "WARNING: The file name contains characters typical for a virus/worm. Function aborted."
+ },
+ "2026": {
+  "id": 2026,
+  "block": 127,
+  "index": 10,
+  "text": "Change vertical button bar..."
+ },
+ "2027": {
+  "id": 2027,
+  "block": 127,
+  "index": 11,
+  "text": "Unsorted"
+ },
+ "2028": {
+  "id": 2028,
+  "block": 127,
+  "index": 12,
+  "text": "Ascending (0..9)"
+ },
+ "2029": {
+  "id": 2029,
+  "block": 127,
+  "index": 13,
+  "text": "Descending (9..0)"
+ },
+ "2030": {
+  "id": 2030,
+  "block": 127,
+  "index": 14,
+  "text": "Plain text"
+ },
+ "2031": {
+  "id": 2031,
+  "block": 127,
+  "index": 15,
+  "text": "Unicode"
+ },
+ "2032": {
+  "id": 2032,
+  "block": 128,
+  "index": 0,
+  "text": "Hide button bar"
+ },
+ "2033": {
+  "id": 2033,
+  "block": 128,
+  "index": 1,
+  "text": "Do you want to hide the vertical button bar? You can always unhide it via right click on the file panel separator."
+ },
+ "2034": {
+  "id": 2034,
+  "block": 128,
+  "index": 2,
+  "text": "Enter value for this command:"
+ },
+ "2035": {
+  "id": 2035,
+  "block": 128,
+  "index": 3,
+  "text": "Show vertical button bar"
+ },
+ "2036": {
+  "id": 2036,
+  "block": 128,
+  "index": 4,
+  "text": "Do you really want to move the selected file %s to the recycle bin?"
+ },
+ "2037": {
+  "id": 2037,
+  "block": 128,
+  "index": 5,
+  "text": "Do you really want to move the selected directory %s to the recycle bin?"
+ },
+ "2038": {
+  "id": 2038,
+  "block": 128,
+  "index": 6,
+  "text": "Do you really want to move the %i selected files/directories to the recycle bin?"
+ },
+ "2039": {
+  "id": 2039,
+  "block": 128,
+  "index": 7,
+  "text": "Move to recycle bin"
+ },
+ "2040": {
+  "id": 2040,
+  "block": 128,
+  "index": 8,
+  "text": "Permanently delete"
+ },
+ "2041": {
+  "id": 2041,
+  "block": 128,
+  "index": 9,
+  "text": "'Everything' is a search tool and search index for the NTFS file system.\n\n'Everything' isn't installed! Do you want to download it now?"
+ },
+ "2042": {
+  "id": 2042,
+  "block": 128,
+  "index": 10,
+  "text": "Cannot unpack because the archive has changed!"
+ },
+ "2043": {
+  "id": 2043,
+  "block": 128,
+  "index": 11,
+  "text": "Do you really want to delete the selected element?"
+ },
+ "2044": {
+  "id": 2044,
+  "block": 128,
+  "index": 12,
+  "text": "At least one file could not be moved to recycle bin!"
+ },
+ "2045": {
+  "id": 2045,
+  "block": 128,
+  "index": 13,
+  "text": "Do you want to delete it and all other files directly?"
+ },
+ "2046": {
+  "id": 2046,
+  "block": 128,
+  "index": 14,
+  "text": "USB harddisk\nUSB stick\nHarddisk/SSD\nNetwork drive\nCD/DVD\nRAM disk"
+ },
+ "2047": {
+  "id": 2047,
+  "block": 128,
+  "index": 15,
+  "text": "Create separate checksum files for each &directory"
+ },
+ "2048": {
+  "id": 2048,
+  "block": 129,
+  "index": 0,
+  "text": "This drive seems to be locked by Bitlocker! Unlock it?"
+ },
+ "2049": {
+  "id": 2049,
+  "block": 129,
+  "index": 1,
+  "text": "Please enter the Bitlocker password!"
+ },
+ "2050": {
+  "id": 2050,
+  "block": 129,
+  "index": 2,
+  "text": "Folder sizes not indexed! You need to enable this option in the settings of the tool 'Everything'."
+ },
+ "2051": {
+  "id": 2051,
+  "block": 129,
+  "index": 3,
+  "text": "Search results (underline)"
+ },
+ "2052": {
+  "id": 2052,
+  "block": 129,
+  "index": 4,
+  "text": "&Always use UTF-8 in names"
+ },
+ "2053": {
+  "id": 2053,
+  "block": 129,
+  "index": 5,
+  "text": "&Unix format: line breaks, '/' in paths"
+ },
+ "2054": {
+  "id": 2054,
+  "block": 129,
+  "index": 6,
+  "text": "Lister: view methods by file type"
+ },
+ "2055": {
+  "id": 2055,
+  "block": 129,
+  "index": 7,
+  "text": "Please choose default view modes:"
+ },
+ "2056": {
+  "id": 2056,
+  "block": 129,
+  "index": 8,
+  "text": "Copy via local PC (slow)"
+ },
+ "2057": {
+  "id": 2057,
+  "block": 129,
+  "index": 9,
+  "text": "Position"
+ },
+ "2058": {
+  "id": 2058,
+  "block": 129,
+  "index": 10,
+  "text": "Auto|UTF-8|ANSI|ASCII|MacOS|Eastern|Cyrillic|Western|Greek|Turk|Hebrew|Arabic|Baltic|Viet|Chinese|Taiwanese|Korean|Thai|DOS-USA|DOS-Latin1|KOI8-R"
+ },
+ "2059": {
+  "id": 2059,
+  "block": 129,
+  "index": 11,
+  "text": "Auto-detect"
+ },
+ "2060": {
+  "id": 2060,
+  "block": 129,
+  "index": 12,
+  "text": "UTF-&8"
+ },
+ "2061": {
+  "id": 2061,
+  "block": 129,
+  "index": 13,
+  "text": "path length|case sensitive name|case sensitive in folder|"
+ },
+ "2062": {
+  "id": 2062,
+  "block": 129,
+  "index": 14,
+  "text": "Paste shortcut"
+ },
+ "2063": {
+  "id": 2063,
+  "block": 129,
+  "index": 15,
+  "text": "Recently closed tabs"
+ },
+ "2064": {
+  "id": 2064,
+  "block": 130,
+  "index": 0,
+  "text": "Size"
+ },
+ "2065": {
+  "id": 2065,
+  "block": 130,
+  "index": 1,
+  "text": "Dark Mode:"
+ },
+ "2066": {
+  "id": 2066,
+  "block": 130,
+  "index": 2,
+  "text": "Highlight"
+ },
+ "2067": {
+  "id": 2067,
+  "block": 130,
+  "index": 3,
+  "text": "'Everything' isn't installed!"
+ },
+ "2068": {
+  "id": 2068,
+  "block": 130,
+  "index": 4,
+  "text": "The installed version of 'Everything' is too old!"
+ },
+ "2069": {
+  "id": 2069,
+  "block": 130,
+  "index": 5,
+  "text": "'Everything' is currently busy!"
+ },
+ "2070": {
+  "id": 2070,
+  "block": 130,
+  "index": 6,
+  "text": "The file\n%s\nis larger than 4GB!\n\nThis is too large for the file system on the target drive!"
+ },
+ "2071": {
+  "id": 2071,
+  "block": 130,
+  "index": 7,
+  "text": "Explorer"
+ },
+ "2072": {
+  "id": 2072,
+  "block": 130,
+  "index": 8,
+  "text": "Save the following overwrite action as default?"
+ },
+ "2073": {
+  "id": 2073,
+  "block": 130,
+  "index": 9,
+  "text": "Hint windows:"
+ },
+ "2074": {
+  "id": 2074,
+  "block": 130,
+  "index": 10,
+  "text": "Border"
+ },
+ "2075": {
+  "id": 2075,
+  "block": 130,
+  "index": 11,
+  "text": "Text"
+ },
+ "2076": {
+  "id": 2076,
+  "block": 130,
+  "index": 12,
+  "text": "Selected"
+ },
+ "2077": {
+  "id": 2077,
+  "block": 130,
+  "index": 13,
+  "text": "Cursor"
+ },
+ "2078": {
+  "id": 2078,
+  "block": 130,
+  "index": 14,
+  "text": "Selected+Cursor"
+ },
+ "2079": {
+  "id": 2079,
+  "block": 130,
+  "index": 15,
+  "text": "Specify file type"
+ },
+ "2080": {
+  "id": 2080,
+  "block": 131,
+  "index": 0,
+  "text": "Plugins are disabled"
+ },
+ "2081": {
+  "id": 2081,
+  "block": 131,
+  "index": 1,
+  "text": "Settings files:"
+ },
+ "2082": {
+  "id": 2082,
+  "block": 131,
+  "index": 2,
+  "text": "Program file:"
+ },
+ "2083": {
+  "id": 2083,
+  "block": 131,
+  "index": 3,
+  "text": "Main Window"
+ },
+ "2084": {
+  "id": 2084,
+  "block": 131,
+  "index": 4,
+  "text": "Applying filter:"
+ },
+ "2085": {
+  "id": 2085,
+  "block": 131,
+  "index": 5,
+  "text": "Pasting lines:"
+ },
+ "2086": {
+  "id": 2086,
+  "block": 131,
+  "index": 6,
+  "text": "Operation not permitted! The selection spans over multiple blocks of differences."
+ },
+ "2087": {
+  "id": 2087,
+  "block": 131,
+  "index": 7,
+  "text": "This is a Total Commander key for:\n%s\n\nDo you want to install it?"
+ },
+ "2088": {
+  "id": 2088,
+  "block": 131,
+  "index": 8,
+  "text": "Copy it to a directory in your profile"
+ },
+ "2089": {
+  "id": 2089,
+  "block": 131,
+  "index": 9,
+  "text": "Copy all INI files from this directory to a directory in your profile"
+ },
+ "2090": {
+  "id": 2090,
+  "block": 131,
+  "index": 10,
+  "text": "Grant yourself write rights (requires administrator rights)"
+ },
+ "2091": {
+  "id": 2091,
+  "block": 131,
+  "index": 11,
+  "text": "Search filter"
+ },
+ "2092": {
+  "id": 2092,
+  "block": 131,
+  "index": 12,
+  "text": "Jump by"
+ },
+ "2093": {
+  "id": 2093,
+  "block": 131,
+  "index": 13,
+  "text": "Play"
+ },
+ "2094": {
+  "id": 2094,
+  "block": 131,
+  "index": 14,
+  "text": "Pause"
+ },
+ "2095": {
+  "id": 2095,
+  "block": 131,
+  "index": 15,
+  "text": "Slower"
+ },
+ "2096": {
+  "id": 2096,
+  "block": 132,
+  "index": 0,
+  "text": "Faster"
+ },
+ "2097": {
+  "id": 2097,
+  "block": 132,
+  "index": 1,
+  "text": "Single step"
+ },
+ "2098": {
+  "id": 2098,
+  "block": 132,
+  "index": 2,
+  "text": "seconds"
+ },
+ "2099": {
+  "id": 2099,
+  "block": 132,
+  "index": 3,
+  "text": "Mute"
+ },
+ "2100": {
+  "id": 2100,
+  "block": 132,
+  "index": 4,
+  "text": "Playback speed"
+ },
+ "2101": {
+  "id": 2101,
+  "block": 132,
+  "index": 5,
+  "text": "partner file with other extension|ZoneId|HostUrl|ReferrerUrl|"
+ },
+ "2102": {
+  "id": 2102,
+  "block": 132,
+  "index": 6,
+  "text": "Cannot close this dialog, because another dialog was opened AFTER this dialog in another Total Commander window.\n\nPlease close that other dialog first! Click OK to switch to it."
+ },
+ "2103": {
+  "id": 2103,
+  "block": 132,
+  "index": 7,
+  "text": "Text file"
+ },
+ "2104": {
+  "id": 2104,
+  "block": 132,
+  "index": 8,
+  "text": "'Find text' contains characters which cannot be converted to ANSI/ASCII!"
+ },
+ "2105": {
+  "id": 2105,
+  "block": 132,
+  "index": 9,
+  "text": "Double click menu item to hide/show it (add/remove the character)"
+ },
+ "2106": {
+  "id": 2106,
+  "block": 132,
+  "index": 10,
+  "text": "Cover image"
+ },
+ "2107": {
+  "id": 2107,
+  "block": 132,
+  "index": 11,
+  "text": "Tag Present|Title|Artist|Album|Release Year|Description|Track Nr|Genre|"
+ },
+ "2108": {
+  "id": 2108,
+  "block": 132,
+  "index": 12,
+  "text": "H:"
+ },
+ "2109": {
+  "id": 2109,
+  "block": 132,
+  "index": 13,
+  "text": "V:"
+ },
+ "2110": {
+  "id": 2110,
+  "block": 132,
+  "index": 14,
+  "text": "Enter separator characters (e.g. punctuation):"
+ },
+ "2111": {
+  "id": 2111,
+  "block": 132,
+  "index": 15,
+  "text": "&Finish copying the current file"
+ },
+ "2112": {
+  "id": 2112,
+  "block": 133,
+  "index": 0,
+  "text": "separate"
+ },
+ "2113": {
+  "id": 2113,
+  "block": 133,
+  "index": 1,
+  "text": "Media player controls: Text"
+ },
+ "2114": {
+  "id": 2114,
+  "block": 133,
+  "index": 2,
+  "text": "Media player controls: Background"
+ },
+ "2115": {
+  "id": 2115,
+  "block": 133,
+  "index": 3,
+  "text": "&Show all entries\tAlt+Shift+Down"
+ },
+ "2116": {
+  "id": 2116,
+  "block": 133,
+  "index": 4,
+  "text": "&Open in new tab\tShift+Enter"
+ },
+ "2117": {
+  "id": 2117,
+  "block": 133,
+  "index": 5,
+  "text": "Open in other &panel"
+ },
+ "2118": {
+  "id": 2118,
+  "block": 133,
+  "index": 6,
+  "text": "Open in &new tab in other panel\tCtrl+Shift+Up"
+ },
+ "2119": {
+  "id": 2119,
+  "block": 133,
+  "index": 7,
+  "text": "Copy &as path\tCtrl+C"
+ },
+ "2120": {
+  "id": 2120,
+  "block": 133,
+  "index": 8,
+  "text": "&Remove directory from history\tShift+Delete"
+ },
+ "2121": {
+  "id": 2121,
+  "block": 133,
+  "index": 9,
+  "text": "Re&verse order"
+ },
+ "2122": {
+  "id": 2122,
+  "block": 133,
+  "index": 10,
+  "text": "Show most &frequently used directories"
+ },
+ "2123": {
+  "id": 2123,
+  "block": 133,
+  "index": 11,
+  "text": "Numeric keypad"
+ },
+ "2124": {
+  "id": 2124,
+  "block": 133,
+  "index": 12,
+  "text": "Show list of all tabs\tCtrl+Shift+A"
+ },
+ "2125": {
+  "id": 2125,
+  "block": 133,
+  "index": 13,
+  "text": "Rename older target files, skip newer"
+ },
+ "2126": {
+  "id": 2126,
+  "block": 133,
+  "index": 14,
+  "text": "&Sort by name\tCtrl+N"
+ },
+ "2127": {
+  "id": 2127,
+  "block": 133,
+  "index": 15,
+  "text": "&Configure history..."
+ },
+ "2128": {
+  "id": 2128,
+  "block": 134,
+  "index": 0,
+  "text": "Delete file:"
+ },
+ "2129": {
+  "id": 2129,
+  "block": 134,
+  "index": 1,
+  "text": "Remove from wincmd.ini:"
+ },
+ "2130": {
+  "id": 2130,
+  "block": 134,
+  "index": 2,
+  "text": "Ctrl+Left|Ctrl+Right"
+ },
+ "2131": {
+  "id": 2131,
+  "block": 134,
+  "index": 3,
+  "text": "Horizontal lines"
+ },
+ "2132": {
+  "id": 2132,
+  "block": 134,
+  "index": 4,
+  "text": "Folders only (on/off): The name [N] includes the extension, [E] is not used"
+ },
+ "2133": {
+  "id": 2133,
+  "block": 134,
+  "index": 5,
+  "text": "Show &last visited tabs first\tCtrl+L"
+ },
+ "2134": {
+  "id": 2134,
+  "block": 134,
+  "index": 6,
+  "text": "unlimited"
+ },
+ "2135": {
+  "id": 2135,
+  "block": 134,
+  "index": 7,
+  "text": "Last &visited first"
+ },
+ "2136": {
+  "id": 2136,
+  "block": 134,
+  "index": 8,
+  "text": "Ctrl+Tab switches to last &visited"
+ },
+ "2137": {
+  "id": 2137,
+  "block": 134,
+  "index": 9,
+  "text": "Directory %s not found!"
+ },
+ "2138": {
+  "id": 2138,
+  "block": 134,
+  "index": 10,
+  "text": "This font does not use the ASCII/DOS character set. Do you want to manually set the character set to ASCII/DOS?"
+ },
+ "4001": {
+  "id": 4001,
+  "block": 251,
+  "index": 1,
+  "text": "OK"
+ },
+ "4002": {
+  "id": 4002,
+  "block": 251,
+  "index": 2,
+  "text": "Cancel"
+ },
+ "4003": {
+  "id": 4003,
+  "block": 251,
+  "index": 3,
+  "text": "Help"
+ },
+ "4004": {
+  "id": 4004,
+  "block": 251,
+  "index": 4,
+  "text": "&Background"
+ },
+ "30000": {
+  "id": 30000,
+  "block": 1876,
+  "index": 0,
+  "text": "Go to position (in %)"
+ },
+ "30001": {
+  "id": 30001,
+  "block": 1876,
+  "index": 1,
+  "text": "Disk read error!"
+ },
+ "30002": {
+  "id": 30002,
+  "block": 1876,
+  "index": 2,
+  "text": "File not found!"
+ },
+ "30003": {
+  "id": 30003,
+  "block": 1876,
+  "index": 3,
+  "text": "Enter search text"
+ },
+ "30004": {
+  "id": 30004,
+  "block": 1876,
+  "index": 4,
+  "text": "Search aborted"
+ },
+ "30005": {
+  "id": 30005,
+  "block": 1876,
+  "index": 5,
+  "text": "Not found:"
+ },
+ "30006": {
+  "id": 30006,
+  "block": 1876,
+  "index": 6,
+  "text": "Nothing selected!"
+ },
+ "30008": {
+  "id": 30008,
+  "block": 1876,
+  "index": 8,
+  "text": "Not enough memory!"
+ },
+ "30009": {
+  "id": 30009,
+  "block": 1876,
+  "index": 9,
+  "text": "Search path not found!"
+ },
+ "30010": {
+  "id": 30010,
+  "block": 1876,
+  "index": 10,
+  "text": "Wrong Windows version!"
+ },
+ "30011": {
+  "id": 30011,
+  "block": 1876,
+  "index": 11,
+  "text": "Unknown file format!"
+ },
+ "30012": {
+  "id": 30012,
+  "block": 1876,
+  "index": 12,
+  "text": "Error executing program!"
+ }
+}

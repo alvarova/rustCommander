@@ -1,0 +1,683 @@
+{
+ "DOWNDLG": {
+  "format": "DLGTEMPLATEEX",
+  "style": "0x80ca00c0",
+  "title": "Total Commander",
+  "rect": [
+   86,
+   95,
+   197,
+   41
+  ],
+  "font": [
+   8,
+   "MS Sans Serif"
+  ],
+  "items": [
+   {
+    "id": 100,
+    "class": "#130",
+    "text": "-",
+    "style": "0x5002008c",
+    "rect": [
+     3,
+     3,
+     193,
+     9
+    ]
+   },
+   {
+    "id": 101,
+    "class": "msctls_progress32",
+    "text": "",
+    "style": "0x50000000",
+    "rect": [
+     3,
+     15,
+     125,
+     11
+    ]
+   },
+   {
+    "id": 102,
+    "class": "#130",
+    "text": "0%",
+    "style": "0x50020000",
+    "rect": [
+     130,
+     16,
+     17,
+     9
+    ]
+   },
+   {
+    "id": 106,
+    "class": "#128",
+    "text": "Pause",
+    "style": "0x50010000",
+    "rect": [
+     149,
+     13,
+     47,
+     14
+    ]
+   },
+   {
+    "id": 140,
+    "class": "#128",
+    "text": "Foreground",
+    "style": "0x50010000",
+    "rect": [
+     149,
+     27,
+     47,
+     14
+    ]
+   },
+   {
+    "id": 107,
+    "class": "#128",
+    "text": "Speed limit",
+    "style": "0x50010003",
+    "rect": [
+     76,
+     44,
+     73,
+     12
+    ]
+   },
+   {
+    "id": 108,
+    "class": "#129",
+    "text": "",
+    "style": "0x50810080",
+    "rect": [
+     152,
+     44,
+     23,
+     12
+    ]
+   },
+   {
+    "id": 109,
+    "class": "#130",
+    "text": "k/s",
+    "style": "0x50020000",
+    "rect": [
+     176,
+     45,
+     30,
+     9
+    ]
+   },
+   {
+    "id": 110,
+    "class": "#130",
+    "text": "-",
+    "style": "0x5002008c",
+    "rect": [
+     3,
+     30,
+     47,
+     9
+    ]
+   },
+   {
+    "id": 111,
+    "class": "#130",
+    "text": "-",
+    "style": "0x50020082",
+    "rect": [
+     50,
+     30,
+     78,
+     9
+    ]
+   },
+   {
+    "id": 112,
+    "class": "#130",
+    "text": "",
+    "style": "0x4002008c",
+    "rect": [
+     3,
+     15,
+     125,
+     15
+    ]
+   }
+  ]
+ },
+ "DOWNDLGLIST1": {
+  "format": "DLGTEMPLATEEX",
+  "style": "0x86cf0040",
+  "title": "Total Commander",
+  "rect": [
+   86,
+   95,
+   194,
+   108
+  ],
+  "font": [
+   8,
+   ""
+  ],
+  "items": [
+   {
+    "id": 6881394,
+    "class": "f",
+    "text": "",
+    "style": "0x6e0061",
+    "rect": [
+     115,
+     32,
+     83,
+     101
+    ]
+   },
+   {
+    "id": 8585215,
+    "class": "-",
+    "text": "",
+    "style": "0x20003",
+    "rect": [
+     189,
+     9,
+     100,
+     0
+    ]
+   },
+   {
+    "id": 101,
+    "class": "msctls_progress32",
+    "text": "",
+    "style": "0x50000000",
+    "rect": [
+     3,
+     15,
+     168,
+     11
+    ]
+   },
+   {
+    "id": 102,
+    "class": "#130",
+    "text": "0%",
+    "style": "0x50020000",
+    "rect": [
+     174,
+     16,
+     19,
+     9
+    ]
+   },
+   {
+    "id": 103,
+    "class": "#131",
+    "text": "",
+    "style": "0x50b10129",
+    "rect": [
+     2,
+     29,
+     190,
+     62
+    ]
+   },
+   {
+    "id": 104,
+    "class": "#128",
+    "text": "+",
+    "style": "0x50010000",
+    "rect": [
+     2,
+     93,
+     14,
+     14
+    ]
+   },
+   {
+    "id": 105,
+    "class": "#128",
+    "text": "-",
+    "style": "0x50010000",
+    "rect": [
+     17,
+     93,
+     14,
+     14
+    ]
+   },
+   {
+    "id": 106,
+    "class": "#128",
+    "text": "&Pause",
+    "style": "0x50010000",
+    "rect": [
+     33,
+     93,
+     40,
+     14
+    ]
+   },
+   {
+    "id": 107,
+    "class": "#128",
+    "text": "Speed limit",
+    "style": "0x50010003",
+    "rect": [
+     75,
+     95,
+     72,
+     12
+    ]
+   },
+   {
+    "id": 108,
+    "class": "#129",
+    "text": "",
+    "style": "0x50810080",
+    "rect": [
+     148,
+     94,
+     27,
+     12
+    ]
+   }
+  ]
+ },
+ "DOWNDLGLIST1W": {
+  "format": "DLGTEMPLATEEX",
+  "style": "0x86cf0040",
+  "title": "Total Commander",
+  "rect": [
+   86,
+   95,
+   194,
+   108
+  ],
+  "font": [
+   8,
+   ""
+  ],
+  "items": [
+   {
+    "id": 6357075,
+    "class": "ns Serif",
+    "text": "#0",
+    "style": "0x73006f",
+    "rect": [
+     111,
+     102,
+     116,
+     32
+    ]
+   },
+   {
+    "id": 8585215,
+    "class": "-",
+    "text": "",
+    "style": "0x20003",
+    "rect": [
+     189,
+     9,
+     100,
+     0
+    ]
+   },
+   {
+    "id": 101,
+    "class": "msctls_progress32",
+    "text": "",
+    "style": "0x50000000",
+    "rect": [
+     3,
+     15,
+     168,
+     11
+    ]
+   },
+   {
+    "id": 102,
+    "class": "#130",
+    "text": "0%",
+    "style": "0x50020000",
+    "rect": [
+     174,
+     16,
+     17,
+     9
+    ]
+   },
+   {
+    "id": 103,
+    "class": "#131",
+    "text": "",
+    "style": "0x50b10129",
+    "rect": [
+     2,
+     29,
+     190,
+     62
+    ]
+   },
+   {
+    "id": 104,
+    "class": "#128",
+    "text": "+",
+    "style": "0x50010000",
+    "rect": [
+     2,
+     93,
+     14,
+     14
+    ]
+   },
+   {
+    "id": 105,
+    "class": "#128",
+    "text": "-",
+    "style": "0x50010000",
+    "rect": [
+     17,
+     93,
+     14,
+     14
+    ]
+   },
+   {
+    "id": 106,
+    "class": "#128",
+    "text": "&Pause",
+    "style": "0x50010000",
+    "rect": [
+     33,
+     93,
+     40,
+     14
+    ]
+   },
+   {
+    "id": 107,
+    "class": "#128",
+    "text": "Speed limit",
+    "style": "0x50010003",
+    "rect": [
+     75,
+     95,
+     72,
+     12
+    ]
+   },
+   {
+    "id": 108,
+    "class": "#129",
+    "text": "",
+    "style": "0x50810080",
+    "rect": [
+     148,
+     94,
+     27,
+     12
+    ]
+   }
+  ]
+ },
+ "DOWNDLGLIST2": {
+  "error": "unpack_from requires a buffer of at least 612 bytes for unpacking 4 bytes at offset 608 (actual buffer size is 608)"
+ },
+ "DOWNDLGLIST2W": {
+  "format": "DLGTEMPLATEEX",
+  "style": "0x86cf0040",
+  "title": "Total Commander",
+  "rect": [
+   86,
+   95,
+   194,
+   120
+  ],
+  "font": [
+   8,
+   ""
+  ],
+  "items": [
+   {
+    "id": 6357075,
+    "class": "ns Serif",
+    "text": "",
+    "style": "0x73006f",
+    "rect": [
+     111,
+     102,
+     116,
+     32
+    ]
+   },
+   {
+    "id": 8585215,
+    "class": "-",
+    "text": "",
+    "style": "0x20003",
+    "rect": [
+     189,
+     9,
+     100,
+     0
+    ]
+   },
+   {
+    "id": 101,
+    "class": "msctls_progress32",
+    "text": "",
+    "style": "0x50000000",
+    "rect": [
+     3,
+     15,
+     168,
+     11
+    ]
+   },
+   {
+    "id": 102,
+    "class": "#130",
+    "text": "0%",
+    "style": "0x50020000",
+    "rect": [
+     174,
+     16,
+     17,
+     9
+    ]
+   },
+   {
+    "id": 110,
+    "class": "msctls_progress32",
+    "text": "",
+    "style": "0x50000000",
+    "rect": [
+     3,
+     27,
+     168,
+     11
+    ]
+   },
+   {
+    "id": 111,
+    "class": "#130",
+    "text": "0%",
+    "style": "0x50020000",
+    "rect": [
+     174,
+     28,
+     17,
+     9
+    ]
+   },
+   {
+    "id": 103,
+    "class": "#131",
+    "text": "",
+    "style": "0x50b10129",
+    "rect": [
+     2,
+     42,
+     190,
+     62
+    ]
+   },
+   {
+    "id": 104,
+    "class": "#128",
+    "text": "+",
+    "style": "0x50010000",
+    "rect": [
+     2,
+     105,
+     14,
+     14
+    ]
+   },
+   {
+    "id": 105,
+    "class": "#128",
+    "text": "-",
+    "style": "0x50010000",
+    "rect": [
+     17,
+     105,
+     14,
+     14
+    ]
+   },
+   {
+    "id": 106,
+    "class": "#128",
+    "text": "&Pause",
+    "style": "0x50010000",
+    "rect": [
+     33,
+     105,
+     40,
+     14
+    ]
+   },
+   {
+    "id": 107,
+    "class": "#128",
+    "text": "Speed limit",
+    "style": "0x50010003",
+    "rect": [
+     75,
+     107,
+     72,
+     12
+    ]
+   },
+   {
+    "id": 108,
+    "class": "#129",
+    "text": "",
+    "style": "0x50810080",
+    "rect": [
+     148,
+     106,
+     27,
+     12
+    ]
+   }
+  ]
+ },
+ "LAZ_PIC_DIALOG_TEMPLATE": {
+  "format": "DLGTEMPLATE",
+  "style": "0x54000404",
+  "title": "",
+  "rect": [
+   0,
+   0,
+   300,
+   145
+  ],
+  "font": [
+   null,
+   null
+  ],
+  "items": [
+   {
+    "id": 1119,
+    "class": "#130",
+    "text": "",
+    "style": "0x50020000",
+    "rect": [
+     0,
+     0,
+     200,
+     145
+    ]
+   }
+  ]
+ },
+ "WAITBACKGNDDLG2": {
+  "format": "DLGTEMPLATE",
+  "style": "0x80ca00c0",
+  "title": "-",
+  "rect": [
+   86,
+   100,
+   210,
+   55
+  ],
+  "font": [
+   8,
+   "MS Sans Serif"
+  ],
+  "items": [
+   {
+    "id": 100,
+    "class": "#130",
+    "text": "Click on Close when the temporary file can be deleted!",
+    "style": "0x50020080",
+    "rect": [
+     3,
+     3,
+     204,
+     23
+    ]
+   },
+   {
+    "id": 101,
+    "class": "#128",
+    "text": "Close",
+    "style": "0x50010001",
+    "rect": [
+     55,
+     40,
+     75,
+     14
+    ]
+   },
+   {
+    "id": 102,
+    "class": "#128",
+    "text": "F2 Background",
+    "style": "0x50010000",
+    "rect": [
+     132,
+     40,
+     75,
+     14
+    ]
+   },
+   {
+    "id": 103,
+    "class": "#129",
+    "text": "",
+    "style": "0x50010880",
+    "rect": [
+     3,
+     27,
+     204,
+     12
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,7918 @@
+{
+"0x403f90": [
+"\\\\.\\LPTGHISLER1"
+],
+"0x404030": [
+"11.51",
+"DpiPerScreen",
+"FontQuality",
+"FontQualityMenu",
+"INSTALLDRIVER",
+"REMOVEDRIVER",
+"TApplication",
+"Total Commander",
+"Window",
+"ghisler.default",
+"ghisler.defaultmenu"
+],
+"0x4068b0": [
+"x<y5"
+],
+"0x407460": [
+"0123456789ABCDEFj"
+],
+"0x4074d0": [
+"0123456789ABCDEFj"
+],
+"0x407570": [
+"0123456789ABCDEFj"
+],
+"0x40c130": [
+"3This binary has no widestrings support compiled in.",
+"PRecompile the application with a widestrings-manager in the program uses clause."
+],
+"0x40e2d0": [
+"6This binary has no unicodestrings support compiled in.",
+"SRecompile the application with a unicodestrings-manager in the program uses clause."
+],
+"0x41a910": [
+"\b.stabstr"
+],
+"0x41d7e0": [
+"IsUserAnAdmin",
+"shell32"
+],
+"0x41d860": [
+"COMMANDER_DRIVE",
+"COMMANDER_EXE",
+"COMMANDER_PATH",
+"COMMANDER_SESSIONNAME",
+"admin",
+"user"
+],
+"0x41dd70": [
+"YMDhms"
+],
+"0x41eda0": [
+"SHGetKnownFolderPath",
+"date",
+"shell32"
+],
+"0x41f1c0": [
+"$clipboard",
+"$clipname",
+"$clipname_ne",
+"APPDATA"
+],
+"0x41f930": [
+"%COMMANDER_PATH%",
+"COMMANDER_PATH"
+],
+"0x41fd20": [
+"$clipboard",
+"$clipname",
+"$clipname_ne",
+"APPDATA"
+],
+"0x426260": [
+"0123456789ABCDEF0"
+],
+"0x426890": [
+"0123456789ABCDEF0"
+],
+"0x4268f0": [
+"0123456789ABCDEF0"
+],
+"0x4269f0": [
+"0123456789ABCDEF0"
+],
+"0x426a50": [
+"0123456789ABCDEF0"
+],
+"0x426b30": [
+"0123456789ABCDEF0"
+],
+"0x4276d0": [
+"SetDllDirectoryA",
+"kernel32"
+],
+"0x427910": [
+"noclose64.exe"
+],
+"0x427980": [
+"%ix%i (%ix%i)",
+"AllResolutions"
+],
+"0x429940": [
+"dd.MM.yyyy",
+"yyyy.MM.dd"
+],
+"0x429a00": [
+"HH:mm:ss",
+"hh:mm:sst"
+],
+"0x42c580": [
+"\\**\\"
+],
+"0x42cdc0": [
+"\\**\\"
+],
+"0x42e7a0": [
+"bytes/s",
+"kbytes/s"
+],
+"0x42fc70": [
+"%04d%02d%02d%02d%02d%02d"
+],
+"0x42fd10": [
+"%04d%02d%02d%02d%02d%02d"
+],
+"0x430130": [
+"iMeasure",
+"intl"
+],
+"0x431860": [
+"\\\\?\\",
+"\\\\?\\UNC"
+],
+"0x433de0": [
+"Totalcmd",
+"wincmd",
+"windows commander",
+"windows-commander"
+],
+"0x434650": [
+"GetTickCount64",
+"kernel32.dll"
+],
+"0x4347d0": [
+"Shlwapi",
+"StrCmpLogicalW"
+],
+"0x434920": [
+"Shlwapi",
+"StrCmpLogicalW"
+],
+"0x435430": [
+"xn--"
+],
+"0x435600": [
+"xn--"
+],
+"0x4363c0": [
+"file://",
+"localhost/",
+"smb://"
+],
+"0x436570": [
+"\\DavWWWRoot\\",
+"https://"
+],
+"0x4384c0": [
+"iso-8859-",
+"windows-",
+"x-cp"
+],
+"0x43cd40": [
+"[TCustomForm.SetFocus] "
+],
+"0x43ffc0": [
+" AWinControl.CanFocus=",
+" AWinControl=",
+" Enabled=",
+" GetParentForm(AWinControl)=",
+" IsControlVisible=",
+" csLoading=",
+"TCustomForm.SetActiveControl "
+],
+"0x4422c0": [
+"TCustomForm.ShowModal Self = nil"
+],
+"0x4428b0": [
+" Enabled=",
+" FormStyle=fsMDIChild",
+" MDIChild=",
+" already modal",
+" already visible (hint for designer forms: set Visible property to false)",
+" fsModal=",
+" impossible, because",
+" not enabled",
+"TCustomForm.ShowModal Visible=",
+"TCustomForm.ShowModal for "
+],
+"0x4430b0": [
+"0.9.31"
+],
+"0x443f20": [
+"TScreen.MoveFormToFocusFront"
+],
+"0x444050": [
+"TScreen.MoveFormToZFront"
+],
+"0x444d50": [
+"cur_"
+],
+"0x4466e0": [
+"  Caption=\"",
+"  Flags=",
+"  Text=\"",
+"WARNING: TApplication.MessageBox: no MessageBoxFunction"
+],
+"0x447a80": [
+"\r\tTHintInfoX"
+],
+"0x449920": [
+"TApplication.AddHandler"
+],
+"0x449fe0": [
+"TApplication.EnableIdleHandler"
+],
+"0x44ae40": [
+"TApplication.QueueAsyncCall already shut down"
+],
+"0x44b6e0": [
+"THintWindow"
+],
+"0x44e050": [
+": Unsupported MimeType: "
+],
+"0x44f510": [
+"image/jpeg",
+"image/png"
+],
+"0x455b70": [
+"TPenHandleCache.Add Added: %p",
+"TPenHandleCache.Add pen desc added twice"
+],
+"0x457b20": [
+"TFontHandleCache.Add Added: %p LongFontName=%s",
+"TFontHandleCache.Add font desc added twice"
+],
+"0x45a4a0": [
+"ghisler.default",
+"ghisler.defaultmenu"
+],
+"0x45a8c0": [
+"\u0007default                        "
+],
+"0x45c1f0": [
+"WARNING: TCanvas.DoCopyRect from "
+],
+"0x45e6f0": [
+"nsigned",
+"tatic"
+],
+"0x461180": [
+"ICON"
+],
+"0x46a240": [
+"CreateFont Name=\""
+],
+"0x46bd60": [
+"\\..\\"
+],
+"0x46d940": [
+"0123456789ABCDEF"
+],
+"0x46dab0": [
+"0123456789ABCDEF"
+],
+"0x471920": [
+"False",
+"True"
+],
+"0x4724b0": [
+"%d-%d-%d is not a valid date specification"
+],
+"0x472b20": [
+"\"%s\" is not a valid date format",
+"Invalid date"
+],
+"0x474480": [
+"AM/PM",
+"AMPM",
+"Illegal character in format string"
+],
+"0x478180": [
+"%s:\n%s"
+],
+"0x4789e0": [
+"\r\nTSearchRecp"
+],
+"0x479300": [
+"yyyy"
+],
+"0x4798d0": [
+":nn:ss",
+"m/d/yy",
+"mmmm d, yyyy"
+],
+"0x47a540": [
+"GetDiskFreeSpaceExA",
+"kernel32"
+],
+"0x47b070": [
+"shell:"
+],
+"0x47c240": [
+"FtpIniName",
+"IniFileName",
+"SOFTWARE\\Ghisler\\Total Commander"
+],
+"0x47c3c0": [
+"FtpIniName",
+"IniFileName",
+"SOFTWARE\\Ghisler\\Total Commander"
+],
+"0x47c5c0": [
+"UseIniInProgramDir",
+"wcx_ftp.ini",
+"wincmd.ini"
+],
+"0x47c6d0": [
+"display"
+],
+"0x47c770": [
+"MSH_SCROLL_LINES_MSG",
+"Magellan MSWHEEL",
+"MouseZ"
+],
+"0x47cf00": [
+"%APPDATA%",
+"GHISLER\\",
+"wcx_ftp.ini"
+],
+"0x47d0b0": [
+"COMMANDER_INI",
+"COMMANDER_INI_PATH"
+],
+"0x47d160": [
+"SetThreadDpiAwarenessContext",
+"user32.dll"
+],
+"0x47d210": [
+"EnableLUA",
+"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System"
+],
+"0x47d2c0": [
+"ntdll.dll",
+"wine_get_version"
+],
+"0x47e5a0": [
+"ActiveTitle",
+"ActiveTitleText",
+"DarkBackground",
+"DarkBorder",
+"DarkForeground",
+"DarkHighlight",
+"HintBackground",
+"HintBorder",
+"HintForeground",
+"HorizontalLines",
+"InactiveTitle",
+"InactiveTitleText",
+"ProgressBarBottom",
+"ProgressBarTop",
+"wblind",
+"wblind64"
+],
+"0x481de0": [
+"CurVer",
+"Open",
+"shell\\open"
+],
+"0x482060": [
+"ApplicationName",
+"CurVer",
+"application"
+],
+"0x482300": [
+"ReleaseID",
+"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
+],
+"0x4823e0": [
+"DisplayVersion",
+"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
+],
+"0x4824a0": [
+"EditionID",
+"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
+],
+"0x4825b0": [
+"HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0",
+"ProcessorNameString"
+],
+"0x482700": [
+"Application"
+],
+"0x482c80": [
+"%ProgramFiles%",
+"%ProgramW6432%",
+"\\default.bar",
+"\\vertical.bar",
+"options",
+"redirect"
+],
+"0x483120": [
+".br2"
+],
+"0x483180": [
+"totalcmd.inc"
+],
+"0x483330": [
+".inc",
+"wciconex.dll",
+"wcmicons",
+"wcmicons.dll"
+],
+"0x484b30": [
+"ftptemplate.txt",
+"maintemplate.txt"
+],
+"0x484c50": [
+"configuration"
+],
+"0x486de0": [
+"true"
+],
+"0x487120": [
+"?|?|"
+],
+"0x487510": [
+"?|?|"
+],
+"0x487700": [
+"?|?|"
+],
+"0x487980": [
+"?|?|"
+],
+"0x487de0": [
+"?|?|"
+],
+"0x488ed0": [
+"\r\n\r\n\"",
+"<program>"
+],
+"0x489940": [
+"  -  "
+],
+"0x48f140": [
+"internal_"
+],
+"0x490d10": [
+" =========================================",
+"menu"
+],
+"0x491bf0": [
+"TaskbarCreated",
+"switchwin2"
+],
+"0x491ed0": [
+"MAINICON"
+],
+"0x492580": [
+"Arial",
+"MAINICON"
+],
+"0x492dd0": [
+"SHGetSetSettings",
+"shell32"
+],
+"0x492f30": [
+"GetMessageExtraInfo",
+"user32"
+],
+"0x492fa0": [
+"RegisterTouchWindow",
+"user32"
+],
+"0x493030": [
+"GetTouchInputInfo",
+"user32"
+],
+"0x493130": [
+"SOFTWARE\\Microsoft\\Internet Explorer",
+"Version"
+],
+"0x493430": [
+"gdi32.dll"
+],
+"0x4937b0": [
+"\\\\.\\c:"
+],
+"0x493aa0": [
+"*.docx *.docm *.dotx *.dotm *.xlsx *.xlsm *.xltx *.xltm *.pptx *.pptm *.ppsx *.potx *.potm *.vsdx *.odt *.ods *.odp *.odg",
+"DebugThreads",
+"DirTabFilters",
+"DirTabGotoLastVisited",
+"DirTabIcons",
+"DirTabLimit",
+"DirTabOpenList",
+"DirTabOptions",
+"DirTabRevert",
+"FindFirstFileLevel",
+"FixEmptyPanel",
+"HistoryDebug",
+"IconOverlays",
+"IconOverlaysOneDrive",
+"IconOverlaysUsb",
+"LockedTabChange",
+"MediaRemote",
+"MftAllowed",
+"NethoodReadInfo",
+"NethoodStyle",
+"NewTimeZoneMethod",
+"SeparateTreeWidth",
+"ShowCentury",
+"Small83Names",
+"TabEnterDirChange",
+"Total Commander: debug logging enabled",
+"TranslateMessageButtons",
+"TreeUpdateLimit",
+"X64Timeout",
+"oldcopy",
+"wblind",
+"wblind64"
+],
+"0x497b50": [
+"activelocked",
+"activepanelcolor",
+"activepanelcolor2",
+"activepanelcolordark",
+"activepanelcolordark2",
+"customsortorder",
+"lefttabs",
+"righttabs",
+"shell:"
+],
+"0x499090": [
+"SeparateTreeWidth",
+"activepanelcolor",
+"activepanelcolor2",
+"activepanelcolordark",
+"activepanelcolordark2",
+"activetab",
+"customsortorder",
+"lefttabs",
+"righttabs"
+],
+"0x49a340": [
+"&20/80",
+"&30/70",
+"&40/60",
+"&50/50",
+"&60/40",
+"&70/30",
+"&80/20"
+],
+"0x49ac90": [
+"-.$#!\" \b\tkmjo\r\u001b%'&(",
+"Alt+",
+"Ctrl+",
+"Shift+",
+"Win+"
+],
+"0x49b0c0": [
+"-.$#!\" \b\tkmjo\r\u001b%'&(",
+"OEM_+"
+],
+"0x49b510": [
+"LRST",
+"OPENCUSTOMVIEW",
+"SAVEDETAILS",
+"SELECTFILES"
+],
+"0x49d7d0": [
+".%03i",
+"wcftplog.txt"
+],
+"0x49f6f0": [
+"DarkMode_Explorer",
+"FtpPanel",
+"MS Sans Serif",
+"Microsoft Sans Serif",
+"W_FtpLogList"
+],
+"0x4a0ce0": [
+"\r\n\r\n",
+" (z:"
+],
+"0x4a1460": [
+"Software\\Classes"
+],
+"0x4a1580": [
+"Software\\Classes"
+],
+"0x4a1700": [
+"SOFTWARE\\Ghisler\\Total Commander\\"
+],
+"0x4a1880": [
+"SOFTWARE\\Ghisler\\Total Commander\\"
+],
+"0x4a2c30": [
+"SystemParametersInfoForDpi",
+"user32"
+],
+"0x4a2da0": [
+"GetSystemMetricsForDpi",
+"user32"
+],
+"0x4a6640": [
+"imageres.dll",
+"shell32"
+],
+"0x4a6fe0": [
+".current",
+"AppEvents\\Schemes\\Apps\\",
+"Media\\",
+"Wincmd\\"
+],
+"0x4a7340": [
+"AppEvents\\EventLabels",
+"AppEvents\\Schemes\\Apps\\",
+"WincmdConnected",
+"WincmdCopyComplete",
+"WincmdDeleteComplete",
+"WincmdPackComplete",
+"WincmdSearchComplete",
+"WincmdTransferComplete",
+"WincmdUnpackComplete"
+],
+"0x4a7f30": [
+"Application",
+"ProgID"
+],
+"0x4a8a30": [
+"MRUList",
+"\\OpenWithList"
+],
+"0x4a8c00": [
+"ProgID",
+"\\UserChoice"
+],
+"0x4a8d90": [
+"\\OpenWithList"
+],
+"0x4a8ec0": [
+"ProgID"
+],
+"0x4a9030": [
+"Application",
+"\\UserChoice"
+],
+"0x4a92b0": [
+"Applications\\"
+],
+"0x4a9370": [
+"\\CurVer",
+"\\Shell"
+],
+"0x4a9580": [
+"\\DefaultIcon"
+],
+"0x4a9690": [
+"\\OpenWithProgIDs"
+],
+"0x4a97a0": [
+"Shell_TrayWnd"
+],
+"0x4a9e00": [
+"CLEANSWEEP_USEMON_CLASS"
+],
+"0x4aa100": [
+"U3_APP_DATA_PATH"
+],
+"0x4aa710": [
+"edit"
+],
+"0x4aa7b0": [
+"list"
+],
+"0x4aa870": [
+".inc",
+"mappings"
+],
+"0x4aa960": [
+"%COMMANDER_EXE%",
+".ico",
+"TOTALCMD.EXE",
+"TOTALCMD64.EXE",
+"button",
+"imageres.dll",
+"shell32.dll",
+"user",
+"wciconex.dll",
+"wcmicons.dll"
+],
+"0x4aafa0": [
+".inc",
+"mappings"
+],
+"0x4ac8c0": [
+"TotalCommanderLogMutex"
+],
+"0x4acb20": [
+" -> ",
+" UTF-8",
+"%temp%\\"
+],
+"0x4ad500": [
+"GetMenuBarInfo",
+"GetMenuInfo",
+"SetMenuInfo",
+"user32"
+],
+"0x4adb90": [
+".bat"
+],
+"0x4ae030": [
+"IconFile",
+"InternetShortcut"
+],
+"0x4ae110": [
+"InternetShortcut",
+"file://",
+"https://",
+"smb://"
+],
+"0x4aee60": [
+"CMDBROWSE",
+"CMDBROWSEA"
+],
+"0x4af630": [
+"\r\n\r\n",
+"OpenSSL"
+],
+"0x4afda0": [
+"CertAddCertificateContextToStore",
+"CertCloseStore",
+"CertCreateCertificateContext",
+"CertDuplicateCertificateContext",
+"CertEnumCertificatesInStore",
+"CertFreeCertificateContext",
+"CertGetIssuerCertificateFromStore",
+"CertGetNameStringW",
+"CertNameToStrW",
+"CertOpenStore",
+"CertOpenSystemStoreW",
+"CryptDecodeObjectEx",
+"CryptStringToBinaryA",
+"crypt32.dll"
+],
+"0x4aff90": [
+"2.5.29.17"
+],
+"0x4b03a0": [
+"          ("
+],
+"0x4b0760": [
+" (cert store)",
+" (chain)",
+"Chain verification (2): OK",
+"Chain verification: OK",
+"Chain verification: Subject: "
+],
+"0x4b0ca0": [
+"AuthRoot",
+"ROOT"
+],
+"0x4b0e30": [
+"AuthRoot",
+"ROOT"
+],
+"0x4b14a0": [
+"\r\n\r\n",
+"\r\n\r\nConnected to: ",
+"\r\n\r\nSHA1 Fingerprint:\r\n",
+"\r\n\r\nValidity: ",
+"\r\nAlternate names: \t",
+"\r\nCommon name: \t",
+"\r\nContinue anyway?",
+"\r\nCountry:     \t",
+"\r\nE-Mail:      \t",
+"\r\nLocation:    \t",
+"\r\nOrg. Unit:   \t",
+"\r\nOrganisation:\t",
+"\r\nState:       \t",
+"\r\nWARNING: The certificate has changed since the last connection!\r\n",
+"\rAlways trust this server?",
+" (UTC)",
+" Continue anyway?",
+" until ",
+"(expired)",
+"Always trust this server",
+"Certificate OK!",
+"Could not verify cerificate signature!",
+"Invalid server certificate!",
+"No server certificate available!",
+"The certificate was not signed by a trusted party!",
+"The presented server certificate seems to belong to a different server name!",
+"The server certificate has expired!",
+"emailaddress="
+],
+"0x4b2380": [
+"\r\n\r\n",
+"\r\n\r\nConnected to: ",
+"\r\n\r\nSHA1 Fingerprint:\r\n",
+"\r\n\r\nValidity: ",
+"\r\nAlternate names: \t",
+"\r\nCommon name: \t",
+"\r\nContinue anyway?",
+"\r\nCountry:     \t",
+"\r\nE-Mail:      \t",
+"\r\nLocation:    \t",
+"\r\nOrg. Unit:   \t",
+"\r\nOrganisation:\t",
+"\r\nPlease put certificate file wincmd.pem in same dir as wincmd.ini, see help.",
+"\r\nState:       \t",
+"\r\nWARNING: The certificate has changed since the last connection!\r\n",
+"\rAlways trust this server?",
+" (UTC)",
+" Continue anyway?",
+" until ",
+"(expired)",
+"/CN=",
+"/Cn=",
+"/cn=",
+"/emailaddress=",
+"/ou=",
+"/st=",
+"Always trust this server",
+"Cert issuer: ",
+"Cert subject: ",
+"Certificate OK!",
+"Could not verify cerificate signature!",
+"Invalid server certificate!",
+"No server certificate available!",
+"The certificate was not signed by a trusted party (self-signed)!",
+"The certificate was not signed by a trusted party!",
+"The presented server certificate seems to belong to a different server name!",
+"The server certificate has expired!"
+],
+"0x4b3900": [
+"COMMANDER_DRIVE",
+"COMMANDER_EXE",
+"COMMANDER_INI",
+"COMMANDER_INI_PATH",
+"COMMANDER_INSTANCE",
+"COMMANDER_PATH"
+],
+"0x4b3990": [
+"CreateEnvironmentBlock",
+"DestroyEnvironmentBlock",
+"userenv.dll"
+],
+"0x4b3c90": [
+"SetThreadExecutionState",
+"kernel32"
+],
+"0x4b3e20": [
+".EXE",
+"print"
+],
+"0x4b48b0": [
+"\"%1\"",
+"@default",
+"DefaultIcon",
+"\\Command",
+"shell\\"
+],
+"0x4b4ee0": [
+"ExtractIconEx",
+"ExtractIconExW",
+"shell32.dll"
+],
+"0x4b5340": [
+".chm",
+"U3_DEVICE_EXEC_PATH",
+"language\\wcmd_",
+"wcmd_"
+],
+"0x4b58d0": [
+".tmp"
+],
+"0x4b5b10": [
+"TTOTAL_CMD",
+"TTOTAL_CMD.UnicodeClass"
+],
+"0x4b5c20": [
+"OverrideDPI",
+"Totalcmd tool",
+"Uiautomationcore.dll"
+],
+"0x4b6770": [
+"TTOTAL_CMD",
+"TTOTAL_CMD.UnicodeClass",
+"Totalcmd"
+],
+"0x4b74e0": [
+"RegisterDeviceNotificationW",
+"UnregisterDeviceNotification",
+"user32"
+],
+"0x4b7600": [
+"SHChangeNotification_Lock",
+"SHChangeNotification_Unlock",
+"SHChangeNotifyDeregister",
+"shell32"
+],
+"0x4b7a50": [
+"SHChangeNotify",
+"shell32"
+],
+"0x4b7e80": [
+"GlassSessionId",
+"ProcessIdToSessionId",
+"SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\",
+"WTSGetActiveConsoleSessionId",
+"kernel32"
+],
+"0x4b8700": [
+"ntdll",
+"wine_get_version"
+],
+"0x4b8750": [
+"DwmGetWindowAttribute",
+"dwmapi.dll"
+],
+"0x4b8880": [
+"anonymous"
+],
+"0x4b8ca0": [
+"anonymous"
+],
+"0x4b9480": [
+"%commander_path%",
+".bar",
+".bar\"",
+"OPENBAR ",
+"OPENBAR1 ",
+"OPENBAR2 ",
+"OPENBARMENU "
+],
+"0x4b97a0": [
+"ChangeWindowMessageFilter",
+"ChangeWindowMessageFilterEx",
+"user32.dll"
+],
+"0x4b9950": [
+"DnsQuery_A",
+"DnsRecordListFree",
+"Dnsapi.dll"
+],
+"0x4baee0": [
+"SOFTWARE\\Ghisler\\Total Commander"
+],
+"0x4bafc0": [
+"SOFTWARE\\Ghisler\\Total Commander"
+],
+"0x4bb060": [
+"SOFTWARE\\Ghisler\\Total Commander"
+],
+"0x4bb110": [
+"abcdefgh",
+"rahs",
+"zipa"
+],
+"0x4bb3b0": [
+".dll",
+"wcmicons.dll"
+],
+"0x4bb450": [
+".dll",
+"wcmicons.dll"
+],
+"0x4bb990": [
+"WTSRegisterSessionNotification",
+"WTSUnRegisterSessionNotification",
+"wtsapi32.dll"
+],
+"0x4bba80": [
+"OverrideDPI"
+],
+"0x4bbc50": [
+"_dpi"
+],
+"0x4bbef0": [
+"_dpi"
+],
+"0x4bc160": [
+"Test",
+"menuheighttestwindow"
+],
+"0x4bc360": [
+"%APPDATA%",
+"FtpIniName",
+"GHISLER",
+"SOFTWARE\\Ghisler\\Total Commander"
+],
+"0x4bcc70": [
+"\r->\r",
+"%APPDATA%",
+"*.ini",
+".bak",
+"FtpIniName",
+"GHISLER",
+"IniFileName",
+"SOFTWARE\\Ghisler\\Total Commander",
+"system.ini",
+"win.ini"
+],
+"0x4be9b0": [
+"GlobalMemoryStatusEx",
+"kernel32"
+],
+"0x4bea80": [
+"*.ico",
+".exe",
+".ico"
+],
+"0x4bf810": [
+"GHISLER",
+"\\StringFileInfo\\040904B0\\CompanyName"
+],
+"0x4bfbf0": [
+"/INSTALLDRIVER",
+"/REMOVEDRIVER",
+"runas"
+],
+"0x4bfe90": [
+".sys",
+"Could not copy driver to system32\\drivers!",
+"Could not start driver!",
+"DRIVERS\\",
+"Driver installed OK!",
+"Stop previous driver first!",
+"There is already a driver with this name from another vendor!",
+"cglpt64"
+],
+"0x4c0550": [
+".sys",
+"Could not remove driver!",
+"DRIVERS\\",
+"Driver removed OK!",
+"There is already a driver with this name from another vendor!",
+"cglpt64"
+],
+"0x4c0950": [
+"\\\\.\\CGLPT9X.VXD"
+],
+"0x4c0dc0": [
+" returned from ECR (2)!",
+" returned from ECR -> no ECP port detected.",
+" returned from ECR instead of $35!",
+"Setting ECR ... ECR="
+],
+"0x4c1ce0": [
+"//./",
+"\\\\.\\",
+"hmpcbmsppu\\efwjdf\\dpoesw\\lfsofmdpoofdu"
+],
+"0x4c1e70": [
+"//./",
+"\\\\.\\",
+"hmpcbmsppu\\efwjdf\\dpoesw\\lfsofmdpoofdu"
+],
+"0x4c1fe0": [
+"SHFileOperationW",
+"SHGetFileInfoW",
+"SHGetPathFromIDListW",
+"Shell_NotifyIconW",
+"shell32"
+],
+"0x4c20d0": [
+"FindFirstFileExW",
+"kernel32"
+],
+"0x4c21f0": [
+"GetDiskFreeSpaceExA",
+"GetDiskFreeSpaceExW",
+"kernel32"
+],
+"0x4c2280": [
+"GetCompressedFileSizeA",
+"kernel32"
+],
+"0x4c2330": [
+"GetCompressedFileSizeW",
+"kernel32"
+],
+"0x4c3b10": [
+"CreateSymbolicLinkW",
+"kernel32"
+],
+"0x4c3c90": [
+"SeCreateSymbolicLinkPrivilege"
+],
+"0x4c3d10": [
+"Volume{"
+],
+"0x4c3e70": [
+"\\??\\"
+],
+"0x4c4150": [
+"SkyDrive"
+],
+"0x4c44e0": [
+"\\??\\",
+"\\\\?\\"
+],
+"0x4c47b0": [
+"\\??\\",
+"\\??\\UNC\\",
+"\\??\\Volume{",
+"\\\\?\\Volume{"
+],
+"0x4c4be0": [
+"GetFileInformationByHandleEx",
+"kernel32"
+],
+"0x4c4df0": [
+"\\??\\",
+"\\??\\UNC"
+],
+"0x4c5200": [
+"\\??\\",
+"\\??\\Volume"
+],
+"0x4c6190": [
+"WINMM.DLL",
+"close ding",
+"mciSendStringA",
+"set ding door closed wait"
+],
+"0x4c6280": [
+"X:\\*.*"
+],
+"0x4c90c0": [
+"\\??\\"
+],
+"0x4ca320": [
+"%windir%\\"
+],
+"0x4ca700": [
+"FTP:"
+],
+"0x4cd0c0": [
+"UNC\\"
+],
+"0x4d0f90": [
+"MonitorFromRect",
+"user32"
+],
+"0x4d1060": [
+"COMMANDER_OPEN"
+],
+"0x4d10f0": [
+".exe",
+".lnk",
+"ShellExecuteExW",
+"open",
+"shell32.dll"
+],
+"0x4d1a30": [
+".lnk",
+"ShellExecuteExW",
+"open",
+"shell32.dll"
+],
+"0x4d22c0": [
+"%systemroot%",
+"SystemRoot"
+],
+"0x4d2450": [
+"%systemroot%",
+"SystemRoot"
+],
+"0x4d3360": [
+"SHGetPathFromIDList",
+"SHGetSpecialFolderLocation",
+"shell32"
+],
+"0x4d3430": [
+"SHGetPathFromIDListW",
+"SHGetSpecialFolderLocation",
+"shell32"
+],
+"0x4d43e0": [
+"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\DriveIcons\\F\\DefaultLabel"
+],
+"0x4d4800": [
+"\\\\.\\vwin32"
+],
+"0x4d4b60": [
+"\\\\.\\A:"
+],
+"0x4d5bb0": [
+"NTFS"
+],
+"0x4d5d00": [
+"NtQueryInformationFile",
+"NtSetInformationFile",
+"ntdll.dll"
+],
+"0x4d5e90": [
+"NtQueryInformationFile",
+"NtSetInformationFile",
+"\\\\wsl$\\",
+"ntdll.dll"
+],
+"0x4d6310": [
+":Zone.Identifier",
+"HostUrl",
+"ReferrerUrl"
+],
+"0x4d67d0": [
+".chm",
+":Zone.Identifier",
+"HostUrl",
+"ghisler.fileburst.com"
+],
+"0x4d7210": [
+" -> ",
+"Copied ("
+],
+"0x4d7b00": [
+"trumpet"
+],
+"0x4d7db0": [
+"Template"
+],
+"0x4da2e0": [
+"Error, failed to restore previous directory!"
+],
+"0x4dbce0": [
+"Button",
+"HEADER",
+"LISTVIEW",
+"Rebar",
+"Toolbar",
+"Treeview"
+],
+"0x4dc0b0": [
+"DarkMode_Explorer",
+"SCROLLBAR",
+"darkmode_test_window"
+],
+"0x4dc8d0": [
+"AppsUseLightTheme",
+"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize"
+],
+"0x4dd3a0": [
+"TPrinter is an abstract base class. Please use a printer implementation like the package printers4lazarus."
+],
+"0x4dda10": [
+"Printer \"%s\" doesn't exist.",
+"Unable to set default printer!"
+],
+"0x4ddd60": [
+"Canvas Class not defined.",
+"Canvas not allowed in Raw Mode"
+],
+"0x4dde20": [
+"Printer is not printing",
+"Printer is printing"
+],
+"0x4ddf10": [
+"Printer is in Raw Mode",
+"Printer is not in Raw Mode"
+],
+"0x4de1e0": [
+"No printers found."
+],
+"0x4de280": [
+"No printers defined!",
+"Printer index out of range!"
+],
+"0x4de7f0": [
+"Legal",
+"Letter"
+],
+"0x4deda0": [
+"TMediaSize.Create, aOwner must be defined!"
+],
+"0x4df2f0": [
+"HARDWARE\\DESCRIPTION\\System\\FloatingPointProcessor"
+],
+"0x4ea250": [
+"left"
+],
+"0x4edde0": [
+"OWNER"
+],
+"0x4f1c00": [
+"\u000b\u0007Variant"
+],
+"0x4f2cb0": [
+"\u000b\u0007Variant"
+],
+"0x4f6f20": [
+"\u000b\u0007Variant",
+".Owner",
+"Owner"
+],
+"0x4fb830": [
+"9999",
+"Date:",
+"Invalid input!",
+"Time:"
+],
+"0x4fe740": [
+"<fs>"
+],
+"0x4ff770": [
+"From active panel (source)",
+"From target"
+],
+"0x5016b0": [
+"------------------------",
+"Microsoft Sans Serif"
+],
+"0x5020f0": [
+" := ",
+"<@#$?"
+],
+"0x507aa0": [
+",cd \"",
+",cm_",
+",em_",
+"cd \""
+],
+"0x5086e0": [
+"  C:"
+],
+"0x5099d0": [
+"AppX",
+"Applications",
+"Applications\\"
+],
+"0x509eb0": [
+"$$$$none",
+"RedirectSection"
+],
+"0x50a3f0": [
+"AppX"
+],
+"0x50ad10": [
+" \"%1\"",
+" file",
+".exe.com.bat.pif.lnk",
+".lnk",
+".lnk\"",
+"_file",
+"open"
+],
+"0x50d270": [
+"\r\n\r\n",
+"$SEARCH$.WC"
+],
+"0x511350": [
+"    OEM/DOS ("
+],
+"0x511630": [
+"\r\n\r\n"
+],
+"0x511840": [
+" -&v",
+" -je",
+" -sfx",
+" -vva",
+"1200f",
+"1440f",
+"360f",
+"720f",
+"tar."
+],
+"0x514890": [
+".TAR.",
+"TAR."
+],
+"0x5171b0": [
+"7zip (dll)",
+"br (dll)",
+"zstd (dll)"
+],
+"0x517730": [
+"----",
+"-lh0-",
+"0: stored ",
+"1: best",
+"1: fastest",
+"2: fast",
+"2: good",
+"3: fast",
+"3: normal",
+"4: fastest",
+"4: good",
+"5: best",
+"BROTLI",
+"LZMA",
+"LZMA(XZ)",
+"WAVPACK",
+"ZIP20crypt, ",
+"ZSTD",
+"bzip2",
+"deflate64(TM)",
+"deflated",
+"h0h1h2h3h4h5zsz5z4h6h7",
+"imploded",
+"ppmd",
+"reduced",
+"shrunk ",
+"stored ",
+"tokenized"
+],
+"0x518b60": [
+"%commander_path%\\tcmatch64.dll",
+"MatchFileExW",
+"MatchFileW",
+"MatchGetSetOptions"
+],
+"0x520080": [
+"&1  Text only",
+"&2  Binary (fixed line length)",
+"&3  Hex",
+"&4  Image/Multimedia",
+"&5  HTML text (strip tags)",
+"&6  Unicode",
+"&7  UTF-8",
+"&8  Explorer Preview",
+"4i  ",
+"Internal (no plugins)"
+],
+"0x524730": [
+" -startup",
+"'Everything': ",
+"Everything.exe",
+"folder:path:\""
+],
+"0x5258a0": [
+"GetNativeSystemInfo",
+"kernel32.dll"
+],
+"0x5259d0": [
+"AMD Am486",
+"AMD Athlon",
+"AMD Athlon 64",
+"AMD K5",
+"AMD K6",
+"AMD K6-2",
+"AMD K6-3",
+"AuthenticAMD",
+"CentaurHauls",
+"Cyrix",
+"CyrixInstead",
+"GenuineIntel",
+"IDT WinChip",
+"INTEL 486",
+"INTEL ATOM",
+"INTEL CORE",
+"INTEL CORE I7",
+"INTEL CORE2",
+"INTEL Celeron",
+"INTEL Celeron M",
+"INTEL Itanium",
+"INTEL Pentium",
+"INTEL Pentium M",
+"INTEL Pentium-4",
+"INTEL Pentium-II",
+"INTEL Pentium-III",
+"INTEL Pentium-Pro",
+"VIA Nano",
+"VIA WinChip"
+],
+"0x526030": [
+" Stepping ",
+" bit)",
+" max.",
+"%ix%ix%li",
+"80386",
+"80486",
+"AMD 8664",
+"Alpha 64",
+"BIOSDate",
+"BIOSName",
+"COM1:",
+"DEC Alpha 21064",
+"EnumDisplayDevicesA",
+"Enum\\Root",
+"GetMonitorInfoA",
+"GlobalMemoryStatusEx",
+"HARDWARE\\DESCRIPTION\\System",
+"IA32 on WIN64",
+"IA64",
+"Intel 860",
+"LPT1:",
+"MIPS R2000",
+"MIPS R3000",
+"MIPS R4000",
+"Model ",
+"MonitorFromWindow",
+"Pentium",
+"Pentium Pro",
+"Rev. ",
+"SystemBiosDate",
+"SystemBiosVersion",
+"\\0000",
+"device",
+"kernel32",
+"temp., ",
+"user32",
+"windows"
+],
+"0x527bc0": [
+"%d.%d (Build %d)",
+", Fall 20",
+", Spring 20",
+"1511, Nov. 2015",
+"1607, Anniversary 2016",
+"1703, Creators 2017",
+"1709, Fall Creators 2017",
+"1803, Spring Creators 2018",
+"1809, Fall 2018",
+"1903, Spring 2019",
+"1909, Fall 2019",
+"> Windows 8: 6.",
+"> Windows XP: 5.",
+"Unknown Windows: ",
+"Win32s",
+"Windows 10",
+"Windows 10.",
+"Windows 11",
+"Windows 2000",
+"Windows 7",
+"Windows 8",
+"Windows 8.1",
+"Windows 95",
+"Windows 98",
+"Windows 9x",
+"Windows ME",
+"Windows NT",
+"Windows Server 10",
+"Windows Server 10.",
+"Windows Server 2003",
+"Windows Server 2003 \"R2\"",
+"Windows Server 2008",
+"Windows Server 2008 R2",
+"Windows Server 2012",
+"Windows Server 2012 R2",
+"Windows Vista",
+"Windows XP",
+"Windows XP Pro x64",
+"Wine: "
+],
+"0x528c70": [
+"Domain:",
+"NetApiBufferFree",
+"NetGetJoinInformation",
+"netapi32.dll"
+],
+"0x52fd20": [
+",cd \"",
+",cm_",
+",em_",
+".dll",
+"button",
+"cd \"",
+"menu",
+"wcmicon",
+"wcmicons.dll"
+],
+"0x532d20": [
+",cd \"",
+",cm_",
+",em_",
+".dll",
+"button",
+"cd \"",
+"menu",
+"wcmicon",
+"wcmicons.dll"
+],
+"0x53ace0": [
+"[-a-]"
+],
+"0x53b2d0": [
+"anonymous"
+],
+"0x53bf30": [
+"$SEARCH$.WC",
+">>> UC2 (DIR) <<<"
+],
+"0x541470": [
+"%USERPROFILE%",
+"%windir%",
+".tab\\",
+"AppData",
+"DriverStore",
+"Drivers",
+"Sysnative",
+"\\??\\",
+"\\??\\UNC\\",
+"catroot",
+"catroot2",
+"logfiles",
+"shell:",
+"spool"
+],
+"0x548670": [
+"Removing bitmaps and icons from background thread queue"
+],
+"0x54cd10": [
+"DarkMode_Explorer"
+],
+"0x54e310": [
+"?   "
+],
+"0x54e4c0": [
+"  -  "
+],
+"0x54f300": [
+"----"
+],
+"0x54f7e0": [
+"   ?",
+"  -  ",
+"?   "
+],
+"0x556490": [
+"\\ftp",
+"desktop.ini"
+],
+"0x558c10": [
+"::{018D5C66",
+"\\ftp"
+],
+"0x560c30": [
+".png"
+],
+"0x5618f0": [
+"\"%1\"",
+".exe",
+".ico",
+".lnk",
+"Associations",
+"CLSID",
+"CLSID\\",
+"DefaultIcon",
+"ShellEx\\IconHandler",
+"\\Command",
+"\\DefaultIcon",
+"dummy",
+"shell\\"
+],
+"0x562e80": [
+".exe",
+".lnk"
+],
+"0x563cb0": [
+"\"%1\""
+],
+"0x564190": [
+"LastKnownCloudFilesEnabled",
+"Software\\Microsoft\\OneDrive\\Accounts\\Personal"
+],
+"0x564290": [
+"SkyDrive"
+],
+"0x5643e0": [
+"LastKnownCloudFilesEnabled",
+"Software\\Microsoft\\OneDrive\\Accounts",
+"UserFolder",
+"business"
+],
+"0x5649b0": [
+"\\ftp",
+"blake3",
+"sha1",
+"sha2",
+"sha224",
+"sha256",
+"sha3",
+"sha3-224",
+"sha3-256",
+"sha3-384",
+"sha3-512",
+"sha384",
+"sha3_224",
+"sha3_256",
+"sha3_384",
+"sha3_512",
+"sha512"
+],
+"0x568be0": [
+"zipfldr.dll"
+],
+"0x5693d0": [
+"TC_ExeIcon.exe",
+"TC_FolderIcon",
+"TC_NoIcon.tcnoicon",
+"wc32to16.exe"
+],
+"0x56a570": [
+"\\ftp",
+"desktop.ini"
+],
+"0x56b3c0": [
+".bar",
+"internal_sha",
+"open"
+],
+"0x56ccf0": [
+"%ProgramFiles%\\Windows Photo Viewer\\PhotoViewer.dll",
+"%SystemRoot%\\System32\\rundll32.exe",
+", ImageView_Fullscreen ",
+"<lnk>",
+"Extensions",
+"SHA1",
+"SHA2",
+"SHA224",
+"SHA256",
+"SHA3",
+"SHA3-224",
+"SHA3-256",
+"SHA3-384",
+"SHA3-512",
+"SHA384",
+"SHA3_224",
+"SHA3_256",
+"SHA3_384",
+"SHA3_512",
+"SHA512",
+"blake3",
+"open",
+"properties",
+"wincmd"
+],
+"0x570c00": [
+"RUNDLL32.EXE",
+"open",
+"openas",
+"shell32.dll,OpenAs_RunDLL "
+],
+"0x572090": [
+"desktop.ini"
+],
+"0x573df0": [
+" /user:",
+"ComSpec",
+"PUT ",
+"cmdline",
+"copy",
+"date",
+"http://",
+"shell:",
+"time",
+"type",
+"www."
+],
+"0x5772a0": [
+" % - "
+],
+"0x577920": [
+" % - "
+],
+"0x579ac0": [
+"100 %",
+"msctls_progress32"
+],
+"0x57e8d0": [
+"    ",
+"aaaaaaaaaa"
+],
+"0x581210": [
+"$SEARCH$.WC"
+],
+"0x583bb0": [
+"\\\\___"
+],
+"0x584760": [
+" \\|<>:.,-/!=\"'@"
+],
+"0x585020": [
+"(int)",
+"size"
+],
+"0x585df0": [
+"\r\n...",
+"WincmdPackComplete"
+],
+"0x5880a0": [
+"Stack trace",
+"Stack trace (x64):"
+],
+"0x588510": [
+"WrwA"
+],
+"0x588620": [
+"SOFTWARE\\Ghisler\\Total Commander",
+"SOFTWARE\\Ghisler\\Total Commander:key"
+],
+"0x588870": [
+"<BR>",
+"<br>",
+"==Total Commander key==",
+"==tal Commander key==",
+"?a=auto&r=",
+"ghisler com",
+"ghisler dot com",
+"ghisler.com"
+],
+"0x589040": [
+"\r\rCopyright © 1993-",
+"\r\re-mail: support@ghisler.com\r\r",
+" 64 bit",
+" by Christian Ghisler\r",
+"2025",
+"Christian Ghisler",
+"Copyright",
+"This product uses a commercially licensed version of the SoundTouch audio processing library.\r"
+],
+"0x589930": [
+"%COMSPEC%",
+"open"
+],
+"0x5899f0": [
+".7z.",
+"WincmdUnpackComplete"
+],
+"0x58b7c0": [
+"contextmenu",
+"directory\\shell",
+"print",
+"printto"
+],
+"0x58bc80": [
+"properties"
+],
+"0x58c810": [
+"properties"
+],
+"0x58ca90": [
+"\r\r->",
+"[DirMenu]\r\n"
+],
+"0x58d040": [
+"anonymous"
+],
+"0x58d4a0": [
+"anonymous"
+],
+"0x58d6b0": [
+"FTPOPEN "
+],
+"0x58ecd0": [
+"&*  ",
+"&+  ",
+"&-  ",
+"hotlist"
+],
+"0x58fb00": [
+"Brief",
+"Comments",
+"Full",
+"Thumbnails"
+],
+"0x590b20": [
+"\\.\\."
+],
+"0x592d60": [
+"desktop.ini"
+],
+"0x593200": [
+" /R=",
+" /i=",
+"/S=F:S",
+"open"
+],
+"0x593f50": [
+" exe com bat pif"
+],
+"0x594910": [
+"\\.\\.",
+"properties"
+],
+"0x595100": [
+"\r\n\r\n",
+"\r\n...",
+".EXE",
+": 0        \r\n",
+"Print the following %d files:"
+],
+"0x595d90": [
+"\"%1\"",
+".htm",
+"\\shell\\open\\command",
+"open"
+],
+"0x595f40": [
+"update"
+],
+"0x5963f0": [
+"?   "
+],
+"0x5965c0": [
+"   ?"
+],
+"0x596660": [
+"   ?"
+],
+"0x5967f0": [
+"File comment"
+],
+"0x59a400": [
+"*.txt"
+],
+"0x59a5a0": [
+"\\\\?\\"
+],
+"0x59a710": [
+"\\\\?\\"
+],
+"0x59d480": [
+"TEMP"
+],
+"0x5a0e50": [
+".DOC",
+".doc",
+".lnk",
+".nfo",
+".txt",
+"file_id.diz",
+"read",
+"readme"
+],
+"0x5a2a20": [
+"changeini"
+],
+"0x5a3d70": [
+"OKSIGN"
+],
+"0x5a5640": [
+" zip",
+"/*.*",
+"\\*.*",
+"zip ",
+"zip-"
+],
+"0x5a7da0": [
+"%d,%d,%d,%d",
+"Divider",
+"DividerComments",
+"DividerQuickView",
+"monitor(%d,%d,%d,%d;%d)"
+],
+"0x5a86c0": [
+"wcx64",
+"wdx64",
+"wfx64",
+"wlx64"
+],
+"0x5a88d0": [
+"MKDIR\t"
+],
+"0x5a8ab0": [
+"\r\n\r\n",
+"*.* | pluginst.inf",
+".dll",
+".mnu",
+"U3_DEVICE_EXEC_PATH",
+"Version",
+"Version:",
+"WCMICON",
+"language",
+"plugins"
+],
+"0x5acbc0": [
+"copy",
+"paste"
+],
+"0x5acd30": [
+"copy",
+"paste"
+],
+"0x5adc20": [
+"History timer invoked!",
+"test"
+],
+"0x5aef60": [
+"GetCPInfoExW",
+"Tree",
+"kernel32"
+],
+"0x5b07f0": [
+"<fs>"
+],
+"0x5b2580": [
+" ..."
+],
+"0x5b5ab0": [
+"DLGCONFIGALL"
+],
+"0x5b6820": [
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+],
+"0x5b8050": [
+"Fileviewer"
+],
+"0x5b8260": [
+".EXE"
+],
+"0x5b83d0": [
+"QuickView"
+],
+"0x5b8660": [
+".000",
+".exe",
+".exe\"",
+".lnk",
+".lnk\"",
+"open",
+"view"
+],
+"0x5bad50": [
+"%windir%\\notepad.exe",
+"notepad ",
+"notepad \"",
+"notepad.exe",
+"notepad.exe ",
+"notepad.exe \""
+],
+"0x5bafb0": [
+".exe",
+"RunAs",
+"RunAsUser",
+"\\Command",
+"\\shell\\"
+],
+"0x5bc030": [
+"%$Templates%",
+"NewFileHistory",
+"editname",
+"editnew",
+"f4fromlister",
+"none ",
+"notepad++.exe"
+],
+"0x5c0440": [
+"UTF16",
+"UTF16 Mac",
+"UTF8",
+"descript.ion:",
+"files.bbs (DOS)"
+],
+"0x5c2b40": [
+"----------------------",
+"Brief",
+"Comments",
+"Full",
+"Thumbnails"
+],
+"0x5c2f60": [
+"----------------------",
+"Date",
+"Ext.",
+"Name\nExt.\nSize\nDate",
+"Size"
+],
+"0x5c3300": [
+"DarkMode_Explorer"
+],
+"0x5c3c30": [
+" English",
+"U3_DEVICE_EXEC_PATH",
+"codepage=",
+"wcmd_*.lng"
+],
+"0x5c44c0": [
+"Alt+",
+"Shift+"
+],
+"0x5c4700": [
+"External viewer"
+],
+"0x5c5580": [
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz ",
+"AllResolutions"
+],
+"0x5c6f80": [
+"OverrideDPI"
+],
+"0x5c8da0": [
+"%TEMP%\\tcftp.log",
+"10000",
+"11000"
+],
+"0x5c9720": [
+"RedirectSection"
+],
+"0x5cb100": [
+"BCJ2",
+"BZIP2",
+"COPY",
+"DEFLATE",
+"DEFLATE64",
+"LZMA",
+"LZMA2",
+"PPMD"
+],
+"0x5ccd50": [
+"      @@@      @@@"
+],
+"0x5cdbd0": [
+"0000",
+"ShowCentury"
+],
+"0x5ce2e0": [
+"%TEMP%\\totalcmd.log"
+],
+"0x5ce900": [
+"tcignore.txt"
+],
+"0x5cee50": [
+"DarkMode_Explorer"
+],
+"0x5cf1d0": [
+"DirUsageLocation"
+],
+"0x5cfc50": [
+"Ctrl+Tab switches to last &visited",
+"Last &visited first"
+],
+"0x5d0080": [
+"&Verify after copy (MD5 checksum)",
+"/BLAKE",
+"BLAKE"
+],
+"0x5d01a0": [
+"10240"
+],
+"0x5d28d0": [
+"ThumbExplTypes",
+"ThumbGdiplusTypes",
+"ThumbIrfXnTypes",
+"ThumbOptions",
+"ThumbPlgTypes",
+"ThumbTxtTypes",
+"ThumbsCopyDel",
+"ThumbsCustomField",
+"ThumbsCustomFieldsEnabled",
+"ThumbsLocation"
+],
+"0x5d4840": [
+"Small83Names"
+],
+"0x5d51d0": [
+" (Language)",
+"LANGUAGE"
+],
+"0x5d5970": [
+"External viewer"
+],
+"0x5d6250": [
+"_mode",
+"_rules"
+],
+"0x5d65a0": [
+"_commands",
+"_icon",
+"_name",
+"_options"
+],
+"0x5d6ff0": [
+"16x16",
+"32x32",
+"IconOverlays"
+],
+"0x5d7e60": [
+"AllResolutions",
+"MS Sans Serif",
+"OverrideDPI"
+],
+"0x5d8b50": [
+"CompareDifferenceBack"
+],
+"0x5d9e20": [
+"Ignore list"
+],
+"0x5da550": [
+"DirUsageLocation"
+],
+"0x5db3e0": [
+"DirTabFilters",
+"DirTabGotoLastVisited",
+"DirTabIcons",
+"DirTabLimit",
+"DirTabOpenList",
+"DirTabOptions",
+"DirTabRevert"
+],
+"0x5dc160": [
+"Invalid path: %s!"
+],
+"0x5dc9e0": [
+"0000",
+"ShowCentury"
+],
+"0x5dd100": [
+"historylist"
+],
+"0x5dd460": [
+"test"
+],
+"0x5dfcd0": [
+"2.0.1",
+">=2.0.1",
+"ftp://ftp.uu.net/pub/archiving/zip/",
+"https://infozip.sourceforge.net/",
+"wcmdzip#.exe"
+],
+"0x5e25d0": [
+"aaa.txt"
+],
+"0x5e2d40": [
+" (2)"
+],
+"0x5e63d0": [
+"abcdefgh",
+"zipa"
+],
+"0x5e76b0": [
+"DarkMode_Explorer"
+],
+"0x5e85e0": [
+".mnu"
+],
+"0x5ea5e0": [
+"RedirectSection"
+],
+"0x5eef90": [
+"RedirectSection"
+],
+"0x5f55f0": [
+"\r\r'Everything' >= 1.3!",
+" -startup",
+"'Everything': ",
+"Everything",
+"Everything.exe",
+"https://www.ghisler.com/everything"
+],
+"0x5f67c0": [
+"DD-MM-YYYY",
+"MM-DD-YYYY",
+"YYYY-MM-DD"
+],
+"0x5f69c0": [
+"hh:mm",
+"hh:mm:ss"
+],
+"0x5f8450": [
+"OLE2 Command failed! Either your OLE2 subsystem is damaged, or you have installed a shell extension which is incompatible with Total Commander!"
+],
+"0x5faba0": [
+"shell"
+],
+"0x5fba50": [
+">.<lnk>",
+"Refresh"
+],
+"0x5fc670": [
+" (\\\\"
+],
+"0x5fcea0": [
+"CDefFolderMenu_Create2",
+"shell32.dll"
+],
+"0x5fcf90": [
+"shell:"
+],
+"0x5fd120": [
+"shell:"
+],
+"0x5fdb80": [
+"NotifyWinEvent",
+"user32.dll"
+],
+"0x5fe010": [
+"NET2\r\n"
+],
+"0x5feac0": [
+"GHISLER",
+"NetApiBufferFree",
+"NetShareEnum",
+"\\usb",
+"http://",
+"https://",
+"netapi32.dll"
+],
+"0x601b80": [
+"desktop.ini",
+"target.lnk"
+],
+"0x604c50": [
+".txt",
+"Command",
+"Data",
+"FileName",
+"FriendlyTypeName",
+"NullFile",
+"ShellNew"
+],
+"0x6054f0": [
+"ShellNew\\"
+],
+"0x605dd0": [
+"Data"
+],
+"0x605f20": [
+".lnk",
+".txt",
+"Command",
+"Data",
+"FileName",
+"Filename",
+"NullFile",
+"ShellNew",
+"rundll32.exe appwiz.cpl,NewLinkHere %1"
+],
+"0x606ce0": [
+"GETBITMAP ",
+"GETBITMAPDATABLOCK"
+],
+"0x6073c0": [
+"INITMENUPOPUP ",
+"REQUESTMENUTEXT"
+],
+"0x607650": [
+"DRAWITEM",
+"GETBITMAPDATABLOCK",
+"MEASUREITEM"
+],
+"0x607a10": [
+"APPENDIGNORE ",
+"IgnoreMenuExtensions",
+"STARTIGNORELIST "
+],
+"0x607bb0": [
+" (tcmdx32.exe)",
+"APPENDNAMES ",
+"REQUESTMENUSIZE",
+"REQUESTMENUTEXT",
+"STARTCONTEXTMENU "
+],
+"0x608390": [
+"FREEMENUITEMS"
+],
+"0x608560": [
+"IgnoreMenuExtensions",
+"REQUESTSHELLEXTSIZE",
+"REQUESTSHELLEXTTEXT"
+],
+"0x608f90": [
+"Filter",
+"open",
+"open="
+],
+"0x60a370": [
+"open",
+"opencontextmenu"
+],
+"0x60a8d0": [
+"LaunchImageViewer",
+"ShareThisList",
+"TCshareWin10x64.dll"
+],
+"0x60b050": [
+".???",
+"LaunchImageViewer",
+"ShareThisList",
+"TCshareWin10x64.dll"
+],
+"0x60b1f0": [
+"0123456789abcdef4"
+],
+"0x60b240": [
+"ms-photos:viewer?fileName="
+],
+"0x60b480": [
+"ShareThisList",
+"TCshareWin10.dll"
+],
+"0x60b610": [
+" (Lister)",
+"Windows.ModernShare",
+"contextmenu",
+"copy",
+"delete",
+"find",
+"open",
+"paste",
+"pastelink",
+"properties",
+"rename",
+"runas",
+"runasuser"
+],
+"0x6103a0": [
+"SHCreateItemFromParsingName",
+"shell32"
+],
+"0x6134f0": [
+"copy",
+"open"
+],
+"0x614010": [
+"paste"
+],
+"0x616090": [
+".lnk"
+],
+"0x617a90": [
+"FileContents",
+"FileGroupDescriptor"
+],
+"0x619680": [
+"FileGroupDescriptor",
+"Shell IDList Array"
+],
+"0x619900": [
+"FileGroupDescriptor",
+"Shell IDList Array"
+],
+"0x61a890": [
+"Shell IDList Array",
+"copy",
+"paste"
+],
+"0x61b330": [
+"AWrw",
+"FileContents",
+"NWrw"
+],
+"0x61ca50": [
+"FileGroupDescriptor"
+],
+"0x61cea0": [
+"Directory",
+"Directory\\shellex\\DragDropHandlers\\",
+"Drive\\shellex\\DragDropHandlers\\",
+"Folder",
+"shellex\\DragDropHandlers"
+],
+"0x61db40": [
+".bmp",
+".lnk",
+"FileNameMap",
+"Shell IDList Array"
+],
+"0x6206f0": [
+"properties"
+],
+"0x620790": [
+".LNK",
+".lnk"
+],
+"0x621b90": [
+"\\\\vboxsvr\\",
+"\\\\wsl$"
+],
+"0x622170": [
+"\\\\?\\"
+],
+"0x622750": [
+"%WINDIR%\\explorer.exe",
+"%WinDir%\\System32\\rundll32.exe",
+"FileProtocolHandler",
+"OpenURL",
+"ShellExec_RunDLL",
+"shell32.dll",
+"url.dll"
+],
+"0x623a30": [
+"DllGetVersion",
+"SHBrowseForFolderW",
+"shell32"
+],
+"0x624100": [
+"EditAuditInfo",
+"EditOwnerInfo",
+"EditPermissionInfo",
+"acledit.dll"
+],
+"0x6247d0": [
+"CreateProcessWithLogonW",
+"LookupAccountNameW",
+"advapi32.dll"
+],
+"0x624880": [
+"Administrator"
+],
+"0x624b20": [
+"Administrator"
+],
+"0x624cd0": [
+"TaskbarButtonCreated"
+],
+"0x624dc0": [
+"SHCreateDefaultContextMenu",
+"SHGetDataFromIDListA",
+"SHGetDataFromIDListW",
+"SHGetNameFromIDList",
+"shell32.dll"
+],
+"0x624e90": [
+"copy",
+"paste"
+],
+"0x625c30": [
+"cd \""
+],
+"0x628970": [
+"FSPLG"
+],
+"0x62a230": [
+"Dimensions"
+],
+"0x62a4e0": [
+"Dimensions",
+"prealloc"
+],
+"0x62c130": [
+".new"
+],
+"0x62d4d0": [
+"PropVariantClear",
+"SHGetPropertyStoreForWindow",
+"SHStrDupW",
+"ole32",
+"shell32",
+"shlwapi.dll"
+],
+"0x62ea40": [
+"NetApiBufferFree",
+"NetShareEnum",
+"netapi32.dll"
+],
+"0x62f910": [
+"AssocQueryStringW",
+"Shlwapi.dll"
+],
+"0x62fa00": [
+"AssocQueryStringW",
+"Shlwapi.dll",
+"SystemFileAssociations\\",
+"\\shellex\\{8895b1c6-b41f-4c1c-a562-0d564250836f}",
+"file",
+"{8895b1c6-b41f-4c1c-a562-0d564250836f}",
+"{8a7cae0e-5951-49cb-bf20-ab3fa1e44b01}"
+],
+"0x6305a0": [
+"BgColor",
+"BgSelColor",
+"FgColor",
+"FgSelColor",
+"LinkColor",
+"MediaBgColor",
+"MediaFgColor"
+],
+"0x631020": [
+"Exception caught!",
+"Using SetProtectedScrollPos"
+],
+"0x631130": [
+"Exception caught!",
+"Using SetProtectedScrollInfo"
+],
+"0x631210": [
+"IrfanView"
+],
+"0x631380": [
+"totalcmd.inc",
+"totalcmd64.exe"
+],
+"0x632320": [
+"\\$q\\"
+],
+"0x635aa0": [
+" /hidden",
+"IrfanView",
+"i_view",
+"i_view32.exe",
+"open"
+],
+"0x6363b0": [
+"Arial"
+],
+"0x636e50": [
+"*.gif *.jpg *.jpeg *.jfif *.tga *.tif *.tiff *.pcx *.png *.ani *.acr *.cam *.clp *.cpt *.cur *.dcx *.dib *.eps *.g3 *.iff *.img *.lbm *.lwf *.pbm *.pgm *.pcd *.ppm *.psd *.psp *.ps *.ras *.rle *.sfw *.iw44 *.djvu *.rgb *.dcm *.acr *.wbmp *.mos *.kdc *.xbm *.xpm *.swf *.fpx *.sgi *.jp2 *.j2k",
+"*.wbmp *.g3 *.dcm *.acr *.mos *.kdc *.xbm *.xpm *.img *.jp2 *.j2k",
+"PCD_OPA",
+"Paint Shop Pro Image File"
+],
+"0x637620": [
+"{\\rtf1",
+"{\\rtf\\"
+],
+"0x637a80": [
+"Error creating %s",
+"Error opening %s"
+],
+"0x637ee0": [
+"%04i%02i%02i-%02i%02i%02i",
+"TotalCommanderSaveTime"
+],
+"0x638bc0": [
+"    +",
+"   -",
+"   C",
+"   E",
+"   M",
+" - <",
+" - [",
+"*.avi *.wav *.mid *.rmi",
+"*.bmp *.jpg *.jpeg *.png *.gif",
+"*.bmp *.wmf *.emf *.ico",
+"*.m3u",
+"*.mp2 *.mp3 *.mp4 *.mkv",
+".dat",
+".exe",
+"00:00:00 / 00:00:00",
+"100.0 &%",
+"<!doctype html",
+"<body",
+"<head>",
+"<html ",
+"<html>",
+"<title",
+"Arial",
+"Control +",
+"GifMinDelay",
+"MCIWndCreateA",
+"MINUSICO",
+"MSVFW32.DLL",
+"PLUSICO",
+"STEPICO",
+"Shift +",
+"Volume",
+"Warning",
+"Warning: XySubFilter not supported! No subtitles will be shown.\rPlease install DirectVobSub, or put VSFilter.dll in Totalcmd\\32 directory.",
+"\\??\\",
+"\\\\?\\",
+"mci extensions",
+"{EE30215D-164F-4A92-A4EB-9D4C13390F9F}|{04FE9017-F873-410E-871E-AB91661A4EF7},{E8E73B6B-4CB3-44A4-BE99-4F7BCB96E491}|{0F40E1E5-4F79-4988-B1A9-CC98794E6B55}"
+],
+"0x641450": [
+"            "
+],
+"0x644590": [
+" - ["
+],
+"0x6456e0": [
+"*.utf",
+"ENCODING=\"",
+"UTF-8"
+],
+"0x64acf0": [
+"F:0000000000000000",
+"F:FFFFFFFFFFFFFFFF"
+],
+"0x64b660": [
+" &%  "
+],
+"0x64b8d0": [
+" &%    "
+],
+"0x64e610": [
+"f4fromlister"
+],
+"0x650bb0": [
+"MUT1ICO"
+],
+"0x650e70": [
+"ART0ICO",
+"ART1ICO"
+],
+"0x650ed0": [
+"MUT0ICO",
+"MUT1ICO"
+],
+"0x650f30": [
+"PAUSEICO",
+"PLAYICO"
+],
+"0x655d60": [
+"DarkMode_Explorer",
+"Explorer",
+"MINUSICO",
+"PLUSICO",
+"STEPICO"
+],
+"0x657060": [
+"http://",
+"https://"
+],
+"0x6570f0": [
+"http://",
+"https://"
+],
+"0x657170": [
+"-+&@#/%?=~_|!:,.;`*(){}[]"
+],
+"0x6571c0": [
+"-+&@#/%?=~_|!:,.;`*(){}[]"
+],
+"0x6577a0": [
+"www."
+],
+"0x658420": [
+"ContextMenu",
+"HTTP://",
+"HTTPS:/",
+"www."
+],
+"0x65a740": [
+"https://",
+"open"
+],
+"0x65faf0": [
+" (0.1-1000%)",
+"&Size:"
+],
+"0x6616f0": [
+"  (L=",
+">127)",
+">255)",
+"Error in regular expression!",
+"Search text too long!",
+"test"
+],
+"0x66a770": [
+"IrfanView"
+],
+"0x66bd40": [
+"tfilecompform",
+"tlister"
+],
+"0x66f310": [
+"UserEncodings"
+],
+"0x670a10": [
+".wlx",
+"/S=L:"
+],
+"0x671bd0": [
+".CAB"
+],
+"0x671c20": [
+".ACE"
+],
+"0x671e50": [
+"Color",
+"ColorFilter",
+"Dark"
+],
+"0x672db0": [
+"Filter",
+"|*.*"
+],
+"0x673380": [
+"exts",
+"fields",
+"|*.*"
+],
+"0x674190": [
+"Filter"
+],
+"0x674260": [
+"\"%1\"",
+".icon",
+"Filter",
+"open"
+],
+"0x674f80": [
+"exts",
+"fields",
+"test"
+],
+"0x675710": [
+"Find text:",
+"Seach for:",
+"Test",
+"test"
+],
+"0x676850": [
+"_dupeplugins",
+"_plugin"
+],
+"0x67a230": [
+".apxl",
+".exe",
+".htm",
+".opf",
+".xhtm",
+".xml",
+".zip",
+"/text:p",
+"/w:p",
+"w:br"
+],
+"0x67f9e0": [
+"exts"
+],
+"0x684ec0": [
+"\r\n\r\n",
+"Date between:",
+"test"
+],
+"0x6886c0": [
+" (          ",
+" (L>127)",
+" (L>255)",
+" + FTP",
+"\" + \"",
+"File system plugins",
+"SearchName",
+"SearchText",
+"WincmdSearchComplete",
+"desktop.ini"
+],
+"0x68c030": [
+"\r..."
+],
+"0x68d070": [
+" dm:<=",
+" dm:>=",
+" nopath:<",
+" parents:<",
+" regex:",
+" size:",
+"%04i%02i%02i",
+"Everything",
+"Everything: ",
+"path:"
+],
+"0x68f7b0": [
+"%windir%\\notepad.exe",
+".%03i",
+"find",
+"notepad ",
+"notepad \"",
+"notepad.exe",
+"notepad.exe ",
+"notepad.exe \""
+],
+"0x6940c0": [
+"_dupeplugins",
+"_plugin",
+"|0000"
+],
+"0x695d80": [
+"_dupeplugins",
+"_plugin"
+],
+"0x696060": [
+" in ",
+" text ",
+"\"*.*\"",
+", 2x",
+", D<=",
+", plugins:",
+", zip",
+"22222",
+"_plugin"
+],
+"0x696e10": [
+"_dupeplugins",
+"_plugin"
+],
+"0x69bff0": [
+"DarkMode_Explorer"
+],
+"0x69ded0": [
+"temp"
+],
+"0x6a08c0": [
+"results: "
+],
+"0x6a2ca0": [
+"properties"
+],
+"0x6a2f40": [
+" (error=",
+"ADMIN$",
+"Add connection error",
+"NetApiBufferFree",
+"NetFileEnum",
+"NetShareGetInfo",
+"SVRAPI.DLL",
+"netapi32.dll"
+],
+"0x6a3e20": [
+"ADMIN$"
+],
+"0x6a4460": [
+"Arial",
+"Arial,",
+"Arial,10",
+"Consolas",
+"Consolas,",
+"Courier New,10",
+"OldDefaultFonts",
+"Verdana",
+"Verdana,"
+],
+"0x6aee90": [
+"SearchText"
+],
+"0x6af5a0": [
+".exe"
+],
+"0x6b1ae0": [
+"%LOCALAPPDATA%",
+"Virtualstore\\",
+"c:\\totalcmd\\"
+],
+"0x6b1fa0": [
+"bnsd"
+],
+"0x6b2340": [
+" (x64) ",
+" User licence",
+"Single user licence",
+"Using Cracks is unfair!\r\nPlease get the official release from www.ghisler.com."
+],
+"0x6b3680": [
+"Your key is invalid. Please request a new one from newkey@ghisler.com!"
+],
+"0x6b3930": [
+"port://"
+],
+"0x6b7030": [
+"CDUP",
+"CWD ",
+"GET ",
+"PASS",
+"PUT ",
+"QUIT"
+],
+"0x6b8120": [
+" -> "
+],
+"0x6b82c0": [
+"firewall: "
+],
+"0x6b9020": [
+"USB;",
+"port://usb"
+],
+"0x6b9e40": [
+"8080"
+],
+"0x6bb130": [
+"GetFreeSystemResources32",
+"freres32.dll"
+],
+"0x6be680": [
+" <HTTP CONNECT>",
+" <HTTP>",
+" <SOCKS4>",
+" <SOCKS5>",
+"<EMPTY>"
+],
+"0x6bf0f0": [
+"TimeZone"
+],
+"0x6c1430": [
+"Template1"
+],
+"0x6c4480": [
+"%temp%\\tcicolog.txt",
+"(----------------------------------------",
+"Configuration",
+"DebugIconThread"
+],
+"0x6cded0": [
+"----"
+],
+"0x6ce4d0": [
+"RARCloseArchive",
+"RAROpenArchive",
+"RAROpenArchiveEx",
+"RARProcessFile",
+"RARProcessFileW",
+"RARReadHeaderEx",
+"RARSetCallback",
+"RARSetPassword",
+"unRAR64.dll"
+],
+"0x6ceb40": [
+".rar",
+"Next RAR file:",
+"UnRAR"
+],
+"0x6ced10": [
+".rar",
+"Next RAR file:",
+"UnRAR"
+],
+"0x6d1a20": [
+"Application",
+"Topic",
+"ddeexec\\",
+"ifexec"
+],
+"0x6d27c0": [
+"command",
+"open",
+"open\\command",
+"open\\ddeexec"
+],
+"0x6d3480": [
+"\\shell"
+],
+"0x6d3920": [
+"\\shell\\open\\command"
+],
+"0x6d3ff0": [
+".icon=",
+"\\DefaultIcon",
+"open="
+],
+"0x6d4440": [
+".exe",
+"@dummy"
+],
+"0x6d5cc0": [
+"\\command",
+"\\ddeexec",
+"\\shell\\",
+"application",
+"ifexec",
+"open",
+"topic"
+],
+"0x6d69e0": [
+"\"%1\""
+],
+"0x6d6bc0": [
+".exe"
+],
+"0x6d7910": [
+"\r\n\r\n",
+"Compare contents",
+"CompareBytesPerLine"
+],
+"0x6e0f50": [
+"\r\n\r\n"
+],
+"0x6ea8f0": [
+"ANSI(00)",
+"SYSTEM\\CurrentControlSet\\Control\\FontAssoc\\Associated Charset"
+],
+"0x6eb380": [
+"DarkMode_Explorer"
+],
+"0x6eb6d0": [
+"COMPSAVE",
+"COMPVERT",
+"FIND",
+"FINDNEXT"
+],
+"0x6ee100": [
+"&Resync comparison from here"
+],
+"0x6ee340": [
+"Buffer too small!",
+"Error"
+],
+"0x6f14f0": [
+"%li.%li %%"
+],
+"0x6fb720": [
+".bak",
+".bk1",
+".bk2",
+".tmp",
+"temp"
+],
+"0x704a40": [
+"<&->",
+"ANSI",
+"MacOS",
+"UTF-8",
+"Unicode"
+],
+"0x709360": [
+" for\r\"",
+"\" !\r\rPlease report this error to the plugin author!",
+"\" calling ",
+"#13#13The reported error is:\r",
+"Error",
+"Error in packer plugin \""
+],
+"0x709850": [
+" for\r\"",
+"\" !\rPlease report this error to the plugin author!\r\r",
+"\" calling ",
+"Error",
+"Error in packer plugin \""
+],
+"0x709a80": [
+"Error",
+"Invalid crypto number, possible security breach!",
+"|PKPlugin|"
+],
+"0x70a4c0": [
+"CanYouHandleThisFile",
+"CanYouHandleThisFileW",
+"CloseArchive",
+"ConfigurePacker",
+"DeleteFiles",
+"DeleteFilesW",
+"DiskDir Extended version too old! Please get version 1.7.6 or newer from www.ghisler.com!",
+"DoneMemPack",
+"GetBackgroundFlags",
+"GetPackerCaps",
+"OpenArchive",
+"OpenArchiveW",
+"PackFiles",
+"PackFilesW",
+"PackSetDefaultParams",
+"PackToMem",
+"PkSetCryptCallback",
+"PkSetCryptCallbackW",
+"ProcessFile",
+"ProcessFileW",
+"ReadHeader",
+"ReadHeaderEx",
+"ReadHeaderExW",
+"SetChangeVolProc",
+"SetChangeVolProcW",
+"SetProcessDataProc",
+"SetProcessDataProcW",
+"StartMemPack",
+"StartMemPackW",
+"diskdirextended",
+"pkplugin.ini"
+],
+"0x70acd0": [
+"ReadHeader",
+"ReadHeaderEx",
+"ReadHeaderExW"
+],
+"0x70b360": [
+"OpenArchive",
+"OpenArchiveW"
+],
+"0x70c610": [
+"$checksum$",
+"exts"
+],
+"0x70d020": [
+"CanYouHandleThisFile",
+"CanYouHandleThisFileW",
+"dummy.7z"
+],
+"0x70d470": [
+"CloseArchive"
+],
+"0x70d870": [
+".tar",
+"OpenArchive(unpack)",
+"OpenArchiveW(unpack)",
+"ProcessFile",
+"ProcessFileW",
+"SetChangeVolProc(unpack)",
+"SetChangeVolProcW(unpack)",
+"SetProcessDataProc(unpack)",
+"SetProcessDataProcW(unpack)"
+],
+"0x70eba0": [
+".tar",
+"OpenArchive(FindName)",
+"OpenArchiveW(FindName)",
+"ProcessFile(FindName)",
+"SetChangeVolProc(FindName)",
+"SetChangeVolProcW(FindName)",
+"SetProcessDataProc(FindName)",
+"SetProcessDataProcW(FindName)"
+],
+"0x7108c0": [
+"PackFiles",
+"PackFilesW",
+"SetChangeVolProc(pack)",
+"SetChangeVolProcW(pack)",
+"SetProcessDataProc(pack)",
+"SetProcessDataProcW(pack)"
+],
+"0x711b20": [
+"PackFiles",
+"PackFilesW",
+"SetChangeVolProc(pack1)",
+"SetChangeVolProc(pack1a)",
+"SetChangeVolProcW(pack1)",
+"SetProcessDataProc(pack1)",
+"SetProcessDataProc(pack1a)",
+"SetProcessDataProcW(pack1)"
+],
+"0x712750": [
+"SetChangeVolProc(delete)",
+"SetChangeVolProcW(delete)",
+"SetProcessDataProc(delete)",
+"SetProcessDataProcW(delete)"
+],
+"0x713ce0": [
+"LZMA2"
+],
+"0x714280": [
+"\r\n\r\n",
+".exe",
+"tc7z.sfx"
+],
+"0x714550": [
+"\r\n\r\n",
+"tc7z.sfx"
+],
+"0x714ba0": [
+"7zip",
+"PackFilesW",
+"dummy",
+"tc7z.sfx"
+],
+"0x7158a0": [
+"7zip",
+"PackFilesW"
+],
+"0x716800": [
+"ThumbsCustomField"
+],
+"0x716900": [
+"&Show hints from all matching filters",
+"HintsCustomField",
+"OverwriteCustomField"
+],
+"0x716ab0": [
+"CompareCustomField"
+],
+"0x717e90": [
+"\r\n\r\n",
+"Seach for:",
+"test"
+],
+"0x71b9b0": [
+"error"
+],
+"0x71d2f0": [
+"*.ini"
+],
+"0x71eaf0": [
+"------------------------",
+"Microsoft Sans Serif"
+],
+"0x722a70": [
+",a,an,the,at,by,for,in,of,on,to,from,up,and,as,but,or,nor,yet,so,vs,",
+"LowercaseStrings"
+],
+"0x724d50": [
+"<fs>",
+"FoldStringW",
+"kernel32"
+],
+"0x728490": [
+"(?-i)"
+],
+"0x7292a0": [
+" !#$%&()+,-.;=@[]^_{}~"
+],
+"0x7293c0": [
+" !#$%&()+,-.;=@[]^_{}~\\/"
+],
+"0x72a680": [
+"Out of memory, continue without undo?"
+],
+"0x732a00": [
+"<@#$?"
+],
+"0x7357b0": [
+" (Exif)",
+" -> ",
+";;;;;"
+],
+"0x737070": [
+"Exif",
+"FUJIFILMCCD-RAW ",
+"ftyp",
+"heic",
+"iinf",
+"iloc",
+"infe",
+"meta",
+"moov",
+"uuid"
+],
+"0x738a40": [
+"anonymous"
+],
+"0x7418e0": [
+"TargetList"
+],
+"0x745cb0": [
+"TargetList"
+],
+"0x746c80": [
+"1.2 MB (5.25\")",
+"1.44 MB (3.5\")",
+"100 MB (ZIP)",
+"250 MB (ZIP)",
+"360 k (5.25\")",
+"650 MB (CD-R)",
+"700 MB (CD-R)",
+"720 k (3.5\")"
+],
+"0x74c100": [
+"?   ",
+"cmpbmpsprn"
+],
+"0x74f170": [
+"?   ",
+"aaaa"
+],
+"0x754d10": [
+"MDTM",
+"SyncSelBack",
+"|MLSD"
+],
+"0x756a40": [
+"dummy"
+],
+"0x758510": [
+"\r\n..."
+],
+"0x75e370": [
+"|MLSD"
+],
+"0x75f420": [
+" %d/",
+"MDTM",
+"dummy"
+],
+"0x7628c0": [
+"HASH ",
+"MD5 ",
+"XCRC ",
+"XMD5 ",
+"XSHA1 "
+],
+"0x764cf0": [
+"SHA1: "
+],
+"0x767650": [
+"Seach for:",
+"test"
+],
+"0x767980": [
+"\\..\\"
+],
+"0x767a20": [
+"\r\n\r\n",
+"\r\n+\r\n",
+"Search text"
+],
+"0x76aa10": [
+"cmpbmps",
+"cmpbmps15",
+"cmpbmps2"
+],
+"0x76e820": [
+"Duplicates",
+"L to R",
+"NOT-EQ",
+"R to L",
+"Singles"
+],
+"0x76ecd0": [
+"EQICON",
+"LRICON",
+"RLICON",
+"SYNCHISTORY",
+"UNICON",
+"WARNING"
+],
+"0x772b40": [
+" UTC",
+"MDTM ",
+"MFMT ",
+"SITE UTIME "
+],
+"0x7741d0": [
+"\r\n\r\n"
+],
+"0x7784b0": [
+"properties"
+],
+"0x778850": [
+"sync"
+],
+"0x77bd60": [
+"TEMP"
+],
+"0x77ef80": [
+"\rFsSetAttr: ",
+"\rFsSetTime: ",
+" -> ",
+" <- "
+],
+"0x780f70": [
+"ftp:"
+],
+"0x781160": [
+"(in main window)",
+"_Flags",
+"_List",
+"_Wcs",
+"|MLSD"
+],
+"0x781e30": [
+"*.txt",
+".txt",
+"_Flags",
+"_List",
+"_Wcs",
+"ftp:"
+],
+"0x782990": [
+"<@#$?"
+],
+"0x782a30": [
+"_Flags",
+"_List",
+"_Wcs"
+],
+"0x783280": [
+"   ?",
+"DEL ",
+"DIR ",
+"L to R ",
+"OFF ",
+"R to L ",
+"UNEQ ",
+"UNKNOWN "
+],
+"0x7879b0": [
+"Error",
+"Invalid plugin number, possible security breach!",
+"|FSPlugin|"
+],
+"0x7894e0": [
+" (Firewall)",
+"URL:"
+],
+"0x789a30": [
+"\r\n\r\n",
+"          ",
+" Byte, "
+],
+"0x78a380": [
+"FsDeleteFile",
+"FsDeleteFileW",
+"FsDisconnect",
+"FsDisconnectW",
+"FsExecuteFile",
+"FsExecuteFileW",
+"FsExtractCustomIcon",
+"FsExtractCustomIconW",
+"FsFindClose",
+"FsFindFirst",
+"FsFindFirstW",
+"FsFindNext",
+"FsFindNextW",
+"FsGetBackgroundFlags",
+"FsGetFile",
+"FsGetFileChecksumResult",
+"FsGetFileChecksumResultW",
+"FsGetFileW",
+"FsGetLocalName",
+"FsGetLocalNameW",
+"FsGetPreviewBitmap",
+"FsGetPreviewBitmapW",
+"FsInit",
+"FsInitW",
+"FsLinksToLocalFiles",
+"FsMkDir",
+"FsMkDirW",
+"FsPutFile",
+"FsPutFileW",
+"FsRemoveDir",
+"FsRemoveDirW",
+"FsRenMovFile",
+"FsRenMovFileW",
+"FsServerSupportsChecksums",
+"FsServerSupportsChecksumsW",
+"FsSetAttr",
+"FsSetAttrW",
+"FsSetCryptCallback",
+"FsSetCryptCallbackW",
+"FsSetDefaultParams",
+"FsSetTime",
+"FsSetTimeW",
+"FsStartFileChecksum",
+"FsStartFileChecksumW",
+"FsStatusInfo",
+"FsStatusInfoW"
+],
+"0x78aa90": [
+"fsplugin.ini"
+],
+"0x78ae80": [
+":FsGetFile!",
+":FsGetFileW!",
+"Exception in "
+],
+"0x78b2b0": [
+":FsPutFile!",
+":FsPutFileW!",
+"Exception in "
+],
+"0x78c020": [
+"FsGetDefRootName"
+],
+"0x78c1e0": [
+"MODE "
+],
+"0x78c660": [
+"$checksum$"
+],
+"0x78cd00": [
+"test"
+],
+"0x78d2f0": [
+":FsFindClose!",
+":FsFindFirst!",
+":FsFindFirstW!",
+":FsFindNext(W)!",
+"Exception in "
+],
+"0x78ed90": [
+":FsExecuteFile!",
+"Exception in "
+],
+"0x790e60": [
+"TXT: ",
+"WincmdTransferComplete"
+],
+"0x793b30": [
+"WincmdTransferComplete"
+],
+"0x7945e0": [
+" -> "
+],
+"0x796890": [
+"\\..\\"
+],
+"0x796930": [
+"..\\*.*",
+"WincmdTransferComplete"
+],
+"0x7988f0": [
+"chmod 0000"
+],
+"0x7994f0": [
+"\r\rContinue?",
+"Error setting the following attribute:\r"
+],
+"0x799f00": [
+"quote "
+],
+"0x79d870": [
+"DarkMode_Explorer"
+],
+"0x79db40": [
+"DarkMode_Explorer"
+],
+"0x7a14a0": [
+"\r\n                               | "
+],
+"0x7a22c0": [
+"Fatal error, comment too big!"
+],
+"0x7a2cd0": [
+"Fatal error, comment too big!"
+],
+"0x7a4b00": [
+"  -  "
+],
+"0x7a51b0": [
+"  -  "
+],
+"0x7a69d0": [
+"  -  ",
+"plugins"
+],
+"0x7a80e0": [
+" (2025-02-19)",
+"11.51"
+],
+"0x7ab7f0": [
+"FontCharsetTip",
+"FontNameTip",
+"FontSizeTip",
+"FontWeightTip"
+],
+"0x7aba60": [
+"AllResolutions",
+"ShowCentury",
+"wwwwwwww.www"
+],
+"0x7af1b0": [
+"historylist",
+"hotlist"
+],
+"0x7af260": [
+"DarkMode_Explorer",
+"W_TreeList1",
+"W_TreeList2",
+"W_tableft",
+"W_tabright"
+],
+"0x7b2c50": [
+"DarkMode_Explorer",
+"Explorer"
+],
+"0x7b4260": [
+"COMMANDER_INSTANCE",
+"TTOTAL_CMD",
+"] Total Commander"
+],
+"0x7b4600": [
+"GHISLER_TOTALCOMMANDER_INSTANCE"
+],
+"0x7b5f30": [
+"\\\\tsclient"
+],
+"0x7ba920": [
+"Error",
+"Windows 10 menu bug detected! Please close and restart Total Commander."
+],
+"0x7bb5f0": [
+"Drive combobox"
+],
+"0x7c0690": [
+".lnk"
+],
+"0x7c85a0": [
+"%$PERSONAL%"
+],
+"0x7ceb60": [
+"edit"
+],
+"0x7cec80": [
+"DarkMode_Explorer"
+],
+"0x7d4310": [
+"Deleting image to save space, index= "
+],
+"0x7d4480": [
+"Deleting image to save space, index= "
+],
+"0x7d46b0": [
+", bmp=",
+"Adding image to item list, index=",
+"RefreshBitmap notification received, index="
+],
+"0x7dacc0": [
+"SetLayeredWindowAttributes",
+"rubberbandwindow",
+"user32"
+],
+"0x7dd8e0": [
+"viewmode"
+],
+"0x7de450": [
+"DarkMode_Explorer",
+"Error",
+"tcunzlib.dll",
+"wcmzip32.dll"
+],
+"0x7dfad0": [
+"\r\nwincmd.key",
+"IconOverlays",
+"Small83Names",
+"Using Cracks is unfair!\r\nPlease get the official release from www.ghisler.com.",
+"cm_DirectoryHistory received!",
+"copy",
+"edit",
+"paste",
+"test"
+],
+"0x7f09b0": [
+"%li.%li %%"
+],
+"0x7f6010": [
+" (ssl: unverified)",
+" (ssl: verified)",
+"locked",
+"unlocked"
+],
+"0x7fb590": [
+"&ANSI (local code page) (0)",
+"&Baltic (1257)",
+"&Cyrillic Windows (1251)",
+"&DOS-USA (437)",
+"&Eastern Europe (1250)",
+"&Greek (1253)",
+"&Hebrew (1255)",
+"&Japanese (932)",
+"&Korean (949)",
+"&MacOS (2)",
+"&Other (enter code page manually)",
+"&Vietnamese (1258)",
+"&Western Latin1 (1252)",
+"A&SCII/DOS (local code page) (1)",
+"A&rabic (1256)",
+"Auto-detect",
+"C&yrillic KOI8-R (20866)",
+"Chi&nese Taiwan (950)",
+"Chinese Main &Land (936)",
+"DOS-LA&TIN1 (850)",
+"T&urkish (1254)",
+"Tha&i (874)",
+"UTF-&8",
+"UserEncodings"
+],
+"0x7fc890": [
+"\n\n\n\n",
+"<DIR>",
+"?   ",
+"Comment"
+],
+"0x7fe6b0": [
+"open",
+"runas"
+],
+"0x7fece0": [
+"msctls_updown32"
+],
+"0x7ff040": [
+"anonymous"
+],
+"0x7ff610": [
+"ftp://",
+"ftps://"
+],
+"0x800950": [
+"c:\\test.txt"
+],
+"0x801290": [
+"Tree"
+],
+"0x801bf0": [
+"ftp:"
+],
+"0x804070": [
+"desktop.ini"
+],
+"0x807640": [
+"activecaption",
+"activelocked",
+"activetab",
+"activetabcolor",
+"activetabs",
+"caption",
+"filter",
+"lefttabs",
+"options",
+"righttabs",
+"session"
+],
+"0x809140": [
+"activecaption",
+"activelocked",
+"activetab",
+"activetabcolor",
+"activetabs",
+"caption",
+"filter",
+"lefttabs",
+"options",
+"righttabs",
+"session"
+],
+"0x80d9e0": [
+"TabDir"
+],
+"0x80da60": [
+"TabDir"
+],
+"0x80e3d0": [
+"ThumbsCustomField",
+"ThumbsCustomFieldsEnabled",
+"exts",
+"fields"
+],
+"0x80e660": [
+"HintsCustomField",
+"exts",
+"fields"
+],
+"0x80e8c0": [
+"CompareCustomField",
+"exts",
+"fields"
+],
+"0x80eb20": [
+"OverwriteCustomField",
+"exts",
+"fields"
+],
+"0x80f590": [
+"%$LOCAL_APPDATA%\\GHISLER",
+"%COMMANDER_PATH%",
+"ThumbsLocation",
+"tcthumbs.db"
+],
+"0x80f6b0": [
+"*.* | *.htm *.html",
+"*.txt *.ini",
+"ThumbExplTypes",
+"ThumbGdiplusTypes",
+"ThumbIrfXnTypes",
+"ThumbOptions",
+"ThumbPlgTypes",
+"ThumbTxtTypes",
+"ThumbsCopyDel"
+],
+"0x80f830": [
+"ThumbHeightNoCache",
+"ThumbWidthNoCache"
+],
+"0x80f9f0": [
+"ThumbHeightNoCache",
+"ThumbWidthNoCache"
+],
+"0x80fc00": [
+"\\??\\"
+],
+"0x8101a0": [
+"AlphaBlend",
+"Msimg32"
+],
+"0x813520": [
+"\b\b\b\b\u000b\b",
+"%ld.%ld.%ld.%ld",
+"----",
+"HostUrl",
+"ReferrerUrl",
+"ZoneId",
+"dummy"
+],
+"0x815770": [
+"DecryptFileW",
+"EncryptFileW",
+"FileEncryptionStatusW",
+"advapi32.dll"
+],
+"0x819530": [
+"DarkMode_Explorer"
+],
+"0x81ee40": [
+"CancelIo",
+"ReadDirectoryChangesW",
+"kernel32.dll"
+],
+"0x824030": [
+".tmp"
+],
+"0x825530": [
+".GID",
+".HLP",
+"\\_tc"
+],
+"0x827570": [
+"WAITBACKGNDDLG2"
+],
+"0x828940": [
+"GetUserNameExA",
+"secur32.dll"
+],
+"0x828a10": [
+"CREATEDATAPIPE",
+"Failed to connect to tcmdadmin!",
+"\\\\.\\pipe\\TcDataPipe",
+"\\\\.\\pipe\\TcPipe",
+"runas",
+"tcmadm64.exe"
+],
+"0x829420": [
+"QUIT"
+],
+"0x829770": [
+"QUIT"
+],
+"0x8297f0": [
+"QUIT"
+],
+"0x829c40": [
+";$$$"
+],
+"0x829e20": [
+"\\\\.\\pipe\\TcPipeX64",
+"open",
+"tcmdx32.exe"
+],
+"0x82a240": [
+"GETPROCESSID"
+],
+"0x82a650": [
+"OPENFILE\t"
+],
+"0x82a830": [
+"OPENHANDLE\t"
+],
+"0x82aae0": [
+"CLOSEHANDLE\t"
+],
+"0x82aba0": [
+"SEEK\t"
+],
+"0x82ae10": [
+"READFILE\t"
+],
+"0x82b260": [
+"LINKTARGET\t"
+],
+"0x82b380": [
+"FINDFIRST\t"
+],
+"0x82b5a0": [
+"FINDNEXT\t"
+],
+"0x82b6e0": [
+"FINDCLOSE\t"
+],
+"0x8315f0": [
+"\\ftp"
+],
+"0x831880": [
+"\\ftp"
+],
+"0x831ac0": [
+"desktop.ini"
+],
+"0x831d10": [
+"\\ftp\\"
+],
+"0x834040": [
+"\r\n\r\n\"",
+"\r\nWindows Hello: ",
+"Windows Hello:\r\n\r\n",
+"ncrypt.dll"
+],
+"0x834320": [
+"allowhook"
+],
+"0x834b20": [
+" bit"
+],
+"0x835ad0": [
+"SetThreadStackGuarantee",
+"kernel32.dll"
+],
+"0x835dc0": [
+"(----------------------------------------",
+"Main thread: id=",
+"tcthreads.txt",
+"temp"
+],
+"0x836440": [
+", id=",
+"Creating new thread: ",
+"GetThreadId",
+"kernel32"
+],
+"0x836c50": [
+"SetupDiDestroyDeviceInfoList",
+"SetupDiEnumDeviceInterfaces",
+"SetupDiGetClassDevsA",
+"SetupDiGetDeviceInterfaceDetailA",
+"WinUsb_AbortPipe",
+"WinUsb_FlushPipe",
+"WinUsb_Free",
+"WinUsb_GetOverlappedResult",
+"WinUsb_Initialize",
+"WinUsb_QueryDeviceInformation",
+"WinUsb_QueryInterfaceSettings",
+"WinUsb_QueryPipe",
+"WinUsb_ReadPipe",
+"WinUsb_WritePipe",
+"setupapi.dll",
+"winusb.dll"
+],
+"0x836f60": [
+"ClassGUID",
+"Device Parameters",
+"DeviceInterfaceGUID",
+"{BC103702-DD72-406F-9B28-95C868337B59}"
+],
+"0x8388e0": [
+"cd \""
+],
+"0x838a10": [
+"%commander_path%"
+],
+"0x83a190": [
+" /user:",
+"\",cm_",
+"\",em_",
+"%P%N",
+"%p%n",
+"*.tab",
+".exe",
+".lng",
+".mnu",
+".tab",
+"APPENDTABS",
+"APPENDTABS ",
+"APPENDTABSL ",
+"APPENDTABSR ",
+"FTPOPEN ",
+"LOADLIST ",
+"LOADLIST0 ",
+"LOADSEARCH",
+"LOADSELECTION ",
+"MULTIRENAME",
+"OPENATTRIBUTES",
+"OPENBAR ",
+"OPENBAR1 ",
+"OPENBAR2 ",
+"OPENBARMENU ",
+"OPENCUSTOMVIEW",
+"OPENLANGUAGEFILE",
+"OPENTABS",
+"OPENTABS ",
+"OPENTABSL ",
+"OPENTABSR ",
+"PpTt",
+"RunAs",
+"RunAsUser",
+"SAVEDETAILS",
+"SAVESELECTION",
+"SAVETABS",
+"SAVETABS ",
+"SAVETABS2 ",
+"SAVETABS2L ",
+"SAVETABS2R ",
+"SAVETABSL ",
+"SAVETABSR ",
+"SELECTFILES",
+"SYNCOPEN",
+"ZIPFROMLIST",
+"\\Command",
+"\\shell\\",
+"cd \"",
+"http://",
+"none",
+"plugin:",
+"www."
+],
+"0x843b10": [
+"CM_COPY /",
+"CM_CREATESHORTCUT /",
+"CM_EDIT /",
+"CM_LEFTACTIVATETAB",
+"CM_PACKFILES /",
+"CM_RENMOV /",
+"CM_RIGHTACTIVATETAB",
+"CM_SRCACTIVATETAB",
+"CM_TRGACTIVATETAB",
+"CM_UNPACKFILES /",
+"CM_VIS"
+],
+"0x843e30": [
+"CM_COPY",
+"CM_COPY /",
+"CM_CREATESHORTCUT",
+"CM_CREATESHORTCUT /",
+"CM_EDIT",
+"CM_EDIT /",
+"CM_LIST",
+"CM_LIST ",
+"CM_LISTEXTERNAL",
+"CM_LISTEXTERNAL ",
+"CM_LISTINTERNALMULTI",
+"CM_LISTINTERNALMULTI /",
+"CM_LISTINTERNALONLY",
+"CM_LISTINTERNALONLY ",
+"CM_LISTMULTI",
+"CM_LISTMULTI /",
+"CM_LISTONLY",
+"CM_LISTONLY ",
+"CM_PACKFILES",
+"CM_PACKFILES /",
+"CM_RENMOV",
+"CM_RENMOV /",
+"CM_UNPACKFILES",
+"CM_UNPACKFILES /",
+"CM_WAIT",
+"CM_WAIT ",
+"cd \"",
+"edit"
+],
+"0x8456f0": [
+"Debug",
+"Error: String with ID Nr %i not found, please contact author!"
+],
+"0x845ca0": [
+"Debug",
+"Error: String with ID Nr %i not found, please contact author!"
+],
+"0x8480c0": [
+" ====",
+"==== "
+],
+"0x84b920": [
+"Error",
+"Error loading mpr.dll, closing!",
+"GetFileVersionInfoA",
+"GetFileVersionInfoSizeA",
+"GetFileVersionInfoSizeW",
+"GetFileVersionInfoW",
+"PlaySoundA",
+"VerQueryValueA",
+"WNetAddConnection3A",
+"WNetAddConnection3W",
+"WNetCancelConnectionA",
+"WNetCloseEnum",
+"WNetConnectionDialog",
+"WNetDisconnectDialog",
+"WNetEnumResourceA",
+"WNetEnumResourceW",
+"WNetGetConnectionA",
+"WNetGetConnectionW",
+"WNetGetUserA",
+"WNetOpenEnumA",
+"WNetOpenEnumW",
+"mpr.dll",
+"sspicli.dll",
+"timeGetTime",
+"version.dll",
+"winmm.dll",
+"winsta.dll"
+],
+"0x8533d0": [
+"\u000b\u0007Variant"
+],
+"0x854ab0": [
+"(OleVariant)"
+],
+"0x8557e0": [
+"Array of ",
+"Ref to ",
+"String"
+],
+"0x855a00": [
+"\u000b\u0007Variant"
+],
+"0x863ae0": [
+"  Stack trace:"
+],
+"0x8642e0": [
+"--debug-log=",
+"_debuglog"
+],
+"0x8646a0": [
+"?unknown variant?"
+],
+"0x865f70": [
+"False",
+"True"
+],
+"0x86e230": [
+"Wrong image format"
+],
+"0x86fdb0": [
+"Could not create a %s.",
+"Font"
+],
+"0x86fe60": [
+"Could not create a %s."
+],
+"0x86ff10": [
+"Brush",
+"Could not create a %s."
+],
+"0x870390": [
+"Canvas not locked."
+],
+"0x870a10": [
+"Invalid color depth"
+],
+"0x870a80": [
+"Image palette is too big or absent"
+],
+"0x872a60": [
+"Doesn't have a chunktype to write",
+"IHDRcHRMgAMAsBITPLTEbKGDhISTtRNSoFFspHYsIDATtIMEsCALtEXtzTXtIENDsRGBiCCPiTXtsPLTUnkn"
+],
+"0x872c50": [
+"IHDRcHRMgAMAsBITPLTEbKGDhISTtRNSoFFspHYsIDATtIMEsCALtEXtzTXtIENDsRGBiCCPiTXtsPLTUnkn"
+],
+"0x875ff0": [
+"255\n"
+],
+"0x878080": [
+" at position ",
+"(TiffPosition="
+],
+"0x878240": [
+"Offset outside of stream"
+],
+"0x878730": [
+"SubFileType expected, but found ",
+"Tags must be in ascending order",
+"expected Compression, but found ",
+"expected FillOrder, but found ",
+"expected Orientation, but found ",
+"expected PhotometricInterpretation, but found ",
+"expected PlanarConfiguration, but found ",
+"expected Predictor, but found ",
+"expected ResolutionUnit, but found ",
+"expected RowsPerStrip, but found ",
+"expected Treshholding, but found "
+],
+"0x879980": [
+"EntryCount=1 expected, but found ",
+"expected single unsigned value, but found type="
+],
+"0x879dc0": [
+"EntryCount+1 expected, but found ",
+"expected rational unsigned value, but found type="
+],
+"0x87a010": [
+"asciiz expected, but found "
+],
+"0x87a230": [
+"invalid EntryType "
+],
+"0x87a500": [
+"only short or long allowed"
+],
+"0x87a700": [
+"only short allowed, but found "
+],
+"0x87a980": [
+" <> SamplesPerPixel=",
+" ExtraSampleCnt=",
+" expected=",
+" not supported",
+" not supported yet",
+"CMYK image only supported with alpha BitsPerSample 8 or 16",
+"CMYK image only supported with black BitsPerSample 8 or 16",
+"CMYK image only supported with cyan BitsPerSample 8 or 16",
+"CMYK image only supported with magenta BitsPerSample 8 or 16",
+"CMYK image only supported with yellow BitsPerSample 8 or 16",
+"FillOrder unsupported: ",
+"Only samples of 8 and 16 bit supported",
+"PhotometricInterpretation=",
+"RGB image only supported with alpha BitsPerSample 8 or 16",
+"RGB image only supported with blue BitsPerSample 8 or 16",
+"RGB image only supported with green BitsPerSample 8 or 16",
+"RGB image only supported with red BitsPerSample 8 or 16",
+"SampleBits unsupported: ",
+"Samples bigger than 64 bit not supported",
+"Samples=",
+"TFPReaderTiff.ReadImage Strip too short ByteCnt=",
+"TiffAlphaBits",
+"TiffArtist",
+"TiffBlueBits",
+"TiffCopyright",
+"TiffDateTime",
+"TiffDocumentName",
+"TiffGrayBits",
+"TiffGreenBits",
+"TiffImageDescription",
+"TiffOrientation",
+"TiffPhotoMetricInterpretation",
+"TiffRedBits",
+"TiffResolutionUnit",
+"TiffXResolution",
+"TiffYResolution",
+"cmyk images expect four samples per pixel, but found ",
+"compression ",
+"gray image only supported with alpha BitsPerSample 8 or 16",
+"gray image only supported with gray BitsPerSample 8 or 16",
+"gray images expect one sample per pixel, but found ",
+"mask images expect one sample per pixel, but found ",
+"missing BitsPerSample",
+"missing PhotometricInterpretation",
+"missing RowsPerStrip",
+"number of StripByteCounts is wrong",
+"number of StripCounts is wrong",
+"palette images expect one sample per pixel, but found ",
+"rgb images expect three samples per pixel, but found "
+],
+"0x87d930": [
+"LZW code out of bounds",
+"LZW too many codes"
+],
+"0x87dbc0": [
+"LZW code out of bounds"
+],
+"0x87ddd0": [
+"LZW stream overrun"
+],
+"0x87e6a0": [
+"Tiff"
+],
+"0x87ed30": [
+"Unknown/Unsupported GIF image type"
+],
+"0x886aa0": [
+"Invalid Size"
+],
+"0x886b60": [
+"TLazIntfImage.CheckDescription: "
+],
+"0x887a10": [
+"invalid color",
+"line too short",
+"reading XPM pixels"
+],
+"0x887cb0": [
+"\"c\" expected"
+],
+"0x8884a0": [
+"hexnumber expected"
+],
+"0x888800": [
+"number expected"
+],
+"0x8888e0": [
+"Unexpected end of xpm stream",
+"syntax error"
+],
+"0x888b70": [
+" column ",
+" in xpm stream at line "
+],
+"0x889b60": [
+"TLazWriterXPM.InternalWrite consistency ERROR SrcPos<>length(s)",
+"writing XPM pixels"
+],
+"0x889f20": [
+"TLazWriterXPM.InternalWrite consistency ERROR SrcPos<>length(s)"
+],
+"0x88a1e0": [
+"/* XPM */",
+"static char *graphic[] = {"
+],
+"0x88a510": [
+"N.,-*abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#;:=+%$()[]",
+"None"
+],
+"0x88b9d0": [
+"RLE code #2 is not supported"
+],
+"0x88bb60": [
+"RLE code #2 is not supported"
+],
+"0x88d950": [
+"Wrong bitmap bit count: %d"
+],
+"0x891140": [
+" DUPLICATE RESOURCE FOUND: ",
+"TLResourceList.Sort "
+],
+"0x892390": [
+"Error: TLRSObjectReader.Pop stack is empty"
+],
+"0x894700": [
+"TResourceCacheItem.DecreaseRefCount=0 "
+],
+"0x894de0": [
+"TResourceCache.RemoveItem"
+],
+"0x894f30": [
+"TResourceCache.ItemUnused"
+],
+"0x895790": [
+"TBlockResourceCache.AddResource Descriptor Already Added \r"
+],
+"0x8969e0": [
+"RawImage_IsMasked - Invalid MaskSize"
+],
+"0x897820": [
+"ToDo: ExtractRawImageRect DestLineStartPosition.Bit>0"
+],
+"0x8985e0": [
+"ic08",
+"ic09",
+"ih32",
+"il32",
+"is32",
+"it32"
+],
+"0x8986f0": [
+"h8mk",
+"l8mk",
+"s8mk",
+"t8mk"
+],
+"0x8987b0": [
+"ICN#",
+"h8mk",
+"ic08",
+"ic09",
+"ich#",
+"ich4",
+"ich8",
+"icl4",
+"icl8",
+"icm#",
+"icm4",
+"icm8",
+"ics#",
+"ics4",
+"ics8",
+"ih32",
+"il32",
+"is32",
+"it32",
+"l8mk",
+"s8mk",
+"t8mk"
+],
+"0x89c670": [
+"1.1.2     "
+],
+"0x89e350": [
+"1.1.2     "
+],
+"0x8a00b0": [
+"\u0007@\u0007 \u0007`\u0007"
+],
+"0x8a0aa0": [
+"#too many length or distance symbols"
+],
+"0x8a3b70": [
+" empty distance tree with lengths",
+"\"oversubscribed literal/length tree"
+],
+"0x8a4190": [
+"\u001binvalid literal/length code"
+],
+"0x8c5440": [
+", col ",
+", file offset $",
+"Bad BMP RLE chunk at row ",
+"Out of memory"
+],
+"0x8c6690": [
+"To much alpha values for palette"
+],
+"0x8c8140": [
+" not recognized",
+"Critical chunk "
+],
+"0x8c8ce0": [
+"\" not supported",
+"PhotoMetricInterpretation=\"",
+"TiffAlphaBits",
+"TiffArtist",
+"TiffBlueBits",
+"TiffCopyright",
+"TiffDateTime",
+"TiffDocumentName",
+"TiffGrayBits",
+"TiffGreenBits",
+"TiffImageDescription",
+"TiffOrientation",
+"TiffPhotoMetricInterpretation",
+"TiffRedBits",
+"TiffResolutionUnit",
+"TiffXResolution",
+"TiffYResolution"
+],
+"0x8d1cf0": [
+"Duplicate ID: %s"
+],
+"0x8d28f0": [
+"Current item removed",
+"No current item"
+],
+"0x8d2f70": [
+"UªUªUªUª"
+],
+"0x8d5450": [
+"IsWow64Process",
+"kernel32"
+],
+"0x8d54f0": [
+"Wow64DisableWow64FsRedirection",
+"Wow64RevertWow64FsRedirection",
+"kernel32"
+],
+"0x8d5f30": [
+"WinVerifyTrust",
+"wintrust.dll"
+],
+"0x8d6100": [
+"CertCloseStore",
+"CertFindCertificateInStore",
+"CertFreeCertificateContext",
+"CertGetNameStringW",
+"CryptDecodeObject",
+"CryptMsgClose",
+"CryptMsgGetParam",
+"CryptQueryObject",
+"crypt32.dll",
+"ghisler"
+],
+"0x8d69e0": [
+"Abort"
+],
+"0x8db340": [
+"Menu inserted twice"
+],
+"0x8dd890": [
+"GetSystemMetricsForDpi",
+"user32"
+],
+"0x8e1c20": [
+"Error",
+"Error in WideCharList!"
+],
+"0x8e4ae0": [
+"TCustomImageList.AddImages not implemented yet for other Width/Height"
+],
+"0x8e4cc0": [
+"TCustomImageList.AddMasked "
+],
+"0x8e6f20": [
+"TCustomImageList.CreateImagesFromRawImage Create bitmaps"
+],
+"0x8e7de0": [
+"WARNING: TLCLComponent.Destroy with LCLRefCount>0. Hint: Maybe the component is processing an event?"
+],
+"0x8e80c0": [
+"TLCLHandleComponent: Reference creation failed",
+"TLCLReferenceComponent: Circulair reference creation"
+],
+"0x8e86a0": [
+"\" not found in \"",
+"[WARNING] Missing VClass for: ",
+"[WARNING] VMT entry \""
+],
+"0x8e9aa0": [
+"[WARNING] %s called without reference for %s(%s)"
+],
+"0x8e9b60": [
+"[WARNING] %s called without handle for %s(%s)"
+],
+"0x8e9c20": [
+"[WARNING] %s called without handle for %s(%s)"
+],
+"0x8ea0a0": [
+"WARNING: obsolete call to RecreateWnd for %s"
+],
+"0x8ea1b0": [
+"WinControlTC"
+],
+"0x8edd20": [
+"TAutoSizeCtrlData.GetChilds"
+],
+"0x8ee600": [
+"TAutoSizeCtrlData.ComputePositions Failed to compute LeftTop ",
+"TAutoSizeCtrlData.ComputePositions Failed to compute RightBottom "
+],
+"0x8ee900": [
+"\fassddLeftTop                                                                                                                                                                                                                                                   ",
+" Direction=",
+" Side=",
+"ComputePosition FAILED opposite side: ",
+"ComputePosition FAILED sibling dependency: ",
+"ComputePosition breaking CIRCLE ",
+"TAutoSizeCtrlData.ComputePositions.ComputePosition ",
+"TAutoSizeCtrlData.ComputePositions.ComputePosition <>assdfInvalid",
+"TAutoSizeCtrlData.ComputePositions.ComputePosition CIRCLE detected ",
+"TAutoSizeCtrlData.ComputePositions.ComputePosition assdfValid,assdfUncomputable"
+],
+"0x8f2020": [
+"TAutoSizeBox.SetTableControls TODO"
+],
+"0x8f2bd0": [
+"TAutoSizeBox.ResizeChilds consistency error"
+],
+"0x8f3220": [
+"TAutoSizeBox.ResizeChilds"
+],
+"0x8f39d0": [
+"TAutoSizeBox.ResizeChilds"
+],
+"0x8f4c00": [
+" Now=",
+" Old=",
+"TWinControl.AlignControls ENDLESS LOOP STOPPED ",
+"TWinControl.AlignControls LAST CHANGED: "
+],
+"0x8f80b0": [
+"WARNING: TWinControl.SetChildZPosition: Child = nil",
+"WARNING: TWinControl.SetChildZPosition: Not a child",
+"WARNING: TWinControl.SetChildZPosition: Unknown child"
+],
+"0x8f8730": [
+", Showing reset to ",
+"TWinControl.UpdateShowing.ChangeShowing failed for "
+],
+"0x8f8d30": [
+"TMyPanel",
+"TPanel"
+],
+"0x8fa550": [
+" Handle not Allocated",
+"Warning: TWinControl.DestroyHandle "
+],
+"0x8facb0": [
+"TWinControl.DoRemoveDockClient "
+],
+"0x8fb790": [
+"TOTAL_CMD"
+],
+"0x8fdbd0": [
+" BoundsRealized=",
+" NewBoundsRealized=",
+"TWinControl.WMMove loop detected: "
+],
+"0x8fe8e0": [
+" ERROR WndParent=0",
+" Parent=",
+" csDesigning=",
+" while creating children",
+" while creating handle",
+" while initializing",
+"TWinControl.CreateWnd ",
+"TWinControl.CreateWnd: Handle creation failed creating ",
+"TWinControl.CreateWnd: The nogui widgetset does not support visual controls.",
+"WARNING: TWinControl.CreateWnd: parent created handles, but not ours",
+"[HINT] TWinControl.CreateWnd creating Handle during loading ",
+"[TWinControl.CreateWnd] NOTE: csDestroying ",
+"[WARNING] Recursive call to CreateWnd for "
+],
+"0x8ff360": [
+"WinControlTC"
+],
+"0x8ff5e0": [
+"TWinControl.FinalizeWnd Handle already destroyed",
+"WinControlTC"
+],
+"0x8fff90": [
+"UnlockRealizeBounds"
+],
+"0x900960": [
+"TWinControl.SetBounds (%s): Negative height %d not allowed.",
+"TWinControl.SetBounds (%s): Negative width %d not allowed."
+],
+"0x9022a0": [
+" Bounds=",
+"TControl.AdjustSize loop detected "
+],
+"0x9030b0": [
+" Left=",
+" NewLeft=",
+",Height=",
+",NewHeight=",
+",NewTop=",
+",NewWidth=",
+",Top=",
+",Width=",
+"TControl.ChangeBounds loop detected "
+],
+"0x903970": [
+"TControl.CreateFloatingDockSite A "
+],
+"0x9073c0": [
+"TControl.DoAllAutoSize Parent <> nil"
+],
+"0x908240": [
+" Floating=",
+"TControl.DoFloatMsg "
+],
+"0x9085a0": [
+"Note: GetTextBuf is overridden for: "
+],
+"0x909bc0": [
+" Align=",
+" Anchors=[",
+" Bounds=",
+"TControl.WriteLayoutDebugReport "
+],
+"0x90a0c0": [
+" not allowed.",
+"): Negative width ",
+"): Width ",
+"TWinControl.SetBounds ("
+],
+"0x90a480": [
+" not allowed.",
+"): Height ",
+"): Negative height ",
+"TWinControl.SetBounds (",
+"TWinControl.SetHeight ("
+],
+"0x90b660": [
+" csDocking in FControlState",
+"TControl.Dock "
+],
+"0x90c0a0": [
+"Note: SetTextBuf is overridden for: "
+],
+"0x90d830": [
+" Bounds=",
+"TControl.InvalidatePreferredSize loop detected "
+],
+"0x912040": [
+" FOwner=",
+"RaiseOwnerCircle AValue=",
+"TAnchorSide.SetControl AValue=FOwner"
+],
+"0x912520": [
+"TAnchorSide.GetSidePosition Circle, ",
+"TAnchorSide.GetSidePosition invalid anchor control, "
+],
+"0x913370": [
+"TAnchorSide.CheckSidePosition invalid Side"
+],
+"0x914750": [
+"IndexOfCachedFormatID: Internal Error: invalid FormatID 0 for ",
+"Unable to get clipboard ownership for "
+],
+"0x914ee0": [
+"TClipboard.EndUpdate"
+],
+"0x916f20": [
+"Help not found"
+],
+"0x920f10": [
+"TCustomScrollBar.CreateWnd HandleAllocated=false"
+],
+"0x926f20": [
+"BevelInner",
+"BevelKind",
+"BevelOuter",
+"VCL compatibility property"
+],
+"0x926ff0": [
+"AlignWithMargins",
+"BevelEdges",
+"BevelInner",
+"BevelOuter",
+"Margins",
+"VCL compatibility property"
+],
+"0x9270d0": [
+"Removed in 0.9.27. It was an old workaround which is not needed anymore.",
+"UseOnChange"
+],
+"0x927140": [
+"Alignment",
+"VCL compatibility property",
+"WordWrap"
+],
+"0x9271d0": [
+"AllowGrayed",
+"Removed in 0.9.29. Grayed state is not supported by TRadioButton",
+"Removed in 0.9.29. It should not be allowed to set the State directly",
+"State"
+],
+"0x9283a0": [
+"Getinfo",
+"OrgPixel",
+"TstPixel"
+],
+"0x9286a0": [
+" failed: ",
+"GetBitmapOrder - GetDIBits "
+],
+"0x929490": [
+"WindowInfoTC"
+],
+"0x92a5b0": [
+"EnableNonClientDpiScaling",
+"GetDpiForMonitor",
+"GetMonitorInfoA",
+"GetSystemMetricsForDpi",
+"LogicalToPhysicalPointForPerMonitorDPI",
+"MonitorFromRect",
+"MonitorFromWindow",
+"PhysicalToLogicalPointForPerMonitorDPI",
+"shcore.dll",
+"user32"
+],
+"0x92cd70": [
+"AlphaBlend",
+"GetComboBoxInfo",
+"GetMenuBarInfo",
+"GetWindowInfo",
+"GradientFill",
+"IsProcessDPIAware",
+"SHCreateItemFromParsingName",
+"SHGetStockIconInfo",
+"SetLayeredWindowAttributes",
+"SetLayout",
+"TaskDialog",
+"TaskDialogIndirect",
+"UpdateLayeredWindow",
+"WindowsCodecs.dll",
+"comctl32.dll",
+"gdi32.dll",
+"msimg32.dll",
+"shell32.dll",
+"user32.dll"
+],
+"0x931f80": [
+"TNotebook.GetCustomPage Index out of bounds. AIndex=%d"
+],
+"0x936310": [
+"HiddenRadioButton",
+"RadioButton"
+],
+"0x940220": [
+"TTreeNode.InternalMove AddMode=taInsert but ANode=nil"
+],
+"0x941f30": [
+"TTreeNodes.InternalAddObject Owner=nil"
+],
+"0x9423e0": [
+"TTreeNodes.GetNodeFromIndex: Consistency Error - Count too big"
+],
+"0x942400": [
+"TTreeNodes.GetNodeFromIndex: Consistency error - invalid SubTreeCount"
+],
+"0x942420": [
+"TTreeNodes.GetNodeFromIndex: Consistency error - SubTreeCount=0"
+],
+"0x942440": [
+" out of bounds (Count=",
+"TTreeNodes.GetNodeFromIndex Index "
+],
+"0x9426f0": [
+"TTreeNodes.ShrinkTopLvlItems FTopLvlCapacity>0"
+],
+"0x942800": [
+"TTreeNodes.MoveTopLvlNode FTopLvlCount<0",
+"TTreeNodes.MoveTopLvlNode TopLvlFromIndex>FTopLvlCount",
+"TTreeNodes.MoveTopLvlNode inserting nil"
+],
+"0x943990": [
+"TCustomTreeView.EndUpdate"
+],
+"0x949b90": [
+"TCustomTreeView.UnlockSelectionChangeEvent"
+],
+"0x94c010": [
+"AdjustWindowRectExForDpi",
+"GetDpiForMonitor",
+"GetMonitorInfoA",
+"GetSystemMetricsForDpi",
+"MonitorFromRect",
+"MonitorFromWindow",
+"OpenThemeDataForDpi",
+"SystemParametersInfoForDpi",
+"shcore",
+"user32"
+],
+"0x94c460": [
+"GetScrollBarInfo",
+"user32"
+],
+"0x952c00": [
+"Bevel"
+],
+"0x954b90": [
+"BevelEdges",
+"BevelKind",
+"ExplicitWidth",
+"ParentBackground",
+"ShowCaption",
+"VCL compatibility property",
+"VerticalAlignment"
+],
+"0x954d20": [
+"Ctl3D",
+"VCL compatibility property"
+],
+"0x955240": [
+"BevelInner",
+"MultiSelect",
+"VCL compatibility property"
+],
+"0x955670": [
+"BeginBufferedAnimation",
+"BeginBufferedPaint",
+"BeginPanningFeedback",
+"BufferedPaintClear",
+"BufferedPaintInit",
+"BufferedPaintRenderAnimation",
+"BufferedPaintSetAlpha",
+"BufferedPaintStopAllAnimations",
+"BufferedPaintUnInit",
+"CloseThemeData",
+"DrawThemeBackground",
+"DrawThemeBackgroundEx",
+"DrawThemeEdge",
+"DrawThemeIcon",
+"DrawThemeParentBackground",
+"DrawThemeParentBackgroundEx",
+"DrawThemeText",
+"DrawThemeTextEx",
+"EnableThemeDialogTexture",
+"EnableTheming",
+"EndBufferedAnimation",
+"EndBufferedPaint",
+"EndPanningFeedback",
+"GetBufferedPaintBits",
+"GetBufferedPaintDC",
+"GetBufferedPaintTargetDC",
+"GetBufferedPaintTargetRect",
+"GetCurrentThemeName",
+"GetThemeAppProperties",
+"GetThemeBackgroundContentRect",
+"GetThemeBackgroundExtent",
+"GetThemeBackgroundRegion",
+"GetThemeBitmap",
+"GetThemeBool",
+"GetThemeColor",
+"GetThemeDocumentationProperty",
+"GetThemeEnumValue",
+"GetThemeFilename",
+"GetThemeFont",
+"GetThemeInt",
+"GetThemeIntList",
+"GetThemeMargins",
+"GetThemeMetric",
+"GetThemePartSize",
+"GetThemePosition",
+"GetThemePropertyOrigin",
+"GetThemeRect",
+"GetThemeStream",
+"GetThemeString",
+"GetThemeSysBool",
+"GetThemeSysColor",
+"GetThemeSysColorBrush",
+"GetThemeSysFont",
+"GetThemeSysInt",
+"GetThemeSysSize",
+"GetThemeSysString",
+"GetThemeTextExtent",
+"GetThemeTextMetrics",
+"GetThemeTransitionDuration",
+"GetWindowTheme",
+"HitTestThemeBackground",
+"IsAppThemed",
+"IsCompositionActive",
+"IsThemeActive",
+"IsThemeBackgroundPartiallyTransparent",
+"IsThemeDialogTextureEnabled",
+"IsThemePartDefined",
+"OpenThemeData",
+"OpenThemeDataEx",
+"SetThemeAppProperties",
+"SetWindowTheme",
+"SetWindowThemeAttribute",
+"UpdatePanningFeedback",
+"uxtheme.dll"
+],
+"0x955f10": [
+"Unspecified list window"
+],
+"0x9576f0": [
+"LCLComboBox"
+],
+"0x957b80": [
+"Edit",
+"WM_MEASUREITEM for a menuitem catched but menuitem is not TmenuItem",
+"W_TreeList1",
+"W_TreeList2"
+],
+"0x95d090": [
+"HintWindow",
+"Window"
+],
+"0x95ede0": [
+"HintWindow",
+"MAINICON",
+"Window"
+],
+"0x95f040": [
+"Window"
+],
+"0x95f430": [
+"UªUª"
+],
+"0x961020": [
+" DataSize=",
+"TWin32WidgetSet.ClipboardGetOwnerShip DataHandle="
+],
+"0x969710": [
+"Windows.CreateDIBSection returns 0. Reason = "
+],
+"0x96a860": [
+" - lock failed!!!!!!!!!!!!!!!!!",
+" - locked",
+" - request lock",
+"------------------------------Initialize"
+],
+"0x96ab50": [
+" - unlocked"
+],
+"0x9742f0": [
+"\r\n(= "
+],
+"0x9747a0": [
+" :  "
+],
+"0x9749b0": [
+"\r\n\r\n"
+],
+"0x975200": [
+"Wincmd32to16App",
+"Wrw\t33554432",
+"open",
+"wc32to16.exe",
+"wincmd32"
+],
+"0x975840": [
+"Wincmd32to16App"
+],
+"0x975940": [
+"\r..."
+],
+"0x976e50": [
+"Change attributes"
+],
+"0x978f80": [
+"MKDIR\t"
+],
+"0x978ff0": [
+"ADDRWUSER\t"
+],
+"0x979090": [
+"HLINK1\t"
+],
+"0x979160": [
+"CPACL1\t",
+"CPACL2\t"
+],
+"0x979230": [
+"RMDIR\t"
+],
+"0x9792a0": [
+"<>*?|\""
+],
+"0x979320": [
+"LABEL\t"
+],
+"0x9793c0": [
+"SETCASESENSITIVE\t",
+"dummy"
+],
+"0x97a4a0": [
+"DELETE\t",
+"RECYCLE\t",
+"SysNative",
+"\\system32\\"
+],
+"0x97a630": [
+"\n%s\n\n",
+"\r\n\r\n",
+"Ignore list",
+"hidden"
+],
+"0x97eb60": [
+"WincmdDeleteComplete"
+],
+"0x97eef0": [
+"GetVolumeNameForVolumeMountPointA",
+"MaxCapacity",
+"NukeOnDelete",
+"RelativePath",
+"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FolderDescriptions\\",
+"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\BitBucket\\KnownFolder",
+"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\BitBucket\\Volume",
+"Volume",
+"kernel32"
+],
+"0x97f570": [
+"\r\n...",
+"delete"
+],
+"0x980ac0": [
+"%i.%i.%i.%i",
+", Version "
+],
+"0x981ca0": [
+"\r\n-> "
+],
+"0x985fc0": [
+"SeSecurityPrivilege"
+],
+"0x9863d0": [
+"ADVAPI32.DLL",
+"GetNamedSecurityInfoW",
+"SeRestorePrivilege",
+"SetNamedSecurityInfoW"
+],
+"0x986ce0": [
+"SeRestorePrivilege"
+],
+"0x987180": [
+"NtQueryInformationFile",
+"ntdll.dll"
+],
+"0x987200": [
+"::$DATA",
+"{4c8cc155-6c1e-11d1-8e41-00c04fb9386d}"
+],
+"0x988060": [
+"SYSTEM\\MountedDevices",
+"\\DosDevices\\c:"
+],
+"0x9881b0": [
+"CM_Get_Device_IDW",
+"CM_Get_Parent",
+"SetupDiDestroyDeviceInfoList",
+"SetupDiEnumDeviceInterfaces",
+"SetupDiGetClassDevsA",
+"SetupDiGetDeviceInterfaceDetailW",
+"USB\\",
+"_??_",
+"_??_USBSTOR",
+"setupapi.dll"
+],
+"0x9890e0": [
+"COPY\t",
+"MOVE\t",
+"SysNative",
+"\\system32\\"
+],
+"0x98a540": [
+", blake3 trg=",
+", md5 trg=",
+"CopyFileExW",
+"Drive changed during copy, will not delete! Continue?",
+"Trg hash error: ",
+"b, blake3 src=",
+"b, md5 src=",
+"kernel32"
+],
+"0x98d8e0": [
+"MoveFileExW",
+"kernel32"
+],
+"0x98dcb0": [
+", blake3 trg=",
+", md5 trg=",
+"Drive changed during copy, will not delete! Continue?",
+"Trg hash error: ",
+"b, blake3 src=",
+"b, md5 src="
+],
+"0x993f90": [
+"\\??\\",
+"\\\\?\\"
+],
+"0x998810": [
+"\r..."
+],
+"0x99caa0": [
+"WincmdCopyComplete"
+],
+"0x99fce0": [
+"Fatal error: background window not found!"
+],
+"0x9a0710": [
+"*.*.lnk",
+"*.lnk",
+".LNK",
+".lnk",
+"copy",
+"paste"
+],
+"0x9a32a0": [
+"Packer",
+"UNZIP"
+],
+"0x9a3c60": [
+"ACE32",
+"WINACE"
+],
+"0x9a3d10": [
+"ACE32"
+],
+"0x9a4020": [
+"TEMP"
+],
+"0x9a5190": [
+"WincmdUnpackComplete"
+],
+"0x9a5a80": [
+"pack",
+"tar."
+],
+"0x9a61e0": [
+"WincmdPackComplete"
+],
+"0x9a6eb0": [
+".tar."
+],
+"0x9a71e0": [
+".plugin",
+"WincmdPackComplete"
+],
+"0x9a7f90": [
+"\r\n..."
+],
+"0x9a83b0": [
+"\r\nTSearchRecp",
+"PATH"
+],
+"0x9a8f20": [
+"\r\n\r\n",
+"Error "
+],
+"0x9aa210": [
+"~wcmdzip."
+],
+"0x9aa4f0": [
+"~wcmdzip."
+],
+"0x9aa780": [
+"ZIP:"
+],
+"0x9ac900": [
+".tar.plugin",
+"TAR.",
+"TAR.GZ:",
+"TAR:"
+],
+"0x9adf30": [
+"GZIP",
+"GZIP:"
+],
+"0x9aefa0": [
+"winrar"
+],
+"0x9afbe0": [
+" ##\\",
+" -ap",
+" -ep",
+" -je1",
+" -m0=",
+" -md=",
+" -mem=",
+" -mem=AES128",
+" -mem=AES192",
+" -mem=AES256",
+" -mem=ZipCrypto",
+" -mfb=",
+" -mhe=on",
+" -mmt=",
+" -ms=",
+" -ms=off",
+" -ms=on",
+" -mx=",
+" -mx=0",
+" -mx=9 -mm=LZMA",
+" -scsUTF-16LE",
+" -sdel",
+" -sfx",
+" -stl",
+" -tl",
+" -whs -Jhrs",
+" /C ",
+" /x1",
+" a -c-",
+" m -c-",
+"-sfx",
+"7zip (dll)",
+"pack"
+],
+"0x9b3de0": [
+"\\*.*"
+],
+"0x9b4cc0": [
+"Explorer:\r\n"
+],
+"0x9b7570": [
+".RAR",
+".part",
+".rar"
+],
+"0x9bc320": [
+"WincmdPackComplete"
+],
+"0x9bc850": [
+" -jyc",
+" -jyo",
+" -m0 -c",
+" -m1 -c1",
+" -o+",
+" -p1",
+" -r -f",
+" -r2",
+" -x1",
+" -y -o",
+" e -c-",
+" x -c-",
+"unpack"
+],
+"0x9bf660": [
+"\becho off",
+".bat",
+"unpack"
+],
+"0x9c10e0": [
+"dummy"
+],
+"0x9c2700": [
+"WincmdPackComplete"
+],
+"0x9c2bd0": [
+" -g?",
+" -jyc -p1",
+" -jyo",
+" -m0 -c",
+" -m1 -c1",
+" -o+",
+" -r2",
+" -x1",
+" -y -o",
+"WincmdUnpackComplete",
+"unpack"
+],
+"0x9c4300": [
+"\u0007& $RED ",
+" -p1",
+" -r2",
+" /C ",
+" d -c-",
+" d -f ",
+" d -scsUTF-16LE",
+"CMD.EXE",
+"delete"
+],
+"0x9c63f0": [
+" -ap",
+" -m0=",
+" -md=",
+" -mem=",
+" -mem=AES128",
+" -mem=AES192",
+" -mem=AES256",
+" -mem=ZipCrypto",
+" -mfb=",
+" -mmt=",
+" -ms=",
+" -ms=off",
+" -ms=on",
+" -mx=",
+" -mx=0",
+" -mx=9 -mm=LZMA",
+" -stl",
+" -tl",
+" /x1",
+" a ##\\",
+" a -c-",
+"pack"
+],
+"0x9c9f00": [
+"7-zip",
+"7zip"
+],
+"0x9ca7a0": [
+"DarkMode_Explorer",
+"Explorer"
+],
+"0x9cb0c0": [
+"%$LOCAL_APPDATA%\\GHISLER",
+"%COMMANDER_PATH%",
+"%windir%",
+"ThumbsLocation",
+"treeinfo",
+"treeinfo.wc",
+"treeinfoX.wc"
+],
+"0x9ced80": [
+"Desktop"
+],
+"0x9cf5f0": [
+"PK\u0007\b"
+],
+"0x9d0210": [
+"Unzip"
+],
+"0x9d0e30": [
+"Unzip"
+],
+"0x9d2d30": [
+"-lh0-",
+"-lhd-"
+],
+"0x9d3540": [
+"-com-"
+],
+"0x9d3ab0": [
+".part"
+],
+"0x9d3c80": [
+".rar"
+],
+"0x9d5030": [
+".tar",
+".tgz"
+],
+"0x9d5550": [
+".tar",
+".tzst"
+],
+"0x9d5850": [
+".tar",
+".tbr"
+],
+"0x9d5ab0": [
+" path="
+],
+"0x9d6cc0": [
+"      ATTRIB",
+"      DATE(MDY)",
+"      NAME",
+"      SIZE",
+"      TIME(HMS)",
+"      VERSION"
+],
+"0x9d71c0": [
+"   DIR",
+"   FILE",
+"LIST"
+],
+"0x9d73d0": [
+" /c ",
+" ~D ",
+"COMSPEC",
+"command.com"
+],
+"0x9d8620": [
+"**ACE**",
+"-com-",
+"MSCF"
+],
+"0x9d8ee0": [
+"**ACE**",
+"WinRAR"
+],
+"0x9dad50": [
+"Unzip"
+],
+"0x9db8a0": [
+"BrotliDecoderCreateInstance",
+"BrotliDecoderDecompressStream",
+"BrotliDecoderDestroyInstance",
+"LzmaDec_Allocate",
+"LzmaDec_Constr",
+"LzmaDec_DecodeToBuf",
+"LzmaDec_Free",
+"LzmaDec_Init",
+"LzmaEncProps_Init",
+"LzmaEnc_Create",
+"LzmaEnc_Destroy",
+"LzmaEnc_Encode",
+"LzmaEnc_SetProps",
+"LzmaEnc_WriteProperties",
+"XzUnpacker_Code",
+"XzUnpacker_Create",
+"XzUnpacker_Free",
+"tclzma64.dll"
+],
+"0x9dbac0": [
+"ZSTD_DStreamInSize",
+"ZSTD_DStreamOutSize",
+"ZSTD_createDCtx",
+"ZSTD_decompressStream",
+"ZSTD_isError",
+"tczstd64.dll"
+],
+"0x9e59f0": [
+"TLister"
+],
+"0x9e9640": [
+"MS Sans Serif",
+"Microsoft Sans Serif"
+],
+"0x9ea870": [
+"DLGCONFIGALL",
+"DarkMode_Explorer"
+],
+"0x9eb030": [
+"Explorer"
+],
+"0x9eb5c0": [
+"W_GR",
+"id_FontExample"
+],
+"0x9ed670": [
+"0123456789ABCDEF"
+],
+"0x9ed700": [
+"\n\nStack trace (x64):",
+"\nContinue execution?",
+"\nPress Ctrl+C to copy this report!",
+", base: ",
+"C0000006",
+"SplitPanel.Cursor",
+"Total Commander "
+],
+"0x9ef360": [
+"AESVerify"
+],
+"0x9efab0": [
+"AESVerify"
+],
+"0x9f0540": [
+"test"
+],
+"0x9f1ad0": [
+"EnumDisplayDevicesA",
+"EnumDisplayMonitors",
+"GetMonitorInfoA",
+"GetSystemMetrics",
+"MonitorFromPoint",
+"MonitorFromRect",
+"MonitorFromWindow",
+"USER32"
+],
+"0xa09dd0": [
+"Failed to create win32 control, error: "
+],
+"0xa0be00": [
+"MAINICON"
+],
+"0xa0e360": [
+"codepage=",
+"righttoleft"
+],
+"0xa0eb70": [
+".inc"
+],
+"0xa0ee70": [
+"Command Line",
+"CommandLine",
+"File Operations",
+"FileOperations",
+"Parallel Port",
+"ParallelPort"
+],
+"0xa0fd40": [
+"wincmd.pem"
+],
+"0xa0fff0": [
+"libcrypto"
+],
+"0xa10170": [
+"-x64"
+],
+"0xa102a0": [
+"BIO_ctrl",
+"BIO_free",
+"BIO_new",
+"BIO_read",
+"BIO_s_mem",
+"CRYPTO_free",
+"CRYPTO_num_locks",
+"CRYPTO_set_locking_callback",
+"ERR_get_error",
+"ERR_get_error_line_data",
+"ERR_print_errors",
+"EVP_sha1",
+"EVP_sha256",
+"OPENSSL_sk_num",
+"OPENSSL_sk_pop",
+"OPENSSL_sk_push",
+"OpenSSL_add_all_ciphers",
+"OpenSSL_add_all_digests",
+"PEM_write_bio_X509",
+"RAND_seed",
+"SSL: Libraries loaded OK! ",
+"SSL: Loaded, but libeay32 was already loaded from: ",
+"SSL: libeay32 already loaded!",
+"SSL_CTX_ctrl",
+"SSL_CTX_free",
+"SSL_CTX_load_verify_locations",
+"SSL_CTX_new",
+"SSL_CTX_set_default_verify_paths",
+"SSL_CTX_set_session_id_context",
+"SSL_CTX_set_verify",
+"SSL_CTX_set_verify_depth",
+"SSL_connect",
+"SSL_copy_session_id",
+"SSL_ctrl",
+"SSL_free",
+"SSL_get1_peer_certificate",
+"SSL_get_error",
+"SSL_get_peer_cert_chain",
+"SSL_get_peer_certificate",
+"SSL_get_session",
+"SSL_get_ssl_method",
+"SSL_get_verify_result",
+"SSL_library_init",
+"SSL_load_error_strings",
+"SSL_new",
+"SSL_pending",
+"SSL_read",
+"SSL_set_fd",
+"SSL_set_session",
+"SSL_set_session_id_context",
+"SSL_set_verify_result",
+"SSL_shutdown",
+"SSL_write",
+"SSLv23_client_method",
+"SSLv2_client_method",
+"SSLv3_client_method",
+"TLS_client_method",
+"TLSv1_1_client_method",
+"TLSv1_2_client_method",
+"TLSv1_3_client_method",
+"TLSv1_client_method",
+"U3_DEVICE_EXEC_PATH",
+"X509_NAME_oneline",
+"X509_digest",
+"X509_get0_notAfter",
+"X509_get0_notBefore",
+"X509_get_ext_d2i",
+"X509_get_issuer_name",
+"X509_get_subject_name",
+"i2d_X509",
+"libeay32",
+"libeay32.dll",
+"libssl-*.dll",
+"libssl32.dll",
+"sk_num",
+"sk_pop",
+"sk_push",
+"ssleay32.dll"
+],
+"0xa113b0": [
+"SSL: Error loading function "
+],
+"0xa133b0": [
+"BrotliDecoderCreateInstance",
+"BrotliDecoderDecompressStream",
+"BrotliDecoderDestroyInstance",
+"LzmaDec_Allocate",
+"LzmaDec_Constr",
+"LzmaDec_DecodeToBuf",
+"LzmaDec_Free",
+"LzmaDec_Init",
+"LzmaEncProps_Init",
+"LzmaEnc_Create",
+"LzmaEnc_Destroy",
+"LzmaEnc_Encode",
+"LzmaEnc_SetProps",
+"LzmaEnc_WriteProperties",
+"XzUnpacker_Code",
+"XzUnpacker_Create",
+"XzUnpacker_Free",
+"tclzma64.dll"
+],
+"0xa14570": [
+"pkback# %03i"
+],
+"0xa18460": [
+"CryptAcquireContextA",
+"CryptCreateHash",
+"CryptDecrypt",
+"CryptDestroyHash",
+"CryptDestroyKey",
+"CryptEncrypt",
+"CryptGenRandom",
+"CryptGetHashParam",
+"CryptHashData",
+"CryptImportKey",
+"CryptReleaseContext",
+"CryptSetKeyParam",
+"advapi32.dll"
+],
+"0xa1b810": [
+"libdeflate_alloc_compressor",
+"libdeflate_alloc_decompressor",
+"libdeflate_crc32",
+"libdeflate_deflate_compress",
+"libdeflate_deflate_compress_bound",
+"libdeflate_deflate_compress_with_callback",
+"libdeflate_deflate_decompress_ex",
+"libdeflate_deflate_decompress_with_callback",
+"libdeflate_free_compressor",
+"libdeflate_free_decompressor"
+],
+"0xa1ba00": [
+"DecryptAESMemoryCBC",
+"DecryptZipAES",
+"DeflateChunk",
+"DoneDeflate",
+"EnableSetDpi",
+"EncryptAESMemoryCBC",
+"EncryptZipAES",
+"EndZipAES",
+"GetKeys",
+"GetRandomData",
+"InitZipAES",
+"SetPassCryptAES",
+"SetProtectedScrollInfo",
+"SetProtectedScrollPos",
+"StartDeflate",
+"UpdateOnlyCrc"
+],
+"0xa1bcf0": [
+"DoneInflate",
+"InflateChunk",
+"StartInflate",
+"UnzipBzip2",
+"UnzipPpmd"
+],
+"0xa1f1a0": [
+"sfxhead.sfx"
+],
+"0xa21460": [
+"\r\nInvalid character ",
+" in Plugin field \"!",
+"\"\r\nPlease change!",
+"Note to plugin translator of plugin ",
+"Note to plugin writer of plugin "
+],
+"0xa218b0": [
+"regex"
+],
+"0xa21c70": [
+" at offset ",
+".wdx",
+"ContentGetDetectString",
+"Plugin detect string error ",
+"SIZE"
+],
+"0xa226a0": [
+"Compare as text|Random number|",
+"Tag Present|Title|Artist|Album|Release Year|Description|Track Nr|Genre|",
+"decode html characters (text)|decode html characters (utf-8)|decode html characters (utf-16)|",
+"fullname|name|ext|comment|size|creationdate|creationtime|writedate|writetime|accessdate|accesstime|attributes|attributestr|archive|read only|hidden|system|compressed",
+"partner file with other extension|ZoneId|HostUrl|ReferrerUrl|",
+"path length|case sensitive name|case sensitive in folder|",
+"|encrypted|sparse|versionstring|versionnr|file type|bytes|kbytes|Mbytes|Gbytes|file|folder|reparse point|dosname|path|directory|offline|"
+],
+"0xa22b40": [
+".lng"
+],
+"0xa231f0": [
+"_date",
+"_flags"
+],
+"0xa23730": [
+"ContentCompareFiles",
+"ContentCompareFilesW",
+"ContentEditValue",
+"ContentFindValue",
+"ContentFindValueW",
+"ContentGetDefaultSortOrder",
+"ContentGetDefaultView",
+"ContentGetDefaultViewW",
+"ContentGetDetectString",
+"ContentGetSupportedField",
+"ContentGetSupportedFieldFlags",
+"ContentGetSupportedOperators",
+"ContentGetValue",
+"ContentGetValueW",
+"ContentPluginUnloading",
+"ContentSendStateInformation",
+"ContentSendStateInformationW",
+"ContentSetDefaultParams",
+"ContentSetValue",
+"ContentSetValueW",
+"ContentStopGetValue",
+"ContentStopGetValueW",
+"Crash in plugin ",
+"contplug.ini",
+"error"
+],
+"0xa243c0": [
+"$checksum$"
+],
+"0xa24d40": [
+"(int)",
+"<fs>"
+],
+"0xa24e50": [
+"(int)",
+"<fs>"
+],
+"0xa252d0": [
+"Crash in plugin ",
+"error"
+],
+"0xa25c30": [
+"Crash in plugin ",
+"error"
+],
+"0xa26020": [
+"Crash in plugin ",
+"error"
+],
+"0xa26720": [
+"Crash in plugin ",
+"error"
+],
+"0xa26b60": [
+"Crash in plugin ",
+"error"
+],
+"0xa26fc0": [
+" function ContentSetValueW:\r\n",
+"Crash in plugin ",
+"error"
+],
+"0xa27650": [
+"bkM2",
+"bkMG",
+"bkMG2",
+"bkMG3",
+"bkMGT",
+"bkMGT2",
+"bkMGT3"
+],
+"0xa2c310": [
+"(int)",
+"----",
+"<fs>"
+],
+"0xa2f1a0": [
+"true"
+],
+"0xa2f9c0": [
+"<fs>"
+],
+"0xa2fdd0": [
+"D-M-Y",
+"D-M-Y h:m:s",
+"D.M.Y",
+"D.M.Y h.m.s",
+"D.M.Y h:m:s",
+"D/M/Y",
+"D/M/Y h:m:s",
+"M-D-Y",
+"M-D-Y h-m-s",
+"M/D/Y",
+"M/D/Y h:m:s",
+"Y-M-D",
+"Y-M-D h-m-s",
+"Y/M/D",
+"Y/M/D h:m:s",
+"YMD hms",
+"a.m.sP",
+"attributestr",
+"bkM2\t (x.x)",
+"bkMG",
+"bkMG2\t (x.x)",
+"bkMG3\t (x.xx)",
+"bkMGT",
+"bkMGT2\t (x.x)",
+"bkMGT3\t (x.xx)",
+"h.m.s",
+"h:m:s",
+"kbytes",
+"size",
+"writedate",
+"writetime"
+],
+"0xa31570": [
+" at offset ",
+"ListGetDetectString",
+"Plugin detect string error "
+],
+"0xa31d30": [
+"ListCloseWindow",
+"ListGetPreviewBitmap",
+"ListGetPreviewBitmapW",
+"ListLoad",
+"ListLoadNext",
+"ListLoadNextW",
+"ListLoadW",
+"ListNotificationReceived",
+"ListPrint",
+"ListPrintW",
+"ListSearchDialog",
+"ListSearchText",
+"ListSearchTextW",
+"ListSendCommand",
+"ListSetDefaultParams",
+"lsplugin.ini"
+],
+"0xa32280": [
+"$checksum$"
+],
+"0xa32c10": [
+":ListLoad:\r\n",
+":ListLoadW:\r\n",
+"Crash in plugin ",
+"error"
+],
+"0xa33120": [
+"Crash in plugin ",
+"error"
+],
+"0xa33460": [
+"Crash when closing window of plugin ",
+"error"
+],
+"0xa33730": [
+":ListNotificationReceived:\r\n",
+"Crash in plugin ",
+"error"
+],
+"0xa33ff0": [
+":ListPrint:\r\n",
+":ListPrintW:\r\n",
+"Crash in plugin ",
+"error"
+],
+"0xa34410": [
+"Error creating %s",
+"Error opening %s"
+],
+"0xa348b0": [
+"CMT1"
+],
+"0xa35620": [
+"PRVW",
+"moov",
+"uuid"
+],
+"0xa35f70": [
+"Nikon",
+"OLYMP",
+"OLYMPUS"
+],
+"0xa36ee0": [
+"FUJIFILMCCD-RAW ",
+"HEAPCCDR",
+"ftypcrx "
+],
+"0xa37200": [
+"jpeg"
+],
+"0xa375e0": [
+"*.bmp"
+],
+"0xa37fa0": [
+"Arial",
+"Crash in plugin ",
+"Loaded via plugin: ",
+"No plugin supported this file",
+"Trying with plugin: "
+],
+"0xa38700": [
+"Arial"
+],
+"0xa395a0": [
+"ALBUM",
+"ARTIST",
+"DATE",
+"DESCRIPTION",
+"GENRE",
+"METADATA_BLOCK_PICTURE=",
+"Release time",
+"TITLE",
+"TRACKNUMBER",
+"image/gif",
+"image/jpeg",
+"image/jpg",
+"image/png",
+"vorbis"
+],
+"0xa39fe0": [
+"IART",
+"ICMT",
+"ICRD",
+"IGNR",
+"INAM",
+"INFO",
+"IPRD",
+"ITRK",
+"LIST"
+],
+"0xa3a5c0": [
+"ALBUM",
+"ARTIST",
+"DATE",
+"DESCRIPTION",
+"GENRE",
+"TITLE",
+"TRACKNUMBER",
+"jpeg"
+],
+"0xa3bff0": [
+"APIC",
+"COMM",
+"TALB",
+"TCON",
+"TDRC",
+"TIT2",
+"TPE1",
+"TRCK",
+"TYER",
+"jpeg"
+],
+"0xa3d080": [
+" (front)",
+"album",
+"artist",
+"comment",
+"cover art",
+"genre",
+"title",
+"track",
+"year"
+],
+"0xa3d8e0": [
+"APETAGEX"
+],
+"0xa3ddd0": [
+"covr",
+"data",
+"gnre",
+"trkn"
+],
+"0xa3e3d0": [
+"covr",
+"gnre",
+"trkn"
+],
+"0xa3e670": [
+"ilst",
+"meta",
+"mvhd",
+"trak",
+"udta"
+],
+"0xa3e9e0": [
+"AGEX",
+"meta",
+"moov"
+],
+"0xa3eeb0": [
+"MPCKSH",
+"OggS",
+"RIFF",
+"fLaC",
+"wvpk"
+],
+"0xa3f930": [
+"cover.jpg",
+"cover.png",
+"folder.jpg",
+"folder.png"
+],
+"0xa40ca0": [
+"\r\btreenode0"
+],
+"0xa40d40": [
+"\r\btreenode0"
+],
+"0xa41510": [
+"MULTIMEDIA"
+],
+"0xa415b0": [
+"\r\ntstackitem"
+],
+"0xa41660": [
+"\r\ntstackitem"
+],
+"0xa417f0": [
+"\r\ntstackitem"
+],
+"0xa41900": [
+"\r\ntstackitem"
+],
+"0xa41b30": [
+"\r\ntstackitem",
+"FORCE",
+"SIZE"
+],
+"0xa42200": [
+"\r\ntstackitem"
+],
+"0xa42350": [
+"\r\ntstackitem"
+],
+"0xa43da0": [
+"LuLlLtLmLoMnMcMeNdNlNoPcPdPsPePiPfPoSmScSkSoZsZlZpCcCfCsCoCn"
+],
+"0xa43e00": [
+"LuLlLtLmLoMnMcMeNdNlNoPcPdPsPePiPfPoSmScSkSoZsZlZpCcCfCsCoCn"
+],
+"0xa4dc10": [
+" !#$%&()+,-.;=@[]^_{}~"
+],
+"0xa5ae30": [
+"ANYBUT",
+"ANYBUT/CI",
+"ANYCATEG",
+"ANYDIGIT",
+"ANYHORZSEP",
+"ANYLETTER",
+"ANYML",
+"ANYOF",
+"ANYOF/CI",
+"ANYSPACE",
+"ANYVERTSEP",
+"BACK",
+"BOLML",
+"BOUND",
+"BRACES",
+"BRACESNG",
+"BRACES_POSS",
+"BRANCH",
+"BSUBEXP",
+"BSUBEXP/CI",
+"CLOSE[%d]",
+"COMMENT",
+"EOL2",
+"EOLML",
+"EXACTLY",
+"EXACTLY/CI",
+"LOOP",
+"LOOPENTRY",
+"LOOPNG",
+"NOTBOUND",
+"NOTCATEG",
+"NOTDIGIT",
+"NOTHING",
+"NOTHORZSEP",
+"NOTLETTER",
+"NOTSPACE",
+"NOTVERTSEP",
+"OPEN[%d]",
+"PLUS",
+"PLUSNG",
+"PLUS_POSS",
+"RECURSION",
+"STAR",
+"STARNG",
+"STAR_POSS",
+"SUBCALL[%d]"
+],
+"0xa5bc20": [
+"%APPDATA%",
+"GHISLER\\redirect\\"
+],
+"0xa5d870": [
+".tmp",
+"tcwr"
+],
+"0xa5da80": [
+"*.ini"
+],
+"0xa5dda0": [
+"CreateFileA",
+"CreateFileW",
+"GetPrivateProfileIntA",
+"GetPrivateProfileIntW",
+"GetPrivateProfileSectionA",
+"GetPrivateProfileSectionNamesA",
+"GetPrivateProfileSectionNamesW",
+"GetPrivateProfileSectionW",
+"GetPrivateProfileStringA",
+"GetPrivateProfileStringW",
+"GetPrivateProfileStructA",
+"GetPrivateProfileStructW",
+"WritePrivateProfileSectionA",
+"WritePrivateProfileSectionW",
+"WritePrivateProfileStringA",
+"WritePrivateProfileStringW",
+"WritePrivateProfileStructA",
+"WritePrivateProfileStructW",
+"kernel32"
+],
+"0xa5e1c0": [
+"kernel32"
+],
+"0xa5e6c0": [
+"\n\ntXGNE^P_C",
+"cXCV[",
+"g~evcrs",
+"vUXBC"
+],
+"0xa60fc0": [
+"MS Sans Serif"
+],
+"0xa650c0": [
+".rsrc",
+"MSCF"
+],
+"0xa676a0": [
+"FDICopy",
+"FDICreate",
+"FDIDestroy",
+"FDIIsCabinet",
+"_zFCIFDIGetErrno",
+"_zFCIFDISetErrno",
+"_zFDICopy",
+"_zFDICreate",
+"_zFDIDestroy",
+"_zFDIIsCabinet",
+"cabinet.dll"
+],
+"0xa694b0": [
+"xLink: "
+],
+"0xa6a600": [
+".t7z",
+".tar",
+"noname"
+],
+"0xa6b9b0": [
+"delete7zFiles2",
+"get7zSupportedMethods",
+"pack7zFiles",
+"rename7zFile2",
+"tcbit7z64.dll"
+],
+"0xa6bb50": [
+".7z.001",
+".exe",
+"7-Zip",
+"Error creating archive!"
+],
+"0xa6bf00": [
+"7-Zip",
+"Error delting from archive!"
+],
+"0xa6c070": [
+"7-Zip",
+"Error renaming in archive!"
+],
+"0xa6ca80": [
+"Http"
+],
+"0xa6d960": [
+".bak",
+".htm",
+"8080",
+"ftp:",
+"http"
+],
+"0xa6f500": [
+"WincmdConnected"
+],
+"0xa6ff30": [
+"PORT://",
+"WincmdConnected",
+"anonymous",
+"ftpes://",
+"ftpis://",
+"ftps://"
+],
+"0xa70f40": [
+" (Firewall)",
+"URL:"
+],
+"0xa723c0": [
+" -> ",
+"anonymous",
+"firewall:",
+"header:",
+"put:"
+],
+"0xa73060": [
+"Fatal error: background window not found!"
+],
+"0xa731e0": [
+"WincmdTransferComplete"
+],
+"0xa73d70": [
+"TXT: ",
+"ftps://"
+],
+"0xa772f0": [
+"WincmdTransferComplete",
+"ftps://"
+],
+"0xa78320": [
+"ftps://"
+],
+"0xa791a0": [
+"../*.*"
+],
+"0xa798d0": [
+"SITE chmod 0000 "
+],
+"0xa7ac40": [
+"PROT C",
+"PROT C\r\n",
+"PROT P\r\n",
+"ftps://"
+],
+"0xa7b6a0": [
+"PROT C",
+"PROT C\r\n",
+"PROT P\r\n"
+],
+"0xa7e7c0": [
+"ANONYMOUS"
+],
+"0xa7e960": [
+"ANONYMOUS"
+],
+"0xa7ea80": [
+"anonymous"
+],
+"0xa7ee00": [
+"%temp%\\"
+],
+"0xa82290": [
+"ImageLoad",
+"ImageUnload",
+"imagehlp.dll"
+],
+"0xa82340": [
+"InitSecurityInterfaceA"
+],
+"0xa82490": [
+"CertCloseStore",
+"CertEnumCertificatesInStore",
+"CertFindChainInStore",
+"CertOpenSystemStoreW",
+"crypt32.dll"
+],
+"0xa831e0": [
+"**** Error building issuer name: ",
+"**** Error building subject name: ",
+"Cert issuer: ",
+"Cert subject: "
+],
+"0xa84400": [
+"HH Parent",
+"Total Commander"
+],
+"0xa844b0": [
+"IsWow64Process",
+"kernel32"
+],
+"0xa84520": [
+"winhlp32.exe"
+],
+"0xa845e0": [
+"#IVB",
+"#STRINGS"
+],
+"0xa84b20": [
+".chm",
+".hlp",
+"Error",
+"HtmlHelpA",
+"dark.chm",
+"hhctrl.ocx",
+"open",
+"totalcmd",
+"winhelp.exe"
+],
+"0xa858c0": [
+"Help not found"
+],
+"0xa8ba10": [
+"ABOR\r\n",
+"CPSV\r\n",
+"MODE S\r\n",
+"MODE Z\r\n",
+"PASV\r\n",
+"PORT ",
+"SSCN OFF\r\n",
+"SSCN ON\r\n"
+],
+"0xa8c7b0": [
+"MODE S\r\n",
+"OFFLINE11, error=",
+"RETR ",
+"STOR "
+],
+"0xa8eb40": [
+" *.not",
+"CWD .",
+"FEAT",
+"LIST",
+"NOOP",
+"RANDOM",
+"SYST",
+"c:\\NUL"
+],
+"0xa8f0a0": [
+"PWD\r\n",
+"XPWD\r\n"
+],
+"0xa90760": [
+", SSL_get_error=",
+", SSL_get_error=5, ERR_get_error=",
+"SSL_read returned "
+],
+"0xa91050": [
+"Socket error: "
+],
+"0xa917c0": [
+"OFFLINE1, error="
+],
+"0xa91ce0": [
+" NOOP",
+"213 ",
+"213-STAT",
+"OFFLINE2, error=",
+"OFFLINE3, error=",
+"OFFLINE4, no reply",
+"WAR-FTPD",
+"type=dir",
+"type=file"
+],
+"0xa92910": [
+"HTTP/",
+"OFFLINE4, error="
+],
+"0xa93070": [
+"OFFLINE5, error="
+],
+"0xa93220": [
+"OFFLINE6, error="
+],
+"0xa934d0": [
+"***********",
+"ACCT ",
+"ACCT ***********",
+"BLABLA",
+"OFFLINE7, error=",
+"PASS",
+"PASS ***********",
+"Proxy-Authorization:"
+],
+"0xa93960": [
+"OFFLINE8, error="
+],
+"0xa93bd0": [
+" CP:",
+"BS-2000",
+"CHAMELEON",
+"CLIX",
+"MSDOS",
+"NCSA",
+"OS/400",
+"SYST\r\n",
+"ULTRIX",
+"UNIX",
+"WINDOWS_NT"
+],
+"0xa93e80": [
+"UTIME"
+],
+"0xa93eb0": [
+" MLSD ",
+"MLST ",
+"OPTS MLST ",
+"UNIX.group",
+"UNIX.mode",
+"UNIX.owner",
+"modify",
+"perm",
+"size",
+"type"
+],
+"0xa941e0": [
+" HASH ",
+" MD5",
+" MLSD",
+" MLST ",
+" UTF8",
+" XCRC",
+" XMD5",
+" XSHA1",
+"-HASH ",
+"-MLSD",
+"-MLST ",
+"211-MD5",
+"211-UTF8",
+"211-XCRC",
+"211-XMD5",
+"211-XSHA1",
+"CLNT",
+"HASH ",
+"LIST -laT",
+"MDTM",
+"MDTM YYYYMMDDHHMMSS",
+"MFMT",
+"MODE Z",
+"REST STREAM",
+"SHA-1",
+"SIZE",
+"SSCN"
+],
+"0xa94780": [
+" sec",
+"Retry: Wait "
+],
+"0xa94b40": [
+"Address type not supported",
+"Command not supported",
+"Connection not allowed",
+"Connection refused",
+"General server failure",
+"Host unreachable",
+"Identd reports different UserID",
+"Network unreachable",
+"No Identd server running on client",
+"Request rejected or failed",
+"TTL expired",
+"Unknown error"
+],
+"0xa94ea0": [
+"Error!",
+"Socks4 error: ",
+"Socks5 error: ",
+"Socks5 error: Authentication failed!",
+"Socks5 error: Authentication method not supported!"
+],
+"0xa959c0": [
+"GetIpAddrTable",
+"iphlpapi.dll"
+],
+"0xa95bf0": [
+" ERR error!",
+" GetError: ",
+" HTTP/1.1\r\n",
+" WSAGetLastError: ",
+" connect...",
+" password...",
+" ssl error!",
+"----------",
+"ACCT ",
+"ANONYMOUS",
+"AUTH SSL\r\n",
+"AUTH TLS\r\n",
+"Account not accepted!",
+"CCC error: ",
+"CLNT Total Commander (UTF-8)\r\n",
+"CONNECT ",
+"CWD ",
+"Cert issuer: ",
+"Cert subject: ",
+"Client handshake failed: ",
+"Client handshake...",
+"Connect ok!",
+"Connect to: (",
+"Could not get server certificate!",
+"CreateCredentials failed: ",
+"Error!",
+"Exception in SSL functions, DLLs may be outdated!",
+"FAILED",
+"FEAT\r\n",
+"Firewall",
+"Firewall user name=",
+"Firewall=",
+"HELP SITE\r\n",
+"Host: ",
+"Method: ",
+"Microsoft FTP",
+"OFFLINE",
+"OPEN ",
+"OPTS UTF8 OFF",
+"OPTS UTF8 ON\r\n",
+"PASS ",
+"PBSZ 0\r\n",
+"PROT C",
+"PROT P\r\n",
+"Password not accepted!",
+"Proxy-Authorization: Basic ",
+"SITE ",
+"SOCKS",
+"SSLv2",
+"SSLv3",
+"Sending ",
+"TLSv1",
+"TLSv1.1",
+"TLSv1.2",
+"TLSv1.3",
+"USER ",
+"Unknown: ",
+"User name not accepted!",
+"Using client certificate...",
+"ftpes://",
+"ftpis://",
+"ftps://",
+"hostname=",
+"otp-md",
+"otp-sha",
+"startdir=",
+"username="
+],
+"0xa9bcc0": [
+"QUIT\r\n"
+],
+"0xa9cc50": [
+"\r\n\r\n"
+],
+"0xa9cd40": [
+"\r\nUser-Agent: Mozilla/4.0 (compatible; Totalcmd;)\r\nConnection: close\r\n\r\n",
+" HTTP/1.0\r\nHost: ",
+"Connect to Web server failed!",
+"Connecting to Web server: ",
+"External IP: ",
+"GET ",
+"Getting external IP address: ",
+"http://"
+],
+"0xa9d780": [
+"EPRT |2",
+"EPSV\r\n",
+"MODE Z\r\n",
+"PASV\r\n",
+"PORT ",
+"Server reports local IP -> Redirect to: "
+],
+"0xa9f110": [
+" HTTP/1.1\r\n",
+"CONNECT ",
+"Connected to PASV port",
+"Host: ",
+"Proxy-Authorization: Basic "
+],
+"0xa9fa50": [
+"Data handshake failed: ",
+"SSL data connection error: ",
+"SSL data connection error: 5, ERR_get_error="
+],
+"0xaa01e0": [
+" BYTES"
+],
+"0xaa0660": [
+"ABOR\r\n"
+],
+"0xaa0730": [
+"BLABLA",
+"Data connection lost!",
+"OFFLINE9, error=",
+"Shutdown",
+"Warning: Operating system does not support session re-use! Use OpenSSL DLLs!"
+],
+"0xaa5560": [
+"SIZE "
+],
+"0xaa6660": [
+"TRASH"
+],
+"0xaa9b10": [
+"WSACancelBlockingCall",
+"WSACleanup",
+"WSAGetLastError",
+"WSAIsBlocking",
+"WSASetBlockingHook",
+"WSASetLastError",
+"WSAStartup",
+"WSAUnhookBlockingHook",
+"accept",
+"bind",
+"closesocket",
+"connect",
+"freeaddrinfo",
+"getaddrinfo",
+"gethostbyaddr",
+"gethostbyname",
+"gethostname",
+"getpeername",
+"getservbyname",
+"getsockname",
+"htons",
+"inet_addr",
+"ioctlsocket",
+"listen",
+"ntohl",
+"recv",
+"select",
+"send",
+"setsockopt",
+"shutdown",
+"socket",
+"ws2_32.dll",
+"wship6.dll",
+"wsock32.dll"
+],
+"0xaaa300": [
+"0123456789ABCDEF::"
+],
+"0xaaa4e0": [
+"fe80"
+],
+"0xaaa8c0": [
+"\\\\tsclient\\c"
+],
+"0xaac720": [
+"CD-ROM",
+"abcdefghijklmnopqrstuvwxyz",
+"dummy"
+],
+"0xaad670": [
+"c:\\test.txt"
+],
+"0xaad880": [
+"disk35",
+"disk525",
+"diskcdrom",
+"diskcomputer",
+"diskdocuments",
+"diskftp",
+"diskhdd",
+"disknet",
+"disknethood",
+"disknetx",
+"diskram",
+"diskremove",
+"overlayremove"
+],
+"0xaae7a0": [
+"overlayremove"
+],
+"0xab0590": [
+"Authorization",
+"DELETE ",
+"GET ",
+"OFFLINE",
+"PUT "
+],
+"0xab08e0": [
+"HTTP/1.",
+"OFFLINE: "
+],
+"0xab0f80": [
+"----------",
+"Auto-resume, reconnecting (",
+"Cert issuer: ",
+"Cert subject: ",
+"Client handshake failed: ",
+"Connect",
+"Connect error",
+"Connect to: (",
+"Could not get server certificate: ",
+"CreateCredentials failed: ",
+"Firewall=",
+"Method: ",
+"No server certificate available! Continue anyway?",
+"SSLv2",
+"SSLv3",
+"TLSv1",
+"TLSv1.1",
+"TLSv1.2",
+"TLSv1.3",
+"Unknown: ",
+"[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=",
+"error",
+"hostname=",
+"password=******",
+"username="
+],
+"0xab29a0": [
+"----------",
+"Connect",
+"Connect error ",
+"Connect to: (",
+"Firewall=",
+"hostname=",
+"password=******",
+"username="
+],
+"0xab2f10": [
+"----------",
+"Connect",
+"Connect error",
+"Connect to: (",
+"Delete complete",
+"Firewall=",
+"hostname=",
+"password=******",
+"username="
+],
+"0xab3230": [
+"----------",
+"Connect",
+"Connect error",
+"Connect to: (",
+"Firewall=",
+"HEAD complete",
+"hostname=",
+"password=******",
+"username="
+],
+"0xab3590": [
+"Error!"
+],
+"0xab4860": [
+";:@&=+\"#%<>"
+],
+"0xab4b90": [
+";:@&=+\"#%<>"
+],
+"0xab4d30": [
+"\r\nHost: ",
+"\r\nUser-Agent: ",
+"\r\nUser-Agent: Mozilla/4.0 (compatible; Totalcmd; Windows ",
+" HTTP/",
+"2000",
+":443",
+"Authorization: Basic ",
+"CONNECT ",
+"Connection: close\r\n",
+"Content-Length: ",
+"Content-Type: application/octet-stream\r\n",
+"DELETE ",
+"GET ",
+"HEAD ",
+"PUT ",
+"Pragma: no-cache\r\nCache-Control: no-cache\r\n",
+"Proxy-Authorization: Basic ",
+"Range:bytes=",
+"Vista",
+"ftps",
+"ftps://"
+],
+"0xab5920": [
+"CHUNKED",
+"HTTP/1.",
+"UNKNOWN",
+"content-length",
+"content-range",
+"location",
+"transfer-encoding"
+],
+"0xab9140": [
+"ANONYMOUS"
+],
+"0xab9e90": [
+"</head>",
+"<body>"
+],
+"0xaba020": [
+"a href=\""
+],
+"0xaba360": [
+"</pre",
+"</tt",
+"<pre"
+],
+"0xabea20": [
+"wcmicons.dll"
+],
+"0xabed80": [
+"Button bar: Different checksums: %d->%d",
+"Button bar: Different image dll:",
+"Button bar: Different image size: %d->%d",
+"Button bar: Image bigger than cache: %d->%d",
+"Button bar: error reading from br2 file!"
+],
+"0xabfd10": [
+"OPENBARMENU"
+],
+"0xac03f0": [
+"Button bar (ScaleDpi): Different button count loaded: %d<->%d"
+],
+"0xac09a0": [
+"Button bar (create2): Different button count loaded: %d<->%d",
+"PopupOverlay"
+],
+"0xac1d70": [
+"menu"
+],
+"0xac2640": [
+"TOTALCMD#BAR#DATA"
+],
+"0xac26d0": [
+".lnk",
+"OPENBARMENU"
+],
+"0xac3eb0": [
+"TOTALCMD#BAR#DATA"
+],
+"0xac4270": [
+"OPENBARMENU",
+"TOTALCMD#BAR#DATA"
+],
+"0xac4ac0": [
+"%commander_path%",
+".bar",
+".bar\"",
+"OPENBAR",
+"OPENBAR ",
+"OPENBAR1 ",
+"OPENBAR2 ",
+"OPENBARMENU "
+],
+"0xac58b0": [
+".bar",
+".exe",
+".lnk",
+".url",
+"anonymous",
+"bar\"",
+"cd \\\\",
+"target.lnk"
+],
+"0xac74f0": [
+"OPENBARMENU"
+],
+"0xac8840": [
+"POPUPARROW1",
+"POPUPARROW2",
+"POPUPARROW3",
+"POPUPARROW4"
+],
+"0xacc1f0": [
+".TotalCommanderDummyExt"
+],
+"0xacc270": [
+"DefaultIcon"
+],
+"0xacc330": [
+"\\DefaultIcon"
+],
+"0xacc3c0": [
+".exe",
+".ico"
+],
+"0xaccde0": [
+"wcmicons.dll"
+],
+"0xacd910": [
+"Button bar (ReloadAll): Different button count loaded: %d<->%d"
+],
+"0xacf7d0": [
+"POPUPARROW1",
+"POPUPARROW2",
+"POPUPARROW3",
+"POPUPARROW4"
+],
+"0xad0c70": [
+".lnk",
+".pif",
+"OPENBAR",
+"OPENBARMENU",
+"PopupIconSize"
+],
+"0xad2e10": [
+"AaAaAaCcCcCcCcDdDdEeEeEeEeEeGgGgGgGgHhHhIiIiIiIiIiJjJjKkkLlLlLlLlLlNnNnNnnNnOoOoOoOoRrRrRrSsSsSsSsTtTtTtUuUuUuUuUuUuWwYyYZzZzZzf"
+],
+"0xad3760": [
+"<?xml",
+"<meta",
+"@charset \"utf-8\"",
+"Content-Type",
+"UTF-8",
+"charset=",
+"encoding=",
+"http-equiv="
+],
+"0xad3990": [
+"\r\n\r\n",
+"\r\n------------------------------------\r\n",
+"<!--",
+"</blockquote",
+"</center",
+"</dd",
+"</dir",
+"</div",
+"</dl",
+"</dt",
+"</head",
+"</menu",
+"</ol",
+"</pre",
+"</script",
+"</style",
+"</table",
+"</text:p",
+"</tt",
+"</ul",
+"</w:p",
+"</xmp",
+"<?xml",
+"<area",
+"<blockquote",
+"<body",
+"<center",
+"<dir",
+"<div",
+"<frame",
+"<frameset",
+"<img",
+"<map",
+"<menu",
+"<meta",
+"<pre",
+"<script",
+"<style",
+"<table",
+"<w:br",
+"<xmp",
+"Content-Type",
+"TXT->HTML",
+"UTF-8",
+"alt=",
+"charset=",
+"encoding=",
+"frame",
+"href",
+"http-equiv=",
+"image",
+"imagemap",
+"name=",
+"nohref",
+"src=",
+"start=",
+"usemap="
+],
+"0xadc010": [
+"_commands",
+"_icon",
+"_name",
+"_options"
+],
+"0xadc6c0": [
+"_mode",
+"_rules"
+],
+"0xadca80": [
+"c:\\test.txt"
+],
+"0xadf940": [
+"\\\\* !\\\\*\\*\\*",
+"root:"
+],
+"0xadfff0": [
+"EVERYTHING_TASKBAR_NOTIFICATION"
+],
+"0xae0730": [
+"frequentlyusedwindow"
+],
+"0xae08c0": [
+"frequentlyusedwindow"
+],
+"0xae0bd0": [
+"ftp:",
+"ftps:"
+],
+"0xae0de0": [
+"ftp:",
+"ftps:"
+],
+"0xae13b0": [
+"%$LOCAL_APPDATA%\\GHISLER",
+"%COMMANDER_PATH%"
+],
+"0xae13e0": [
+"DirUsageLocation",
+"tcDirFrq.txt"
+],
+"0xae5790": [
+"MININUMBERS"
+],
+"0xaeac60": [
+"W_DriveInfo",
+"disk35",
+"disk525",
+"diskcdrom",
+"diskftp",
+"diskhdd",
+"disknet",
+"disknetX",
+"disknethood",
+"diskram",
+"diskremove",
+"overlayremove"
+],
+"0xaecac0": [
+"overlayremove"
+],
+"0xaf2f90": [
+"ScriptApplyDigitSubstitution",
+"ScriptFreeCache",
+"ScriptGetFontAlternateGlyphs",
+"ScriptItemize",
+"ScriptLayout",
+"ScriptPlace",
+"ScriptRecordDigitSubstitution",
+"ScriptShape",
+"ScriptStringAnalyse",
+"ScriptStringCPtoX",
+"ScriptStringFree",
+"ScriptStringGetLogicalWidths",
+"ScriptStringGetOrder",
+"ScriptStringOut",
+"ScriptStringXtoCP",
+"ScriptString_pSize",
+"ScriptTextOut",
+"USP10.DLL",
+"test"
+],
+"0xaf33a0": [
+"ROM ",
+"latn",
+"tnum"
+],
+"0xaf4550": [
+"tc_preview_host_window"
+],
+"0xaf4640": [
+"CoCreateInstance failed",
+"DoPreview failed",
+"IObjectWithSite not received",
+"No interface to load file",
+"Open file stream failed",
+"SetWindow failed",
+"_WwB"
+],
+"0xaf56e0": [
+"RICHED32.DLL",
+"Riched20.dll"
+],
+"0xaf6260": [
+"GetRunningObjectTable",
+"ole32.dll"
+],
+"0xaf62c0": [
+" pid ",
+"FilterGraph "
+],
+"0xaf69c0": [
+"filter64\\",
+"filter64dir"
+],
+"0xaf6aa0": [
+" (DLL)",
+"(not installed)",
+"CLSID\\{083863F1-70DE-11D0-BD40-00A0C911CE86}\\Instance\\",
+"DirectVobSub",
+"FriendlyName",
+"LAV Audio Decoder",
+"LAV Splitter Source",
+"LAV Video Decoder",
+"LAVAudio.ax",
+"LAVSplitter.ax",
+"LAVVideo.ax",
+"VSFilter",
+"VSFilter.dll"
+],
+"0xaf6e10": [
+"Apartment",
+"InprocServer32",
+"Software\\Classes\\CLSID\\",
+"ThreadingModel"
+],
+"0xaf7260": [
+"Software\\Classes\\CLSID",
+"\\InprocServer32"
+],
+"0xaf7340": [
+"AutoPitch (from dll)",
+"AutoPitch.dll",
+"CLSID\\{083863F1-70DE-11D0-BD40-00A0C911CE86}\\Instance\\",
+"DirectVobSub (from dll)",
+"DllGetClassObject",
+"FriendlyName",
+"LAV Audio Decoder (from dll)",
+"LAV Splitter Source (from dll)",
+"LAV Video Decoder (from dll)",
+"LAVAudio.ax",
+"LAVSplitter.ax",
+"LAVVideo.ax",
+"VSFilter (from dll)",
+"VSFilter.dll"
+],
+"0xaf8260": [
+"LoadVrm9Rotator",
+"RotatorResize",
+"vmr9rotator.dll"
+],
+"0xafa7b0": [
+"\r\bTPinInfo"
+],
+"0xafa9c0": [
+"\r\bTPinInfo",
+"ActiveMovieGraph",
+"CLOCK",
+"CONNECTIONS",
+"FILTERS",
+"Lister: ",
+"Lister: Connect: ",
+"Lister: IFileSourceFilter.Load: ",
+"Lister: Load: ",
+"Lister: Render: ",
+"SINK",
+"SOURCE"
+],
+"0xafde80": [
+"Audio Renderer",
+"Lister: ",
+"Lister: RenderStreams: ",
+"Subtitle",
+"Video"
+],
+"0xafe950": [
+"\u000b\u0007Variant",
+"rotation"
+],
+"0xaff590": [
+"\r\bTPinInfo",
+"Input",
+"Video"
+],
+"0xb00620": [
+"\r\u000b_FilterInfo\b"
+],
+"0xb00ad0": [
+"\t-> ",
+"\r\bTPinInfo",
+"<unknown>",
+"Enhanced Video Renderer (EVR)",
+"VMR-7",
+"VMR-9",
+"Video Renderer 7 (VMR-7)",
+"Video Renderer 9 (VMR-9)"
+],
+"0xb01960": [
+".cue",
+"FILE",
+"INDEX",
+"PERFORMER",
+"TITLE",
+"TRACK"
+],
+"0xb02de0": [
+"\r\u000b_FilterInfo\b",
+"OleAut32",
+"OleCreatePropertyFrame",
+"unknown"
+],
+"0xb03860": [
+"Totalcmd Notification Window",
+"TotalcmdNotificationwindow"
+],
+"0xb06220": [
+"CreateDC Exception:\"%s\" (Error:\"%s\", DC=%d Driver=\"%s\" Device=\"%s\" Port=\"%s\")",
+"Invalid printer (Error:%s, DC=%d Driver=\"%s\" Device=\"%s\" Port=\"%s\")",
+"WINSPOOL"
+],
+"0xb06dc0": [
+"GetDefaultPrinterA",
+"device",
+"windows",
+"winspool.drv"
+],
+"0xb09360": [
+"AbortPrinter",
+"ClosePrinter",
+"DeviceCapabilitiesA",
+"DocumentPropertiesA",
+"EndDocPrinter",
+"EndPagePrinter",
+"EnumPrintersA",
+"GetPrinter",
+"OpenPrinterA",
+"StartDocPrinter",
+"StartPagePrinter",
+"WritePrinter",
+"winspool.drv"
+],
+"0xb09a80": [
+"Error creating %s",
+"Error opening %s"
+],
+"0xb0a230": [
+"GdipCreateBitmapFromHBITMAP",
+"GdipCreateFromHDC",
+"GdipDeleteGraphics",
+"GdipDisposeImage",
+"GdipDrawImageRectI",
+"GdipDrawImageRectRect",
+"GdipDrawImageRectRectI",
+"GdipGetImageHeight",
+"GdipGetImageWidth",
+"GdipGetPropertyItem",
+"GdipGetPropertyItemSize",
+"GdipImageGetFrameCount",
+"GdipImageGetFrameDimensionsCount",
+"GdipImageGetFrameDimensionsList",
+"GdipImageRotateFlip",
+"GdipImageSelectActiveFrame",
+"GdipLoadImageFromStream",
+"GdipLoadImageFromStreamICM",
+"GdipSetInterpolationMode",
+"GdiplusShutdown",
+"GdiplusStartup",
+"gdiplus.dll"
+],
+"0xb0a940": [
+"GDIPLus not loaded!"
+],
+"0xb0ac00": [
+"GDIPLus not loaded!"
+],
+"0xb0e650": [
+"Bad index"
+],
+"0xb0e6e0": [
+".dll",
+"wcmicon*.dll",
+"wcmicon2",
+"wcmicon2.dll",
+"wcmicons.dll"
+],
+"0xb11540": [
+"AlphaBlend",
+"Msimg32"
+],
+"0xb11ae0": [
+"msctls_updown32"
+],
+"0xb147f0": [
+"InitCommonControlsEx",
+"comctl32"
+],
+"0xb14fa0": [
+"Clear too big error"
+],
+"0xb15040": [
+"\ndϨ✐"
+],
+"0xb154d0": [
+" Arithmetic Error",
+"Shift Left too far"
+],
+"0xb15630": [
+"shl too big error"
+],
+"0xb159b0": [
+"copy too big error"
+],
+"0xb15cc0": [
+"Add Abs too big error"
+],
+"0xb15ec0": [
+"Sub Abs too big error"
+],
+"0xb16150": [
+" Arithmetic Error",
+"multiply too big"
+],
+"0xb175e0": [
+"Too Big Error",
+"VLN Error"
+],
+"0xb17bd0": [
+"518ADE2F1C2980989DB3F235AB6E85EAFD307822305B22F110B7579F3ACABB0A4475A1474C395D03B8A4102352B719008C27C4BB92DD084F14F2DC18114704FC0679FAC7B583DF3933F7DC203B59ED62805F3DD8DB8F16DC16AE1157C413FD71C1863911EC8E10C2",
+"9A1A11672FEFA6E74124E85B5FD286C23D1E57DEAAEF8ECBC11AB4260E4C41B3FFB753D46A930670AED4AFFA021CBAEA0F982F808531D05167B362D66C4088CCA53298F47AF10ECF",
+"F62C0A573EA1B1F835AC71ED0726DABB42687F823C9AC380A0E4990BCF853E8468F82F7B0471AA5162D3794C9485054453B7FFB7C833E59F325FC12319532C5DB580D20FDE771587E2F11CC715FD086FA5BF0470EBF02BC888EDDF41B3C797D1AC44ECF570B05545"
+],
+"0xb17d30": [
+"\\\\.\\LPT",
+"\\\\.\\LPTGHISLER"
+],
+"0xb18f80": [
+"OFFLINE"
+],
+"0xb19010": [
+"CONNECT",
+"USB CABLE UNPLUGGED!"
+],
+"0xb193e0": [
+" sec",
+"Retry: Wait "
+],
+"0xb195d0": [
+"\\\\.\\LPTGHISLER",
+"port addr: "
+],
+"0xb1a5c0": [
+" bytes",
+"CRC Error, retrying at: ",
+"Disk write error!",
+"Download error: ",
+"Resume failed!",
+"Resume failed, data skipped!"
+],
+"0xb1d280": [
+"TRASH"
+],
+"0xb1fc40": [
+"\t0\t-2\t16\r\n",
+"CRC Error: Retrying!",
+"DIR ERROR ",
+"DIR ERROR: Access denied!",
+"FILE ERROR ",
+"SIZE ",
+"WAIT"
+],
+"0xb20c80": [
+"ATTR ",
+"CRC Error, retrying at: ",
+"DETAILS ",
+"FILE ERROR ",
+"REST ",
+"SIZE ",
+"TIME "
+],
+"0xb216e0": [
+"DIR ERROR "
+],
+"0xb218d0": [
+"FILE ERROR "
+],
+"0xb21af0": [
+"DIR ERROR "
+],
+"0xb22140": [
+"ERROR: ",
+"MD5=",
+"OPEN",
+"READ",
+"WAIT"
+],
+"0xb22480": [
+"RENAME ERROR "
+],
+"0xb22680": [
+"AGET ",
+"APUT ",
+"ATTR ",
+"CONNECT",
+"Connection established!",
+"DEL ",
+"DETAILS ",
+"DOWNLOAD FAILED",
+"DOWNLOAD OK",
+"GET ",
+"GETMD5",
+"LIST ",
+"LIST FAILED",
+"LIST OK",
+"PUT ",
+"REST ",
+"REST ?",
+"REST ERROR ",
+"REST=",
+"RNFR ",
+"RNTO ",
+"SIZE ",
+"TIME ",
+"UPLOAD FAILED",
+"UPLOAD OK",
+"XMD5 "
+],
+"0xb23a70": [
+"CABLE UNPLUGGED!"
+],
+"0xb23e10": [
+" <-> ",
+"Data received:",
+"test"
+],
+"0xb25e80": [
+".DIR"
+],
+"0xb26020": [
+"<DIR>",
+"<dir>"
+],
+"0xb265c0": [
+"-DLFBCP|"
+],
+"0xb273c0": [
+"<DIR>",
+"<dir>",
+"total"
+],
+"0xb275b0": [
+"<DIR>",
+"<dir>"
+],
+"0xb27720": [
+"*MEM",
+"total"
+],
+"0xb27b90": [
+"<DIR>"
+],
+"0xb28220": [
+"unknown format"
+],
+"0xb28240": [
+" -> ",
+".DIR"
+],
+"0xb28b10": [
+"UUUUU"
+],
+"0xb29e40": [
+"UNIX.mode",
+"cdir",
+"file",
+"link",
+"modify",
+"pdir",
+"size"
+],
+"0xb2a270": [
+"&nbsp;",
+"</A>",
+"<img",
+"a href=\"",
+"alt=\"",
+"href=\"",
+"link",
+"src="
+],
+"0xb2a9a0": [
+"LINK"
+],
+"0xb2af30": [
+"*.ACE"
+],
+"0xb2b070": [
+"*.ACE"
+],
+"0xb2b9d0": [
+"TEMP"
+],
+"0xb2ba90": [
+"ACEExtract",
+"ACEInitDll",
+"ACEList",
+"ACEReadArchiveData",
+"ACETest",
+"UnAceV2.Dll"
+],
+"0xb2cc90": [
+"Blake3Finalize",
+"Blake3Init",
+"Blake3Update"
+],
+"0xb2cf90": [
+"Program Manager",
+"TMySpeedButton",
+"button",
+"progman",
+"shell_traywnd"
+],
+"0xb2ec70": [
+"Program Manager",
+"progman"
+],
+"0xb31750": [
+"\\ftp",
+"\\ftp\\"
+],
+"0xb38e00": [
+"DOWNDLG"
+],
+"0xb39440": [
+"MS Sans Serif"
+],
+"0xb39b70": [
+"copyflags:"
+],
+"0xb39ca0": [
+"mode:"
+],
+"0xb39d90": [
+" -> ",
+"MODE:I",
+"copy:",
+"move:",
+"put:"
+],
+"0xb3b4e0": [
+" -> ",
+"MODE:I",
+"editlistfile",
+"error",
+"sleep:"
+],
+"0xb3e6f0": [
+" -> ",
+".htm"
+],
+"0xb41e80": [
+" -> ",
+"copyflags:",
+"firewall:",
+"header:",
+"put:",
+"sleep:"
+],
+"0xb439b0": [
+"anonymous",
+"ftps://"
+],
+"0xb44770": [
+" -> ",
+"copy:",
+"move:",
+"put:"
+],
+"0xb53650": [
+"-lh0-",
+"-lhd-"
+],
+"0xb543a0": [
+".part"
+],
+"0xb553e0": [
+"crc32=",
+"filename=",
+"filenameutf8=",
+"size="
+],
+"0xb55900": [
+".o00",
+".out",
+".part"
+],
+"0xb55eb0": [
+".001",
+".crc"
+],
+"0xb56d70": [
+"././@LongLink"
+],
+"0xb58a90": [
+".tar"
+],
+"0xb5b0a0": [
+"cglpt64"
+],
+"0xb5b3c0": [
+".SYS",
+".sys",
+"cglpt64"
+],
+"0xb60080": [
+"\r\n\r\n"
+],
+"0xb61e90": [
+"*.*.",
+".blake3",
+".md5",
+".sfv",
+".sha",
+".sha224",
+".sha256",
+".sha3",
+".sha348",
+".sha512"
+],
+"0xb62990": [
+"MD5 (",
+"MD5(",
+"SHA1 (",
+"SHA1(",
+"SHA224 (",
+"SHA224(",
+"SHA256 (",
+"SHA256(",
+"SHA3-224 (",
+"SHA3-224(",
+"SHA3-256 (",
+"SHA3-256(",
+"SHA3-384 (",
+"SHA3-384(",
+"SHA3-512 (",
+"SHA3-512(",
+"SHA384 (",
+"SHA384(",
+"SHA512 (",
+"SHA512("
+],
+"0xb63460": [
+"sha3",
+"sha3-224",
+"sha3-256",
+"sha3-384",
+"sha3-512",
+"sha3_224",
+"sha3_256",
+"sha3_384",
+"sha3_512",
+"sha3sum",
+"sha3sums"
+],
+"0xb63570": [
+"blake3"
+],
+"0xb635c0": [
+"blake3",
+"md5sum",
+"md5sums",
+"sha1",
+"sha1sum",
+"sha1sums",
+"sha2",
+"sha224",
+"sha256",
+"sha2sum",
+"sha2sums",
+"sha384",
+"sha512"
+],
+"0xb63790": [
+"md5sum",
+"md5sum.txt",
+"md5sums",
+"sha1sum",
+"sha1sum.txt",
+"sha1sums",
+"sha256sum",
+"sha256sums",
+"sha512sum",
+"sha512sums"
+],
+"0xb67ba0": [
+"**internal_sha",
+"open"
+],
+"0xb68210": [
+"BEGIN",
+"END_POPUP",
+"HELP_BREAK",
+"MENUITEM",
+"POPUP",
+"SEPARATOR",
+"STARTMENU"
+],
+"0xb6b230": [
+"ftp://",
+"ftps://"
+],
+"0xb6c280": [
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+"DarkMode_Explorer",
+"WWWWWWWW.WWW"
+],
+"0xb72d40": [
+"ENTER"
+],
+"0xb74460": [
+"tc7z64.dll"
+],
+"0xb759d0": [
+"7zxa.dll"
+],
+"0xb75fd0": [
+"\u000b\nOleVariant"
+],
+"0xb7abb0": [
+"W_TwoLineList"
+],
+"0xb7e8a0": [
+"\b.stabstr"
+],
+"0xb7f290": [
+" line ",
+" of "
+],
+"0xb7f660": [
+"\u000b.debug_line"
+],
+"0xb81cf0": [
+"ConvertSidToStringSidW",
+"LoadLibrary('ncrypt.dll')",
+"NCryptCreatePersistedKey",
+"NCryptDecrypt",
+"NCryptDeleteKey",
+"NCryptEncrypt",
+"NCryptFinalizeKey",
+"NCryptFreeObject",
+"NCryptOpenKey",
+"NCryptOpenStorageProvider",
+"NCryptSetProperty",
+"advapi32.dll",
+"ncrypt.dll"
+],
+"0xb81ef0": [
+"//totalcommander//totalcommander",
+"ConvertSidToStringSidW",
+"GetTokenInformation",
+"OpenProcessToken"
+],
+"0xb820e0": [
+"NCryptOpenKey",
+"NCryptOpenStorageProvider"
+],
+"0xb821d0": [
+"NCryptCreatePersistedKey",
+"NCryptEncrypt",
+"NCryptFinalizeKey",
+"NCryptOpenKey",
+"NCryptSetProperty(NCRYPT_KEY_USAGE_PROPERTY)",
+"NCryptSetProperty(NCRYPT_LENGTH_PROPERTY)",
+"NCryptSetProperty(NCRYPT_NGC_CACHE_TYPE_PROPERTY)",
+"Total Commander"
+],
+"0xb825a0": [
+"NCryptDecrypt",
+"NCryptOpenKey",
+"Total Commander"
+],
+"0xb83220": [
+"%s is not a 7z library",
+"CreateObject",
+"Error loading library %s"
+],
+"0xb83640": [
+"%s is not a Format library",
+"GetHandlerProperty"
+],
+"0xb854f0": [
+"          ",
+"=ybegin ",
+"BASE64",
+"BEGIN ",
+"BOUNDARY=",
+"CONTENT-TRANSFER-ENCODING:",
+"CONTENT-TYPE:",
+"MESSAGE/PARTIAL",
+"MIME-VERSION:",
+"MULTIPART",
+"NAME*",
+"NAME=",
+"PART=",
+"QUOTED-PRINTABLE",
+"SIZE=",
+"UUENCODE",
+"XXENCODE",
+"name=",
+"section",
+"sum -r",
+"text/html",
+"text/plain"
+],
+"0xb86d20": [
+"NUMBER=",
+"TOTAL="
+],
+"0xb87bf0": [
+"=yend",
+"=ypart ",
+"BEGIN=",
+"CRC32=",
+"PCRC32="
+],
+"0xb88990": [
+"%03i",
+".%03i",
+".bin",
+".htm",
+".txt",
+"code",
+"mime",
+"yenc"
+],
+"0xb8af10": [
+"end\r\nsum -r/size "
+],
+"0xb8baf0": [
+"\r\n\r\n",
+"\"\r\n\r\n",
+"\"\r\nContent-Transfer-Encoding: base64\r\n",
+"\";\r\n  number=",
+"; total=",
+"=?UTF-8?Q?",
+"Content-Disposition: attachment; filename=\"",
+"Content-Type: application/octet-stream; name=\"",
+"Content-Type: message/partial;\r\n  id=\"",
+"MIME-Version: 1.0\r\n"
+],
+"0xb8be20": [
+"=?UTF-8?Q?",
+"begin 644 "
+],
+"0xb8c130": [
+".%03i",
+".b64",
+".uue",
+".xxe"
+],
+"0xb8d340": [
+"\r\ncrc32=",
+"\r\nfilenameutf8=",
+"\r\nsize="
+],
+"0xb8e6f0": [
+".000"
+]
+}

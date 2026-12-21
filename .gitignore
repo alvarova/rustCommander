@@ -1,0 +1,26 @@
+# Rust build output
+**/target/
+
+# External analysis tooling and proprietary reference distribution
+/rea-rust/
+/referencia/
+
+# Large, reproducible analysis databases and inventories
+/analysis/ghidra/project/
+/analysis/rizin/totalcmd.rzdb
+/analysis/rizin/functions.json
+/analysis/rizin/callgraph.json
+/analysis/rizin/strings.json
+/analysis/rizin/callers.json
+
+# Local caches, credentials and runtime state
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.lock.tmp
+*.log
+*.lockfile
+*.swp
+.DS_Store

@@ -1,0 +1,410 @@
+{
+ "TCALENDARPOPUPFORM": {
+  "classes": {
+   "TCalendarPopupForm": 1,
+   "TCalendar": 1
+  },
+  "events": [
+   [
+    "CalendarPopupForm",
+    "OnClose",
+    "FormClose"
+   ],
+   [
+    "CalendarPopupForm",
+    "OnCreate",
+    "FormCreate"
+   ],
+   [
+    "CalendarPopupForm",
+    "OnDeactivate",
+    "FormDeactivate"
+   ],
+   [
+    "Calendar",
+    "OnDblClick",
+    "CalendarDblClick"
+   ],
+   [
+    "Calendar",
+    "OnKeyDown",
+    "CalendarKeyDown"
+   ]
+  ],
+  "captions": [
+   "CalendarPopupForm"
+  ],
+  "errors": [],
+  "bytes_consumed": 472,
+  "size": 472
+ },
+ "TDUPESELFORM": {
+  "classes": {
+   "TDupeSelForm": 1,
+   "\u0000\u0011": 1,
+   "TTabSheet": 2,
+   "TMyLabel": 7,
+   "TMyComboBox": 8,
+   "TButton": 11,
+   "TMyPanel": 1,
+   "TMyCheckBox": 3,
+   "TPanel": 1,
+   "TMyListBox": 1,
+   "\u0001\b": 1
+  },
+  "events": [
+   [
+    "DupeSelForm",
+    "OnClose",
+    "FormClose"
+   ],
+   [
+    "DupeSelForm",
+    "OnCloseQuery",
+    "FormCloseQuery"
+   ],
+   [
+    "DupeSelForm",
+    "OnDestroy",
+    "FormDestroy"
+   ],
+   [
+    "DupeSelForm",
+    "OnKeyDown",
+    "FormKeyDown"
+   ],
+   [
+    "DupeSelForm",
+    "OnResize",
+    "FormResize"
+   ],
+   [
+    "DupeSelForm",
+    "OnShow",
+    "FormShow"
+   ],
+   [
+    "SelByNameBtn",
+    "OnClick",
+    "SelByNameBtnClick"
+   ],
+   [
+    "RemoveByNameBtn",
+    "OnClick",
+    "RemoveByNameBtnClick"
+   ],
+   [
+    "DirSelSelect",
+    "OnClick",
+    "DirSelSelectClick"
+   ],
+   [
+    "DirSelRemove",
+    "OnClick",
+    "DirSelRemoveClick"
+   ],
+   [
+    "DirSelAll",
+    "OnClick",
+    "DirSelAllClick"
+   ],
+   [
+    "DirSelNone",
+    "OnClick",
+    "DirSelNoneClick"
+   ],
+   [
+    "DirSelReverse",
+    "OnClick",
+    "DirSelReverseClick"
+   ],
+   [
+    "Panel3",
+    "OnResize",
+    "Panel3Resize"
+   ],
+   [
+    "DirSelList",
+    "OnClick",
+    "DirSelListClick"
+   ],
+   [
+    "DirSelList",
+    "OnDrawItem",
+    "DirSelListDrawItem"
+   ],
+   [
+    "DirSelList",
+    "OnKeyUp",
+    "DirSelListKeyUp"
+   ],
+   [
+    "DirSelList",
+    "OnLButtonDown",
+    "DirSelListLButtonDown"
+   ],
+   [
+    "OK",
+    "OnClick",
+    "OKClick"
+   ],
+   [
+    "Help",
+    "OnClick",
+    "HelpClick"
+   ],
+   [
+    "Apply",
+    "OnClick",
+    "ApplyClick"
+   ],
+   [
+    "KeepOneCheck",
+    "OnClick",
+    "KeepOneCheckClick"
+   ]
+  ],
+  "captions": [
+   "Select duplicate files",
+   "Files",
+   "Select by &name/extension:",
+   "&Remove selection by name/extension:",
+   "Select by date/&time:",
+   "Select by file si&ze:",
+   ">>",
+   ">>",
+   "Select by folder",
+   "Select folders by &pattern:",
+   "Also select all s&ubfolders (manually and with pattern)",
+   "Apply this pattern &only to the direct parent directory",
+   "&Select",
+   "&Remove",
+   "Al&l",
+   "&None",
+   "Re&verse",
+   "Panel3",
+   "&Choose folders in which files can be selected:",
+   "&1.",
+   "Note: This can remove the selection from previously selected files",
+   "OK",
+   "Cancel",
+   "Help",
+   "&Apply",
+   "L&eave at least one file in each group unselected:"
+  ],
+  "errors": [
+   "unknown value type 0x41 @ 4567",
+   "unknown value type 0x28 @ 4677",
+   "unknown value type 0x48 @ 4680",
+   "unknown value type 0x6f @ 4783"
+  ],
+  "bytes_consumed": 6243,
+  "size": 6341
+ },
+ "TFINDDIALOGFORM": {
+  "classes": {
+   "TFindDialogForm": 1,
+   "TLabel": 1,
+   "TEdit": 1,
+   "TButton": 3,
+   "TCheckBox": 3,
+   "TRadioGroup": 1
+  },
+  "events": [
+   [
+    "FindDialogForm",
+    "OnCreate",
+    "FormCreate"
+   ],
+   [
+    "EditFind",
+    "OnChange",
+    "EditFindChange"
+   ]
+  ],
+  "captions": [
+   "Find",
+   "Text to find",
+   "Find more",
+   "Cancel",
+   "Whole words only",
+   "Case sensitive",
+   "Direction",
+   "Help",
+   "Search entire file"
+  ],
+  "errors": [],
+  "bytes_consumed": 1649,
+  "size": 1649
+ },
+ "THISTORYFORM": {
+  "classes": {
+   "THistoryForm": 1
+  },
+  "events": [
+   [
+    "HistoryForm",
+    "OnKeyDown",
+    "FormKeyDown"
+   ],
+   [
+    "HistoryForm",
+    "OnKeyPress",
+    "FormKeyPress"
+   ],
+   [
+    "HistoryForm",
+    "OnKeyUp",
+    "FormKeyUp"
+   ],
+   [
+    "HistoryForm",
+    "OnMouseUp",
+    "FormMouseUp"
+   ],
+   [
+    "HistoryForm",
+    "OnShow",
+    "FormShow"
+   ],
+   [
+    "HistoryForm",
+    "OnUTF8KeyPress",
+    "FormUTF8KeyPress"
+   ]
+  ],
+  "captions": [
+   "PathSelForm"
+  ],
+  "errors": [
+   "unknown value type 0x66 @ 685",
+   "unknown value type 0x69 @ 803",
+   "unknown value type 0x57 @ 1126",
+   "unknown value type 0x65 @ 1233",
+   "child: u8"
+  ],
+  "bytes_consumed": 1265,
+  "size": 1265
+ },
+ "TPLUGINSELFORM": {
+  "classes": {
+   "TPluginSelForm": 1,
+   "\u0000\u0006": 1,
+   "TMyLabel": 1,
+   "TMyListBox": 2
+  },
+  "events": [
+   [
+    "PluginSelForm",
+    "OnClose",
+    "FormClose"
+   ],
+   [
+    "PluginSelForm",
+    "OnCloseQuery",
+    "FormCloseQuery"
+   ],
+   [
+    "PluginSelForm",
+    "OnCreate",
+    "FormCreate"
+   ],
+   [
+    "PluginSelForm",
+    "OnDestroy",
+    "FormDestroy"
+   ],
+   [
+    "PluginSelForm",
+    "OnKeyDown",
+    "FormKeyDown"
+   ],
+   [
+    "PluginSelForm",
+    "OnKeyPress",
+    "FormKeyPress"
+   ],
+   [
+    "PluginSelForm",
+    "OnShow",
+    "FormShow"
+   ],
+   [
+    "categorylist",
+    "OnClick",
+    "categorylistClick"
+   ],
+   [
+    "categorylist",
+    "OnDrawItem",
+    "categorylistDrawItem"
+   ],
+   [
+    "identifierlist",
+    "OnClick",
+    "identifierlistClick"
+   ],
+   [
+    "identifierlist",
+    "OnDblClick",
+    "identifierlistDblClick"
+   ],
+   [
+    "identifierlist",
+    "OnDrawItem",
+    "identifierlistDrawItem"
+   ],
+   [
+    "identifierlist",
+    "OnKeyDown",
+    "identifierlistKeyDown"
+   ],
+   [
+    "identifierlist",
+    "OnMouseDown",
+    "identifierlistMouseDown"
+   ],
+   [
+    "identifierlist",
+    "OnMouseUp",
+    "identifierlistMouseUp"
+   ]
+  ],
+  "captions": [
+   "Choose plugin property",
+   "&Plugins:",
+   "&Properties:"
+  ],
+  "errors": [],
+  "bytes_consumed": 1605,
+  "size": 2692
+ },
+ "TREPLACEDIALOGFORM": {
+  "classes": {
+   "TReplaceDialogForm": 1,
+   "TLabel": 2,
+   "TEdit": 2,
+   "TCheckBox": 3,
+   "TButton": 5,
+   "TRadioGroup": 1
+  },
+  "events": [],
+  "captions": [
+   "Replace text",
+   "Text to find",
+   "Replace with",
+   "Whole words only",
+   "Case sensitive",
+   "Find more",
+   "Replace",
+   "Replace all",
+   "Cancel",
+   "Help",
+   "Direction",
+   "Search entire file"
+  ],
+  "errors": [],
+  "bytes_consumed": 2057,
+  "size": 2057
+ }
+}
