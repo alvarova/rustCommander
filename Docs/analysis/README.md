@@ -14,6 +14,7 @@ Estado actual: [STATUS](../project/STATUS.md).
 
 ## Artefactos
 
+- [Atajos de teclado de Total Commander 11.51](shortcuts.md): tablas de referencia y cobertura real en el port.
 - [RT_STRING](resources/rt_string.json), [formularios](resources/forms_summary.json),
   [diálogos](resources/dialogs.json) y [manifiesto](resources/manifest.xml).
 - [Anclas descompiladas](ghidra/decompiled_anchors.c) e [inventario Ghidra](ghidra/ghidra_functions.csv).

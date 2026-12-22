@@ -1,45 +1,67 @@
 # Estado actual
 
-Fecha de la última validación de aplicación: **2026-12-21**, auditoría previa a
-la reorganización documental. Snapshot base: `cb66447`. Esta reorganización no
-corrige los fallos listados. Actualizar fecha y evidencia al volver a validar.
+Fecha de la última validación de aplicación: **2026-12-22** (árbol de trabajo sobre
+`d5df5bc`, sin commit). Evidencia:
+[rc-001-004-2026-12-22.md](../analysis/verification/rc-001-004-2026-12-22.md) y
+[spec-check-1797942330.md](../analysis/verification/spec-check-1797942330.md).
 
 ## Resumen
 
 Prototipo v0.1.0, no release estable. Workspace con tres crates y UI eframe/egui.
-Dos paneles, navegación, ordenamiento, configuración INI, tema, bloqueo de instancia
-y comandos básicos están implementados. Copiar/mover/borrar tienen código preliminar.
+Dos paneles, navegación, ordenamiento, configuración INI, tema, bloqueo de instancia,
+línea de comandos y confirmación de operaciones están implementados. RC-001 a RC-004
+están completados en código y validados por gates y pruebas de dominio; la
+interacción visual de la GUI no pudo verificarse en el entorno de validación.
 No existe aún equivalencia funcional completa con Total Commander.
 
 ## Validación observada
 
-| Comando desde `rustcommander/` | Resultado de auditoría |
+| Comando desde `rustcommander/` | Resultado 2026-12-22 |
 |---|---|
-| `cargo build --workspace --locked` | Falla: variable `move` reservada en `rc-ui/src/app.rs` |
-| `cargo test --workspace --locked` | Falla E0618: variable `plan` oculta función en tests de `rc-core/src/ops.rs` |
-| `cargo fmt --all -- --check` | Falla por parseo de app.rs y diferencias de formato |
-| `cargo clippy --workspace --all-targets --locked -- -D warnings` | Falla por los errores anteriores |
-| Binario preexistente `--version` | Responde 0.1.0; no demuestra build de fuentes actuales |
+| `cargo build --workspace --locked --offline` | OK |
+| `cargo test --workspace --locked --offline` | OK — `rc-core`: 17/17 |
+| `cargo fmt --all -- --check` | OK |
+| `cargo clippy --workspace --all-targets --locked --offline -- -D warnings` | OK |
+| `cargo run -p rc-verify --locked --offline -- spec-check` | OK — 2/2 casos aprobados |
+| `python3 Docs/development/check_docs.py` (desde raíz) | OK — 19 documentos, 83 enlaces, 4 aliases |
 
-Rutas anteriores relativas a `rustcommander/crates/`.
-La auditoría se registró en la conversación; no hay log íntegro versionado de ella.
-Los reportes 2/2 de [verification](../analysis/verification/README.md) son históricos:
-solo cubren versión y un RT_STRING, no operaciones ni interacción de GUI.
+El binario compilado respondió `--version`, `--rt-string 17`, `--list` y `--config`
+sobre un fixture temporal. Arranque GUI: Wayland falla por `NoCompositor`; en X11
+abrió y cerró la ventana sin error, pero egui no expone controles en AT-SPI y el
+portal denegó la captura: **no se verificó visualmente** el clic de panel activo,
+el foco de comandos ni la casilla de sobrescritura.
 
-## Riesgos abiertos (revisión estática)
+Los reportes anteriores a esta fecha son históricos: cubren versión y un RT_STRING,
+no operaciones ni interacción de GUI.
 
-- `ops::execute` elimina destino antes de copiar/renombrar, sin impedir origen = destino.
-- `prepare_operation` puede aceptar `..`; debe impedir operaciones sobre navegación al padre.
-- Borrado permanente con `remove_dir_all`, sin papelera ni recuperación.
-- Fallos parciales, sobrescrituras y cambios entre plan y ejecución no están resueltos.
-- El clic de selección no actualiza el panel activo para atajos.
-- Atajos no discriminan foco de edición; E/S síncrona puede bloquear la GUI.
+## Cambios de esta iteración
+
+- RC-001: restaurada la compilación y los tests (`move` reservado, `plan` sombreado).
+- RC-002: rechazo de `..`, identidad/alias origen-destino (rutas canónicas) y
+  destino descendiente; `..` solo navega; enlaces simbólicos rechazados en copias.
+- RC-003: sobrescritura solo tras confirmación explícita (`allow_overwrite`), copia
+  con fichero temporal + `rename`, sin borrar destino antes de asegurar la copia,
+  y reporte de fallos parciales. Ver [ADR-0002](../decisions/0002-ops-safety.md).
+- RC-004: el clic activa el panel para los atajos; la línea de comandos aísla el
+  teclado mientras tiene foco.
+
+## Riesgos abiertos
+
+- Borrado permanente con `remove_file`/`remove_dir_all`, sin papelera ni recuperación.
+- Copiar/mover enlaces simbólicos está rechazado; `rename` entre dispositivos falla
+  sin fallback (no destruye datos).
+- Diálogo de sobrescritura es global al plan (sin decisión por archivo ni política de
+  fecha/tamaño).
+- E/S síncrona en el hilo UI: operaciones largas pueden bloquear la GUI; sin progreso
+  ni cancelación.
 - Lock depende de `/proc` y UID de entorno: no asumir portabilidad ni robustez completa.
+- Interacción GUI no verificada visualmente en este entorno.
 
 No se ejecutaron escenarios destructivos sobre datos reales.
 
 ## Pendiente funcional
 
-Multiselección, búsqueda, reemplazo, comprimidos, plugins, duplicados, apertura externa,
-progreso/cancelación de operaciones y persistencia de sesión. No se ha validado soporte
+RC-005 (ampliar pruebas), RC-006 (E/S fuera del hilo UI con progreso/cancelación),
+RC-007 (CI reproducible), RC-008 (crear carpeta, renombrar, multiselección y apertura
+externa), RC-009 (búsqueda/comprimidos/plugins). No se ha validado soporte
 multiplataforma. No hay CI ni remoto configurado al crear el primer snapshot.

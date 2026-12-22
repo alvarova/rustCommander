@@ -5,10 +5,18 @@ use crate::panel;
 use eframe::egui::{self, Key};
 use rc_core::{AppState, Operation, OperationKind, PanelSide, PlannedAction};
 
+const COMMAND_LINE_ID: &str = "command-line";
+
+fn command_line_id() -> egui::Id {
+    egui::Id::NULL.with(COMMAND_LINE_ID)
+}
+
 struct PendingOp {
     title: String,
     operation: Operation,
     plan: Vec<PlannedAction>,
+    has_conflicts: bool,
+    allow_overwrite: bool,
 }
 
 pub struct CommanderApp {
@@ -37,7 +45,8 @@ impl CommanderApp {
                 self.state.status = String::from("Comandos: escribe cm_… y pulsa Intro");
             }
             if ui.button("Opciones").clicked() {
-                self.state.status = String::from("Opciones: configuración desde RUSTCOMMANDER_CONFIG");
+                self.state.status =
+                    String::from("Opciones: configuración desde RUSTCOMMANDER_CONFIG");
             }
             if ui.button("Ayuda").clicked() {
                 self.state.status = format!(
@@ -58,31 +67,60 @@ impl CommanderApp {
                 self.state.status = String::from("El plan está vacío");
             }
             Ok(plan) => {
+                let has_conflicts = plan.iter().any(|action| action.overwrite);
                 self.pending = Some(PendingOp {
                     title: format!("{} — {} acción(es)", kind.label(), plan.len()),
                     operation,
                     plan,
+                    has_conflicts,
+                    allow_overwrite: false,
                 });
+                if has_conflicts {
+                    self.state.status =
+                        String::from("Hay destinos existentes: confirma la sobrescritura");
+                }
             }
             Err(error) => self.state.status = error,
         }
     }
 
+    /// Ejecuta la línea de comandos y devuelve el foco a los paneles.
+    fn submit_command_line(&mut self, ui: &mut egui::Ui) {
+        let line = std::mem::take(&mut self.state.command_line);
+        if let Some(command) = rc_core::commands::parse(&line) {
+            let exit = matches!(command, rc_core::Command::Exit);
+            self.state.run_command(&command);
+            if exit {
+                ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+        }
+        ui.memory_mut(|m| m.surrender_focus(command_line_id()));
+    }
+
     fn shortcuts(&mut self, ui: &mut egui::Ui) {
+        if self.pending.is_some() {
+            // Mientras hay un diálogo abierto no se procesan otros atajos.
+            return;
+        }
+        let editing = ui.memory(|m| m.focused()) == Some(command_line_id());
+        let mut enter = false;
+        let mut escape = false;
         let mut refresh = false;
         let mut activate = false;
         let mut switch = false;
         let mut step = 0i32;
         let mut copy = false;
-        let mut move = false;
+        let mut move_key = false;
         let mut delete = false;
 
         ui.input(|input| {
+            enter = input.key_pressed(Key::Enter);
+            escape = input.key_pressed(Key::Escape);
             refresh = input.key_pressed(Key::R) && input.modifiers.ctrl;
             activate = input.key_pressed(Key::Enter);
             switch = input.key_pressed(Key::Tab);
             copy = input.key_pressed(Key::F5);
-            move = input.key_pressed(Key::F6);
+            move_key = input.key_pressed(Key::F6);
             delete = input.key_pressed(Key::F8);
             if input.key_pressed(Key::ArrowDown) {
                 step += 1;
@@ -92,10 +130,18 @@ impl CommanderApp {
             }
         });
 
-        if self.pending.is_some() {
-            // Mientras hay un diálogo abierto no se procesan otros atajos.
+        // Al escribir en la línea de comandos, solo Intro/Escape actúan:
+        // ninguna tecla de navegación u operación se dispara por accidente.
+        if editing {
+            if escape {
+                ui.memory_mut(|m| m.surrender_focus(command_line_id()));
+            }
+            if enter {
+                self.submit_command_line(ui);
+            }
             return;
         }
+
         if refresh {
             self.state.refresh_active();
             self.state.status = String::from("Panel actualizado");
@@ -104,33 +150,22 @@ impl CommanderApp {
             self.state.active = self.state.active.other();
         }
         if step != 0 {
-            let panel = self.state.active_panel_mut();
-            let len = panel.entries.len();
-            if len > 0 {
-                let current = panel.selected.unwrap_or(0) as i32;
-                let next = (current + step).rem_euclid(len as i32) as usize;
-                panel.selected = Some(next);
-            }
+            self.state.move_selection(step);
         }
         if copy {
             self.prepare(OperationKind::Copy);
         }
-        if move {
+        if move_key {
             self.prepare(OperationKind::Move);
         }
         if delete {
             self.prepare(OperationKind::Delete);
         }
         if activate {
-            let line = std::mem::take(&mut self.state.command_line);
-            if let Some(command) = rc_core::commands::parse(&line) {
-                let exit = matches!(command, rc_core::Command::Exit);
-                self.state.run_command(&command);
-                if exit {
-                    ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
-                }
-            } else {
+            if self.state.command_line.trim().is_empty() {
                 self.state.activate_selected();
+            } else {
+                self.submit_command_line(ui);
             }
         }
     }
@@ -138,18 +173,24 @@ impl CommanderApp {
     fn confirm_dialog(&mut self, ui: &mut egui::Ui) {
         let mut accept = false;
         let mut cancel = false;
-        if let Some(pending) = self.pending.as_ref() {
+        if let Some(pending) = self.pending.as_mut() {
             let title = pending.title.clone();
             let kind = pending.operation.kind.label().to_owned();
             let destination = pending.operation.destination.clone();
+            let has_conflicts = pending.has_conflicts;
             let rows: Vec<(String, String)> = pending
                 .plan
                 .iter()
                 .map(|action| {
+                    let mark = if action.overwrite {
+                        "⚠ sobrescribir · "
+                    } else {
+                        ""
+                    };
                     (
                         format!("{:?}", action.kind),
                         format!(
-                            "{} → {}",
+                            "{mark}{} → {}",
                             action.from.display(),
                             if action.to.as_os_str().is_empty() {
                                 "(borrar)".to_owned()
@@ -166,15 +207,23 @@ impl CommanderApp {
                 .resizable(false)
                 .show(ui.ctx(), |ui| {
                     ui.label(format!("{kind} hacia {}", destination.display()));
+                    if has_conflicts {
+                        ui.checkbox(
+                            &mut pending.allow_overwrite,
+                            "Sobrescribir destinos existentes",
+                        );
+                    }
                     ui.separator();
-                    egui::ScrollArea::vertical().max_height(260.0).show(ui, |ui| {
-                        for (action, paths) in rows {
-                            ui.horizontal(|ui| {
-                                ui.label(action);
-                                ui.label(paths);
-                            });
-                        }
-                    });
+                    egui::ScrollArea::vertical()
+                        .max_height(260.0)
+                        .show(ui, |ui| {
+                            for (action, paths) in rows {
+                                ui.horizontal(|ui| {
+                                    ui.label(action);
+                                    ui.label(paths);
+                                });
+                            }
+                        });
                     ui.separator();
                     ui.horizontal(|ui| {
                         accept = ui.button("Aceptar").clicked();
@@ -187,40 +236,39 @@ impl CommanderApp {
             self.pending = None;
             self.state.status = String::from("Operación cancelada");
         }
-        if accept {
-            if let Some(pending) = self.pending.take() {
-                let total = pending.plan.len();
-                let results = rc_core::ops::execute(&pending.plan);
-                let failed = results.iter().filter(|r| r.is_err()).count();
-                self.state.left.refresh();
-                self.state.right.refresh();
-                self.state.status = if failed == 0 {
-                    format!("{}: {} acción(es) completadas", pending.operation.kind.label(), total)
-                } else {
-                    format!(
-                        "{}: {} de {} acción(es) fallaron",
-                        pending.operation.kind.label(),
-                        failed,
-                        total
-                    )
-                };
-            }
+        if accept && let Some(pending) = self.pending.take() {
+            let total = pending.plan.len();
+            let results = rc_core::ops::execute(&pending.plan, pending.allow_overwrite);
+            let first_error = results.iter().find_map(|r| r.as_ref().err().cloned());
+            let failed = results.iter().filter(|r| r.is_err()).count();
+            self.state.left.refresh();
+            self.state.right.refresh();
+            self.state.status = match first_error {
+                None => format!(
+                    "{}: {} acción(es) completadas",
+                    pending.operation.kind.label(),
+                    total
+                ),
+                Some(error) => format!(
+                    "{}: {} de {} acción(es) fallaron ({error})",
+                    pending.operation.kind.label(),
+                    failed,
+                    total
+                ),
+            };
         }
     }
 }
 
 impl eframe::App for CommanderApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        self.shortcuts(ui);
-        self.confirm_dialog(ui);
-
         egui::Panel::top("menu").show(ui, |ui| self.menu_bar(ui));
         egui::Panel::bottom("status").show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label("Línea de comandos:");
                 ui.add_sized(
                     [ui.available_width(), 20.0],
-                    egui::TextEdit::singleline(&mut self.state.command_line),
+                    egui::TextEdit::singleline(&mut self.state.command_line).id(command_line_id()),
                 );
             });
             ui.separator();
@@ -232,21 +280,33 @@ impl eframe::App for CommanderApp {
             ));
         });
 
-        egui::CentralPanel::default().show(ui, |ui| {
-            ui.columns(2, |columns| {
-                panel::draw(
-                    &mut columns[0],
-                    &mut self.state.left,
-                    PanelSide::Left,
-                    self.state.active == PanelSide::Left,
-                );
-                panel::draw(
-                    &mut columns[1],
-                    &mut self.state.right,
-                    PanelSide::Right,
-                    self.state.active == PanelSide::Right,
-                );
-            });
-        });
+        let clicked = egui::CentralPanel::default()
+            .show(ui, |ui| {
+                ui.columns(2, |columns| {
+                    let left = panel::draw(
+                        &mut columns[0],
+                        &mut self.state.left,
+                        PanelSide::Left,
+                        self.state.active == PanelSide::Left,
+                    );
+                    let right = panel::draw(
+                        &mut columns[1],
+                        &mut self.state.right,
+                        PanelSide::Right,
+                        self.state.active == PanelSide::Right,
+                    );
+                    (left, right)
+                })
+            })
+            .inner;
+        // El clic de selección activa el panel correspondiente para los atajos.
+        if clicked.0 {
+            self.state.active = PanelSide::Left;
+        } else if clicked.1 {
+            self.state.active = PanelSide::Right;
+        }
+
+        self.shortcuts(ui);
+        self.confirm_dialog(ui);
     }
 }

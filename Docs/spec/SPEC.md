@@ -1,7 +1,8 @@
 # RustCommander
 
 > Contrato del prototipo. Estado de validación: [STATUS](../project/STATUS.md).
-> El código actual no compila; distinguir intención de comportamiento verificado.
+> El workspace compila y pasa los gates; distinguir comportamiento verificado de
+> intención no comprobada en GUI.
 
 RustCommander reconstruye la superficie observable de Total Commander 11.51 x64,
 partiendo de la rebanada vertical arranque → ventana principal → panel de archivos.
@@ -22,8 +23,12 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
 
 - GUI: menú, dos paneles ordenados (directorios primero), línea de comandos y
   barra de estado; `Tab` cambia de panel, `↑/↓` selecciona, `Intro`/doble clic
-  navega, `Ctrl+R` recarga. `F5`/`F6`/`F8` preparan copiar/mover/borrar
-  con confirmación; implementación en desarrollo, todavía no validada.
+  navega, el clic de selección activa el panel y `Ctrl+R` recarga. Mientras la
+  línea de comandos tiene foco solo actúan `Intro` (ejecuta comando) y `Escape`.
+  `F5`/`F6`/`F8` preparan copiar/mover/borrar con confirmación; rechazan `..`,
+  alias origen-destino y destino descendiente, y exigen confirmación explícita
+  para sobrescribir ([ADR-0002](../decisions/0002-ops-safety.md)).
+  Comportamiento verificado en dominio, no visualmente en GUI.
 - `--version`: una línea con la versión del port y la del original.
 - `--rt-string`: el texto del recurso o `<sin texto>` si el ID no existe.
 - `--list`: `nombre\t.size` por entrada, ordenado como en Total Commander.
@@ -40,6 +45,9 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
 - `--rt-string` sin ID numérico: panics con mensaje explicativo.
 - `--list` sobre una ruta ilegible: panics con mensaje explicativo.
 - La GUI muestra errores de lectura de directorio en rojo dentro del panel.
+- `F5`/`F6`/`F8` rechazan `..`, identidad/alias origen-destino y destino dentro
+  del origen con un mensaje en la barra de estado; los fallos parciales informan
+  del número de acciones fallidas y del primer error.
 
 ## Out of scope
 
@@ -47,8 +55,10 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
   es de comportamiento observable del port, no de correspondencia de código.
 - Solo un subconjunto de comandos `cm_*` está implementado; los demás se
   reportan como no implementados.
-- Las operaciones de archivo tienen código preliminar, pero no se consideran seguras
-  ni verificadas. Faltan protecciones y pruebas antes de habilitar su uso real.
+- Las operaciones de archivo validan rutas, identidad y sobrescritura con pruebas
+  de dominio, pero siguen siendo síncronas y sin cancelación; el borrado es permanente
+  (sin papelera) y copiar/mover enlaces simbólicos está rechazado. Ver
+  [riesgos abiertos](../project/STATUS.md#riesgos-abiertos).
 - Aún no hay diálogos de búsqueda/reemplazo, plugins ni duplicados.
 
 ## Open questions

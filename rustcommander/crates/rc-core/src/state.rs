@@ -137,23 +137,25 @@ impl AppState {
 
     /// Prepara una operación con la selección del panel activo y el directorio
     /// del panel contrario, como hace Total Commander con F5/F6/F8.
-    pub fn prepare_operation(
-        &self,
-        kind: crate::OperationKind,
-    ) -> Option<crate::Operation> {
-        let source = self.active_panel().selected_entry()?.path.clone();
+    pub fn prepare_operation(&self, kind: crate::OperationKind) -> Option<crate::Operation> {
+        let entry = self.active_panel().selected_entry()?;
+        // `..` solo navega: nunca puede ser fuente de copiar/mover/borrar.
+        if entry.name == ".." {
+            return None;
+        }
         let destination = match self.active {
             PanelSide::Left => self.right.path.clone(),
             PanelSide::Right => self.left.path.clone(),
         };
         Some(crate::Operation {
             kind,
-            sources: vec![source],
+            sources: vec![entry.path.clone()],
             destination,
         })
     }
 
-    fn move_selection(&mut self, step: i32) {
+    /// Mueve la selección del panel activo de forma circular.
+    pub fn move_selection(&mut self, step: i32) {
         let panel = self.active_panel_mut();
         let len = panel.entries.len();
         if len > 0 {
@@ -221,5 +223,42 @@ mod tests {
         );
         assert!(!app.left.entries.is_empty());
         assert!(!app.right.entries.is_empty());
+    }
+
+    #[test]
+    fn prepare_operation_rejects_parent_entry_and_uses_other_panel() {
+        let base = std::env::temp_dir().join(format!(
+            "rc-state-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let left = base.join("izq");
+        let right = base.join("der");
+        std::fs::create_dir_all(left.join("sub")).unwrap();
+        std::fs::create_dir_all(&right).unwrap();
+        std::fs::write(left.join("a.txt"), "a").unwrap();
+
+        let mut app = AppState::new(left.clone(), right.clone());
+        // La primera entrada de un panel es siempre `..`.
+        assert_eq!(app.left.entries[0].name, "..");
+        app.left.selected = Some(0);
+        assert!(
+            app.prepare_operation(crate::OperationKind::Delete)
+                .is_none()
+        );
+        let index = app
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "a.txt")
+            .unwrap();
+        app.left.selected = Some(index);
+        let op = app.prepare_operation(crate::OperationKind::Copy).unwrap();
+        assert_eq!(op.destination, right);
+        assert_eq!(op.sources, vec![left.join("a.txt")]);
+        std::fs::remove_dir_all(base).ok();
     }
 }

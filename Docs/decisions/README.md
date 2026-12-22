@@ -3,6 +3,7 @@
 | ADR | Estado | Tema |
 |---|---|---|
 | [0001](0001-knowledge-layout.md) | Aceptada para esta reorganización | Docs canónico e instrucciones IA |
+| [0002](0002-ops-safety.md) | Aceptada (2026-12-22) | Seguridad de operaciones: rutas, identidad, sobrescritura |
 
 Las decisiones previas de stack (eframe/egui y tres crates) están documentadas en
 [arquitectura](../architecture/OVERVIEW.md) y [bitácora](../analysis/BITACORA.md).

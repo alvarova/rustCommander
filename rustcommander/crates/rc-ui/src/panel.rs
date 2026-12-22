@@ -3,7 +3,8 @@
 use eframe::egui;
 use rc_core::{EntryKind, PanelSide, PanelState, SortMode};
 
-pub fn draw(ui: &mut egui::Ui, panel: &mut PanelState, side: PanelSide, active: bool) {
+/// Dibuja un panel y devuelve `true` si el usuario seleccionó una fila.
+pub fn draw(ui: &mut egui::Ui, panel: &mut PanelState, side: PanelSide, active: bool) -> bool {
     let header = format!(
         "{}  {}",
         match side {
@@ -46,6 +47,7 @@ pub fn draw(ui: &mut egui::Ui, panel: &mut PanelState, side: PanelSide, active: 
             // Los nombres no deben envolverse: cada fila es una línea de TC.
             ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
             let mut go_into = None;
+            let mut row_clicked = false;
             egui::Grid::new(format!("grid-{side:?}"))
                 .num_columns(2)
                 .show(ui, |ui| {
@@ -59,6 +61,7 @@ pub fn draw(ui: &mut egui::Ui, panel: &mut PanelState, side: PanelSide, active: 
                         let response = ui.selectable_label(selected, &name);
                         if response.clicked() {
                             panel.selected = Some(index);
+                            row_clicked = true;
                         }
                         ui.label(
                             egui::RichText::new(format!("{:>10}", entry.display_size()))
@@ -73,5 +76,7 @@ pub fn draw(ui: &mut egui::Ui, panel: &mut PanelState, side: PanelSide, active: 
             if let Some(target) = go_into {
                 panel.navigate(target);
             }
-        });
+            row_clicked
+        })
+        .inner
 }
