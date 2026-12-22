@@ -7,6 +7,7 @@ pub mod commands;
 pub mod config;
 pub mod fs;
 pub mod instance;
+pub mod jobs;
 pub mod ops;
 pub mod rt_strings;
 pub mod state;
@@ -15,6 +16,7 @@ pub use commands::Command;
 pub use config::Config;
 pub use fs::{Entry, EntryKind, SortMode};
 pub use instance::InstanceLock;
+pub use jobs::{JobEvent, JobHandle, JobProgress, JobStatus};
 pub use ops::{ActionKind, Operation, OperationKind, PlannedAction};
 pub use state::{AppState, PanelSide, PanelState};
 

@@ -28,6 +28,8 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
   `F5`/`F6`/`F8` preparan copiar/mover/borrar con confirmación; rechazan `..`,
   alias origen-destino y destino descendiente, y exigen confirmación explícita
   para sobrescribir ([ADR-0002](../decisions/0002-ops-safety.md)).
+  El plan confirmado se ejecuta en un hilo dedicado, con ventana de progreso por
+  acción y botón `Cancelar` ([ADR-0003](../decisions/0003-async-ops.md)).
   Comportamiento verificado en dominio, no visualmente en GUI.
 - `--version`: una línea con la versión del port y la del original.
 - `--rt-string`: el texto del recurso o `<sin texto>` si el ID no existe.
@@ -56,9 +58,9 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
 - Solo un subconjunto de comandos `cm_*` está implementado; los demás se
   reportan como no implementados.
 - Las operaciones de archivo validan rutas, identidad y sobrescritura con pruebas
-  de dominio, pero siguen siendo síncronas y sin cancelación; el borrado es permanente
-  (sin papelera) y copiar/mover enlaces simbólicos está rechazado. Ver
-  [riesgos abiertos](../project/STATUS.md#riesgos-abiertos).
+  de dominio y se ejecutan en segundo plano con cancelación cooperativa sin rollback;
+  el borrado es permanente (sin papelera) y copiar/mover enlaces simbólicos está
+  rechazado. Ver [riesgos abiertos](../project/STATUS.md#riesgos-abiertos).
 - Aún no hay diálogos de búsqueda/reemplazo, plugins ni duplicados.
 
 ## Open questions

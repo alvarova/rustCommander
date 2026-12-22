@@ -43,6 +43,18 @@ pub enum ActionKind {
     DeleteDir,
 }
 
+impl ActionKind {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::CreateDir => "Crear carpeta",
+            Self::CopyFile => "Copiar archivo",
+            Self::MoveFile => "Mover archivo",
+            Self::DeleteFile => "Borrar archivo",
+            Self::DeleteDir => "Borrar carpeta",
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct PlannedAction {
     pub kind: ActionKind,
@@ -268,48 +280,53 @@ fn copy_safely(from: &Path, to: &Path) -> Result<(), String> {
     result.map_err(|e| format!("{} → {}: {e}", from.display(), to.display()))
 }
 
-/// Ejecuta el plan en orden. Devuelve un resultado por acción.
+/// Ejecuta una única acción del plan.
 /// `allow_overwrite` debe ser `true` solo tras confirmación explícita de los
 /// conflictos marcados por `plan`; sin él ninguna acción reemplaza un destino.
+pub fn execute_one(action: &PlannedAction, allow_overwrite: bool) -> Result<(), String> {
+    match action.kind {
+        ActionKind::CreateDir => {
+            fs::create_dir_all(&action.to).map_err(|e| format!("{}: {e}", action.to.display()))
+        }
+        ActionKind::CopyFile => {
+            if action.overwrite && !allow_overwrite {
+                return Err(format!(
+                    "Sobrescritura no confirmada: {}",
+                    action.to.display()
+                ));
+            }
+            copy_safely(&action.from, &action.to)
+        }
+        ActionKind::MoveFile => {
+            if action.overwrite && !allow_overwrite {
+                return Err(format!(
+                    "Sobrescritura no confirmada: {}",
+                    action.to.display()
+                ));
+            }
+            if action.to.is_dir() {
+                return Err(format!(
+                    "El destino es un directorio, no se reemplaza: {}",
+                    action.to.display()
+                ));
+            }
+            fs::rename(&action.from, &action.to)
+                .map_err(|e| format!("{} → {}: {e}", action.from.display(), action.to.display()))
+        }
+        ActionKind::DeleteFile => {
+            fs::remove_file(&action.from).map_err(|e| format!("{}: {e}", action.from.display()))
+        }
+        ActionKind::DeleteDir => {
+            fs::remove_dir_all(&action.from).map_err(|e| format!("{}: {e}", action.from.display()))
+        }
+    }
+}
+
+/// Ejecuta el plan en orden. Devuelve un resultado por acción.
 pub fn execute(actions: &[PlannedAction], allow_overwrite: bool) -> Vec<Result<(), String>> {
     actions
         .iter()
-        .map(|action| match action.kind {
-            ActionKind::CreateDir => {
-                fs::create_dir_all(&action.to).map_err(|e| format!("{}: {e}", action.to.display()))
-            }
-            ActionKind::CopyFile => {
-                if action.overwrite && !allow_overwrite {
-                    return Err(format!(
-                        "Sobrescritura no confirmada: {}",
-                        action.to.display()
-                    ));
-                }
-                copy_safely(&action.from, &action.to)
-            }
-            ActionKind::MoveFile => {
-                if action.overwrite && !allow_overwrite {
-                    return Err(format!(
-                        "Sobrescritura no confirmada: {}",
-                        action.to.display()
-                    ));
-                }
-                if action.to.is_dir() {
-                    return Err(format!(
-                        "El destino es un directorio, no se reemplaza: {}",
-                        action.to.display()
-                    ));
-                }
-                fs::rename(&action.from, &action.to).map_err(|e| {
-                    format!("{} → {}: {e}", action.from.display(), action.to.display())
-                })
-            }
-            ActionKind::DeleteFile => {
-                fs::remove_file(&action.from).map_err(|e| format!("{}: {e}", action.from.display()))
-            }
-            ActionKind::DeleteDir => fs::remove_dir_all(&action.from)
-                .map_err(|e| format!("{}: {e}", action.from.display())),
-        })
+        .map(|action| execute_one(action, allow_overwrite))
         .collect()
 }
 

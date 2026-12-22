@@ -3,6 +3,7 @@
 
 use crate::panel;
 use eframe::egui::{self, Key};
+use rc_core::jobs::{self, JobHandle, JobStatus};
 use rc_core::{AppState, Operation, OperationKind, PanelSide, PlannedAction};
 
 const COMMAND_LINE_ID: &str = "command-line";
@@ -22,6 +23,8 @@ struct PendingOp {
 pub struct CommanderApp {
     pub state: AppState,
     pending: Option<PendingOp>,
+    job: Option<JobHandle>,
+    job_title: String,
 }
 
 impl CommanderApp {
@@ -29,6 +32,8 @@ impl CommanderApp {
         Self {
             state,
             pending: None,
+            job: None,
+            job_title: String::new(),
         }
     }
 
@@ -98,8 +103,8 @@ impl CommanderApp {
     }
 
     fn shortcuts(&mut self, ui: &mut egui::Ui) {
-        if self.pending.is_some() {
-            // Mientras hay un diálogo abierto no se procesan otros atajos.
+        if self.pending.is_some() || self.job.is_some() {
+            // Mientras hay un diálogo o una operación en curso no se procesan atajos.
             return;
         }
         let editing = ui.memory(|m| m.focused()) == Some(command_line_id());
@@ -237,24 +242,81 @@ impl CommanderApp {
             self.state.status = String::from("Operación cancelada");
         }
         if accept && let Some(pending) = self.pending.take() {
-            let total = pending.plan.len();
-            let results = rc_core::ops::execute(&pending.plan, pending.allow_overwrite);
-            let first_error = results.iter().find_map(|r| r.as_ref().err().cloned());
-            let failed = results.iter().filter(|r| r.is_err()).count();
+            self.job_title = pending.operation.kind.label().to_owned();
+            self.job = Some(jobs::spawn(pending.plan.clone(), pending.allow_overwrite));
+            self.state.status = format!("{}: operación en curso…", self.job_title);
+        }
+    }
+
+    /// Sondea el job en segundo plano cada frame sin bloquear la UI.
+    fn poll_job(&mut self, ui: &mut egui::Ui) {
+        let (cancel_status, finished) = {
+            let Some(job) = self.job.as_mut() else {
+                return;
+            };
+            job.poll();
+            let progress = job.progress().clone();
+            let mut cancel = false;
+            egui::Window::new(format!("{} — en curso", self.job_title))
+                .collapsible(false)
+                .resizable(false)
+                .show(ui.ctx(), |ui| {
+                    let fraction = if progress.total > 0 {
+                        progress.done as f32 / progress.total as f32
+                    } else {
+                        1.0
+                    };
+                    ui.add(
+                        egui::ProgressBar::new(fraction)
+                            .text(format!("{} / {}", progress.done, progress.total)),
+                    );
+                    if let Some(current) = &progress.current {
+                        ui.label(current);
+                    }
+                    if !progress.errors.is_empty() {
+                        ui.colored_label(
+                            egui::Color32::RED,
+                            format!("{} error(es) hasta ahora", progress.errors.len()),
+                        );
+                    }
+                    cancel = ui.button("Cancelar").clicked();
+                });
+            if cancel {
+                job.cancel();
+            }
+            (
+                cancel.then(|| format!("{}: cancelando…", self.job_title)),
+                progress.status != JobStatus::Running,
+            )
+        };
+        if let Some(status) = cancel_status {
+            self.state.status = status;
+        }
+        if finished {
+            let mut job = self.job.take().expect("job activo");
+            job.join();
+            let progress = job.progress().clone();
             self.state.left.refresh();
             self.state.right.refresh();
-            self.state.status = match first_error {
-                None => format!(
-                    "{}: {} acción(es) completadas",
-                    pending.operation.kind.label(),
-                    total
+            self.state.status = match progress.status {
+                JobStatus::Completed if progress.errors.is_empty() => {
+                    format!(
+                        "{}: {} acción(es) completadas",
+                        self.job_title, progress.done
+                    )
+                }
+                JobStatus::Completed => format!(
+                    "{}: {} de {} acción(es) fallaron ({})",
+                    self.job_title,
+                    progress.errors.len(),
+                    progress.total,
+                    progress.errors[0]
                 ),
-                Some(error) => format!(
-                    "{}: {} de {} acción(es) fallaron ({error})",
-                    pending.operation.kind.label(),
-                    failed,
-                    total
+                JobStatus::Cancelled => format!(
+                    "{}: cancelada tras {} de {} acción(es)",
+                    self.job_title, progress.done, progress.total
                 ),
+                JobStatus::Running => String::from("Estado de operación desconocido"),
             };
         }
     }
@@ -308,5 +370,6 @@ impl eframe::App for CommanderApp {
 
         self.shortcuts(ui);
         self.confirm_dialog(ui);
+        self.poll_job(ui);
     }
 }
