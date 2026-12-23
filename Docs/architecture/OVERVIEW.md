@@ -27,7 +27,8 @@ rc-verify ──► proceso rust-anything ──► spec/cases del workspace
 | `rustcommander/crates/rc-core/src/rt_strings.rs` | Tabla generada, no editar manualmente |
 | `rustcommander/crates/rc-ui/src/main.rs` | CLI headless y arranque GUI |
 | `rustcommander/crates/rc-ui/src/app.rs` | Atajos, comandos y confirmación de operaciones |
-| `rustcommander/crates/rc-ui/src/panel.rs` | Render de paneles |
+| `rustcommander/crates/rc-ui/src/panel.rs` | Marco, ruta y tabla de paneles; cabecera fija y nombres truncados |
+| `rustcommander/crates/rc-ui/src/theme.rs` | Paleta, iconos vectoriales y tipografía de RC-013 |
 | `rustcommander/crates/rc-verify/src/main.rs` | Invocación y evidencia de rust-anything |
 
 ## Datos y evidencia
@@ -51,3 +52,24 @@ exige confirmación explícita y copia por fichero temporal, pero no hay rollbac
 transacción global ante fallos parciales o cancelación. Ver
 [ADR-0002](../decisions/0002-ops-safety.md), [ADR-0003](../decisions/0003-async-ops.md)
 y [riesgos actuales](../project/STATUS.md) antes de extenderlos.
+
+## Enrutado de entrada (RC-012)
+
+Cada `PanelState` posee ruta, entradas, cursor, marcas, orden y error; la UI usa
+IDs por lado para conservar scroll. No hay un índice de selección global.
+`app::take_shortcuts` reserva pulsaciones antes de dibujar widgets y detiene
+la navegación de foco implícita de egui. `app::shortcuts` ejecuta la cola en orden
+después de resolver clics y texto: no agrega flechas ni Tab de un mismo frame.
+Las flechas admiten repeats; Tab no. Menús, diálogos y línea de comandos conservan
+su ámbito de teclado. Los planes toman fuentes del activo y destino del otro
+panel; no se ejecutan operaciones al probar este enrutado.
+
+
+## Presentación de referencia (RC-013)
+
+El tema centralizado define tokens y dibuja iconos sin dependencias nuevas.
+La ventana usa título propio; las acciones de toolbar/footer reutilizan el
+enrutado existente, sin duplicar estado del dominio. La tabla de tres columnas
+trunca nombres, mantiene cabecera fija y conserva un scroll por lado. Las pruebas
+de teclado usan rectángulos de widgets de test, no coordenadas del layout previo.
+Ver [ADR-0004](../decisions/0004-reference-ui.md).

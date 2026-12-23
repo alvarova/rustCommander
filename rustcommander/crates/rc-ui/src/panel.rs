@@ -1,190 +1,373 @@
-//! Un panel de archivos (equivalente a un `TFilePanel` de Total Commander).
-
-use eframe::egui::{self, Color32};
+//! Panel de archivos: marco, navegación y tabla de columnas estables.
+use crate::theme::{self, Icon};
+use eframe::egui::{self, Color32, Rect, Sense, Stroke};
 use rc_core::{EntryKind, PanelSide, PanelState, SortMode};
 use std::path::PathBuf;
 
-const HEADER_H: f32 = 20.0;
-const ROW_H: f32 = 18.0;
+const HEADER_H: f32 = 30.0;
+const ROW_H: f32 = 24.0;
+const MIN_TABLE_W: f32 = 540.0;
 
-const CURSOR_ACTIVE: Color32 = Color32::from_rgb(35, 95, 170);
-const CURSOR_INACTIVE: Color32 = Color32::from_rgb(82, 82, 82);
-const MARKED: Color32 = Color32::from_rgb(35, 125, 65);
-const MARKED_CURSOR: Color32 = Color32::from_rgb(100, 145, 55);
-const HEADER_SORTED: Color32 = Color32::from_rgb(45, 80, 120);
-
-/// Acción producida por el ratón en un panel.
 #[derive(Default)]
 pub struct PanelAction {
-    /// El usuario pulsó una fila: activa ese panel para los atajos.
     pub row_clicked: bool,
-    /// Doble clic sobre un archivo o enlace: abrir externamente.
     pub opened_file: Option<PathBuf>,
+    #[cfg(test)]
+    pub scroll_id: Option<egui::Id>,
 }
 
-fn header_cell(ui: &mut egui::Ui, label: &str, sorted: bool, min_width: f32) -> bool {
-    let fill = if sorted {
-        HEADER_SORTED
-    } else {
-        Color32::TRANSPARENT
-    };
-    ui.add(
-        egui::Button::new("")
-            .left_text(egui::RichText::new(label).strong())
-            .fill(fill)
-            .min_size(egui::vec2(min_width, HEADER_H)),
-    )
-    .clicked()
+#[cfg(test)]
+pub(crate) fn row_test_id(side: PanelSide, index: usize) -> egui::Id {
+    egui::Id::unique(format!("test-row-{side:?}-{index}"))
 }
 
-/// Dibuja un panel con cabecera y filas alineadas en un mismo `Grid`: las cuatro
-/// columnas comparten anchos y viewport, por lo que nunca se desacoplan.
+fn columns(rect: Rect) -> [Rect; 3] {
+    let size_x = rect.right() - 190.0;
+    let date_x = rect.right() - 108.0;
+    [
+        Rect::from_min_max(rect.min, egui::pos2(size_x, rect.bottom())),
+        Rect::from_min_max(
+            egui::pos2(size_x, rect.top()),
+            egui::pos2(date_x, rect.bottom()),
+        ),
+        Rect::from_min_max(egui::pos2(date_x, rect.top()), rect.max),
+    ]
+}
+
+fn table_header(ui: &mut egui::Ui, rect: Rect, sort: SortMode) -> Option<SortMode> {
+    let p = theme::palette(ui);
+    ui.painter().rect_filled(rect, 0.0, p.raised);
+    let mut selected = None;
+    for (i, (label, mode)) in [
+        ("Nombre", SortMode::Name),
+        ("Tamaño", SortMode::Size),
+        ("Modificado", SortMode::Modified),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let cell = columns(rect)[i];
+        let response = ui.interact(cell, ui.scope_id().with(("sort", i)), Sense::click());
+        let sorted = sort == mode;
+        if sorted || response.hovered() {
+            ui.painter()
+                .rect_filled(cell, 0.0, if sorted { p.sorted } else { p.border });
+        }
+        theme::text(
+            ui,
+            cell.shrink2(egui::vec2(10.0, 0.0)),
+            label,
+            if sorted { Color32::WHITE } else { p.text },
+            14.0,
+            false,
+        );
+        if sorted {
+            let c = egui::pos2(cell.right() - 14.0, cell.center().y);
+            ui.painter().add(egui::Shape::line(
+                vec![
+                    c + egui::vec2(-4.0, 2.0),
+                    c + egui::vec2(0.0, -2.0),
+                    c + egui::vec2(4.0, 2.0),
+                ],
+                Stroke::new(1.0, p.muted),
+            ));
+        }
+        ui.painter().line_segment(
+            [cell.right_top(), cell.right_bottom()],
+            Stroke::new(1.0, p.border),
+        );
+        if response.clicked() {
+            selected = Some(mode);
+        }
+    }
+    ui.painter().line_segment(
+        [rect.left_bottom(), rect.right_bottom()],
+        Stroke::new(1.0, p.border),
+    );
+    selected
+}
+
 pub fn draw(
     ui: &mut egui::Ui,
     panel: &mut PanelState,
     side: PanelSide,
     active: bool,
 ) -> PanelAction {
-    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
-    let header = format!(
-        "{}  {}",
-        match side {
-            PanelSide::Left => "Izquierdo",
-            PanelSide::Right => "Derecho",
-        },
-        panel.path.to_string_lossy()
-    );
-    ui.colored_label(
-        if active {
-            egui::Color32::from_rgb(120, 200, 255)
-        } else {
-            egui::Color32::GRAY
-        },
-        header,
-    );
+    theme::install(ui);
+    let p = theme::palette(ui);
+    let width = ui.available_width();
+    let height = ui.available_height();
+    egui::Frame::new()
+        .fill(p.surface)
+        .stroke(Stroke::new(
+            if active { 2.0 } else { 1.0 },
+            if active { p.accent } else { p.border },
+        ))
+        .corner_radius(10)
+        .inner_margin(egui::Margin {
+            left: 10,
+            right: 10,
+            top: 6,
+            bottom: 10,
+        })
+        .show(ui, |ui| {
+            ui.set_width((width - 20.0).max(0.0));
+            ui.set_min_height((height - 20.0).max(0.0));
+            ui.spacing_mut().item_spacing.y = 0.0;
+            let title = match side {
+                PanelSide::Left => "Izquierdo",
+                PanelSide::Right => "Derecho",
+            };
+            let mut parent = false;
+            ui.horizontal(|ui| {
+                ui.set_height(28.0);
+                ui.label(
+                    egui::RichText::new(title)
+                        .size(16.0)
+                        .family(egui::FontFamily::Name("rc-bold".into())),
+                );
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if active {
+                        egui::Frame::new()
+                            .fill(p.badge)
+                            .stroke(Stroke::new(1.0, p.accent))
+                            .corner_radius(4)
+                            .inner_margin(egui::Margin::symmetric(7, 2))
+                            .show(ui, |ui| {
+                                ui.label(
+                                    egui::RichText::new("ACTIVO").size(11.0).color(p.badge_text),
+                                );
+                            });
+                        if theme::tool(ui, Icon::Up, "Ir arriba", panel.path.parent().is_some())
+                            .clicked()
+                            && panel.path.parent().is_some()
+                        {
+                            parent = true;
+                        }
+                    } else {
+                        ui.label(egui::RichText::new("Drive / Path").color(p.muted));
+                        theme::tool(ui, Icon::Drive, "", false);
+                    }
+                });
+            });
+            ui.add_space(5.0);
+            ui.horizontal(|ui| {
+                theme::tool(ui, Icon::Left, "", false);
+                theme::tool(ui, Icon::Right, "", false);
+                if theme::tool(ui, Icon::Up, "", panel.path.parent().is_some()).clicked()
+                    && panel.path.parent().is_some()
+                {
+                    parent = true;
+                }
+                let (rect, _) =
+                    ui.allocate_exact_size(egui::vec2(ui.available_width(), 28.0), Sense::hover());
+                ui.painter().rect(
+                    rect,
+                    4.0,
+                    p.input,
+                    Stroke::new(1.0, p.border),
+                    egui::StrokeKind::Inside,
+                );
+                let text_rect = Rect::from_min_max(
+                    rect.min + egui::vec2(10.0, 0.0),
+                    rect.max - egui::vec2(30.0, 0.0),
+                );
+                theme::text(
+                    ui,
+                    text_rect,
+                    &panel.path.to_string_lossy(),
+                    p.text,
+                    14.0,
+                    false,
+                );
+                theme::icon(
+                    ui.painter(),
+                    Rect::from_center_size(
+                        egui::pos2(rect.right() - 16.0, rect.center().y),
+                        egui::vec2(17.0, 17.0),
+                    ),
+                    Icon::FolderOutline,
+                    p.muted,
+                );
+            });
+            ui.add_space(9.0);
+            if parent && let Some(path) = panel.path.parent().map(PathBuf::from) {
+                panel.navigate(path);
+            }
+            if let Some(error) = &panel.error {
+                ui.colored_label(Color32::LIGHT_RED, error);
+            }
 
-    if let Some(error) = &panel.error {
-        ui.colored_label(egui::Color32::RED, error);
-    }
-
-    // La selección la puede cambiar el teclado o un comando entre frames.
-    // No perseguirla en cada frame: eso impediría explorar con rueda/barra.
-    let selection_id = ui.make_persistent_id(format!("selection-{side:?}"));
-    let selection = (panel.path.clone(), panel.selected);
-    let reveal_cursor = ui.data_mut(|data| {
-        let previous = data.get_temp::<(PathBuf, Option<usize>)>(selection_id);
-        let changed = previous.as_ref() != Some(&selection);
-        data.insert_temp(selection_id, selection);
-        changed
-    });
-    ui.spacing_mut().scroll = egui::style::ScrollStyle::solid();
-    egui::ScrollArea::both()
-        .max_height(ui.available_height())
-        .max_width(ui.available_width())
-        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
-        .id_salt(format!("panel-{side:?}"))
-        .auto_shrink([false, false])
-        .show_viewport(ui, |ui, viewport| {
-            let mut go_into = None;
-            let mut opened_file = None;
-            let mut row_clicked = false;
-            let mut sort_changed = false;
-            egui::Grid::new(format!("grid-{side:?}"))
-                .num_columns(4)
-                .striped(false)
+            let selection_id = ui.make_persistent_id(format!("selection-{side:?}"));
+            let selection = (panel.path.clone(), panel.selected);
+            let reveal = ui.data_mut(|data| {
+                let changed = data
+                    .get_temp::<(PathBuf, Option<usize>)>(selection_id)
+                    .as_ref()
+                    != Some(&selection);
+                data.insert_temp(selection_id, selection);
+                changed
+            });
+            let table_width = (ui.available_width() - 10.0).max(MIN_TABLE_W);
+            let mut content_left = 0.0;
+            let output = egui::ScrollArea::both()
+                .id_salt(format!("panel-{side:?}"))
+                .auto_shrink([false, false])
+                .max_width(ui.available_width())
+                .max_height(ui.available_height())
+                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
                 .show(ui, |ui| {
-                    sort_changed |= header_cell(ui, "Nombre", panel.sort == SortMode::Name, 160.0)
-                        && {
-                            panel.sort = SortMode::Name;
-                            true
-                        };
-                    sort_changed |= header_cell(ui, "Ext", panel.sort == SortMode::Extension, 40.0)
-                        && {
-                            panel.sort = SortMode::Extension;
-                            true
-                        };
-                    sort_changed |= header_cell(ui, "Tamaño", panel.sort == SortMode::Size, 60.0)
-                        && {
-                            panel.sort = SortMode::Size;
-                            true
-                        };
-                    sort_changed |=
-                        header_cell(ui, "Fecha", panel.sort == SortMode::Modified, 120.0) && {
-                            panel.sort = SortMode::Modified;
-                            true
-                        };
-                    ui.end_row();
-
+                    content_left = ui.min_rect().left();
+                    let outer_clip = ui.clip_rect();
+                    let visible = Rect::from_min_max(
+                        outer_clip.min + egui::vec2(0.0, HEADER_H),
+                        outer_clip.max,
+                    );
+                    ui.set_clip_rect(visible);
+                    ui.spacing_mut().item_spacing = egui::Vec2::ZERO;
+                    ui.allocate_exact_size(egui::vec2(table_width, HEADER_H), Sense::hover());
+                    let mut action = PanelAction::default();
+                    let mut go_into = None;
                     for (index, entry) in panel.entries.iter().enumerate() {
+                        let (rect, response) =
+                            ui.allocate_exact_size(egui::vec2(table_width, ROW_H), Sense::click());
+                        #[cfg(test)]
+                        ui.data_mut(|data| data.insert_temp(row_test_id(side, index), rect));
                         let cursor = panel.selected == Some(index);
                         let marked = panel.is_marked(index);
                         let fill = match (cursor, marked) {
-                            (true, true) => MARKED_CURSOR,
+                            (true, true) => Color32::from_rgb(70, 115, 65),
                             (true, false) => {
                                 if active {
-                                    CURSOR_ACTIVE
+                                    p.cursor
                                 } else {
-                                    CURSOR_INACTIVE
+                                    p.inactive_cursor
                                 }
                             }
-                            (false, true) => MARKED,
-                            (false, false) => Color32::TRANSPARENT,
+                            (false, true) => Color32::from_rgb(35, 110, 65),
+                            (false, false) => {
+                                if response.hovered() {
+                                    p.raised
+                                } else {
+                                    Color32::TRANSPARENT
+                                }
+                            }
                         };
-                        let name = match entry.kind {
-                            EntryKind::Directory => format!("[{}]", entry.name),
-                            EntryKind::Symlink => format!("-> {}", entry.name),
-                            EntryKind::File => entry.name.clone(),
-                        };
-                        let text = if marked || cursor {
-                            egui::RichText::new(name).color(Color32::WHITE)
-                        } else {
-                            egui::RichText::new(name)
-                        };
-                        let response = ui.add(
-                            egui::Button::new("")
-                                .left_text(text)
-                                .fill(fill)
-                                .frame(true)
-                                .stroke(egui::Stroke::NONE)
-                                .min_size(egui::vec2(160.0, ROW_H)),
-                        );
-                        if cursor && reveal_cursor {
-                            // Solo desplazar en vertical; conservar el scroll horizontal.
-                            let mut target = response.rect;
-                            target.min.x = ui.min_rect().left() + viewport.left();
-                            target.max.x = ui.min_rect().left() + viewport.right();
-                            ui.scroll_to_rect_animation(
-                                target,
-                                None,
+                        if ui.is_rect_visible(rect) {
+                            ui.painter().rect_filled(rect, 2.0, fill);
+                            if cursor && active {
+                                ui.painter().rect_stroke(
+                                    rect,
+                                    2.0,
+                                    Stroke::new(1.0, p.accent),
+                                    egui::StrokeKind::Inside,
+                                );
+                            }
+                            let cells = columns(rect);
+                            let dir = entry.kind == EntryKind::Directory;
+                            theme::icon(
+                                ui.painter(),
+                                Rect::from_center_size(
+                                    egui::pos2(rect.left() + 12.0, rect.center().y),
+                                    egui::vec2(15.0, 17.0),
+                                ),
+                                if dir { Icon::Folder } else { Icon::File },
+                                if dir {
+                                    Color32::from_rgb(222, 183, 106)
+                                } else {
+                                    p.text
+                                },
+                            );
+                            let name = if dir {
+                                format!("[{}]", entry.name)
+                            } else {
+                                entry.name.clone()
+                            };
+                            let color = if cursor || marked {
+                                Color32::WHITE
+                            } else {
+                                p.text
+                            };
+                            let name_rect = Rect::from_min_max(
+                                cells[0].min + egui::vec2(28.0, 0.0),
+                                cells[0].max - egui::vec2(10.0, 0.0),
+                            );
+                            theme::text(ui, name_rect, &name, color, 14.0, false);
+                            if entry.name != ".." {
+                                theme::text(
+                                    ui,
+                                    cells[1].shrink2(egui::vec2(8.0, 0.0)),
+                                    &entry.display_size(),
+                                    color,
+                                    14.0,
+                                    true,
+                                );
+                                let date = entry.display_modified();
+                                theme::text(
+                                    ui,
+                                    cells[2].shrink2(egui::vec2(8.0, 0.0)),
+                                    date.split(' ').next().unwrap_or(""),
+                                    color,
+                                    14.0,
+                                    true,
+                                );
+                            }
+                        }
+                        if cursor && reveal {
+                            let dy = if rect.top() < visible.top() {
+                                visible.top() - rect.top()
+                            } else if rect.bottom() > visible.bottom() {
+                                visible.bottom() - rect.bottom()
+                            } else {
+                                0.0
+                            };
+                            ui.scroll_with_delta_animation(
+                                egui::vec2(0.0, dy),
                                 egui::style::ScrollAnimation::none(),
                             );
                         }
                         if response.clicked() {
                             panel.selected = Some(index);
-                            row_clicked = true;
+                            action.row_clicked = true;
                         }
                         if response.double_clicked() {
                             if entry.kind == EntryKind::Directory {
                                 go_into = Some(entry.path.clone());
                             } else {
-                                opened_file = Some(entry.path.clone());
+                                action.opened_file = Some(entry.path.clone());
                             }
                         }
-                        ui.label(entry.extension());
-                        ui.label(egui::RichText::new(entry.display_size()).monospace());
-                        ui.label(entry.display_modified());
-                        ui.end_row();
+                        response.on_hover_text(entry.path.to_string_lossy());
                     }
+                    if let Some(path) = go_into {
+                        panel.navigate(path);
+                    }
+                    action
                 });
-            if sort_changed {
+            // Cabecera fija en Y, pero ligada al mismo origen X que las filas.
+            let header_rect = Rect::from_min_size(
+                egui::pos2(content_left, output.inner_rect.top()),
+                egui::vec2(table_width, HEADER_H),
+            );
+            let mut header_ui = ui.new_child(
+                egui::UiBuilder::new()
+                    .id_salt(format!("headers-{side:?}"))
+                    .max_rect(header_rect),
+            );
+            header_ui.set_clip_rect(output.inner_rect.intersect(ui.clip_rect()));
+            if let Some(sort) = table_header(&mut header_ui, header_rect, panel.sort) {
+                panel.sort = sort;
                 panel.refresh();
             }
-            if let Some(target) = go_into {
-                panel.navigate(target);
+            #[cfg(test)]
+            {
+                let mut action = output.inner;
+                action.scroll_id = Some(output.id);
+                action
             }
-            PanelAction {
-                row_clicked,
-                opened_file,
+            #[cfg(not(test))]
+            {
+                output.inner
             }
         })
         .inner
@@ -237,9 +420,8 @@ mod tests {
             egui::CentralPanel::default().show(ui, |ui| {
                 ui.columns(2, |columns| {
                     for (i, side) in [PanelSide::Left, PanelSide::Right].into_iter().enumerate() {
-                        let id = columns[i]
-                            .make_persistent_id(egui::IdSalt::new(format!("panel-{side:?}")));
-                        draw(&mut columns[i], &mut panels[i], side, i == 0);
+                        let action = draw(&mut columns[i], &mut panels[i], side, i == 0);
+                        let id = action.scroll_id.unwrap();
                         offsets[i] = egui::scroll_area::State::load(ctx, id)
                             .unwrap()
                             .clamped_offset();
@@ -301,6 +483,101 @@ mod tests {
         assert_eq!(panels[0].selected, Some(0));
     }
 
+    #[test]
+    fn moving_cursor_preserves_horizontal_scroll_in_both_panels() {
+        let ctx = egui::Context::default();
+        let mut panels = [fixture(), fixture()];
+        for panel in &mut panels {
+            for entry in &mut panel.entries {
+                entry.name = format!("{}{}", entry.name, "nombre-largo-".repeat(30));
+            }
+        }
+        for _ in 0..3 {
+            frame(&ctx, &mut panels, vec![]);
+        }
+        // Revelar filas sucesivas no debe desplazar una lista ancha hacia la derecha.
+        for index in [1, 2, 40, 99, 98, 1, 0] {
+            for panel in &mut panels {
+                panel.selected = Some(index);
+            }
+            frame(&ctx, &mut panels, vec![]);
+            let (offsets, _) = frame(&ctx, &mut panels, vec![]);
+            assert!(
+                offsets.iter().all(|offset| offset.x.abs() < 0.5),
+                "{offsets:?}"
+            );
+        }
+        // El desplazamiento horizontal manual sí se conserva al cambiar de fila.
+        for x in [100.0, 700.0] {
+            frame(
+                &ctx,
+                &mut panels,
+                vec![
+                    egui::Event::PointerMoved(egui::pos2(x, 150.0)),
+                    egui::Event::MouseWheel {
+                        unit: egui::MouseWheelUnit::Point,
+                        delta: egui::vec2(-150.0, 0.0),
+                        phase: egui::TouchPhase::Move,
+                        source: egui::MouseWheelSource::Unknown,
+                        modifiers: egui::Modifiers::NONE,
+                    },
+                ],
+            );
+        }
+        let mut before = [egui::Vec2::ZERO; 2];
+        for _ in 0..30 {
+            before = frame(&ctx, &mut panels, vec![]).0;
+        }
+        assert!(before.iter().all(|offset| offset.x > 20.0), "{before:?}");
+        for index in [99, 0] {
+            for panel in &mut panels {
+                panel.selected = Some(index);
+            }
+            frame(&ctx, &mut panels, vec![]);
+            let (after, _) = frame(&ctx, &mut panels, vec![]);
+            for i in 0..2 {
+                assert!(
+                    (after[i].x - before[i].x).abs() < 0.5,
+                    "panel {i}: {before:?} -> {after:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn sorted_header_uses_white_text_in_light_and_dark_themes() {
+        fn check(shape: &egui::epaint::Shape, count: &mut usize) {
+            match shape {
+                egui::epaint::Shape::Text(text) if text.galley.text() == "Nombre" => {
+                    for section in &text.galley.job.sections {
+                        assert_eq!(section.format.color, Color32::WHITE);
+                    }
+                    *count += 1;
+                }
+                egui::epaint::Shape::Vec(shapes) => {
+                    for shape in shapes {
+                        check(shape, count);
+                    }
+                }
+                _ => {}
+            }
+        }
+        for visuals in [egui::Visuals::light(), egui::Visuals::dark()] {
+            let ctx = egui::Context::default();
+            ctx.set_visuals(visuals);
+            let mut panels = [fixture(), fixture()];
+            for _ in 0..3 {
+                frame(&ctx, &mut panels, vec![]);
+            }
+            let (_, output) = frame(&ctx, &mut panels, vec![]);
+            let mut count = 0;
+            for shape in output.shapes {
+                check(&shape.shape, &mut count);
+            }
+            assert_eq!(count, 2);
+        }
+    }
+
     fn text_positions(shape: &egui::epaint::Shape, name: &str, positions: &mut Vec<egui::Pos2>) {
         match shape {
             egui::epaint::Shape::Text(text) if text.galley.text() == name => {
@@ -313,6 +590,55 @@ mod tests {
             }
             _ => {}
         }
+    }
+
+    #[test]
+    fn headers_stay_fixed_and_long_names_are_elided_after_scrolling() {
+        let ctx = egui::Context::default();
+        let mut panels = [fixture(), fixture()];
+        for panel in &mut panels {
+            for entry in &mut panel.entries {
+                entry.name = format!("{}{}", entry.name, "nombre-largo-".repeat(12));
+            }
+        }
+        for _ in 0..3 {
+            frame(&ctx, &mut panels, vec![]);
+        }
+        let (_, before) = frame(&ctx, &mut panels, vec![]);
+        let mut initial = vec![];
+        for shape in &before.shapes {
+            text_positions(&shape.shape, "Nombre", &mut initial);
+        }
+        assert_eq!(initial.len(), 2);
+        for panel in &mut panels {
+            panel.selected = Some(99);
+        }
+        frame(&ctx, &mut panels, vec![]);
+        let (_, after) = frame(&ctx, &mut panels, vec![]);
+        let mut scrolled = vec![];
+        for shape in &after.shapes {
+            text_positions(&shape.shape, "Nombre", &mut scrolled);
+        }
+        assert_eq!(scrolled, initial);
+        let mut elided = 0;
+        fn count(shape: &egui::epaint::Shape, result: &mut usize) {
+            match shape {
+                egui::epaint::Shape::Text(text) if text.galley.job.text.starts_with("archivo-") => {
+                    assert!(text.galley.elided);
+                    *result += 1;
+                }
+                egui::epaint::Shape::Vec(shapes) => {
+                    for shape in shapes {
+                        count(shape, result);
+                    }
+                }
+                _ => {}
+            }
+        }
+        for shape in &after.shapes {
+            count(&shape.shape, &mut elided);
+        }
+        assert!(elided > 0);
     }
 
     #[test]

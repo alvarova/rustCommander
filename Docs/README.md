@@ -14,6 +14,7 @@
 |---|---|
 | Instrucciones IA | [AGENTS.md raíz](../AGENTS.md) |
 | Comportamiento esperado | [SPEC](spec/SPEC.md), [RULES](spec/RULES.md) |
+| Diseño visual | [Referencia y tema](design/README.md) |
 | Decisiones | [Índice ADR](decisions/README.md) |
 | Mantenimiento documental | [Convenciones y migración](development/DOCUMENTATION.md) |
 | Tareas y handoff | [Plantillas](development/TEMPLATES.md) |

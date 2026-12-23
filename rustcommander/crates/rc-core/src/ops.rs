@@ -13,6 +13,7 @@ pub enum OperationKind {
     Copy,
     Move,
     Delete,
+    Trash,
 }
 
 impl OperationKind {
@@ -20,7 +21,8 @@ impl OperationKind {
         match self {
             Self::Copy => "Copiar",
             Self::Move => "Mover",
-            Self::Delete => "Borrar",
+            Self::Delete => "Borrar permanentemente",
+            Self::Trash => "Enviar a la papelera",
         }
     }
 }
@@ -41,6 +43,7 @@ pub enum ActionKind {
     MoveFile,
     DeleteFile,
     DeleteDir,
+    Trash,
 }
 
 impl ActionKind {
@@ -51,6 +54,7 @@ impl ActionKind {
             Self::MoveFile => "Mover archivo",
             Self::DeleteFile => "Borrar archivo",
             Self::DeleteDir => "Borrar carpeta",
+            Self::Trash => "Enviar a la papelera",
         }
     }
 }
@@ -87,7 +91,7 @@ fn validate_operation(op: &Operation) -> Result<Option<PathBuf>, String> {
     if op.sources.is_empty() {
         return Err("No hay elementos seleccionados".into());
     }
-    let destination = if op.kind == OperationKind::Delete {
+    let destination = if matches!(op.kind, OperationKind::Delete | OperationKind::Trash) {
         None
     } else {
         if op.destination.as_os_str().is_empty() {
@@ -174,6 +178,12 @@ pub fn plan(op: &Operation) -> Result<Vec<PlannedAction>, String> {
             .file_name()
             .ok_or_else(|| format!("Ruta sin nombre: {}", source.display()))?;
         match op.kind {
+            OperationKind::Trash => actions.push(PlannedAction {
+                kind: ActionKind::Trash,
+                from: source.clone(),
+                to: PathBuf::new(),
+                overwrite: false,
+            }),
             OperationKind::Delete => {
                 if meta.is_dir() {
                     actions.push(PlannedAction {
@@ -367,6 +377,21 @@ pub fn execute_one(action: &PlannedAction, allow_overwrite: bool) -> Result<(), 
             }
             fs::rename(&action.from, &action.to)
                 .map_err(|e| format!("{} → {}: {e}", action.from.display(), action.to.display()))
+        }
+        ActionKind::Trash => {
+            if !cfg!(target_os = "linux") {
+                return Err("Papelera disponible solo en Linux".into());
+            }
+            let result = std::process::Command::new("gio")
+                .args(["trash", "--"])
+                .arg(&action.from)
+                .output()
+                .map_err(|e| format!("No se pudo iniciar gio trash: {e}"))?;
+            if result.status.success() {
+                Ok(())
+            } else {
+                Err(String::from_utf8_lossy(&result.stderr).trim().to_owned())
+            }
         }
         ActionKind::DeleteFile => {
             fs::remove_file(&action.from).map_err(|e| format!("{}: {e}", action.from.display()))

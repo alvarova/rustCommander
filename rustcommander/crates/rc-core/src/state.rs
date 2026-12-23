@@ -95,13 +95,14 @@ impl PanelState {
         marked
     }
 
-    /// Mueve el cursor de forma circular dentro del panel.
+    /// Mueve el cursor sin sobrepasar la primera ni la última fila.
     pub fn move_cursor(&mut self, step: i32) {
-        let len = self.entries.len();
-        if len > 0 {
-            let current = self.selected.unwrap_or(0) as i32;
-            self.selected = Some((current + step).rem_euclid(len as i32) as usize);
-        }
+        let Some(last) = self.entries.len().checked_sub(1) else {
+            self.selected = None;
+            return;
+        };
+        let current = self.selected.unwrap_or(0).min(last);
+        self.selected = Some(current.saturating_add_signed(step as isize).min(last));
     }
 
     pub fn is_marked(&self, index: usize) -> bool {
@@ -229,7 +230,7 @@ impl AppState {
         })
     }
 
-    /// Mueve la selección del panel activo de forma circular.
+    /// Mueve solo el cursor del panel activo, sin sobrepasar sus extremos.
     pub fn move_selection(&mut self, step: i32) {
         self.active_panel_mut().move_cursor(step);
     }
@@ -271,6 +272,134 @@ impl AppState {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn cursor_fixture(len: usize) -> PanelState {
+        PanelState {
+            entries: (0..len)
+                .map(|i| crate::Entry {
+                    name: format!("file-{i}"),
+                    path: PathBuf::from(format!("/fixture/file-{i}")),
+                    kind: crate::EntryKind::File,
+                    size: 0,
+                    modified: None,
+                })
+                .collect(),
+            ..PanelState::default()
+        }
+    }
+
+    #[test]
+    fn cursor_stops_at_list_boundaries() {
+        let mut panel = cursor_fixture(3);
+        panel.selected = Some(0);
+        for _ in 0..3 {
+            panel.move_cursor(-1);
+            assert_eq!(panel.selected, Some(0));
+        }
+        assert_eq!(panel.selected, Some(0));
+        panel.move_cursor(1);
+        assert_eq!(panel.selected, Some(1));
+        panel.move_cursor(1);
+        assert_eq!(panel.selected, Some(2));
+        for _ in 0..3 {
+            panel.move_cursor(1);
+            assert_eq!(panel.selected, Some(2));
+        }
+        assert_eq!(panel.selected, Some(2));
+        panel.move_cursor(i32::MIN);
+        assert_eq!(panel.selected, Some(0));
+        panel.move_cursor(i32::MAX);
+        assert_eq!(panel.selected, Some(2));
+
+        let mut empty = cursor_fixture(0);
+        empty.move_cursor(1);
+        assert_eq!(empty.selected, None);
+        let mut single = cursor_fixture(1);
+        single.move_cursor(-1);
+        single.move_cursor(1);
+        assert_eq!(single.selected, Some(0));
+    }
+
+    #[test]
+    fn marking_last_entry_keeps_cursor_at_the_end() {
+        let mut panel = cursor_fixture(3);
+        panel.selected = Some(2);
+        assert!(panel.toggle_mark());
+        assert_eq!(panel.selected, Some(2));
+        assert!(panel.is_marked(2));
+        assert!(!panel.toggle_mark());
+        assert_eq!(panel.selected, Some(2));
+    }
+
+    #[test]
+    fn panel_state_and_plans_stay_independent_after_switch_and_navigation() {
+        fn assert_same(a: &PanelState, b: &PanelState) {
+            assert_eq!(a.path, b.path);
+            assert_eq!(a.entries, b.entries);
+            assert_eq!(a.selected, b.selected);
+            assert_eq!(a.marked, b.marked);
+            assert_eq!(a.sort, b.sort);
+            assert_eq!(a.error, b.error);
+        }
+        let base = std::env::temp_dir().join(format!(
+            "rc-independent-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let left = base.join("left");
+        let right = base.join("right");
+        for dir in [&left, &right] {
+            std::fs::create_dir_all(dir.join("sub")).unwrap();
+            for i in 0..10 {
+                std::fs::write(dir.join(format!("file-{i}.txt")), "test").unwrap();
+            }
+        }
+        let mut app = AppState::new(left.clone(), right.clone());
+        app.left.sort = SortMode::Size;
+        app.left.refresh();
+        app.left.selected = Some(5);
+        app.left.marked.insert(4);
+        app.right.sort = SortMode::Extension;
+        app.right.refresh();
+        app.right.selected = Some(1);
+        let left_before = app.left.clone();
+        app.run_command(&crate::Command::SwitchPanel);
+        app.move_selection(3);
+        app.active_panel_mut().toggle_mark();
+        assert_same(&app.left, &left_before);
+        for kind in [
+            crate::OperationKind::Copy,
+            crate::OperationKind::Move,
+            crate::OperationKind::Delete,
+        ] {
+            let plan = app.prepare_operation(kind).unwrap();
+            assert!(plan.sources.iter().all(|source| source.starts_with(&right)));
+            assert_eq!(plan.destination, left);
+        }
+        let right_before = app.right.clone();
+        app.run_command(&crate::Command::SwitchPanel);
+        app.move_selection(5);
+        assert_eq!(app.left.selected, Some(10));
+        assert_same(&app.right, &right_before);
+        let sub = app
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "sub")
+            .unwrap();
+        app.left.selected = Some(sub);
+        app.activate_selected();
+        assert_eq!(app.left.path, left.join("sub"));
+        assert_same(&app.right, &right_before);
+        app.refresh_active();
+        assert_same(&app.right, &right_before);
+        app.run_command(&crate::Command::SwitchPanel);
+        assert_same(app.active_panel(), &right_before);
+        std::fs::remove_dir_all(base).unwrap();
+    }
 
     #[test]
     fn sides_are_opposites() {

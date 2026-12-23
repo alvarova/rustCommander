@@ -1,15 +1,16 @@
 # Estado actual
 
-Fecha de la última validación de aplicación: **2026-12-23** (base `3f4febb` + RC-010,
-validado antes del commit de esta entrega). RC-010 y la guía multiplataforma
-se incluyen en el commit que contiene esta actualización. Evidencia actual:
-[rc-010-2026-12-23.md](../analysis/verification/rc-010-2026-12-23.md) y
-[spec-check-1798031223.md](../analysis/verification/spec-check-1798031223.md).
-Evidencia anterior:
-[rc-008-2026-12-23.md](../analysis/verification/rc-008-2026-12-23.md),
-[spec-check-1798026005.md](../analysis/verification/spec-check-1798026005.md) y
-[rc-006-2026-12-22.md](../analysis/verification/rc-006-2026-12-22.md) con nota de
-actualización.
+Fecha de la última validación de aplicación: **2026-12-23** (base `7c0e03a` +
+RC-011 a RC-014 en `alvarova/fix/marked-commander-shortcuts`).
+Evidencia actual:
+[rc-013-2026-12-23.md](../analysis/verification/rc-013-2026-12-23.md) y
+[spec-check-1798036597.md](../analysis/verification/spec-check-1798036597.md).
+Correcciones previas de esta entrega:
+[RC-012](../analysis/verification/rc-012-2026-12-23.md) y
+[RC-011](../analysis/verification/rc-011-2026-12-23.md).
+Evidencia histórica: [RC-010](../analysis/verification/rc-010-2026-12-23.md),
+[RC-008](../analysis/verification/rc-008-2026-12-23.md) y
+[RC-006](../analysis/verification/rc-006-2026-12-22.md).
 
 ## Resumen
 
@@ -18,9 +19,14 @@ Dos paneles, navegación, ordenamiento, configuración INI, tema, bloqueo de ins
 línea de comandos, confirmación de operaciones y ejecución asíncrona con progreso y
 cancelación están implementados. RC-001 a RC-004 (`e775957`) y RC-006 (`d98b4ef`)
 están commiteados y pusheados; RC-008 está incluido en `3f4febb`.
-RC-010 corrige alineación y scroll en ambos paneles; queda pendiente la
-comprobación visual interactiva. La GUI renderizó visualmente en X11, pero la
-interacción de sus controles no pudo verificarse en este entorno. No existe aún
+RC-010 y la guía multiplataforma están commiteados y pusheados en `7c0e03a`.
+RC-011 corrige la deriva horizontal, el contraste del orden y la navegación
+circular. RC-012 procesa teclas en orden y aísla foco/estado por panel. RC-013
+aplica la estética de referencia grafito (título, toolbar, paneles, tabla y footer).
+Los tres están pendientes de commit/push. La GUI está verificada parcialmente
+en X11: además de las comprobaciones
+anteriores, RC-011 se recorrió hasta ambos extremos en ambos paneles sobre un
+fixture ancho, sin deriva horizontal ni salto circular. No existe aún
 equivalencia funcional completa con Total Commander.
 
 La discrepancia documental detectada el 2026-12-23 (STATUS/ROADMAP y evidencia de
@@ -32,7 +38,7 @@ actualización y se da por cerrada.
 | Comando desde `rustcommander/` (o raíz donde se indica) | Resultado 2026-12-23 |
 |---|---|
 | `cargo build --workspace --locked --offline` | OK |
-| `cargo test --workspace --locked --offline` | OK — `rc-core`: 28/28; `rc-ui`: 3/3 |
+| `cargo test --workspace --locked --offline` | OK — `rc-core`: 31/31; `rc-ui`: 16/16 |
 | `cargo fmt --all -- --check` | OK |
 | `cargo clippy --workspace --all-targets --locked --offline -- -D warnings` | OK |
 | `cargo run -p rc-verify --locked --offline -- spec-check` | OK — 2/2 casos aprobados |
@@ -40,7 +46,7 @@ actualización y se da por cerrada.
 
 Nota de entorno: `cargo` requiere anteponer `$HOME/.cargo/bin` al `PATH` del shell.
 
-El binario compilado respondió `--version`, `--rt-string 17`, `--list` y `--config`
+Validaciones históricas previas a RC-013: el binario compilado respondió `--version`, `--rt-string 17`, `--list` y `--config`
 en validaciones previas. Arranque GUI (2026-12-23): con `WAYLAND_DISPLAY=wayland-0`
 sin compositor el proceso quedó sin ventana y se reinició forzando X11
 (`env -u WAYLAND_DISPLAY DISPLAY=:0`); la captura de la ventana por X11 (`import
@@ -57,7 +63,31 @@ progreso/cancelación ni la apertura externa.
 Los reportes anteriores al 2026-12-22 son históricos: cubren versión y un RT_STRING,
 no operaciones ni interacción de GUI.
 
+Validación nativa RC-011 (misma fecha, binario actualizado): 100 archivos de
+nombres largos por panel en fixture temporal, teclas ↑/↓ repetidas hasta los
+extremos y capturas X11. Se observaron ambos cursores detenidos en archivo-099
+al bajar y en `..` al subir, nombres sin deriva horizontal y cabecera legible
+en tema claro. Tema oscuro y scroll horizontal manual se verificaron solo con
+egui headless. No se ejecutaron operaciones destructivas.
+
 ## Cambios de esta iteración
+
+- RC-013: restyling fiel a [referencia](../design/rustcommander-reference.webp):
+  grafito oscuro por defecto sin INI, título propio, toolbar vectorial, tarjetas
+  con ACTIVO, ruta, Nombre/Tamaño/Modificado, elipsis y cabecera fija, selección
+  de fila completa, comandos y footer. Tema claro e INI respetados; sin crates
+  nuevos. Controles sin backend deshabilitados. Ver [ADR-0004](../decisions/0004-reference-ui.md).
+  Capturas actuales de fixtures en [oscuro](../analysis/verification/rc-013-dark.png)
+  y [claro](../analysis/verification/rc-013-light.png).
+- RC-012: eventos reservados antes de widgets y ejecutados en orden; la secuencia
+  ↓×5, Tab, ↓×5, Tab, ↓×5 termina 10/5, incluso acumulada en un frame.
+  Diez tests de UI completa y uno de dominio cubren foco, marcas, fuentes de
+  planes, estados y scroll independientes, edición de comandos y menús/diálogos.
+- RC-011: seguimiento con delta exclusivamente vertical para no desplazar X al
+  navegar por listas anchas, conservación de scroll horizontal manual, texto blanco
+  en cabecera ordenada (contraste ~8,3:1 sobre su fondo azul), cursor detenido en
+  primera/última fila, incluido el avance al marcar. Cuatro tests nuevos
+  reproducen los fallos anteriores y verifican ambos paneles y temas.
 
 - RC-010: nombres alineados a la izquierda con padding uniforme; barras sólidas
   visibles en ambos paneles y viewport acotado; seguimiento vertical del cursor
@@ -124,3 +154,12 @@ RC-005 (ampliar pruebas), RC-007 (CI reproducible), RC-009 (búsqueda/comprimido
 No se ha validado soporte multiplataforma. No hay CI ni remoto configurado al crear el
 primer snapshot; `origin` está configurado. Consultar `git log` y `git status -sb`
 para identificar la entrega y su sincronización con el remoto.
+
+## Atajos de la referencia
+
+RC-014 incorpora los atajos marcados con º; ver [alcance y límites](../spec/SPEC.md#atajos-marcados-con-º). Validación actual: 52 pruebas, build Linux y Clippy OK; integración de bandeja probada con anfitrión D-Bus simulado. El clic con bandeja de escritorio real queda pendiente.
+
+RC-014 (continuación): portapapeles nativo de archivos y bandeja StatusNotifier
+en Linux. Validación automatizada: 52 pruebas, build rc-ui y Clippy del workspace.
+El escritorio de prueba no anuncia un anfitrión StatusNotifier; queda por
+validar el ciclo gráfico real de ocultar/restaurar con un anfitrión activo.

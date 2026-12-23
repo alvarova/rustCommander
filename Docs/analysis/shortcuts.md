@@ -137,7 +137,7 @@ Implementado en `rustcommander/crates/rc-ui/src/app.rs` (un subconjunto):
 
 | Atajo | Comportamiento en el port |
 |---|---|
-| F2 / Shift+F6 | Abre diálogo para renombrar la entrada bajo el cursor (sin sobrescribir) |
+| Shift+F6 | Abre diálogo para renombrar la entrada bajo el cursor (sin sobrescribir) |
 | F5 | Prepara copiar con confirmación (sobre elementos marcados o el cursor) |
 | F6 | Prepara mover con confirmación |
 | F7 | Abre diálogo para crear carpeta (sin sobrescribir) |
@@ -145,8 +145,9 @@ Implementado en `rustcommander/crates/rc-ui/src/app.rs` (un subconjunto):
 | Ctrl+R | Recarga el panel activo |
 | Ctrl+A | Marca todas las entradas excepto `..` |
 | Tab | Cambia de panel |
-| ↑ / ↓ | Mueve la selección de forma circular |
-| Insert / Espacio | Marca o desmarca en verde la fila bajo el cursor y avanza al siguiente |
+| F10 | Cierra la ventana (también botón Salir del footer) |
+| ↑ / ↓ | Mueve la selección sin sobrepasar la primera/última fila; sin salto circular |
+| Insert / Espacio | Marca o desmarca en verde la fila bajo el cursor y avanza sin sobrepasar la última fila |
 | Enter | Navega si es directorio o abre externamente si es archivo; si la línea de comandos no está vacía, ejecuta `cm_*`/`em_*` |
 | Escape | Abandona el foco de la línea de comandos; fuera de ella, desmarca la selección |
 | Clic / doble clic | Selecciona (y activa el panel); doble clic entra en directorio o abre un archivo externamente |

@@ -210,7 +210,7 @@ soporte multiplataforma validado.
 | Enter no abre un archivo | Revisar asociador por defecto; en Linux comprobar `xdg-open` (`xdg-utils`) |
 
 **Uso básico:** `Tab` cambia de panel, flechas mueven el cursor, `Enter` entra en
-carpetas o abre archivos, `F7` crea una carpeta, `F2` renombra,
+carpetas o abre archivos, `F7` crea una carpeta, `F2` recarga, `Shift+F6` renombra,
 `Insert`/`Espacio` marca entradas y `F5`/`F6`/`F8` copia/mueve/borra tras
 confirmación. Probar las operaciones solo en las carpetas temporales creadas arriba.
 
