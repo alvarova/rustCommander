@@ -62,6 +62,8 @@ pub struct CommanderApp {
     job_title: String,
     trash_by_default: bool,
     file_clipboard: Option<(OperationKind, Vec<PathBuf>)>,
+    #[cfg(target_os = "linux")]
+    tray: Option<crate::desktop::Tray>,
     mask: Option<(PanelSide, bool, String)>,
 }
 
@@ -75,6 +77,8 @@ impl CommanderApp {
             job_title: String::new(),
             trash_by_default: cfg!(target_os = "linux"),
             file_clipboard: None,
+            #[cfg(target_os = "linux")]
+            tray: None,
             mask: None,
         }
     }
@@ -208,6 +212,47 @@ impl CommanderApp {
             #[cfg(not(test))]
             let _ = help;
         });
+    }
+
+    fn minimize_to_tray(&mut self, ui: &egui::Ui) {
+        #[cfg(target_os = "linux")]
+        {
+            if self.tray.is_none() {
+                match crate::desktop::Tray::start(ui.ctx().clone()) {
+                    Ok(tray) => self.tray = Some(tray),
+                    Err(error) => self.state.status = error,
+                }
+            }
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            let _ = ui;
+            self.state.status = "Bandeja disponible solo en Linux".into();
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    fn poll_tray(&mut self, ctx: &egui::Context) {
+        use std::sync::mpsc::TryRecvError;
+        let Some(tray) = &mut self.tray else { return };
+        match tray.events.try_recv() {
+            Ok(message) if message == "ready" => {
+                tray.hidden = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+                ctx.request_repaint();
+            }
+            Ok(_) | Err(TryRecvError::Disconnected) => {
+                if tray.hidden {
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+                } else {
+                    self.state.status =
+                        "Bandeja no disponible: habilitá un anfitrión StatusNotifier".into();
+                }
+                self.tray = None;
+            }
+            Err(TryRecvError::Empty) => {}
+        }
     }
 
     fn close(&mut self, ui: &egui::Ui) {
@@ -559,6 +604,44 @@ impl CommanderApp {
         }
     }
 
+    // eframe consume Ctrl+V antes de la UI si no encuentra texto; recibir la
+    // tecla cruda en Linux y traducirla solo cuando realmente se edita texto.
+    #[cfg(target_os = "linux")]
+    fn text_clipboard(&self, ui: &egui::Ui) {
+        if self.prompt.is_none()
+            && self.mask.is_none()
+            && ui.memory(|m| m.focused()) != Some(command_line_id())
+        {
+            return;
+        }
+        ui.input_mut(|input| {
+            for event in &mut input.events {
+                let egui::Event::Key {
+                    key,
+                    modifiers,
+                    pressed: true,
+                    ..
+                } = event
+                else {
+                    continue;
+                };
+                if !modifiers.matches_exact(Modifiers::CTRL) {
+                    continue;
+                }
+                match key {
+                    Key::C => *event = egui::Event::Copy,
+                    Key::X => *event = egui::Event::Cut,
+                    Key::V => {
+                        if let Some(text) = crate::desktop::paste_text() {
+                            *event = egui::Event::Paste(text);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        });
+    }
+
     /// Reservar los eventos antes de dibujar widgets: Tab/flechas no deben
     /// activar la navegación de foco de egui además de la del administrador.
     fn take_shortcuts(&self, ui: &mut egui::Ui) -> ShortcutInput {
@@ -683,9 +766,7 @@ impl CommanderApp {
             // Procesar cada evento en orden: una ráfaga ↓, Tab, ↓ no se agrega
             // ni se aplica entera al panel que resulte activo al final del frame.
             match key {
-                Key::Escape if modifiers.shift => ui
-                    .ctx()
-                    .send_viewport_cmd(egui::ViewportCommand::Minimized(true)),
+                Key::Escape if modifiers.shift => self.minimize_to_tray(ui),
                 Key::Escape => self.deselect_all(),
                 Key::Home | Key::End => {
                     let p = self.state.active_panel_mut();
@@ -745,24 +826,40 @@ impl CommanderApp {
                 Key::C | Key::X => {
                     let sources = self.state.active_panel().operation_sources();
                     if !sources.is_empty() {
-                        self.file_clipboard = Some((
-                            if key == Key::C {
-                                OperationKind::Copy
-                            } else {
-                                OperationKind::Move
-                            },
-                            sources,
-                        ));
+                        let kind = if key == Key::C {
+                            OperationKind::Copy
+                        } else {
+                            OperationKind::Move
+                        };
+                        #[cfg(target_os = "linux")]
+                        if !cfg!(test) {
+                            self.state.status = match crate::desktop::publish(kind, &sources) {
+                                Ok(()) => "Archivos en el portapapeles del sistema".into(),
+                                Err(error) => error,
+                            };
+                            continue;
+                        }
+                        self.file_clipboard = Some((kind, sources));
                         self.state.status = "Selección guardada en el portapapeles interno".into();
                     }
                 }
                 Key::V => {
-                    if let Some((kind, sources)) = self.file_clipboard.clone() {
-                        self.prepare_plan(Operation {
+                    #[cfg(target_os = "linux")]
+                    let clipboard = if cfg!(test) {
+                        Ok(self.file_clipboard.clone())
+                    } else {
+                        crate::desktop::read().map(Some)
+                    };
+                    #[cfg(not(target_os = "linux"))]
+                    let clipboard: Result<_, String> = Ok(self.file_clipboard.clone());
+                    match clipboard {
+                        Ok(Some((kind, sources))) => self.prepare_plan(Operation {
                             kind,
                             sources,
                             destination: self.state.active_panel().path.clone(),
-                        });
+                        }),
+                        Ok(None) => self.state.status = "Portapapeles vacío".into(),
+                        Err(error) => self.state.status = error,
                     }
                 }
                 Key::R | Key::F2 => {
@@ -1025,6 +1122,8 @@ impl CommanderApp {
 
 impl CommanderApp {
     fn render(&mut self, ui: &mut egui::Ui) {
+        #[cfg(target_os = "linux")]
+        self.text_clipboard(ui);
         theme::install(ui);
         let shortcuts = self.take_shortcuts(ui);
         let p = theme::palette(ui);
@@ -1118,6 +1217,11 @@ impl CommanderApp {
 }
 
 impl eframe::App for CommanderApp {
+    #[cfg(target_os = "linux")]
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.poll_tray(ctx);
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.render(ui);
     }

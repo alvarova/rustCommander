@@ -1,7 +1,7 @@
 # Estado actual
 
 Fecha de la última validación de aplicación: **2026-12-23** (base `7c0e03a` +
-RC-011, RC-012 y RC-013 en el árbol de trabajo, sin commit ni push).
+RC-011 a RC-014 en `alvarova/fix/marked-commander-shortcuts`).
 Evidencia actual:
 [rc-013-2026-12-23.md](../analysis/verification/rc-013-2026-12-23.md) y
 [spec-check-1798036597.md](../analysis/verification/spec-check-1798036597.md).
@@ -157,4 +157,9 @@ para identificar la entrega y su sincronización con el remoto.
 
 ## Atajos de la referencia
 
-RC-014 incorpora los atajos marcados con º; ver [alcance y límites](../spec/SPEC.md#atajos-marcados-con-º). Incluido en esta entrega; 51 pruebas, build Linux y Clippy OK. Sin validación nativa nueva.
+RC-014 incorpora los atajos marcados con º; ver [alcance y límites](../spec/SPEC.md#atajos-marcados-con-º). Validación actual: 52 pruebas, build Linux y Clippy OK; integración de bandeja probada con anfitrión D-Bus simulado. El clic con bandeja de escritorio real queda pendiente.
+
+RC-014 (continuación): portapapeles nativo de archivos y bandeja StatusNotifier
+en Linux. Validación automatizada: 52 pruebas, build rc-ui y Clippy del workspace.
+El escritorio de prueba no anuncia un anfitrión StatusNotifier; queda por
+validar el ciclo gráfico real de ocultar/restaurar con un anfitrión activo.

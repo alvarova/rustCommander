@@ -1,6 +1,8 @@
 //! RustCommander: rebanada vertical arranque -> ventana principal -> panel de archivos.
 
 mod app;
+#[cfg(target_os = "linux")]
+mod desktop;
 mod panel;
 mod theme;
 
@@ -89,6 +91,7 @@ fn main() -> eframe::Result<()> {
 
     let options = eframe::NativeOptions {
         renderer: eframe::Renderer::Glow,
+        clipboard_shortcuts: !cfg!(target_os = "linux"),
         viewport: eframe::egui::ViewportBuilder::default()
             .with_inner_size([1240.0, 830.0])
             .with_min_inner_size([960.0, 600.0])

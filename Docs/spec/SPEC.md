@@ -116,9 +116,12 @@ rutas y Ctrl+←/→ replica la ruta activa en el otro panel. F2/Ctrl+R recargan
 Ctrl+F3/F4/F5/F6 ordenan por nombre/extensión/fecha/tamaño. + y - abren una
 máscara (* y ?); * invierte las marcas sin incluir el padre. egui no distingue
 el origen numérico de estos símbolos en todos los eventos.
-Ctrl+C/X/V usan un portapapeles interno de archivos y el diálogo de confirmación.
+En Linux, Ctrl+C/X/V usan el portapapeles de archivos del sistema (formato
+GNOME copiar/cortar; también se importa `text/uri-list` como copia). Pegar usa
+el diálogo de confirmación. Fuera de Linux se conserva el portapapeles interno.
 F8 usa la política elegida en Opciones; Shift+F8 usa la contraria. En Linux
 la papelera usa `gio trash`, sin fallback destructivo; fuera de Linux la papelera
 no está disponible. Las dos acciones requieren confirmación.
-Shift+Esc minimiza la ventana, no a la bandeja. No hay integración de archivos
-con el portapapeles del sistema.
+Shift+Esc oculta la ventana en Linux tras registrar un icono StatusNotifier;
+activar el icono restaura la ventana. Si no hay anfitrión de bandeja la ventana
+permanece visible y se informa el motivo.

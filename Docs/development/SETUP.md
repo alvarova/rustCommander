@@ -255,3 +255,12 @@ como parte de esta guía.
   verificado (egui sin AT-SPI y portal de captura denegado).
 - Windows y macOS: **no validados** en este entorno; los pasos corresponden a los
   requisitos declarados por `eframe`/`winit` y `rustup`.
+
+### Integración de atajos en Linux
+
+- Portapapeles de archivos: `xclip` en X11, o `wl-copy` y `wl-paste` del
+  paquete `wl-clipboard` en Wayland. La lectura usa `timeout` (coreutils).
+- Papelera: `gio` (en Debian/Ubuntu, `libglib2.0-bin`).
+- Bandeja: `/usr/bin/python3` con PyGObject (`python3-gi`), bus de sesión y un
+  anfitrión StatusNotifier activo. GNOME puede requerir una extensión que
+  ofrezca ese anfitrión. No se oculta la ventana si falta la bandeja.
