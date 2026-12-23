@@ -2,12 +2,14 @@
 
 Todos los comandos parten de la raíz Git salvo donde se indica. Esta guía es la
 fuente operativa; el estado verificado está en [STATUS](../project/STATUS.md) y los
-gates en [verificación](VERIFICATION.md).
+gates en [verificación](VERIFICATION.md). Para empezar desde cero (instalar Rust,
+clonar y lanzar con carpetas de prueba), seguir el [README](../../README.md).
 
 ## 1. Requisitos comunes
 
 | Requisito | Detalle | Dónde se declara |
 |---|---|---|
+| Git | descargar el repositorio; soporte de symlinks para los aliases documentales | raíz Git |
 | Rust / Cargo | vía `rustup`, toolchain **`1.100.1`** con `rustfmt` y `clippy` (`profile = minimal`) | `rustcommander/rust-toolchain.toml` |
 | Python 3 | `Docs/development/check_docs.py` y `Docs/analysis/gen_rt_strings.py` | scripts en `Docs/` |
 | `rust-anything` | **opcional**, solo para `spec-check`; se busca en `RUST_ANYTHING`, `~/.local/bin/rust-anything` o `PATH` | `rustcommander/crates/rc-verify/src/main.rs` |
@@ -49,6 +51,7 @@ Bibliotecas de ejecución para X11, Wayland, OpenGL/EGL y apertura externa:
 
 ```sh
 sudo apt install -y libxcb1 libxcb-render0 libxcb-shape0 libxcb-xfixes0 \
+  libx11-6 libxcursor1 libxi6 libxrandr2 libxkbcommon-x11-0 \
   libxkbcommon0 libwayland-client0 libwayland-cursor0 libwayland-egl1 \
   libgl1 libegl1 libglx-mesa0 xdg-utils
 ```
@@ -77,7 +80,8 @@ cargo run -p rc-ui -- --version
 ```
 
 En este entorno (Ubuntu 24.10) Wayland falla sin compositor (`NoCompositor`);
-para X11 se lanza con `env -u WAYLAND_DISPLAY DISPLAY=:0 ./target/debug/rustcommander`.
+para X11 se lanza con `env -u WAYLAND_DISPLAY ./target/debug/rustcommander`
+conservando el `DISPLAY` de la sesión (no asumir `:0`).
 
 ### Linux — Fedora / RHEL family
 
@@ -100,9 +104,15 @@ sudo pacman -S --needed base-devel pkgconf libxcb libxkbcommon wayland mesa xdg-
 
 ### Windows (MSVC)
 
+Antes de clonar, habilitar modo de desarrollador y soporte Git de symlinks si se
+van a usar los aliases de documentación o `spec-check`. Una vez habilitado, se
+puede clonar con `git -c core.symlinks=true clone <URL> <carpeta>`; sin permisos
+para enlaces simbólicos, la comprobación documental fallará aunque la GUI compile.
+
 1. `rustup` con el toolchain `1.100.1` y target host `x86_64-pc-windows-msvc`
    (se selecciona automáticamente al entrar en `rustcommander/` por
-   `rust-toolchain.toml`).
+   `rust-toolchain.toml`). En ARM64 usar el host MSVC y herramientas C++
+   correspondientes a esa arquitectura.
 2. **Visual Studio Build Tools** → *Desktop development with C++*: compilador MSVC,
    enlazador `link.exe` y Windows SDK. Es imprescindible para los crates nativos de
    ventanas y portapapeles.
@@ -149,7 +159,7 @@ rustup show active-toolchain
 # 2. Compilación del workspace (quitar --offline en la primera carga de crates)
 cargo build --workspace --locked [--offline]
 
-# 3. Pruebas de dominio (rc-core; rc-ui y rc-verify no tienen tests unitarios)
+# 3. Pruebas de dominio y de paneles egui (rc-core y rc-ui)
 cargo test --workspace --locked [--offline]
 
 # 4. Formato y lint
@@ -206,17 +216,34 @@ reales: el borrado es permanente (sin papelera) y no hay rollback.
 | `cargo: command not found` | Añadir `$HOME/.cargo/bin` al `PATH` (`%USERPROFILE%\.cargo\bin` en Windows). |
 | `error: linker 'cc' not found` / `link.exe not found` | Instalar `build-essential`, VS Build Tools (C++) o Xcode CLT según plataforma. |
 | Falta `xcb/*.h` o `xkbcommon` al compilar en Linux | Instalar los `-dev` de XCB y `libxkbcommon-dev` del apartado 2. |
-| `NoCompositor` al arrancar en Wayland | No hay compositor activo: usar sesión X11 (`env -u WAYLAND_DISPLAY DISPLAY=:0`) o un compositor Wayland real. |
+| `NoCompositor` al arrancar en Wayland | No hay compositor activo: usar sesión X11 (`env -u WAYLAND_DISPLAY`, conservando `DISPLAY`) o un compositor Wayland real. |
 | «No se pudo abrir …» al pulsar Enter/doble clic | Falta `xdg-utils`/`xdg-open` (Linux) o asociador por defecto; instalar o configurar el asociador. |
 | `spec-check` falla con `No se pudo ejecutar rust-anything` | Instalar `rust-anything` en `~/.local/bin` o definir `RUST_ANYTHING`; no alterar `approved.json` para ocultar fallos. |
 | `--offline` dice que falta un crate | Compilar una vez sin `--offline` con red para poblar `~/.cargo/registry`. |
 | «Ya hay otra instancia de RustCommander» | Cerrar la instancia viva; el lock se limpia solo si el PID registrado ya no existe. |
 
-## 6. Estado verificado en este entorno
+## 6. Límite de portabilidad conocido
+
+`rc-core/src/instance.rs` comprueba procesos mediante `/proc/<pid>` sin una
+implementación específica por plataforma. En macOS y Windows no garantiza
+instancia única y la prueba `instance::tests::second_acquire_sees_the_live_owner`
+no es portable. No ejecutar varias instancias simultáneas. Esto es una limitación
+del código, no algo que resuelva instalar una dependencia. No se cambia el lock
+como parte de esta guía.
+
+## 7. Fuentes de instalación
+
+- [Rust y rustup](https://rust-lang.org/tools/install/).
+- [Requisitos MSVC oficiales](https://rust-lang.github.io/rustup/installation/windows-msvc.html).
+- [Command Line Tools de Apple](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/).
+- Dependencias y features concretas: `rustcommander/crates/rc-ui/Cargo.toml`
+  y `Cargo.lock`; no se usa la lista genérica de otros backends.
+
+## 8. Estado verificado en este entorno
 
 - Ubuntu 24.10, toolchain `1.100.1`, `cargo` en `$HOME/.cargo/bin`,
   `rust-anything` en `$HOME/.local/bin`, `xdg-open` y `python3` disponibles.
-- `cargo build`, `cargo test` (`rc-core` 27/27), `cargo fmt --check`,
+- `cargo build`, `cargo test` (`rc-core` 28/28, `rc-ui` 3/3; evidencia en STATUS), `cargo fmt --check`,
   `cargo clippy -D warnings`, `spec-check` (2/2) y `check_docs.py` OK.
 - La GUI renderizó en X11; Wayland sin compositor no muestra ventana; la
   interacción está verificada visualmente solo en parte (menús, `Tab`, columnas,

@@ -660,7 +660,24 @@ impl eframe::App for CommanderApp {
             self.open_external(path);
         }
 
+        let before_shortcuts = (
+            self.state.left.path.clone(),
+            self.state.left.selected,
+            self.state.right.path.clone(),
+            self.state.right.selected,
+        );
         self.shortcuts(ui);
+        if before_shortcuts
+            != (
+                self.state.left.path.clone(),
+                self.state.left.selected,
+                self.state.right.path.clone(),
+                self.state.right.selected,
+            )
+        {
+            // Los paneles ya se dibujaron: revelar el nuevo cursor en el siguiente frame.
+            ui.ctx().request_repaint();
+        }
         self.prompt_dialog(ui);
         self.confirm_dialog(ui);
         self.poll_job(ui);

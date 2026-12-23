@@ -24,7 +24,11 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
 - GUI: menú desplegable (Archivo, Editar, Comandos, Opciones, Ayuda), dos paneles
   ordenados (directorios primero) con columnas `Nombre`, `Ext`, `Tamaño` y `Fecha`
   (UTC `AAAA-MM-DD HH:MM`) alineadas en un mismo viewport y ordenables por clic,
-  línea de comandos y barra de estado. `Tab` cambia de panel sin repetición de
+  con nombres alineados a la izquierda y barras de desplazamiento visibles en ambos
+  paneles. Al cambiar la fila bajo el cursor, el panel se desplaza lo necesario
+  para mostrarla; la rueda y la barra permiten explorar sin volver forzosamente
+  al cursor mientras la selección no cambie. Cada panel conserva su propio scroll.
+  Se incluyen línea de comandos y barra de estado. `Tab` cambia de panel sin repetición de
   tecla; `↑/↓` mueve el cursor, `Intro`/doble clic navega o abre externamente, el
   clic de selección activa el panel y `Ctrl+R` recarga. El cursor del panel activo
   se pinta azul (gris en el inactivo) y los elementos marcados verde, sin

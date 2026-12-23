@@ -1,8 +1,11 @@
 # Estado actual
 
-Fecha de la última validación de aplicación: **2026-12-23** (base `d98b4ef` en
-`main` = `origin/main`, con RC-008 implementado en el árbol de trabajo, sin
-commit). Evidencia:
+Fecha de la última validación de aplicación: **2026-12-23** (base `3f4febb` + RC-010,
+validado antes del commit de esta entrega). RC-010 y la guía multiplataforma
+se incluyen en el commit que contiene esta actualización. Evidencia actual:
+[rc-010-2026-12-23.md](../analysis/verification/rc-010-2026-12-23.md) y
+[spec-check-1798031223.md](../analysis/verification/spec-check-1798031223.md).
+Evidencia anterior:
 [rc-008-2026-12-23.md](../analysis/verification/rc-008-2026-12-23.md),
 [spec-check-1798026005.md](../analysis/verification/spec-check-1798026005.md) y
 [rc-006-2026-12-22.md](../analysis/verification/rc-006-2026-12-22.md) con nota de
@@ -14,8 +17,9 @@ Prototipo v0.1.0, no release estable. Workspace con tres crates y UI eframe/egui
 Dos paneles, navegación, ordenamiento, configuración INI, tema, bloqueo de instancia,
 línea de comandos, confirmación de operaciones y ejecución asíncrona con progreso y
 cancelación están implementados. RC-001 a RC-004 (`e775957`) y RC-006 (`d98b4ef`)
-están commiteados y pusheados; RC-008 está completado en código sobre `d98b4ef`,
-pendiente del próximo commit. La GUI renderizó visualmente en X11, pero la
+están commiteados y pusheados; RC-008 está incluido en `3f4febb`.
+RC-010 corrige alineación y scroll en ambos paneles; queda pendiente la
+comprobación visual interactiva. La GUI renderizó visualmente en X11, pero la
 interacción de sus controles no pudo verificarse en este entorno. No existe aún
 equivalencia funcional completa con Total Commander.
 
@@ -28,7 +32,7 @@ actualización y se da por cerrada.
 | Comando desde `rustcommander/` (o raíz donde se indica) | Resultado 2026-12-23 |
 |---|---|
 | `cargo build --workspace --locked --offline` | OK |
-| `cargo test --workspace --locked --offline` | OK — `rc-core`: 28/28 |
+| `cargo test --workspace --locked --offline` | OK — `rc-core`: 28/28; `rc-ui`: 3/3 |
 | `cargo fmt --all -- --check` | OK |
 | `cargo clippy --workspace --all-targets --locked --offline -- -D warnings` | OK |
 | `cargo run -p rc-verify --locked --offline -- spec-check` | OK — 2/2 casos aprobados |
@@ -55,6 +59,12 @@ no operaciones ni interacción de GUI.
 
 ## Cambios de esta iteración
 
+- RC-010: nombres alineados a la izquierda con padding uniforme; barras sólidas
+  visibles en ambos paneles y viewport acotado; seguimiento vertical del cursor
+  solo al cambiar ruta/selección, sin anular el scroll manual. Tres pruebas
+  headless de egui cubren alineación, desplazamiento independiente y rueda.
+  No se verificó visualmente esta corrección en una ventana nativa.
+
 - RC-001: restaurada la compilación y los tests (`move` reservado, `plan` sombreado).
 - RC-002: rechazo de `..`, identidad/alias origen-destino (rutas canónicas) y
   destino descendiente; `..` solo navega; enlaces simbólicos rechazados en copias.
@@ -74,6 +84,14 @@ no operaciones ni interacción de GUI.
 - Referencia transcrita: [atajos de Total Commander 11.51](../analysis/shortcuts.md)
   con cobertura real del port.
 
+## Guía de instalación
+
+El [README](../../README.md) incluye ahora requisitos y pasos Linux, macOS y
+Windows; [SETUP](../development/SETUP.md) conserva la referencia operativa.
+Se comprobó build y versión en Linux, enlaces y sintaxis de ejemplos Unix, no
+una instalación desde cero ni ejecución en macOS/Windows. Ver
+[evidencia documental](../analysis/verification/readme-platforms-2026-12-23.md).
+
 ## Riesgos abiertos
 
 - Borrado permanente con `remove_file`/`remove_dir_all`, sin papelera ni recuperación.
@@ -91,7 +109,9 @@ no operaciones ni interacción de GUI.
 - La apertura externa depende de `xdg-open` (Linux), `open` (macOS) o
   `cmd /C start` (Windows); si el asociador falta o falla, se informa en la barra de
   estado. Nunca interpola la ruta en un comando de shell.
-- Lock depende de `/proc` y UID de entorno: no asumir portabilidad ni robustez completa.
+- Lock depende de `/proc` y UID de entorno: en macOS/Windows no garantiza
+  instancia única; la prueba `second_acquire_sees_the_live_owner` no es portable.
+  No asumir robustez completa tampoco en Linux.
 - Interacción GUI verificada solo parcialmente (menús, Tab, columnas, colores,
   diálogos F7/F2 y Escape en X11); operaciones efectivas, confirmación, progreso y
   apertura externa siguen sin verificación visual.
@@ -102,4 +122,5 @@ No se ejecutaron escenarios destructivos sobre datos reales.
 
 RC-005 (ampliar pruebas), RC-007 (CI reproducible), RC-009 (búsqueda/comprimidos/plugins).
 No se ha validado soporte multiplataforma. No hay CI ni remoto configurado al crear el
-primer snapshot; `origin/main` quedó configurado y actualizado en `d98b4ef`.
+primer snapshot; `origin` está configurado. Consultar `git log` y `git status -sb`
+para identificar la entrega y su sincronización con el remoto.

@@ -1,6 +1,7 @@
 # Workspace RustCommander
 
 - [Documentación canónica](../Docs/README.md)
+- [Inicio paso a paso: Linux, macOS y Windows](../README.md)
 - [Setup y comandos](../Docs/development/SETUP.md)
 - [Estado y bloqueantes](../Docs/project/STATUS.md)
 - [Arquitectura de los crates](../Docs/architecture/OVERVIEW.md)
