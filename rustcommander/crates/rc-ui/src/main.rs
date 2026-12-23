@@ -2,6 +2,7 @@
 
 mod app;
 mod panel;
+mod theme;
 
 use app::CommanderApp;
 use rc_core::AppState;
@@ -62,7 +63,10 @@ fn main() -> eframe::Result<()> {
     let config = std::env::var_os("RUSTCOMMANDER_CONFIG")
         .map(PathBuf::from)
         .and_then(|path| rc_core::Config::load(&path).ok())
-        .unwrap_or_default();
+        .unwrap_or_else(|| rc_core::Config {
+            dark_mode: 1,
+            ..Default::default()
+        });
     let dark_mode = config.dark_mode;
 
     let runtime = std::env::var_os("XDG_RUNTIME_DIR")
@@ -86,7 +90,9 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         renderer: eframe::Renderer::Glow,
         viewport: eframe::egui::ViewportBuilder::default()
-            .with_inner_size([1120.0, 720.0])
+            .with_inner_size([1240.0, 830.0])
+            .with_min_inner_size([960.0, 600.0])
+            .with_decorations(false)
             .with_title("RustCommander 0.1"),
         ..Default::default()
     };

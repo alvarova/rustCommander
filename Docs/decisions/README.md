@@ -5,6 +5,7 @@
 | [0001](0001-knowledge-layout.md) | Aceptada para esta reorganización | Docs canónico e instrucciones IA |
 | [0002](0002-ops-safety.md) | Aceptada (2026-12-22) | Seguridad de operaciones: rutas, identidad, sobrescritura |
 | [0003](0003-async-ops.md) | Aceptada (2026-12-22) | E/S asíncrona de operaciones: progreso y cancelación |
+| [0004](0004-reference-ui.md) | Implementada; revisión visual pendiente | Restyling nativo según referencia RC-013 |
 
 Las decisiones previas de stack (eframe/egui y tres crates) están documentadas en
 [arquitectura](../architecture/OVERVIEW.md) y [bitácora](../analysis/BITACORA.md).

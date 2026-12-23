@@ -1,7 +1,10 @@
 //! Aplicación eframe: menú, dos paneles, línea de comandos, estado y
 //! confirmación de operaciones de archivo.
 
-use crate::panel;
+use crate::{
+    panel,
+    theme::{self, Icon},
+};
 use eframe::egui::{self, Key, Modifiers, ThemePreference};
 use rc_core::external;
 use rc_core::jobs::{self, JobHandle, JobStatus};
@@ -19,27 +22,17 @@ fn prompt_text_id() -> egui::Id {
     egui::Id::NULL.with(PROMPT_TEXT_ID)
 }
 
-/// Detecta una pulsación discreta (sin repetición de tecla mantenida) y consume
-/// el evento para que egui no lo reenvíe ni lo vuelva a procesar en otro passe.
-fn press_once(ui: &mut egui::Ui, modifiers: Modifiers, key: Key) -> bool {
-    let pressed = ui.input(|input| {
-        input.events.iter().any(|event| {
-            matches!(
-                event,
-                egui::Event::Key {
-                    key: k,
-                    pressed: true,
-                    repeat: false,
-                    modifiers: m,
-                    ..
-                } if *k == key && m.matches_logically(modifiers)
-            )
-        })
-    });
-    if pressed {
-        ui.input_mut(|input| input.consume_key(modifiers, key));
-    }
-    pressed
+#[derive(Clone, Copy)]
+struct ShortcutKey {
+    key: Key,
+    modifiers: Modifiers,
+    repeat: bool,
+    invert: bool,
+}
+
+struct ShortcutInput {
+    editing: bool,
+    keys: Vec<ShortcutKey>,
 }
 
 struct PendingOp {
@@ -67,6 +60,9 @@ pub struct CommanderApp {
     prompt: Option<Prompt>,
     job: Option<JobHandle>,
     job_title: String,
+    trash_by_default: bool,
+    file_clipboard: Option<(OperationKind, Vec<PathBuf>)>,
+    mask: Option<(PanelSide, bool, String)>,
 }
 
 impl CommanderApp {
@@ -77,17 +73,24 @@ impl CommanderApp {
             prompt: None,
             job: None,
             job_title: String::new(),
+            trash_by_default: cfg!(target_os = "linux"),
+            file_clipboard: None,
+            mask: None,
         }
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
+            ui.set_min_height(30.0);
+            ui.visuals_mut().widgets.inactive.bg_stroke = egui::Stroke::NONE;
+            ui.visuals_mut().widgets.hovered.bg_stroke = egui::Stroke::NONE;
+            ui.visuals_mut().widgets.open.bg_stroke = egui::Stroke::NONE;
             ui.menu_button("Archivo", |ui| {
                 if ui.button("Crear carpeta (F7)").clicked() {
                     self.start_create_dir();
                     ui.close();
                 }
-                if ui.button("Renombrar (F2)").clicked() {
+                if ui.button("Renombrar (Shift+F6)").clicked() {
                     self.start_rename();
                     ui.close();
                 }
@@ -101,7 +104,7 @@ impl CommanderApp {
                     ui.close();
                 }
                 if ui.button("Borrar (F8)").clicked() {
-                    self.prepare(OperationKind::Delete);
+                    self.prepare(self.delete_kind(false));
                     ui.close();
                 }
                 ui.separator();
@@ -111,6 +114,13 @@ impl CommanderApp {
                 }
             });
             ui.menu_button("Editar", |ui| {
+                if ui.button("Ordenar por extensión").clicked() {
+                    let panel = self.state.active_panel_mut();
+                    panel.sort = rc_core::SortMode::Extension;
+                    panel.refresh();
+                    ui.close();
+                }
+                ui.separator();
                 if ui.button("Actualizar panel (Ctrl+R)").clicked() {
                     self.state.refresh_active();
                     self.state.status = String::from("Panel actualizado");
@@ -151,6 +161,7 @@ impl CommanderApp {
                 }
             });
             ui.menu_button("Opciones", |ui| {
+                ui.checkbox(&mut self.trash_by_default, "Enviar a la papelera con F8");
                 ui.label("Tema:");
                 let mut theme = self.state.config.dark_mode;
                 let changed = ui.radio_value(&mut theme, 0, "Claro").clicked()
@@ -177,10 +188,10 @@ impl CommanderApp {
                 ui.label("INI: RUSTCOMMANDER_CONFIG");
                 ui.label("Azul: cursor · Verde: marcados");
             });
-            ui.menu_button("Ayuda", |ui| {
+            let help = ui.menu_button("Ayuda", |ui| {
                 if ui.button("Atajos y comandos").clicked() {
                     self.state.status = String::from(
-                        "Tab cambia panel · ↑/↓ navega · Insert/Espacio marca · F7 carpeta · F2 renombrar",
+                        "Tab cambia panel · ↑/↓ navega · Insert/Espacio marca · F7 carpeta · F2 recargar",
                     );
                     ui.close();
                 }
@@ -192,6 +203,205 @@ impl CommanderApp {
                     ui.close();
                 }
             });
+            #[cfg(test)]
+            ui.data_mut(|data| data.insert_temp(egui::Id::unique("test-help-menu"),help.response.rect));
+            #[cfg(not(test))]
+            let _ = help;
+        });
+    }
+
+    fn close(&mut self, ui: &egui::Ui) {
+        self.state.quit = true;
+        ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+    }
+
+    fn title_bar(&mut self, ui: &mut egui::Ui) {
+        let p = theme::palette(ui);
+        let (rect, response) = ui.allocate_exact_size(
+            egui::vec2(ui.available_width(), 36.0),
+            egui::Sense::click_and_drag(),
+        );
+        theme::icon(
+            ui.painter(),
+            egui::Rect::from_center_size(
+                egui::pos2(rect.left() + 14.0, rect.center().y),
+                egui::Vec2::splat(22.0),
+            ),
+            Icon::Brand,
+            p.text,
+        );
+        ui.painter().text(
+            egui::pos2(rect.left() + 33.0, rect.center().y),
+            egui::Align2::LEFT_CENTER,
+            "RustCommander v0.1",
+            egui::FontId::new(16.0, egui::FontFamily::Name("rc-bold".into())),
+            p.text,
+        );
+        if response.dragged() {
+            ui.ctx().send_viewport_cmd(egui::ViewportCommand::StartDrag);
+        }
+        let maximized = ui.input(|input| input.viewport().maximized.unwrap_or(false));
+        if response.double_clicked() {
+            ui.ctx()
+                .send_viewport_cmd(egui::ViewportCommand::Maximized(!maximized));
+        }
+        for (i, kind) in [Icon::Close, Icon::Maximize, Icon::Minimize]
+            .into_iter()
+            .enumerate()
+        {
+            let center = egui::pos2(rect.right() - 14.0 - i as f32 * 32.0, rect.center().y);
+            let button_rect = egui::Rect::from_center_size(center, egui::Vec2::splat(24.0));
+            let button = ui.interact(
+                button_rect,
+                ui.scope_id().with(("window-control", i)),
+                egui::Sense::click(),
+            );
+            ui.painter().circle_filled(
+                center,
+                11.0,
+                if button.hovered() { p.border } else { p.raised },
+            );
+            theme::icon(ui.painter(), button_rect.shrink(4.0), kind, p.muted);
+            if button.clicked() {
+                match kind {
+                    Icon::Close => self.close(ui),
+                    Icon::Maximize => ui
+                        .ctx()
+                        .send_viewport_cmd(egui::ViewportCommand::Maximized(!maximized)),
+                    Icon::Minimize => ui
+                        .ctx()
+                        .send_viewport_cmd(egui::ViewportCommand::Minimized(true)),
+                    _ => {}
+                }
+            }
+        }
+    }
+
+    fn toolbar(&mut self, ui: &mut egui::Ui) {
+        let ready = self.pending.is_none() && self.prompt.is_none() && self.job.is_none();
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 5.0;
+            ui.spacing_mut().interact_size.y = 30.0;
+            if theme::tool(ui, Icon::FolderAdd, "Nueva Carpeta", ready).clicked() {
+                self.start_create_dir();
+            }
+            if theme::tool(ui, Icon::Copy, "Copiar", ready).clicked() {
+                self.prepare(OperationKind::Copy);
+            }
+            if theme::tool(ui, Icon::Move, "Mover", ready).clicked() {
+                self.prepare(OperationKind::Move);
+            }
+            if theme::tool(ui, Icon::Delete, "Eliminar", ready).clicked() {
+                self.prepare(self.delete_kind(false));
+            }
+            theme::tool(ui, Icon::Search, "Buscar", false)
+                .on_hover_text("Búsqueda no implementada");
+            if theme::tool(ui, Icon::Refresh, "Actualizar", true).clicked() {
+                self.state.refresh_active();
+                self.state.status = "Panel actualizado".into();
+            }
+            theme::tool(ui, Icon::Terminal, "Terminal", false)
+                .on_hover_text("Terminal no implementada");
+            ui.separator();
+            theme::tool(ui, Icon::Swap, "Dividir / Intercambiar", false)
+                .on_hover_text("Dividir/intercambiar no implementado");
+        });
+    }
+
+    fn footer(&mut self, ui: &mut egui::Ui) {
+        ui.spacing_mut().item_spacing.y = 2.0;
+        let ready = self.pending.is_none() && self.prompt.is_none() && self.job.is_none();
+        let p = theme::palette(ui);
+        ui.horizontal(|ui| {
+            ui.set_min_height(32.0);
+            ui.label("Línea de comandos:");
+            egui::Frame::new()
+                .fill(p.input)
+                .stroke(egui::Stroke::new(1.0, p.border))
+                .corner_radius(4)
+                .inner_margin(egui::Margin::symmetric(8, 2))
+                .show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().interact_size.y = 22.0;
+                        ui.colored_label(egui::Color32::from_rgb(110, 185, 175), "$");
+                        ui.add_sized(
+                            [ui.available_width(), 22.0],
+                            egui::TextEdit::singleline(&mut self.state.command_line)
+                                .id(command_line_id())
+                                .frame(egui::Frame::NONE)
+                                .hint_text("[Type command here...]"),
+                        );
+                    });
+                });
+        });
+        ui.add_space(4.0);
+        ui.separator();
+        ui.horizontal(|ui| {
+            ui.set_min_height(28.0);
+            let selected = self
+                .state
+                .active_panel()
+                .marked
+                .len()
+                .max(usize::from(self.state.active_panel().selected.is_some()));
+            let summary = format!(
+                "{} elementos • {} seleccionado{} • Panel activo: {}",
+                self.state.active_panel().entries.len(),
+                selected,
+                if selected == 1 { "" } else { "s" },
+                if self.state.active == PanelSide::Left {
+                    "Izquierdo"
+                } else {
+                    "Derecho"
+                }
+            );
+            let status = &self.state.status;
+            let display = if status.is_empty()
+                || status.starts_with("RustCommander")
+                || status.starts_with("Panel activo:")
+                || status.starts_with("Selección")
+            {
+                &summary
+            } else {
+                status
+            };
+            let width = (ui.available_width() - 640.0).max(90.0);
+            let (rect, response) =
+                ui.allocate_exact_size(egui::vec2(width, 26.0), egui::Sense::hover());
+            theme::text(ui, rect, display, p.muted, 14.0, false);
+            response.on_hover_text(status);
+            ui.spacing_mut().item_spacing.x = 7.0;
+            ui.add_enabled(false, egui::Button::new("F3 Ver"))
+                .on_disabled_hover_text("Visor no implementado");
+            ui.add_enabled(false, egui::Button::new("F4 Editar"))
+                .on_disabled_hover_text("Editor no implementado");
+            if ui
+                .add_enabled(ready, egui::Button::new("F5 Copiar"))
+                .clicked()
+            {
+                self.prepare(OperationKind::Copy);
+            }
+            if ui
+                .add_enabled(ready, egui::Button::new("F6 Mover"))
+                .clicked()
+            {
+                self.prepare(OperationKind::Move);
+            }
+            if ui
+                .add_enabled(ready, egui::Button::new("F7 Nueva Carpeta"))
+                .clicked()
+            {
+                self.start_create_dir();
+            }
+            if ui
+                .add_enabled(ready, egui::Button::new("F8 Eliminar"))
+                .clicked()
+            {
+                self.prepare(self.delete_kind(false));
+            }
+            if ui.button("F10 Salir").clicked() {
+                self.close(ui);
+            }
         });
     }
 
@@ -240,11 +450,24 @@ impl CommanderApp {
         }
     }
 
+    fn delete_kind(&self, inverse: bool) -> OperationKind {
+        if self.trash_by_default ^ inverse {
+            OperationKind::Trash
+        } else {
+            OperationKind::Delete
+        }
+    }
+
     fn prepare(&mut self, kind: OperationKind) {
         let Some(operation) = self.state.prepare_operation(kind) else {
             self.state.status = String::from("Selecciona un elemento primero");
             return;
         };
+        self.prepare_plan(operation);
+    }
+
+    fn prepare_plan(&mut self, operation: Operation) {
+        let kind = operation.kind;
         match rc_core::ops::plan(&operation) {
             Ok(plan) if plan.is_empty() => {
                 self.state.status = String::from("El plan está vacío");
@@ -294,105 +517,294 @@ impl CommanderApp {
         ui.memory_mut(|m| m.surrender_focus(command_line_id()));
     }
 
-    fn shortcuts(&mut self, ui: &mut egui::Ui) {
-        if self.pending.is_some() || self.prompt.is_some() || self.job.is_some() {
-            // Mientras hay un diálogo o una operación en curso no se procesan atajos.
+    fn mask_dialog(&mut self, ui: &egui::Ui) {
+        let Some((side, add, mask)) = &mut self.mask else {
             return;
-        }
-        let editing = ui.memory(|m| m.focused()) == Some(command_line_id());
-        let escape = press_once(ui, Modifiers::NONE, Key::Escape);
-        let enter = press_once(ui, Modifiers::NONE, Key::Enter);
-
-        // Al escribir en la línea de comandos, solo Intro/Escape actúan:
-        // ninguna tecla de navegación u operación se dispara por accidente.
-        if editing {
-            if escape {
-                ui.memory_mut(|m| m.surrender_focus(command_line_id()));
-            }
-            if enter {
-                self.submit_command_line(ui);
-            }
-            return;
-        }
-
-        let refresh = press_once(ui, Modifiers::CTRL, Key::R);
-        let select_all = press_once(ui, Modifiers::CTRL, Key::A);
-        // Combinaciones con modificador antes que las simples: `consume_key`
-        // ignora Shift/Alt extra al comparar.
-        let rename =
-            press_once(ui, Modifiers::SHIFT, Key::F6) || press_once(ui, Modifiers::NONE, Key::F2);
-        let switch = press_once(ui, Modifiers::NONE, Key::Tab);
-        let copy = press_once(ui, Modifiers::NONE, Key::F5);
-        let move_key = press_once(ui, Modifiers::NONE, Key::F6);
-        let delete = press_once(ui, Modifiers::NONE, Key::F8);
-        let create_dir = press_once(ui, Modifiers::NONE, Key::F7);
-        let toggle_mark = press_once(ui, Modifiers::NONE, Key::Insert)
-            || press_once(ui, Modifiers::NONE, Key::Space);
-        let mut step = 0i32;
-        ui.input(|input| {
-            // Las flechas sí admiten repetición para recorrer listas largas.
-            if input.key_pressed(Key::ArrowDown) {
-                step += 1;
-            }
-            if input.key_pressed(Key::ArrowUp) {
-                step -= 1;
+        };
+        let mut apply = false;
+        let mut open = true;
+        let mut cancel = false;
+        egui::Window::new(if *add {
+            "Ampliar selección"
+        } else {
+            "Reducir selección"
+        })
+        .open(&mut open)
+        .collapsible(false)
+        .show(ui.ctx(), |ui| {
+            ui.label("Máscara (* y ?)");
+            ui.text_edit_singleline(mask);
+            apply = ui.button("Aplicar").clicked();
+            if ui.button("Cancelar").clicked() || ui.input(|i| i.key_pressed(Key::Escape)) {
+                cancel = true;
             }
         });
-
-        if escape {
-            self.deselect_all();
-        }
-        if refresh {
-            self.state.refresh_active();
-            self.state.status = String::from("Panel actualizado");
-        }
-        if switch {
-            self.switch_panel();
-        }
-        // Las flechas de este frame actúan sobre el panel activo tras el Tab.
-        if step != 0 {
-            self.state.move_selection(step);
-        }
-        if toggle_mark {
-            self.state.active_panel_mut().toggle_mark();
-        }
-        if select_all {
-            self.select_all();
-        }
-        if create_dir {
-            self.start_create_dir();
-        }
-        if rename {
-            self.start_rename();
-        }
-        if copy {
-            self.prepare(OperationKind::Copy);
-        }
-        if move_key {
-            self.prepare(OperationKind::Move);
-        }
-        if delete {
-            self.prepare(OperationKind::Delete);
-        }
-        if enter {
-            if self.state.command_line.trim().is_empty() {
-                if let Some(path) = self.state.activate_selected() {
-                    self.open_external(path);
+        if apply && !cancel {
+            let panel = match side {
+                PanelSide::Left => &mut self.state.left,
+                PanelSide::Right => &mut self.state.right,
+            };
+            for (i, entry) in panel.entries.iter().enumerate() {
+                if entry.name != ".." && matches_mask(mask, &entry.name) {
+                    if *add {
+                        panel.marked.insert(i);
+                    } else {
+                        panel.marked.remove(&i);
+                    }
                 }
-            } else {
-                self.submit_command_line(ui);
+            }
+        }
+        if apply || cancel || !open || ui.input(|i| i.key_pressed(Key::Escape)) {
+            self.mask = None;
+        }
+    }
+
+    /// Reservar los eventos antes de dibujar widgets: Tab/flechas no deben
+    /// activar la navegación de foco de egui además de la del administrador.
+    fn take_shortcuts(&self, ui: &mut egui::Ui) -> ShortcutInput {
+        let editing = ui.memory(|m| m.focused()) == Some(command_line_id());
+        let mut keys = Vec::new();
+        if self.pending.is_some()
+            || self.prompt.is_some()
+            || self.job.is_some()
+            || self.mask.is_some()
+            || egui::Popup::is_any_open(ui.ctx())
+        {
+            return ShortcutInput { editing, keys };
+        }
+        ui.input_mut(|input| {
+            input.events.retain(|event| {
+                if !editing && matches!(event, egui::Event::Text(text) if text == "*") {
+                    keys.push(ShortcutKey {
+                        key: Key::Insert,
+                        modifiers: Modifiers::NONE,
+                        repeat: false,
+                        invert: true,
+                    });
+                    return false;
+                }
+                let egui::Event::Key {
+                    key,
+                    pressed: true,
+                    repeat,
+                    modifiers,
+                    ..
+                } = event
+                else {
+                    return true;
+                };
+                let handled = if editing {
+                    matches!(key, Key::Enter | Key::Escape)
+                        && modifiers.matches_exact(Modifiers::NONE)
+                } else {
+                    match key {
+                        Key::R
+                        | Key::A
+                        | Key::U
+                        | Key::C
+                        | Key::X
+                        | Key::V
+                        | Key::ArrowLeft
+                        | Key::ArrowRight
+                        | Key::F3
+                        | Key::F4 => modifiers.matches_exact(Modifiers::CTRL),
+                        Key::F5 | Key::F6 | Key::F8 | Key::Backspace => {
+                            modifiers.matches_exact(Modifiers::CTRL)
+                                || modifiers.matches_exact(Modifiers::SHIFT)
+                                || modifiers.matches_exact(Modifiers::NONE)
+                        }
+                        Key::Escape => {
+                            modifiers.matches_exact(Modifiers::NONE)
+                                || modifiers.matches_exact(Modifiers::SHIFT)
+                        }
+                        Key::ArrowDown
+                        | Key::ArrowUp
+                        | Key::Tab
+                        | Key::Enter
+                        | Key::Insert
+                        | Key::Space
+                        | Key::Home
+                        | Key::End
+                        | Key::Plus
+                        | Key::Minus
+                        | Key::F2
+                        | Key::F7
+                        | Key::F10 => modifiers.matches_exact(Modifiers::NONE),
+                        _ => false,
+                    }
+                };
+                if handled {
+                    keys.push(ShortcutKey {
+                        key: *key,
+                        modifiers: *modifiers,
+                        repeat: *repeat,
+                        invert: false,
+                    });
+                }
+                !handled
+            });
+        });
+        if !editing && !keys.is_empty() {
+            // El foco se planifica al comenzar el pase, antes de consumir eventos.
+            ui.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
+        }
+        ShortcutInput { editing, keys }
+    }
+
+    fn shortcuts(&mut self, ui: &mut egui::Ui, input: ShortcutInput) {
+        for ShortcutKey {
+            key,
+            modifiers,
+            repeat,
+            invert,
+        } in input.keys
+        {
+            if self.pending.is_some()
+                || self.prompt.is_some()
+                || self.job.is_some()
+                || self.mask.is_some()
+                || egui::Popup::is_any_open(ui.ctx())
+            {
+                break;
+            }
+            // Solo las flechas admiten repetición. Consumimos también los repeats
+            // ignorados de Tab para que no terminen activando otros widgets.
+            if repeat && !matches!(key, Key::ArrowDown | Key::ArrowUp) {
+                continue;
+            }
+            if input.editing || ui.memory(|m| m.focused()) == Some(command_line_id()) {
+                match key {
+                    Key::Escape => ui.memory_mut(|m| m.surrender_focus(command_line_id())),
+                    Key::Enter => self.submit_command_line(ui),
+                    _ => {}
+                }
+                continue;
+            }
+            // Procesar cada evento en orden: una ráfaga ↓, Tab, ↓ no se agrega
+            // ni se aplica entera al panel que resulte activo al final del frame.
+            match key {
+                Key::Escape if modifiers.shift => ui
+                    .ctx()
+                    .send_viewport_cmd(egui::ViewportCommand::Minimized(true)),
+                Key::Escape => self.deselect_all(),
+                Key::Home | Key::End => {
+                    let p = self.state.active_panel_mut();
+                    p.selected = p
+                        .entries
+                        .len()
+                        .checked_sub(1)
+                        .map(|last| if key == Key::Home { 0 } else { last });
+                }
+                Key::Backspace => {
+                    let p = self.state.active_panel_mut();
+                    let absolute = std::path::absolute(&p.path).ok();
+                    let base = absolute.as_deref().unwrap_or(&p.path);
+                    let target = if modifiers.ctrl {
+                        base.ancestors().filter(|p| p.has_root()).last()
+                    } else {
+                        base.parent()
+                    };
+                    if let Some(path) = target.map(PathBuf::from) {
+                        p.navigate(path);
+                    }
+                }
+                Key::U => {
+                    let left = self.state.left.path.clone();
+                    let right = self.state.right.path.clone();
+                    self.state.left.navigate(right);
+                    self.state.right.navigate(left);
+                }
+                Key::ArrowLeft | Key::ArrowRight => {
+                    let path = self.state.active_panel().path.clone();
+                    match self.state.active {
+                        PanelSide::Left => self.state.right.navigate(path),
+                        PanelSide::Right => self.state.left.navigate(path),
+                    }
+                }
+                Key::Plus | Key::Minus => {
+                    self.mask = Some((self.state.active, key == Key::Plus, "*".into()))
+                }
+                Key::Insert if invert => {
+                    let p = self.state.active_panel_mut();
+                    for (i, entry) in p.entries.iter().enumerate() {
+                        if entry.name != ".." && !p.marked.remove(&i) {
+                            p.marked.insert(i);
+                        }
+                    }
+                }
+                Key::F3 | Key::F4 | Key::F5 | Key::F6 if modifiers.ctrl => {
+                    let p = self.state.active_panel_mut();
+                    p.sort = match key {
+                        Key::F3 => rc_core::SortMode::Name,
+                        Key::F4 => rc_core::SortMode::Extension,
+                        Key::F5 => rc_core::SortMode::Modified,
+                        _ => rc_core::SortMode::Size,
+                    };
+                    p.refresh();
+                }
+                Key::C | Key::X => {
+                    let sources = self.state.active_panel().operation_sources();
+                    if !sources.is_empty() {
+                        self.file_clipboard = Some((
+                            if key == Key::C {
+                                OperationKind::Copy
+                            } else {
+                                OperationKind::Move
+                            },
+                            sources,
+                        ));
+                        self.state.status = "Selección guardada en el portapapeles interno".into();
+                    }
+                }
+                Key::V => {
+                    if let Some((kind, sources)) = self.file_clipboard.clone() {
+                        self.prepare_plan(Operation {
+                            kind,
+                            sources,
+                            destination: self.state.active_panel().path.clone(),
+                        });
+                    }
+                }
+                Key::R | Key::F2 => {
+                    self.state.refresh_active();
+                    self.state.status = String::from("Panel actualizado");
+                }
+                Key::A => self.select_all(),
+                Key::Tab => self.switch_panel(),
+                Key::ArrowDown => self.state.move_selection(1),
+                Key::ArrowUp => self.state.move_selection(-1),
+                Key::Insert | Key::Space => {
+                    self.state.active_panel_mut().toggle_mark();
+                }
+                Key::F7 => self.start_create_dir(),
+                Key::F6 if modifiers.shift => self.start_rename(),
+                Key::F5 => self.prepare(OperationKind::Copy),
+                Key::F6 if self.state.left.path == self.state.right.path => self.start_rename(),
+                Key::F6 => self.prepare(OperationKind::Move),
+                Key::F8 => self.prepare(self.delete_kind(modifiers.shift)),
+                Key::F10 => self.close(ui),
+                Key::Enter => {
+                    if self.state.command_line.trim().is_empty() {
+                        if let Some(path) = self.state.activate_selected() {
+                            self.open_external(path);
+                        }
+                    } else {
+                        self.submit_command_line(ui);
+                    }
+                }
+                _ => {}
             }
         }
     }
 
-    /// Diálogo para crear carpeta (F7) o renombrar (F2 / Shift+F6).
+    /// Diálogo para crear carpeta (F7) o renombrar (Shift+F6).
     fn prompt_dialog(&mut self, ui: &mut egui::Ui) {
         let Some(prompt) = self.prompt.as_mut() else {
             return;
         };
         let title = match prompt.kind {
             PromptKind::CreateDir => "Crear carpeta (F7)",
-            PromptKind::Rename(_) => "Renombrar (F2)",
+            PromptKind::Rename(_) => "Renombrar (Shift+F6)",
         };
         let label = match prompt.kind {
             PromptKind::CreateDir => "Nombre de la nueva carpeta:",
@@ -611,28 +1023,48 @@ impl CommanderApp {
     }
 }
 
-impl eframe::App for CommanderApp {
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        egui::Panel::top("menu").show(ui, |ui| self.menu_bar(ui));
-        egui::Panel::bottom("status").show(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.label("Línea de comandos:");
-                ui.add_sized(
-                    [ui.available_width(), 20.0],
-                    egui::TextEdit::singleline(&mut self.state.command_line).id(command_line_id()),
-                );
-            });
-            ui.separator();
-            ui.label(&self.state.status);
-            ui.label(format!(
-                "{} elementos · Total Commander {}",
-                self.state.active_panel().entries.len(),
-                rc_core::REFERENCE_VERSION
-            ));
-        });
+impl CommanderApp {
+    fn render(&mut self, ui: &mut egui::Ui) {
+        theme::install(ui);
+        let shortcuts = self.take_shortcuts(ui);
+        let p = theme::palette(ui);
+        let bar_frame = |margin| {
+            egui::Frame::new()
+                .fill(p.raised)
+                .stroke(egui::Stroke::new(1.0, p.border))
+                .inner_margin(margin)
+        };
+        egui::Panel::top("title")
+            .frame(
+                egui::Frame::new()
+                    .fill(p.canvas)
+                    .stroke(egui::Stroke::new(1.0, p.border))
+                    .inner_margin(egui::Margin::symmetric(8, 0)),
+            )
+            .show(ui, |ui| self.title_bar(ui));
+        egui::Panel::top("menu")
+            .frame(bar_frame(egui::Margin::symmetric(14, 0)))
+            .show(ui, |ui| self.menu_bar(ui));
+        egui::Panel::top("toolbar")
+            .frame(bar_frame(egui::Margin::symmetric(14, 6)))
+            .show(ui, |ui| self.toolbar(ui));
+        egui::Panel::bottom("status")
+            .frame(bar_frame(egui::Margin::symmetric(14, 5)))
+            .show(ui, |ui| self.footer(ui));
 
         let clicked = egui::CentralPanel::default()
+            .frame(
+                egui::Frame::new()
+                    .fill(p.canvas)
+                    .inner_margin(egui::Margin {
+                        left: 15,
+                        right: 15,
+                        top: 14,
+                        bottom: 14,
+                    }),
+            )
             .show(ui, |ui| {
+                ui.spacing_mut().item_spacing.x = 14.0;
                 ui.columns(2, |columns| {
                     let left = panel::draw(
                         &mut columns[0],
@@ -666,7 +1098,7 @@ impl eframe::App for CommanderApp {
             self.state.right.path.clone(),
             self.state.right.selected,
         );
-        self.shortcuts(ui);
+        self.shortcuts(ui, shortcuts);
         if before_shortcuts
             != (
                 self.state.left.path.clone(),
@@ -678,8 +1110,496 @@ impl eframe::App for CommanderApp {
             // Los paneles ya se dibujaron: revelar el nuevo cursor en el siguiente frame.
             ui.ctx().request_repaint();
         }
+        self.mask_dialog(ui);
         self.prompt_dialog(ui);
         self.confirm_dialog(ui);
         self.poll_job(ui);
+    }
+}
+
+impl eframe::App for CommanderApp {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.render(ui);
+    }
+}
+
+// Máscaras de nombre, no rutas; * coincide con cualquier secuencia y ? con un carácter.
+fn matches_mask(mask: &str, name: &str) -> bool {
+    let name: Vec<_> = name.chars().collect();
+    let mut row = vec![false; name.len() + 1];
+    row[0] = true;
+    for part in mask.chars() {
+        if part == '*' {
+            for i in 1..row.len() {
+                row[i] |= row[i - 1];
+            }
+        } else {
+            for i in (1..row.len()).rev() {
+                row[i] = row[i - 1] && (part == '?' || part == name[i - 1]);
+            }
+            row[0] = false;
+        }
+    }
+    row[name.len()]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rc_core::{Config, Entry, EntryKind, PanelState};
+
+    #[test]
+    fn mask_matches_unicode_and_wildcards() {
+        assert!(matches_mask("*.txt", "notas.txt"));
+        assert!(matches_mask("?.txt", "ñ.txt"));
+        assert!(!matches_mask("*.txt", "notas.md"));
+        assert!(!matches_mask("?", ""));
+    }
+
+    #[test]
+    fn home_end_and_internal_clipboard_target_active_panel() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        key(&ctx, &mut app, Key::End, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(99));
+        key(&ctx, &mut app, Key::X, Modifiers::CTRL);
+        assert_eq!(
+            app.file_clipboard.as_ref().unwrap().1,
+            vec![PathBuf::from("/fixture/left/file-099.txt")]
+        );
+        key(&ctx, &mut app, Key::Home, Modifiers::NONE);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        key(&ctx, &mut app, Key::End, Modifiers::NONE);
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(0), Some(99))
+        );
+    }
+
+    #[test]
+    fn backspace_and_ctrl_backspace_navigate_only_the_active_panel() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        let base = std::env::temp_dir().join(format!("rc-backspace-{}", std::process::id()));
+        std::fs::create_dir_all(base.join("child")).unwrap();
+        app.state.left.navigate(base.join("child"));
+        let other = app.state.right.path.clone();
+        key(&ctx, &mut app, Key::Backspace, Modifiers::NONE);
+        assert_eq!(app.state.left.path, base);
+        key(&ctx, &mut app, Key::Backspace, Modifiers::CTRL);
+        assert_eq!(
+            app.state.left.path,
+            base.ancestors().filter(|p| p.has_root()).last().unwrap()
+        );
+        assert_eq!(app.state.right.path, other);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn shifted_delete_selects_opposite_policy() {
+        let mut app = fixture();
+        app.trash_by_default = true;
+        assert_eq!(app.delete_kind(false), OperationKind::Trash);
+        assert_eq!(app.delete_kind(true), OperationKind::Delete);
+        app.trash_by_default = false;
+        assert_eq!(app.delete_kind(false), OperationKind::Delete);
+        assert_eq!(app.delete_kind(true), OperationKind::Trash);
+    }
+
+    fn fixture() -> CommanderApp {
+        let make_panel = |path: &str| PanelState {
+            path: PathBuf::from(path),
+            entries: (0..100)
+                .map(|i| Entry {
+                    name: format!("file-{i:03}.txt"),
+                    path: PathBuf::from(path).join(format!("file-{i:03}.txt")),
+                    kind: EntryKind::File,
+                    size: i as u64,
+                    modified: None,
+                })
+                .collect(),
+            selected: Some(0),
+            ..Default::default()
+        };
+        CommanderApp::new(AppState {
+            left: make_panel("/fixture/left"),
+            right: make_panel("/fixture/right"),
+            active: PanelSide::Left,
+            command_line: String::new(),
+            status: String::new(),
+            quit: false,
+            config: Config::default(),
+        })
+    }
+
+    fn frame(ctx: &egui::Context, app: &mut CommanderApp, events: Vec<egui::Event>) {
+        let mut output = ctx.run_ui(
+            egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(1120.0, 720.0),
+                )),
+                events,
+                ..Default::default()
+            },
+            |ui| app.render(ui),
+        );
+        output.textures_delta.clear();
+    }
+
+    fn key(ctx: &egui::Context, app: &mut CommanderApp, key: Key, modifiers: Modifiers) {
+        for pressed in [true, false] {
+            frame(
+                ctx,
+                app,
+                vec![egui::Event::Key {
+                    key,
+                    physical_key: None,
+                    pressed,
+                    repeat: false,
+                    modifiers,
+                }],
+            );
+        }
+    }
+
+    fn ready(ctx: &egui::Context, app: &mut CommanderApp) {
+        for _ in 0..3 {
+            frame(ctx, app, vec![]);
+        }
+    }
+
+    #[test]
+    fn tab_and_arrows_keep_independent_panel_cursors() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        for _ in 0..5 {
+            key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        }
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(5), Some(0))
+        );
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.state.active, PanelSide::Right);
+        assert_ne!(ctx.memory(|m| m.focused()), Some(command_line_id()));
+        for _ in 0..5 {
+            key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        }
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(5), Some(5))
+        );
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.state.active, PanelSide::Left);
+        for _ in 0..5 {
+            key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        }
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(10), Some(5))
+        );
+    }
+
+    fn click(ctx: &egui::Context, app: &mut CommanderApp, pos: egui::Pos2) {
+        frame(ctx, app, vec![egui::Event::PointerMoved(pos)]);
+        for pressed in [true, false] {
+            frame(
+                ctx,
+                app,
+                vec![egui::Event::PointerButton {
+                    pos,
+                    button: egui::PointerButton::Primary,
+                    pressed,
+                    modifiers: Modifiers::NONE,
+                }],
+            );
+        }
+    }
+
+    #[test]
+    fn tab_after_clicking_a_row_does_not_focus_command_line() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        let pos = ctx
+            .data(|d| d.get_temp::<egui::Rect>(panel::row_test_id(PanelSide::Left, 0)))
+            .unwrap()
+            .center();
+        click(&ctx, &mut app, pos);
+        for _ in 0..5 {
+            key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        }
+        assert_eq!(app.state.left.selected, Some(5));
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.state.active, PanelSide::Right);
+        assert_ne!(ctx.memory(|m| m.focused()), Some(command_line_id()));
+        for _ in 0..5 {
+            key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        }
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(5), Some(5))
+        );
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        for _ in 0..5 {
+            key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        }
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(10), Some(5))
+        );
+    }
+
+    #[test]
+    fn held_tab_does_not_move_widget_focus_or_switch_panel_repeatedly() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        let pos = ctx
+            .data(|d| d.get_temp::<egui::Rect>(panel::row_test_id(PanelSide::Left, 0)))
+            .unwrap()
+            .center();
+        click(&ctx, &mut app, pos);
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Key {
+                key: Key::Tab,
+                physical_key: None,
+                pressed: true,
+                repeat: false,
+                modifiers: Modifiers::NONE,
+            }],
+        );
+        for _ in 0..12 {
+            frame(
+                &ctx,
+                &mut app,
+                vec![egui::Event::Key {
+                    key: Key::Tab,
+                    physical_key: None,
+                    pressed: true,
+                    repeat: true,
+                    modifiers: Modifiers::NONE,
+                }],
+            );
+            assert_eq!(app.state.active, PanelSide::Right);
+            assert_ne!(ctx.memory(|m| m.focused()), Some(command_line_id()));
+        }
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Key {
+                key: Key::Tab,
+                physical_key: None,
+                pressed: false,
+                repeat: false,
+                modifiers: Modifiers::NONE,
+            }],
+        );
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.state.active, PanelSide::Left);
+        assert_ne!(ctx.memory(|m| m.focused()), Some(command_line_id()));
+    }
+
+    #[test]
+    fn tab_must_switch_panels_even_when_egui_next_widget_is_command_line() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        // El widget que precede a la línea de comandos en el orden Tab es Ayuda.
+        let pos = ctx
+            .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-help-menu")))
+            .unwrap()
+            .center();
+        click(&ctx, &mut app, pos);
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.state.active, PanelSide::Right);
+        assert_ne!(ctx.memory(|m| m.focused()), Some(command_line_id()));
+    }
+
+    #[test]
+    fn buffered_keys_are_routed_in_order_to_the_correct_panel() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        let mut events = vec![];
+        for key in [Key::ArrowDown; 5]
+            .into_iter()
+            .chain([Key::Tab])
+            .chain([Key::ArrowDown; 5])
+            .chain([Key::Tab])
+            .chain([Key::ArrowDown; 5])
+        {
+            for pressed in [true, false] {
+                events.push(egui::Event::Key {
+                    key,
+                    physical_key: None,
+                    pressed,
+                    repeat: false,
+                    modifiers: Modifiers::NONE,
+                });
+            }
+        }
+        frame(&ctx, &mut app, events);
+        assert_eq!(app.state.active, PanelSide::Left);
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(10), Some(5))
+        );
+    }
+
+    #[test]
+    fn editing_commands_isolated_and_submit_includes_current_frame_text() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        ctx.memory_mut(|m| m.request_focus(command_line_id()));
+        frame(&ctx, &mut app, vec![]);
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        key(&ctx, &mut app, Key::F7, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(0));
+        assert!(app.prompt.is_none());
+        frame(
+            &ctx,
+            &mut app,
+            vec![
+                egui::Event::Text("cm_SelectNext".into()),
+                egui::Event::Key {
+                    key: Key::Enter,
+                    physical_key: None,
+                    pressed: true,
+                    repeat: false,
+                    modifiers: Modifiers::NONE,
+                },
+            ],
+        );
+        assert_eq!(app.state.left.selected, Some(1));
+        assert_eq!(app.state.right.selected, Some(0));
+        assert!(app.state.command_line.is_empty());
+        assert_ne!(ctx.memory(|m| m.focused()), Some(command_line_id()));
+    }
+
+    #[test]
+    fn open_menus_and_dialogs_do_not_route_keys_to_panels() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        let pos = ctx
+            .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-help-menu")))
+            .unwrap()
+            .center();
+        click(&ctx, &mut app, pos);
+        assert!(egui::Popup::is_any_open(&ctx));
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(0), Some(0))
+        );
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert!(!egui::Popup::is_any_open(&ctx));
+        key(&ctx, &mut app, Key::F7, Modifiers::NONE);
+        assert!(app.prompt.is_some());
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.state.active, PanelSide::Left);
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(0), Some(0))
+        );
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert!(app.prompt.is_none());
+    }
+
+    #[test]
+    fn switching_panels_preserves_distinct_scroll_positions_and_cursors() {
+        fn offsets(ctx: &egui::Context) -> Vec<egui::Vec2> {
+            let mut values: Vec<_> = ctx.data(|data| {
+                data.iter_temp_by_type::<egui::scroll_area::State>()
+                    .map(|state| state.clamped_offset())
+                    .collect()
+            });
+            values.sort_by(|a, b| a.y.total_cmp(&b.y));
+            values
+        }
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        app.state.move_selection(80);
+        ready(&ctx, &mut app);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        app.state.move_selection(40);
+        ready(&ctx, &mut app);
+        let before = offsets(&ctx);
+        assert_eq!(before.len(), 2);
+        assert!(before[1].y - before[0].y > 100.0);
+        for _ in 0..6 {
+            key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+            assert_eq!(
+                (app.state.left.selected, app.state.right.selected),
+                (Some(80), Some(40))
+            );
+            assert_eq!(offsets(&ctx), before);
+        }
+    }
+
+    #[test]
+    fn arrow_is_applied_once_when_egui_repeats_layout_pass() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        let mut passes = 0;
+        let mut output = ctx.run_ui(
+            egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(1120.0, 720.0),
+                )),
+                events: vec![egui::Event::Key {
+                    key: Key::ArrowDown,
+                    physical_key: None,
+                    pressed: true,
+                    repeat: false,
+                    modifiers: Modifiers::NONE,
+                }],
+                ..Default::default()
+            },
+            |ui| {
+                app.render(ui);
+                passes += 1;
+                if passes == 1 {
+                    ui.ctx().request_discard("regression: second layout pass");
+                }
+            },
+        );
+        output.textures_delta.clear();
+        assert!(passes > 1);
+        assert_eq!(app.state.left.selected, Some(1));
+        assert_eq!(app.state.right.selected, Some(0));
+    }
+
+    #[test]
+    fn marking_and_operation_sources_belong_to_the_active_panel() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        key(&ctx, &mut app, Key::Insert, Modifiers::NONE);
+        assert!(app.state.left.is_marked(0));
+        assert!(app.state.right.marked.is_empty());
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        key(&ctx, &mut app, Key::A, Modifiers::CTRL);
+        assert_eq!(app.state.left.marked.len(), 1);
+        assert_eq!(app.state.right.marked.len(), 100);
+        let op = app.state.prepare_operation(OperationKind::Move).unwrap();
+        assert!(op.sources.iter().all(|p| p.starts_with("/fixture/right")));
+        assert_eq!(op.destination, PathBuf::from("/fixture/left"));
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert!(app.state.right.marked.is_empty());
+        assert_eq!(app.state.left.marked.len(), 1);
     }
 }

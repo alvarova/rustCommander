@@ -186,7 +186,7 @@ Los comandos admiten `--offline` una vez descargadas las dependencias; con red,
 # Desde rustcommander/: dos rutas iniciales opcionales (izquierda, derecha)
 cargo run -p rc-ui -- [ruta_izquierda] [ruta_derecha]
 
-# INI opcional para tema y fuentes (DarkMode 0 claro / 1 oscuro / 2 sistema)
+# INI opcional (GUI sin INI: oscura; DarkMode 0 claro / 1 oscuro / 2 sistema)
 RUSTCOMMANDER_CONFIG=/ruta/config.ini ./target/debug/rustcommander
 ```
 
@@ -208,6 +208,10 @@ En Windows usar `.\target\debug\rustcommander.exe` y en macOS la misma ruta Unix
 Los atajos y comandos `cm_*`/`em_*` soportados están en [SPEC](../spec/SPEC.md) y
 [shortcuts](../analysis/shortcuts.md). No ejecutar F5/F6/F8 ni borrados sobre datos
 reales: el borrado es permanente (sin papelera) y no hay rollback.
+
+El restyling embebe DejaVu Sans Bold para títulos y usa iconos vectoriales:
+no requiere fuentes del sistema ni paquetes extra. Licencia en
+`rustcommander/crates/rc-ui/assets/fonts/LICENSE-DejaVu.txt`.
 
 ## 5. Problemas frecuentes
 
@@ -243,7 +247,7 @@ como parte de esta guía.
 
 - Ubuntu 24.10, toolchain `1.100.1`, `cargo` en `$HOME/.cargo/bin`,
   `rust-anything` en `$HOME/.local/bin`, `xdg-open` y `python3` disponibles.
-- `cargo build`, `cargo test` (`rc-core` 28/28, `rc-ui` 3/3; evidencia en STATUS), `cargo fmt --check`,
+- `cargo build`, `cargo test` (`rc-core` 31/31, `rc-ui` 16/16; evidencia en STATUS), `cargo fmt --check`,
   `cargo clippy -D warnings`, `spec-check` (2/2) y `check_docs.py` OK.
 - La GUI renderizó en X11; Wayland sin compositor no muestra ventana; la
   interacción está verificada visualmente solo en parte (menús, `Tab`, columnas,

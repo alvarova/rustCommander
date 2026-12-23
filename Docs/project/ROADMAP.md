@@ -2,9 +2,10 @@
 
 Estado de tareas al 2026-12-23. RC-001 a RC-004 (`e775957`) y RC-006 (`d98b4ef`)
 están commiteados y pusheados a `origin/main`; RC-008 está incluido en `3f4febb`.
-RC-010 está completado en código sobre `3f4febb` e incluido en el commit de esta
-entrega junto con la guía multiplataforma; queda pendiente validación visual
-interactiva. Ver [STATUS](STATUS.md),
+RC-010 y la guía multiplataforma están incluidos en `7c0e03a`. RC-011 corrige
+scroll horizontal involuntario, contraste del orden y navegación circular sobre
+esa base. RC-012 aísla el enrutado de teclado y RC-013 aplica el restyling de
+referencia. RC-011/012/013 se incluyen en esta entrega local. Ver [STATUS](STATUS.md),
 [evidencia RC-001..004](../analysis/verification/rc-001-004-2026-12-22.md),
 [evidencia RC-006](../analysis/verification/rc-006-2026-12-22.md) (con nota de
 actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.md).
@@ -21,9 +22,16 @@ actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.
 | [RC-008](tasks/RC-008.md) | P2 | Completada (`3f4febb`; GUI parcialmente verificada) | Completar administrador básico | Crear carpeta, renombrar, multiselección y apertura externa con pruebas |
 | RC-009 | P2 | Pendiente | Funciones avanzadas | Diseñar búsqueda/comprimidos/plugins por unidades; ADR y contrato antes de implementar |
 | [RC-010](tasks/RC-010.md) | P1 | Completada en código (3 tests egui; validación visual pendiente) | Corregir alineación y scroll en ambos paneles | Nombres a la izquierda, barras visibles, cursor visible al navegar y scroll manual independiente |
+| [RC-011](tasks/RC-011.md) | P1 | Completada (4 tests nuevos, GUI parcial X11; pendiente de commit) | Corregir deriva horizontal, contraste y límites del cursor | Flechas conservan X, cabecera legible en ambos temas y cursor sin salto circular |
+| [RC-012](tasks/RC-012.md) | P1 | Completada (11 pruebas nuevas; sin commit) | Aislar teclado/estado por panel | Secuencia 10/5 correcta, eventos ordenados, foco y estados independientes |
+| [RC-013](tasks/RC-013.md) | P1 | Completada (47 tests y cotejo X11; revisión del usuario pendiente) | Aplicar estética de referencia | Piel grafito fiel, temas, toolbar/footer reales y regresiones preservadas |
 
 ## Cómo tomar una tarea
 
 - Completar [plantilla de tarea](../development/TEMPLATES.md) con alcance y archivos.
 - Resolver P0 antes de funciones nuevas; no confundir código existente con tarea terminada.
 - Registrar evidencia y actualizar [STATUS](STATUS.md) al cerrar una tarea.
+
+## RC-014 — Atajos marcados con º
+
+Incluido en esta entrega. Papelera en Linux; pendientes la bandeja, la papelera no Linux y el portapapeles de archivos del sistema.
