@@ -1,39 +1,56 @@
 # Estado actual
 
-Fecha de la última validación de aplicación: **2026-12-22** (commit `e775957` +
-árbol de trabajo con RC-006, sin commit). Evidencia:
-[rc-001-004-2026-12-22.md](../analysis/verification/rc-001-004-2026-12-22.md),
-[rc-006-2026-12-22.md](../analysis/verification/rc-006-2026-12-22.md) y
-[spec-check-1797950590.md](../analysis/verification/spec-check-1797950590.md).
+Fecha de la última validación de aplicación: **2026-12-23** (base `d98b4ef` en
+`main` = `origin/main`, con RC-008 implementado en el árbol de trabajo, sin
+commit). Evidencia:
+[rc-008-2026-12-23.md](../analysis/verification/rc-008-2026-12-23.md),
+[spec-check-1798026005.md](../analysis/verification/spec-check-1798026005.md) y
+[rc-006-2026-12-22.md](../analysis/verification/rc-006-2026-12-22.md) con nota de
+actualización.
 
 ## Resumen
 
 Prototipo v0.1.0, no release estable. Workspace con tres crates y UI eframe/egui.
 Dos paneles, navegación, ordenamiento, configuración INI, tema, bloqueo de instancia,
 línea de comandos, confirmación de operaciones y ejecución asíncrona con progreso y
-cancelación están implementados. RC-001 a RC-004 están congelados en `e775957` y
-RC-006 está completado en código sobre ese commit; todo validado por gates y pruebas
-de dominio. La interacción visual de la GUI no pudo verificarse en este entorno.
-No existe aún equivalencia funcional completa con Total Commander.
+cancelación están implementados. RC-001 a RC-004 (`e775957`) y RC-006 (`d98b4ef`)
+están commiteados y pusheados; RC-008 está completado en código sobre `d98b4ef`,
+pendiente del próximo commit. La GUI renderizó visualmente en X11, pero la
+interacción de sus controles no pudo verificarse en este entorno. No existe aún
+equivalencia funcional completa con Total Commander.
+
+La discrepancia documental detectada el 2026-12-23 (STATUS/ROADMAP y evidencia de
+RC-006 describían RC-006 como «sin commit sobre e775957») quedó resuelta en esta
+actualización y se da por cerrada.
 
 ## Validación observada
 
-| Comando desde `rustcommander/` | Resultado 2026-12-22 |
+| Comando desde `rustcommander/` (o raíz donde se indica) | Resultado 2026-12-23 |
 |---|---|
 | `cargo build --workspace --locked --offline` | OK |
-| `cargo test --workspace --locked --offline` | OK — `rc-core`: 21/21 |
+| `cargo test --workspace --locked --offline` | OK — `rc-core`: 28/28 |
 | `cargo fmt --all -- --check` | OK |
 | `cargo clippy --workspace --all-targets --locked --offline -- -D warnings` | OK |
 | `cargo run -p rc-verify --locked --offline -- spec-check` | OK — 2/2 casos aprobados |
-| `python3 Docs/development/check_docs.py` (desde raíz) | OK — 27 documentos, 123 enlaces, 4 aliases |
+| `python3 Docs/development/check_docs.py` (desde raíz) | OK |
+
+Nota de entorno: `cargo` requiere anteponer `$HOME/.cargo/bin` al `PATH` del shell.
 
 El binario compilado respondió `--version`, `--rt-string 17`, `--list` y `--config`
-sobre un fixture temporal. Arranque GUI: Wayland falla por `NoCompositor`; en X11
-abrió y cerró la ventana sin error, pero egui no expone controles en AT-SPI y el
-portal denegó la captura: **no se verificó visualmente** el clic de panel activo,
-el foco de comandos, la casilla de sobrescritura ni la ventana de progreso/cancelación.
+en validaciones previas. Arranque GUI (2026-12-23): con `WAYLAND_DISPLAY=wayland-0`
+sin compositor el proceso quedó sin ventana y se reinició forzando X11
+(`env -u WAYLAND_DISPLAY DISPLAY=:0`); la captura de la ventana por X11 (`import
+-window`) permitió verificar visualmente los diálogos de crear carpeta (`F7`) y
+renombrar (`F2`), la cancelación con `Escape`, los menús desplegables, el
+cambio de panel con `Tab` sin repetición (cursor azul en el activo, gris en el
+inactivo), el marcado en verde con `Insert`/`Espacio` con avance de cursor, el
+borrado de marcas con `Escape` y las cuatro columnas alineadas (`Nombre`, `Ext`,
+`Tamaño`, `Fecha`). egui no expone controles en AT-SPI y el portal denegó la
+captura, por lo que **siguen sin verificarse visualmente** el foco de comandos,
+la creación/renombrado efectivos, la casilla de sobrescritura, la ventana de
+progreso/cancelación ni la apertura externa.
 
-Los reportes anteriores a esta fecha son históricos: cubren versión y un RT_STRING,
+Los reportes anteriores al 2026-12-22 son históricos: cubren versión y un RT_STRING,
 no operaciones ni interacción de GUI.
 
 ## Cambios de esta iteración
@@ -48,6 +65,12 @@ no operaciones ni interacción de GUI.
   teclado mientras tiene foco.
 - RC-006: ejecución de planes en hilo dedicado (`jobs::spawn`), progreso por acción
   y cancelación cooperativa; ver [ADR-0003](../decisions/0003-async-ops.md).
+- RC-008: crear carpeta (`F7`), renombrar (`F2` / `Shift+F6`), multiselección
+  (`Insert`/`Espacio`, `Ctrl+A`, `Escape`) y apertura externa de archivos (`Enter` o
+  doble clic) sin shell; menús desplegables reales, columnas `Nombre`/`Ext`/
+  `Tamaño`/`Fecha` alineadas en un `Grid`, marcas en verde y cursor azul/gris
+  según panel activo, y teclas discretas sin repetición de `Tab`; 7 pruebas nuevas
+  de dominio y alineación documental con `d98b4ef`.
 - Referencia transcrita: [atajos de Total Commander 11.51](../analysis/shortcuts.md)
   con cobertura real del port.
 
@@ -62,13 +85,21 @@ no operaciones ni interacción de GUI.
   aplicadas; la cancelación se comprueba antes de cada acción (una `fs::copy`
   iniciada no se interrumpe).
 - Progreso por acción, no por bytes; refresco de directorios grandes aún síncrono.
+- `create_dir` y `rename` se ejecutan en el hilo UI (operaciones locales puntuales,
+  sin recorrido recursivo) y no sobrescriben destinos existentes; la multiselección
+  se limpia al recargar el panel.
+- La apertura externa depende de `xdg-open` (Linux), `open` (macOS) o
+  `cmd /C start` (Windows); si el asociador falta o falla, se informa en la barra de
+  estado. Nunca interpola la ruta en un comando de shell.
 - Lock depende de `/proc` y UID de entorno: no asumir portabilidad ni robustez completa.
-- Interacción GUI no verificada visualmente en este entorno.
+- Interacción GUI verificada solo parcialmente (menús, Tab, columnas, colores,
+  diálogos F7/F2 y Escape en X11); operaciones efectivas, confirmación, progreso y
+  apertura externa siguen sin verificación visual.
 
 No se ejecutaron escenarios destructivos sobre datos reales.
 
 ## Pendiente funcional
 
-RC-005 (ampliar pruebas), RC-007 (CI reproducible), RC-008 (crear carpeta, renombrar,
-multiselección y apertura externa), RC-009 (búsqueda/comprimidos/plugins). No se ha validado soporte
-multiplataforma. No hay CI ni remoto configurado al crear el primer snapshot.
+RC-005 (ampliar pruebas), RC-007 (CI reproducible), RC-009 (búsqueda/comprimidos/plugins).
+No se ha validado soporte multiplataforma. No hay CI ni remoto configurado al crear el
+primer snapshot; `origin/main` quedó configurado y actualizado en `d98b4ef`.

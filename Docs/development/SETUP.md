@@ -1,51 +1,226 @@
-# Entorno y comandos
+# Entorno, compilación y ejecución por plataforma
 
-Todos los comandos parten de la raíz Git salvo donde se indica.
+Todos los comandos parten de la raíz Git salvo donde se indica. Esta guía es la
+fuente operativa; el estado verificado está en [STATUS](../project/STATUS.md) y los
+gates en [verificación](VERIFICATION.md).
 
-## Requisitos declarados por el repositorio
+## 1. Requisitos comunes
 
-- Rust/Cargo vía rustup, toolchain `1.100.1` fijada en `rustcommander/rust-toolchain.toml`.
-- Componentes rustfmt y Clippy; dependencias nativas Linux para eframe/glow/X11/Wayland.
-- Sesión gráfica para probar GUI. La lista exacta de paquetes de sistema aún no está automatizada.
-- `rust-anything` solo para verificación adicional; ruta opcional en `RUST_ANYTHING`.
-- Python 3 para generación y comprobación documental.
+| Requisito | Detalle | Dónde se declara |
+|---|---|---|
+| Rust / Cargo | vía `rustup`, toolchain **`1.100.1`** con `rustfmt` y `clippy` (`profile = minimal`) | `rustcommander/rust-toolchain.toml` |
+| Python 3 | `Docs/development/check_docs.py` y `Docs/analysis/gen_rt_strings.py` | scripts en `Docs/` |
+| `rust-anything` | **opcional**, solo para `spec-check`; se busca en `RUST_ANYTHING`, `~/.local/bin/rust-anything` o `PATH` | `rustcommander/crates/rc-verify/src/main.rs` |
+| Red / caché | la primera compilación en una máquina nueva descarga crates; `--offline` exige `Cargo.lock` y `~/.cargo/registry` ya poblado | `rustcommander/Cargo.lock` |
+
+No se añaden dependencias externas sin justificarlo en una tarea ni se instalan o
+actualizan herramientas globales sin necesidad y aprobación.
+
+### Qué librerías usa realmente el proyecto
+
+- `rc-core` y `rc-verify`: **sin dependencias externas** (solo `std`).
+- `rc-ui` (binario `rustcommander`): `eframe = 0.38` con `default-features = false`
+  y features `glow`, `default_fonts`, `wayland`, `x11`, `clipboard`. No habilita
+  `wgpu` (por tanto no requiere Vulkan/DX12/Metal).
+- En cadena: `winit` (ventanas X11/Wayland), `glutin` (contexto OpenGL vía `glow`),
+  `arboard` / `smithay-clipboard` (portapapeles) y `wayland-client` / `x11-dl`.
+  Las bibliotecas de X11 y Wayland se cargan en tiempo de ejecución con `dlopen`,
+  así que **deben estar instaladas aunque `ldd` no las muestre** como dependencias
+  directas del binario.
+- Apertura externa de archivos (RC-008): `xdg-open` en Linux, `open` en macOS y
+  `cmd /C start` en Windows; la ruta se pasa como argumento, sin shell interpolado.
+- Bloqueo de instancia única: archivo `rustcommander-<usuario>.lock` en
+  `XDG_RUNTIME_DIR` (o directorio temporal si no está definido), con PID del
+  proceso; ver [SPEC](../spec/SPEC.md).
+
+## 2. Requisitos e instalación por plataforma
+
+### Linux — Ubuntu / Debian
+
+Cabeceras de compilación (lista de `eframe 0.38` para Linux):
+
+```sh
+sudo apt update
+sudo apt install -y build-essential pkg-config \
+  libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev
+```
+
+Bibliotecas de ejecución para X11, Wayland, OpenGL/EGL y apertura externa:
+
+```sh
+sudo apt install -y libxcb1 libxcb-render0 libxcb-shape0 libxcb-xfixes0 \
+  libxkbcommon0 libwayland-client0 libwayland-cursor0 libwayland-egl1 \
+  libgl1 libegl1 libglx-mesa0 xdg-utils
+```
+
+`libssl-dev` aparece en el README general de `eframe`, pero **no es necesario**
+con el `Cargo.lock` actual (no hay `openssl-sys` en el grafo). Para un escritorio
+mínimo o contenedor sin GPU, añadir `libgl1-mesa-dri` si hace falta render por software.
+
+Comprobación rápida:
+
+```sh
+pkg-config --exists xkbcommon && echo "xkbcommon OK"
+ldconfig -p | grep -E 'libwayland-client|libxcb|libGL'
+command -v xdg-open
+```
+
+Secuencia completa (primera vez, con red):
 
 ```sh
 export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
 cd rustcommander
-rustup show active-toolchain
-cargo check -p rc-core --locked
-cargo check -p rc-ui --locked
-cargo run -p rc-ui -- "$HOME" /tmp
-```
-
-La GUI no puede reconstruirse hasta resolver [RC-001](../project/ROADMAP.md).
-No instalar ni actualizar herramientas globales sin necesidad y aprobación.
-
-## Modos headless
-
-Desde `rustcommander/`, después de compilar el código actual:
-
-```sh
+rustup show active-toolchain          # debe resolver 1.100.1
+cargo build --workspace --locked
 cargo run -p rc-ui -- --version
-cargo run -p rc-ui -- --rt-string 17
-cargo run -p rc-ui -- --list /ruta/de/fixture
-cargo run -p rc-ui -- --config /ruta/de/fixture.ini
+./target/debug/rustcommander "$HOME" /tmp
 ```
 
-`RUSTCOMMANDER_CONFIG` indica un INI para la GUI; `--config` solo imprime sus valores.
-Atajos definidos en código: Tab, flechas, Intro, Ctrl+R; F5/F6/F8 preparan operaciones
-no seguras todavía. No usar sobre datos reales.
+En este entorno (Ubuntu 24.10) Wayland falla sin compositor (`NoCompositor`);
+para X11 se lanza con `env -u WAYLAND_DISPLAY DISPLAY=:0 ./target/debug/rustcommander`.
 
-## Regeneración de textos
-
-Desde raíz:
+### Linux — Fedora / RHEL family
 
 ```sh
-python3 Docs/analysis/gen_rt_strings.py
-(cd rustcommander && cargo fmt --all)
+sudo dnf install -y gcc gcc-c++ make pkgconf-pkg-config \
+  libxcb-devel libxkbcommon-devel wayland-devel
+sudo dnf install -y libxcb libxkbcommon wayland-libs-client \
+  mesa-libGL mesa-libEGL xdg-utils
 ```
 
-El generador escribe la tabla antes de aplicar rustfmt. Si fmt falla por errores
-preexistentes de GUI, informar el fallo; no editar textos a mano.
-La extracción desde el EXE tiene requisitos locales: [análisis](../analysis/README.md).
+Nota: el reparto de cabeceras XCB (`render`, `shape`, `xfixes`) entre
+`libxcb-devel` y paquetes `libxcb-*-devel` varía según versión; si `cargo build`
+informa que falta `xcb/*.h`, instalar el submódulo correspondiente.
+
+### Linux — Arch Linux
+
+```sh
+sudo pacman -S --needed base-devel pkgconf libxcb libxkbcommon wayland mesa xdg-utils
+```
+
+### Windows (MSVC)
+
+1. `rustup` con el toolchain `1.100.1` y target host `x86_64-pc-windows-msvc`
+   (se selecciona automáticamente al entrar en `rustcommander/` por
+   `rust-toolchain.toml`).
+2. **Visual Studio Build Tools** → *Desktop development with C++*: compilador MSVC,
+   enlazador `link.exe` y Windows SDK. Es imprescindible para los crates nativos de
+   ventanas y portapapeles.
+3. Opcional: *Microsoft Visual C++ Redistributable* si el equipo no lo incluye.
+4. Sin paquetes adicionales para OpenGL: `glutin`/`glow` usan el driver de sistema;
+   la apertura externa invoca `cmd /C start`.
+
+En PowerShell:
+
+```powershell
+$env:PATH = "$HOME\.cargo\bin;$env:PATH"
+Set-Location rustcommander
+rustup show active-toolchain
+cargo build --workspace --locked
+cargo run -p rc-ui -- --version
+.\target\debug\rustcommander.exe "$HOME" "$env:TEMP"
+```
+
+### macOS
+
+1. Xcode Command Line Tools: `xcode-select --install` (clang, SDK, Make).
+2. No requiere bibliotecas de terceros: `winit` usa Cocoa/AppKit, `glutin`/`glow`
+   usan el framework OpenGL del sistema y la apertura externa usa `open`.
+
+En zsh/bash:
+
+```sh
+export PATH="$HOME/.cargo/bin:$PATH"
+cd rustcommander
+rustup show active-toolchain
+cargo build --workspace --locked
+cargo run -p rc-ui -- --version
+./target/debug/rustcommander "$HOME" /tmp
+```
+
+## 3. Secuencia completa de compilación y verificación
+
+Desde `rustcommander/`, con `PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"`:
+
+```sh
+# 1. Toolchain fijada (1.100.1 + rustfmt + clippy)
+rustup show active-toolchain
+
+# 2. Compilación del workspace (quitar --offline en la primera carga de crates)
+cargo build --workspace --locked [--offline]
+
+# 3. Pruebas de dominio (rc-core; rc-ui y rc-verify no tienen tests unitarios)
+cargo test --workspace --locked [--offline]
+
+# 4. Formato y lint
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings [--offline]
+
+# 5. Verificación de especificación (requiere rust-anything instalado)
+cargo run -p rc-verify --locked -- spec-check
+
+# 6. Comprobación documental (desde la raíz Git)
+cd ..
+python3 Docs/development/check_docs.py
+```
+
+Los comandos admiten `--offline` una vez descargadas las dependencias; con red,
+`--locked` respeta `Cargo.lock` sin actualizar versiones. Los reportes de
+`spec-check` se escriben en `Docs/analysis/verification/`.
+
+## 4. Ejecución
+
+### Interfaz gráfica
+
+```sh
+# Desde rustcommander/: dos rutas iniciales opcionales (izquierda, derecha)
+cargo run -p rc-ui -- [ruta_izquierda] [ruta_derecha]
+
+# INI opcional para tema y fuentes (DarkMode 0 claro / 1 oscuro / 2 sistema)
+RUSTCOMMANDER_CONFIG=/ruta/config.ini ./target/debug/rustcommander
+```
+
+En Linux se necesita una sesión gráfica: `DISPLAY` para X11 o `WAYLAND_DISPLAY`
+con un compositor para Wayland. Si hay otra instancia viva del mismo usuario, el
+segundo proceso imprime la ruta del bloqueo y termina sin abrir ventana.
+
+### Modos headless (sin sesión gráfica)
+
+```sh
+./target/debug/rustcommander --version
+./target/debug/rustcommander --rt-string 17
+./target/debug/rustcommander --list /ruta/de/fixture
+./target/debug/rustcommander --config /ruta/de/fixture.ini
+```
+
+En Windows usar `.\target\debug\rustcommander.exe` y en macOS la misma ruta Unix.
+
+Los atajos y comandos `cm_*`/`em_*` soportados están en [SPEC](../spec/SPEC.md) y
+[shortcuts](../analysis/shortcuts.md). No ejecutar F5/F6/F8 ni borrados sobre datos
+reales: el borrado es permanente (sin papelera) y no hay rollback.
+
+## 5. Problemas frecuentes
+
+| Síntoma | Causa y solución |
+|---|---|
+| `cargo: command not found` | Añadir `$HOME/.cargo/bin` al `PATH` (`%USERPROFILE%\.cargo\bin` en Windows). |
+| `error: linker 'cc' not found` / `link.exe not found` | Instalar `build-essential`, VS Build Tools (C++) o Xcode CLT según plataforma. |
+| Falta `xcb/*.h` o `xkbcommon` al compilar en Linux | Instalar los `-dev` de XCB y `libxkbcommon-dev` del apartado 2. |
+| `NoCompositor` al arrancar en Wayland | No hay compositor activo: usar sesión X11 (`env -u WAYLAND_DISPLAY DISPLAY=:0`) o un compositor Wayland real. |
+| «No se pudo abrir …» al pulsar Enter/doble clic | Falta `xdg-utils`/`xdg-open` (Linux) o asociador por defecto; instalar o configurar el asociador. |
+| `spec-check` falla con `No se pudo ejecutar rust-anything` | Instalar `rust-anything` en `~/.local/bin` o definir `RUST_ANYTHING`; no alterar `approved.json` para ocultar fallos. |
+| `--offline` dice que falta un crate | Compilar una vez sin `--offline` con red para poblar `~/.cargo/registry`. |
+| «Ya hay otra instancia de RustCommander» | Cerrar la instancia viva; el lock se limpia solo si el PID registrado ya no existe. |
+
+## 6. Estado verificado en este entorno
+
+- Ubuntu 24.10, toolchain `1.100.1`, `cargo` en `$HOME/.cargo/bin`,
+  `rust-anything` en `$HOME/.local/bin`, `xdg-open` y `python3` disponibles.
+- `cargo build`, `cargo test` (`rc-core` 27/27), `cargo fmt --check`,
+  `cargo clippy -D warnings`, `spec-check` (2/2) y `check_docs.py` OK.
+- La GUI renderizó en X11; Wayland sin compositor no muestra ventana; la
+  interacción está verificada visualmente solo en parte (menús, `Tab`, columnas,
+  colores de cursor/marcas, diálogos `F7`/`F2` y `Escape`); el resto no está
+  verificado (egui sin AT-SPI y portal de captura denegado).
+- Windows y macOS: **no validados** en este entorno; los pasos corresponden a los
+  requisitos declarados por `eframe`/`winit` y `rustup`.

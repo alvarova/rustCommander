@@ -5,6 +5,7 @@
 
 pub mod commands;
 pub mod config;
+pub mod external;
 pub mod fs;
 pub mod instance;
 pub mod jobs;

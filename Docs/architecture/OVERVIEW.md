@@ -16,13 +16,14 @@ rc-verify ──► proceso rust-anything ──► spec/cases del workspace
 
 | Código desde raíz | Responsabilidad |
 |---|---|
-| `rustcommander/crates/rc-core/src/fs.rs` | Entradas, metadata y ordenamiento |
+| `rustcommander/crates/rc-core/src/fs.rs` | Entradas, metadata, extensión, fecha UTC y ordenamiento |
 | `rustcommander/crates/rc-core/src/state.rs` | Dos paneles, selección, navegación y comandos |
-| `rustcommander/crates/rc-core/src/ops.rs` | Planificar/ejecutar operaciones con validación de rutas y confirmación de sobrescritura |
+| `rustcommander/crates/rc-core/src/ops.rs` | Planificar/ejecutar operaciones, crear carpeta y renombrar con validación de rutas y sin sobrescritura |
 | `rustcommander/crates/rc-core/src/jobs.rs` | Ejecución en hilo dedicado, progreso y cancelación cooperativa |
 | `rustcommander/crates/rc-core/src/config.rs` | Lectura/escritura INI |
 | `rustcommander/crates/rc-core/src/instance.rs` | Lock de instancia por PID |
 | `rustcommander/crates/rc-core/src/commands.rs` | Parser de subconjunto cm_*/em_* |
+| `rustcommander/crates/rc-core/src/external.rs` | Construcción del comando externo sin shell |
 | `rustcommander/crates/rc-core/src/rt_strings.rs` | Tabla generada, no editar manualmente |
 | `rustcommander/crates/rc-ui/src/main.rs` | CLI headless y arranque GUI |
 | `rustcommander/crates/rc-ui/src/app.rs` | Atajos, comandos y confirmación de operaciones |
@@ -42,7 +43,10 @@ rc-verify ──► proceso rust-anything ──► spec/cases del workspace
 
 Los planes confirmados se ejecutan en un hilo dedicado (`jobs::spawn`) con sondeo
 no bloqueante desde la UI; el refresco de directorios sigue siendo síncrono.
-Selección GUI de un elemento. `plan` valida rutas y marca conflictos; `execute_one`
+Selección GUI de uno o varios elementos (marcados con `Insert`/`Espacio`, `Ctrl+A`).
+Crear carpeta y renombrar son operaciones puntuales síncronas sin sobrescritura; la
+apertura externa construye un `Command` con la ruta como argumento, sin shell.
+`plan` valida rutas y marca conflictos; `execute_one`
 exige confirmación explícita y copia por fichero temporal, pero no hay rollback ni
 transacción global ante fallos parciales o cancelación. Ver
 [ADR-0002](../decisions/0002-ops-safety.md), [ADR-0003](../decisions/0003-async-ops.md)

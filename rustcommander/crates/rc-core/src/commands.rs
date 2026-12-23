@@ -10,6 +10,8 @@ pub enum Command {
     SwitchPanel,
     SelectNext,
     SelectPrevious,
+    SelectAll,
+    SelectNone,
     Open,
     Clear,
     Exit,
@@ -32,6 +34,8 @@ pub fn parse(line: &str) -> Option<Command> {
         "switchpanel" | "switch" => Command::SwitchPanel,
         "selectnext" | "next" => Command::SelectNext,
         "selectprevious" | "previous" => Command::SelectPrevious,
+        "selectall" | "all" => Command::SelectAll,
+        "selectnone" | "deselectall" => Command::SelectNone,
         "open" | "enter" => Command::Open,
         "clear" => Command::Clear,
         "exit" | "quit" => Command::Exit,
@@ -49,6 +53,8 @@ mod tests {
         assert_eq!(parse(" cm_REFRESH "), Some(Command::Refresh));
         assert_eq!(parse("cm_Exit"), Some(Command::Exit));
         assert_eq!(parse("em_open"), Some(Command::Open));
+        assert_eq!(parse("cm_SelectAll"), Some(Command::SelectAll));
+        assert_eq!(parse("cm_SelectNone"), Some(Command::SelectNone));
         assert_eq!(parse(""), None);
     }
 

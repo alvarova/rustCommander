@@ -258,6 +258,61 @@ fn plan_copy_dir(
     Ok(())
 }
 
+/// Valida un nombre de entrada simple: una sola componente, sin navegación al
+/// padre ni separadores de ruta.
+fn validate_new_name(name: &str) -> Result<(), String> {
+    let trimmed = name.trim();
+    if trimmed.is_empty() {
+        return Err("El nombre no puede estar vacío".into());
+    }
+    if trimmed == "." || trimmed == ".." || trimmed.contains('/') || trimmed.contains('\\') {
+        return Err(format!("Nombre de entrada no válido: {name}"));
+    }
+    Ok(())
+}
+
+/// Crea un directorio dentro de `parent`, sin crear padres ni sobrescribir.
+pub fn create_dir(parent: &Path, name: &str) -> Result<PathBuf, String> {
+    validate_new_name(name)?;
+    let meta = fs::metadata(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
+    if !meta.is_dir() {
+        return Err(format!(
+            "El padre no es un directorio: {}",
+            parent.display()
+        ));
+    }
+    let target = parent.join(name);
+    if fs::symlink_metadata(&target).is_ok() {
+        return Err(format!("Ya existe: {}", target.display()));
+    }
+    fs::create_dir(&target).map_err(|e| format!("{}: {e}", target.display()))?;
+    Ok(target)
+}
+
+/// Renombra una entrada dentro de su propio directorio, sin sobrescribir.
+/// Acepta archivos, directorios y enlaces simbólicos (no los sigue).
+pub fn rename(source: &Path, new_name: &str) -> Result<PathBuf, String> {
+    validate_new_name(new_name)?;
+    rejects_parent_traversal(source)?;
+    // Comprueba existencia sin seguir enlaces simbólicos.
+    fs::symlink_metadata(source).map_err(|e| format!("{}: {e}", source.display()))?;
+    let parent = source
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .ok_or_else(|| format!("Ruta sin directorio padre: {}", source.display()))?;
+    if source.file_name().is_none() {
+        return Err(format!("Ruta sin nombre: {}", source.display()));
+    }
+    let target = parent.join(new_name);
+    if fs::symlink_metadata(&target).is_ok() {
+        return Err(format!("Ya existe: {}", target.display()));
+    }
+    // `fs::rename` sobre un symlink mueve el enlace, no su objetivo.
+    fs::rename(source, &target)
+        .map_err(|e| format!("{} → {}: {e}", source.display(), target.display()))?;
+    Ok(target)
+}
+
 /// Copia a un fichero temporal hermano y lo renombra sobre el destino: un fallo
 /// a mitad de copia no destruye un destino existente.
 fn copy_safely(from: &Path, to: &Path) -> Result<(), String> {
@@ -537,6 +592,56 @@ mod tests {
             fs::read_to_string(dst.join("src").join("uno.txt")).unwrap(),
             "viejo"
         );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn creates_directory_without_overwriting_or_traversal() {
+        let dir = scratch("mkdir");
+        let created = create_dir(&dir, "nueva").unwrap();
+        assert_eq!(created, dir.join("nueva"));
+        assert!(created.is_dir());
+        assert!(create_dir(&dir, "nueva").is_err());
+        for invalid in ["", " ", ".", "..", "a/b", "a\\b"] {
+            assert!(
+                create_dir(&dir, invalid).is_err(),
+                "debía rechazar {invalid:?}"
+            );
+        }
+        assert!(create_dir(&dir.join("inexistente"), "hija").is_err());
+        fs::create_dir(dir.join("padre")).unwrap();
+        fs::write(dir.join("padre").join("fichero"), "x").unwrap();
+        assert!(create_dir(dir.join("padre").join("fichero").as_path(), "hija").is_err());
+        assert!(dir.join("nueva").is_dir());
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn renames_entries_without_overwriting_or_traversal() {
+        let dir = scratch("rename");
+        let file = dir.join("antes.txt");
+        let sub = dir.join("carpeta");
+        fs::write(&file, "contenido").unwrap();
+        fs::create_dir(&sub).unwrap();
+
+        let renamed = rename(&file, "despues.txt").unwrap();
+        assert_eq!(renamed, dir.join("despues.txt"));
+        assert_eq!(fs::read_to_string(&renamed).unwrap(), "contenido");
+        assert!(!file.exists());
+
+        let renamed_dir = rename(&sub, "otra").unwrap();
+        assert!(renamed_dir.is_dir());
+        assert!(!sub.exists());
+
+        for invalid in ["", "..", ".", "x/y", "x\\y", "despues.txt"] {
+            assert!(
+                rename(&renamed, invalid).is_err(),
+                "debía rechazar {invalid:?}"
+            );
+        }
+        assert!(rename(&dir.join(".."), "fuera").is_err());
+        assert!(rename(&dir.join("inexistente"), "nuevo").is_err());
+        assert_eq!(fs::read_to_string(&renamed).unwrap(), "contenido");
         fs::remove_dir_all(dir).ok();
     }
 }

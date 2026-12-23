@@ -2,14 +2,44 @@
 //! confirmación de operaciones de archivo.
 
 use crate::panel;
-use eframe::egui::{self, Key};
+use eframe::egui::{self, Key, Modifiers, ThemePreference};
+use rc_core::external;
 use rc_core::jobs::{self, JobHandle, JobStatus};
 use rc_core::{AppState, Operation, OperationKind, PanelSide, PlannedAction};
+use std::path::PathBuf;
 
 const COMMAND_LINE_ID: &str = "command-line";
+const PROMPT_TEXT_ID: &str = "prompt-text";
 
 fn command_line_id() -> egui::Id {
     egui::Id::NULL.with(COMMAND_LINE_ID)
+}
+
+fn prompt_text_id() -> egui::Id {
+    egui::Id::NULL.with(PROMPT_TEXT_ID)
+}
+
+/// Detecta una pulsación discreta (sin repetición de tecla mantenida) y consume
+/// el evento para que egui no lo reenvíe ni lo vuelva a procesar en otro passe.
+fn press_once(ui: &mut egui::Ui, modifiers: Modifiers, key: Key) -> bool {
+    let pressed = ui.input(|input| {
+        input.events.iter().any(|event| {
+            matches!(
+                event,
+                egui::Event::Key {
+                    key: k,
+                    pressed: true,
+                    repeat: false,
+                    modifiers: m,
+                    ..
+                } if *k == key && m.matches_logically(modifiers)
+            )
+        })
+    });
+    if pressed {
+        ui.input_mut(|input| input.consume_key(modifiers, key));
+    }
+    pressed
 }
 
 struct PendingOp {
@@ -20,9 +50,21 @@ struct PendingOp {
     allow_overwrite: bool,
 }
 
+enum PromptKind {
+    CreateDir,
+    Rename(PathBuf),
+}
+
+struct Prompt {
+    kind: PromptKind,
+    text: String,
+    error: Option<String>,
+}
+
 pub struct CommanderApp {
     pub state: AppState,
     pending: Option<PendingOp>,
+    prompt: Option<Prompt>,
     job: Option<JobHandle>,
     job_title: String,
 }
@@ -32,6 +74,7 @@ impl CommanderApp {
         Self {
             state,
             pending: None,
+            prompt: None,
             job: None,
             job_title: String::new(),
         }
@@ -39,27 +82,162 @@ impl CommanderApp {
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
-            if ui.button("Archivo").clicked() {
-                self.state.status = String::from("Archivo: propiedades (pendiente)");
-            }
-            if ui.button("Editar").clicked() {
-                self.state.status =
-                    String::from("F5 copiar · F6 mover · F8 borrar · Ctrl+R actualizar");
-            }
-            if ui.button("Comandos").clicked() {
-                self.state.status = String::from("Comandos: escribe cm_… y pulsa Intro");
-            }
-            if ui.button("Opciones").clicked() {
-                self.state.status =
-                    String::from("Opciones: configuración desde RUSTCOMMANDER_CONFIG");
-            }
-            if ui.button("Ayuda").clicked() {
-                self.state.status = format!(
-                    "RustCommander — referencia Total Commander {}",
-                    rc_core::REFERENCE_VERSION
-                );
-            }
+            ui.menu_button("Archivo", |ui| {
+                if ui.button("Crear carpeta (F7)").clicked() {
+                    self.start_create_dir();
+                    ui.close();
+                }
+                if ui.button("Renombrar (F2)").clicked() {
+                    self.start_rename();
+                    ui.close();
+                }
+                ui.separator();
+                if ui.button("Copiar (F5)").clicked() {
+                    self.prepare(OperationKind::Copy);
+                    ui.close();
+                }
+                if ui.button("Mover (F6)").clicked() {
+                    self.prepare(OperationKind::Move);
+                    ui.close();
+                }
+                if ui.button("Borrar (F8)").clicked() {
+                    self.prepare(OperationKind::Delete);
+                    ui.close();
+                }
+                ui.separator();
+                if ui.button("Salir").clicked() {
+                    self.state.quit = true;
+                    ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            });
+            ui.menu_button("Editar", |ui| {
+                if ui.button("Actualizar panel (Ctrl+R)").clicked() {
+                    self.state.refresh_active();
+                    self.state.status = String::from("Panel actualizado");
+                    ui.close();
+                }
+                if ui.button("Cambiar panel (Tab)").clicked() {
+                    self.switch_panel();
+                    ui.close();
+                }
+                ui.separator();
+                if ui.button("Seleccionar todo (Ctrl+A)").clicked() {
+                    self.select_all();
+                    ui.close();
+                }
+                if ui.button("Deseleccionar (Escape)").clicked() {
+                    self.deselect_all();
+                    ui.close();
+                }
+            });
+            ui.menu_button("Comandos", |ui| {
+                ui.label("Escribe un comando y pulsa Intro:");
+                for name in [
+                    "cm_Refresh",
+                    "cm_SwitchPanel",
+                    "cm_SelectNext",
+                    "cm_SelectPrevious",
+                    "cm_SelectAll",
+                    "cm_SelectNone",
+                    "cm_Open",
+                    "cm_Clear",
+                    "cm_Exit",
+                ] {
+                    if ui.button(name).clicked() {
+                        self.state.command_line = name.to_owned();
+                        self.state.status = format!("{name}: pulsa Intro para ejecutar");
+                        ui.close();
+                    }
+                }
+            });
+            ui.menu_button("Opciones", |ui| {
+                ui.label("Tema:");
+                let mut theme = self.state.config.dark_mode;
+                let changed = ui.radio_value(&mut theme, 0, "Claro").clicked()
+                    || ui.radio_value(&mut theme, 1, "Oscuro").clicked()
+                    || ui.radio_value(&mut theme, 2, "Del sistema").clicked();
+                if changed {
+                    self.state.config.dark_mode = theme;
+                    let preference = match theme {
+                        1 => ThemePreference::Dark,
+                        2 => ThemePreference::System,
+                        _ => ThemePreference::Light,
+                    };
+                    ui.ctx().set_theme(preference);
+                    self.state.status = format!(
+                        "Tema: {}",
+                        match theme {
+                            1 => "oscuro",
+                            2 => "del sistema",
+                            _ => "claro",
+                        }
+                    );
+                }
+                ui.separator();
+                ui.label("INI: RUSTCOMMANDER_CONFIG");
+                ui.label("Azul: cursor · Verde: marcados");
+            });
+            ui.menu_button("Ayuda", |ui| {
+                if ui.button("Atajos y comandos").clicked() {
+                    self.state.status = String::from(
+                        "Tab cambia panel · ↑/↓ navega · Insert/Espacio marca · F7 carpeta · F2 renombrar",
+                    );
+                    ui.close();
+                }
+                if ui.button("Acerca de").clicked() {
+                    self.state.status = format!(
+                        "RustCommander 0.1.0 — referencia Total Commander {}",
+                        rc_core::REFERENCE_VERSION
+                    );
+                    ui.close();
+                }
+            });
         });
+    }
+
+    fn switch_panel(&mut self) {
+        self.state.active = self.state.active.other();
+        self.state.status = format!("Panel activo: {:?}", self.state.active);
+    }
+
+    fn select_all(&mut self) {
+        self.state.active_panel_mut().select_all();
+        self.state.status = String::from("Selección marcada: todos");
+    }
+
+    fn deselect_all(&mut self) {
+        self.state.active_panel_mut().deselect_all();
+        self.state.status = String::from("Selección marcada borrada");
+    }
+
+    fn start_create_dir(&mut self) {
+        if self.pending.is_some() || self.job.is_some() {
+            self.state.status = String::from("Cierra el diálogo u operación en curso primero");
+            return;
+        }
+        self.prompt = Some(Prompt {
+            kind: PromptKind::CreateDir,
+            text: String::new(),
+            error: None,
+        });
+    }
+
+    fn start_rename(&mut self) {
+        if self.pending.is_some() || self.job.is_some() {
+            self.state.status = String::from("Cierra el diálogo u operación en curso primero");
+            return;
+        }
+        let selected = self.state.active_panel().selected_entry().cloned();
+        match selected {
+            Some(entry) if entry.name != ".." => {
+                self.prompt = Some(Prompt {
+                    kind: PromptKind::Rename(entry.path),
+                    text: entry.name,
+                    error: None,
+                });
+            }
+            _ => self.state.status = String::from("Selecciona un elemento para renombrar"),
+        }
     }
 
     fn prepare(&mut self, kind: OperationKind) {
@@ -89,51 +267,41 @@ impl CommanderApp {
         }
     }
 
+    /// Abre un archivo con la aplicación asociada del sistema, sin shell.
+    fn open_external(&mut self, path: PathBuf) {
+        match external::open_command(&path) {
+            Ok(mut command) => match command.spawn() {
+                Ok(_) => self.state.status = format!("Abierto externamente: {}", path.display()),
+                Err(e) => self.state.status = format!("No se pudo abrir {}: {e}", path.display()),
+            },
+            Err(e) => self.state.status = e,
+        }
+    }
+
     /// Ejecuta la línea de comandos y devuelve el foco a los paneles.
     fn submit_command_line(&mut self, ui: &mut egui::Ui) {
         let line = std::mem::take(&mut self.state.command_line);
         if let Some(command) = rc_core::commands::parse(&line) {
             let exit = matches!(command, rc_core::Command::Exit);
-            self.state.run_command(&command);
+            let to_open = self.state.run_command(&command);
             if exit {
                 ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+            if let Some(path) = to_open {
+                self.open_external(path);
             }
         }
         ui.memory_mut(|m| m.surrender_focus(command_line_id()));
     }
 
     fn shortcuts(&mut self, ui: &mut egui::Ui) {
-        if self.pending.is_some() || self.job.is_some() {
+        if self.pending.is_some() || self.prompt.is_some() || self.job.is_some() {
             // Mientras hay un diálogo o una operación en curso no se procesan atajos.
             return;
         }
         let editing = ui.memory(|m| m.focused()) == Some(command_line_id());
-        let mut enter = false;
-        let mut escape = false;
-        let mut refresh = false;
-        let mut activate = false;
-        let mut switch = false;
-        let mut step = 0i32;
-        let mut copy = false;
-        let mut move_key = false;
-        let mut delete = false;
-
-        ui.input(|input| {
-            enter = input.key_pressed(Key::Enter);
-            escape = input.key_pressed(Key::Escape);
-            refresh = input.key_pressed(Key::R) && input.modifiers.ctrl;
-            activate = input.key_pressed(Key::Enter);
-            switch = input.key_pressed(Key::Tab);
-            copy = input.key_pressed(Key::F5);
-            move_key = input.key_pressed(Key::F6);
-            delete = input.key_pressed(Key::F8);
-            if input.key_pressed(Key::ArrowDown) {
-                step += 1;
-            }
-            if input.key_pressed(Key::ArrowUp) {
-                step -= 1;
-            }
-        });
+        let escape = press_once(ui, Modifiers::NONE, Key::Escape);
+        let enter = press_once(ui, Modifiers::NONE, Key::Enter);
 
         // Al escribir en la línea de comandos, solo Intro/Escape actúan:
         // ninguna tecla de navegación u operación se dispara por accidente.
@@ -147,15 +315,55 @@ impl CommanderApp {
             return;
         }
 
+        let refresh = press_once(ui, Modifiers::CTRL, Key::R);
+        let select_all = press_once(ui, Modifiers::CTRL, Key::A);
+        // Combinaciones con modificador antes que las simples: `consume_key`
+        // ignora Shift/Alt extra al comparar.
+        let rename =
+            press_once(ui, Modifiers::SHIFT, Key::F6) || press_once(ui, Modifiers::NONE, Key::F2);
+        let switch = press_once(ui, Modifiers::NONE, Key::Tab);
+        let copy = press_once(ui, Modifiers::NONE, Key::F5);
+        let move_key = press_once(ui, Modifiers::NONE, Key::F6);
+        let delete = press_once(ui, Modifiers::NONE, Key::F8);
+        let create_dir = press_once(ui, Modifiers::NONE, Key::F7);
+        let toggle_mark = press_once(ui, Modifiers::NONE, Key::Insert)
+            || press_once(ui, Modifiers::NONE, Key::Space);
+        let mut step = 0i32;
+        ui.input(|input| {
+            // Las flechas sí admiten repetición para recorrer listas largas.
+            if input.key_pressed(Key::ArrowDown) {
+                step += 1;
+            }
+            if input.key_pressed(Key::ArrowUp) {
+                step -= 1;
+            }
+        });
+
+        if escape {
+            self.deselect_all();
+        }
         if refresh {
             self.state.refresh_active();
             self.state.status = String::from("Panel actualizado");
         }
         if switch {
-            self.state.active = self.state.active.other();
+            self.switch_panel();
         }
+        // Las flechas de este frame actúan sobre el panel activo tras el Tab.
         if step != 0 {
             self.state.move_selection(step);
+        }
+        if toggle_mark {
+            self.state.active_panel_mut().toggle_mark();
+        }
+        if select_all {
+            self.select_all();
+        }
+        if create_dir {
+            self.start_create_dir();
+        }
+        if rename {
+            self.start_rename();
         }
         if copy {
             self.prepare(OperationKind::Copy);
@@ -166,11 +374,92 @@ impl CommanderApp {
         if delete {
             self.prepare(OperationKind::Delete);
         }
-        if activate {
+        if enter {
             if self.state.command_line.trim().is_empty() {
-                self.state.activate_selected();
+                if let Some(path) = self.state.activate_selected() {
+                    self.open_external(path);
+                }
             } else {
                 self.submit_command_line(ui);
+            }
+        }
+    }
+
+    /// Diálogo para crear carpeta (F7) o renombrar (F2 / Shift+F6).
+    fn prompt_dialog(&mut self, ui: &mut egui::Ui) {
+        let Some(prompt) = self.prompt.as_mut() else {
+            return;
+        };
+        let title = match prompt.kind {
+            PromptKind::CreateDir => "Crear carpeta (F7)",
+            PromptKind::Rename(_) => "Renombrar (F2)",
+        };
+        let label = match prompt.kind {
+            PromptKind::CreateDir => "Nombre de la nueva carpeta:",
+            PromptKind::Rename(_) => "Nuevo nombre:",
+        };
+        let mut accept = false;
+        let mut cancel = false;
+        egui::Window::new(title)
+            .collapsible(false)
+            .resizable(false)
+            .show(ui.ctx(), |ui| {
+                ui.memory_mut(|m| m.request_focus(prompt_text_id()));
+                ui.label(label);
+                let response = ui.add_sized(
+                    [220.0, 20.0],
+                    egui::TextEdit::singleline(&mut prompt.text).id(prompt_text_id()),
+                );
+                if let Some(error) = &prompt.error {
+                    ui.colored_label(egui::Color32::RED, error);
+                }
+                let enter = response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+                cancel = ui.input(|i| i.key_pressed(Key::Escape));
+                ui.horizontal(|ui| {
+                    accept = ui.button("Aceptar").clicked() || enter;
+                    cancel |= ui.button("Cancelar").clicked();
+                });
+            });
+
+        if cancel {
+            ui.memory_mut(|m| m.surrender_focus(prompt_text_id()));
+            self.prompt = None;
+            self.state.status = String::from("Diálogo cancelado");
+            return;
+        }
+        if !accept {
+            return;
+        }
+        let Some(prompt) = self.prompt.take() else {
+            return;
+        };
+        let rename_source = match prompt.kind {
+            PromptKind::CreateDir => None,
+            PromptKind::Rename(source) => Some(source),
+        };
+        let result = match &rename_source {
+            Some(source) => rc_core::ops::rename(source, &prompt.text)
+                .map(|renamed| format!("Renombrado a: {}", renamed.display())),
+            None => rc_core::ops::create_dir(&self.state.active_panel().path, &prompt.text)
+                .map(|created| format!("Carpeta creada: {}", created.display())),
+        };
+        match result {
+            Ok(message) => {
+                ui.memory_mut(|m| m.surrender_focus(prompt_text_id()));
+                self.state.refresh_active();
+                self.state.status = message;
+            }
+            Err(error) => {
+                self.state.status = error.clone();
+                let kind = match rename_source {
+                    Some(source) => PromptKind::Rename(source),
+                    None => PromptKind::CreateDir,
+                };
+                self.prompt = Some(Prompt {
+                    kind,
+                    text: prompt.text,
+                    error: Some(error),
+                });
             }
         }
     }
@@ -362,13 +651,17 @@ impl eframe::App for CommanderApp {
             })
             .inner;
         // El clic de selección activa el panel correspondiente para los atajos.
-        if clicked.0 {
+        if clicked.0.row_clicked {
             self.state.active = PanelSide::Left;
-        } else if clicked.1 {
+        } else if clicked.1.row_clicked {
             self.state.active = PanelSide::Right;
+        }
+        if let Some(path) = clicked.0.opened_file.or(clicked.1.opened_file) {
+            self.open_external(path);
         }
 
         self.shortcuts(ui);
+        self.prompt_dialog(ui);
         self.confirm_dialog(ui);
         self.poll_job(ui);
     }

@@ -21,24 +21,38 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
 
 ## Outputs
 
-- GUI: menú, dos paneles ordenados (directorios primero), línea de comandos y
-  barra de estado; `Tab` cambia de panel, `↑/↓` selecciona, `Intro`/doble clic
-  navega, el clic de selección activa el panel y `Ctrl+R` recarga. Mientras la
-  línea de comandos tiene foco solo actúan `Intro` (ejecuta comando) y `Escape`.
+- GUI: menú desplegable (Archivo, Editar, Comandos, Opciones, Ayuda), dos paneles
+  ordenados (directorios primero) con columnas `Nombre`, `Ext`, `Tamaño` y `Fecha`
+  (UTC `AAAA-MM-DD HH:MM`) alineadas en un mismo viewport y ordenables por clic,
+  línea de comandos y barra de estado. `Tab` cambia de panel sin repetición de
+  tecla; `↑/↓` mueve el cursor, `Intro`/doble clic navega o abre externamente, el
+  clic de selección activa el panel y `Ctrl+R` recarga. El cursor del panel activo
+  se pinta azul (gris en el inactivo) y los elementos marcados verde, sin
+  asteriscos. Mientras la línea de comandos tiene foco solo actúan `Intro`
+  (ejecuta comando) y `Escape`.
   `F5`/`F6`/`F8` preparan copiar/mover/borrar con confirmación; rechazan `..`,
   alias origen-destino y destino descendiente, y exigen confirmación explícita
   para sobrescribir ([ADR-0002](../decisions/0002-ops-safety.md)).
   El plan confirmado se ejecuta en un hilo dedicado, con ventana de progreso por
   acción y botón `Cancelar` ([ADR-0003](../decisions/0003-async-ops.md)).
-  Comportamiento verificado en dominio, no visualmente en GUI.
+  `F7` crea una carpeta y `F2`/`Shift+F6` renombra la entrada bajo el cursor tras
+  confirmar un diálogo de nombre, sin sobrescribir destinos existentes.
+  `Insert`/`Espacio` marcan o desmarcan la fila bajo el cursor (en verde) y
+  avanzan al siguiente, `Ctrl+A` marca todas y `Escape` desmarca (fuera de la
+  línea de comandos); `..` nunca se marca ni es fuente, y
+  `F5`/`F6`/`F8` operan sobre los elementos marcados. `Enter`/doble clic sobre un
+  archivo lo abre con el asociador del sistema (`xdg-open`/`open`/`cmd /C start`)
+  sin interpolación de shell. Comportamiento verificado en dominio y parcialmente
+  en GUI (X11: diálogos de crear carpeta/renombrar y marcas).
 - `--version`: una línea con la versión del port y la del original.
 - `--rt-string`: el texto del recurso o `<sin texto>` si el ID no existe.
 - `--list`: `nombre\t.size` por entrada, ordenado como en Total Commander.
 - `--config`: `FontQuality=… FontQualityMenu=… DpiPerScreen=… DarkMode=…` con los
   valores acotados como en el original (`FontQuality` en `[-1, 6]`).
 - GUI: `DarkMode` 0/1/2 aplica tema claro/oscuro/del sistema. `cm_Refresh`,
-  `cm_SwitchPanel`, `cm_SelectNext`, `cm_SelectPrevious`, `cm_Open`, `cm_Clear`
-  y `cm_Exit` muestran su efecto en la barra de estado.
+  `cm_SwitchPanel`, `cm_SelectNext`, `cm_SelectPrevious`, `cm_SelectAll`,
+  `cm_SelectNone`, `cm_Open`, `cm_Clear` y `cm_Exit` muestran su efecto en la barra
+  de estado.
 - Si ya hay una instancia viva, el segundo proceso imprime la ruta del bloqueo
   y termina sin abrir ventana.
 
@@ -50,6 +64,11 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
 - `F5`/`F6`/`F8` rechazan `..`, identidad/alias origen-destino y destino dentro
   del origen con un mensaje en la barra de estado; los fallos parciales informan
   del número de acciones fallidas y del primer error.
+- Crear carpeta y renombrar rechazan nombres vacíos, `.`, `..`, separadores de ruta
+  y destinos existentes sin sobrescribir; el error se muestra en el diálogo y en la
+  barra de estado.
+- Si el asociador del sistema falta o falla al abrir un archivo, el error se
+  muestra en la barra de estado sin afectar a los paneles.
 
 ## Out of scope
 

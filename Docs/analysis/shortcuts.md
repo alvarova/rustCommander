@@ -131,29 +131,36 @@ Estado real del port: [STATUS](../project/STATUS.md) y
 | Ctrl+SHIFT+F | Disconnect current FTP connection |
 | Ctrl+N | New FTP connection |
 
-## Cobertura real en RustCommander (2026-12-22)
+## Cobertura real en RustCommander (2026-12-23)
 
 Implementado en `rustcommander/crates/rc-ui/src/app.rs` (un subconjunto):
 
 | Atajo | Comportamiento en el port |
 |---|---|
-| F5 | Prepara copiar con confirmación |
+| F2 / Shift+F6 | Abre diálogo para renombrar la entrada bajo el cursor (sin sobrescribir) |
+| F5 | Prepara copiar con confirmación (sobre elementos marcados o el cursor) |
 | F6 | Prepara mover con confirmación |
+| F7 | Abre diálogo para crear carpeta (sin sobrescribir) |
 | F8 | Prepara borrar con confirmación |
 | Ctrl+R | Recarga el panel activo |
+| Ctrl+A | Marca todas las entradas excepto `..` |
 | Tab | Cambia de panel |
 | ↑ / ↓ | Mueve la selección de forma circular |
-| Enter | Navega/activa selección si la línea de comandos está vacía; si no, ejecuta comando `cm_*`/`em_*` |
-| Escape | Abandona el foco de la línea de comandos |
-| Clic / doble clic | Selecciona (y activa el panel); doble clic entra en directorio |
+| Insert / Espacio | Marca o desmarca en verde la fila bajo el cursor y avanza al siguiente |
+| Enter | Navega si es directorio o abre externamente si es archivo; si la línea de comandos no está vacía, ejecuta `cm_*`/`em_*` |
+| Escape | Abandona el foco de la línea de comandos; fuera de ella, desmarca la selección |
+| Clic / doble clic | Selecciona (y activa el panel); doble clic entra en directorio o abre un archivo externamente |
 
-**No implementados:** el resto de las tablas (F1–F4, F7, F9–F10, Alt+F*, Shift+F*,
-Ctrl+F*, Ctrl+Num/Alt+Num, Num±/*//, Insert, Espacio, Ctrl+A/B/L/M/N/P/Q/S/T/U/W/Z,
-Ctrl+Tab, Ctrl+Alt+Letra, FTP). Las órdenes `cm_*` soportadas se listan en
+**No implementados:** el resto de las tablas (F1–F4, F9–F10, Alt+F*, otros Shift+F*,
+Ctrl+F*, Ctrl+Num/Alt+Num, Num±/*//, Ctrl+B/L/M/N/P/Q/S/T/U/W/Z, Ctrl+Tab,
+Ctrl+Alt+Letra, FTP). Las órdenes `cm_*` soportadas se listan en
 [commands.rs](../../rustcommander/crates/rc-core/src/commands.rs) y en
 [SPEC](../spec/SPEC.md).
 
-Nota: la lógica de teclado compila y los tests de dominio pasan, pero el
-comportamiento visual de los atajos no pudo verificarse en GUI en este entorno
-(sin compositor Wayland ni captura de pantalla autorizada); ver
-[evidencia](verification/rc-001-004-2026-12-22.md).
+Nota: la lógica de teclado compila y los tests de dominio pasan; en X11 se
+verificaron visualmente `Tab` (sin repetición), `↑/↓`, `Insert`/`Espacio` (marca
+en verde y avance), `Escape` (desmarcar y cerrar menús), los menús desplegables y
+las cuatro columnas alineadas. La creación/renombrado efectivos, la confirmación
+de sobrescritura, el progreso y la apertura externa siguen sin verificación visual
+en GUI; ver [STATUS](../project/STATUS.md) y
+[evidencia RC-008](verification/rc-008-2026-12-23.md).

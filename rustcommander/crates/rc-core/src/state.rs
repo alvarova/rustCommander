@@ -2,6 +2,7 @@
 
 use crate::config::Config;
 use crate::fs::{Entry, SortMode, read_directory};
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -24,7 +25,10 @@ impl PanelSide {
 pub struct PanelState {
     pub path: PathBuf,
     pub entries: Vec<Entry>,
+    /// Fila bajo el cursor (navegación con ↑/↓).
     pub selected: Option<usize>,
+    /// Índices marcados con Insert/Espacio para operaciones sobre varios elementos.
+    pub marked: BTreeSet<usize>,
     pub sort: SortMode,
     pub error: Option<String>,
 }
@@ -44,11 +48,13 @@ impl PanelState {
             Ok(entries) => {
                 self.entries = entries;
                 self.selected = None;
+                self.marked.clear();
                 self.error = None;
             }
             Err(e) => {
                 self.entries.clear();
                 self.selected = None;
+                self.marked.clear();
                 self.error = Some(e.to_string());
             }
         }
@@ -61,6 +67,74 @@ impl PanelState {
 
     pub fn selected_entry(&self) -> Option<&Entry> {
         self.selected.and_then(|i| self.entries.get(i))
+    }
+
+    fn is_parent_entry(&self, index: usize) -> bool {
+        self.entries
+            .get(index)
+            .is_some_and(|entry| entry.name == "..")
+    }
+
+    /// Marca o desmarca la fila bajo el cursor y avanza al siguiente elemento,
+    /// como `Insert`/`Espacio` en Total Commander; `..` nunca se marca.
+    /// Devuelve `true` si la fila quedó marcada.
+    pub fn toggle_mark(&mut self) -> bool {
+        let marked = match self.selected {
+            Some(index) if !self.is_parent_entry(index) && index < self.entries.len() => {
+                if self.marked.contains(&index) {
+                    self.marked.remove(&index);
+                    false
+                } else {
+                    self.marked.insert(index);
+                    true
+                }
+            }
+            _ => false,
+        };
+        self.move_cursor(1);
+        marked
+    }
+
+    /// Mueve el cursor de forma circular dentro del panel.
+    pub fn move_cursor(&mut self, step: i32) {
+        let len = self.entries.len();
+        if len > 0 {
+            let current = self.selected.unwrap_or(0) as i32;
+            self.selected = Some((current + step).rem_euclid(len as i32) as usize);
+        }
+    }
+
+    pub fn is_marked(&self, index: usize) -> bool {
+        self.marked.contains(&index)
+    }
+
+    /// Marca todas las entradas excepto `..`.
+    pub fn select_all(&mut self) {
+        self.marked = (0..self.entries.len())
+            .filter(|&i| !self.is_parent_entry(i))
+            .collect();
+    }
+
+    pub fn deselect_all(&mut self) {
+        self.marked.clear();
+    }
+
+    /// Fuentes para copiar/mover/borrar: los elementos marcados si los hay, o la
+    /// entrada bajo el cursor. `..` nunca es fuente.
+    pub fn operation_sources(&self) -> Vec<PathBuf> {
+        if !self.marked.is_empty() {
+            return self
+                .marked
+                .iter()
+                .filter(|&&i| !self.is_parent_entry(i))
+                .filter_map(|&i| self.entries.get(i))
+                .map(|e| e.path.clone())
+                .collect();
+        }
+        self.selected_entry()
+            .filter(|e| e.name != "..")
+            .map(|e| vec![e.path.clone()])
+            .unwrap_or_default()
     }
 }
 
@@ -112,22 +186,24 @@ impl AppState {
         }
     }
 
-    /// Doble clic / Intro sobre una entrada: entra en el directorio o selecciona.
-    pub fn activate_selected(&mut self) {
+    /// Doble clic / Intro sobre una entrada: entra en el directorio o devuelve
+    /// la ruta del archivo que la UI debe abrir con la aplicación externa.
+    pub fn activate_selected(&mut self) -> Option<PathBuf> {
         let side = self.active;
         let entry = self.active_panel().selected_entry().cloned();
-        if let Some(entry) = entry {
-            let target = entry.path.clone();
+        let entry = entry?;
+        let target = entry.path.clone();
+        if entry.kind == crate::EntryKind::Directory {
             let panel = match side {
                 PanelSide::Left => &mut self.left,
                 PanelSide::Right => &mut self.right,
             };
-            if entry.kind == crate::EntryKind::Directory {
-                panel.navigate(target);
-                self.status = panel.path.to_string_lossy().into_owned();
-            } else {
-                self.status = format!("Seleccionado: {}", entry.name);
-            }
+            panel.navigate(target);
+            self.status = panel.path.to_string_lossy().into_owned();
+            None
+        } else {
+            self.status = format!("Abriendo externamente: {}", entry.name);
+            Some(target)
         }
     }
 
@@ -135,12 +211,11 @@ impl AppState {
         self.active_panel_mut().refresh();
     }
 
-    /// Prepara una operación con la selección del panel activo y el directorio
-    /// del panel contrario, como hace Total Commander con F5/F6/F8.
+    /// Prepara una operación con la selección (marcada o cursor) del panel activo
+    /// y el directorio del panel contrario, como hace Total Commander con F5/F6/F8.
     pub fn prepare_operation(&self, kind: crate::OperationKind) -> Option<crate::Operation> {
-        let entry = self.active_panel().selected_entry()?;
-        // `..` solo navega: nunca puede ser fuente de copiar/mover/borrar.
-        if entry.name == ".." {
+        let sources = self.active_panel().operation_sources();
+        if sources.is_empty() {
             return None;
         }
         let destination = match self.active {
@@ -149,23 +224,19 @@ impl AppState {
         };
         Some(crate::Operation {
             kind,
-            sources: vec![entry.path.clone()],
+            sources,
             destination,
         })
     }
 
     /// Mueve la selección del panel activo de forma circular.
     pub fn move_selection(&mut self, step: i32) {
-        let panel = self.active_panel_mut();
-        let len = panel.entries.len();
-        if len > 0 {
-            let current = panel.selected.unwrap_or(0) as i32;
-            panel.selected = Some((current + step).rem_euclid(len as i32) as usize);
-        }
+        self.active_panel_mut().move_cursor(step);
     }
 
-    /// Ejecuta un comando `cm_*` ya analizado.
-    pub fn run_command(&mut self, command: &crate::Command) {
+    /// Ejecuta un comando `cm_*` ya analizado; devuelve la ruta a abrir
+    /// externamente si `cm_Open` recayó sobre un archivo.
+    pub fn run_command(&mut self, command: &crate::Command) -> Option<PathBuf> {
         use crate::Command;
         match command {
             Command::Refresh => {
@@ -178,13 +249,22 @@ impl AppState {
             }
             Command::SelectNext => self.move_selection(1),
             Command::SelectPrevious => self.move_selection(-1),
-            Command::Open => self.activate_selected(),
+            Command::Open => return self.activate_selected(),
+            Command::SelectAll => {
+                self.active_panel_mut().select_all();
+                self.status = String::from("cm_SelectAll: selección marcada");
+            }
+            Command::SelectNone => {
+                self.active_panel_mut().deselect_all();
+                self.status = String::from("cm_SelectNone: selección borrada");
+            }
             Command::Clear => self.command_line.clear(),
             Command::Exit => self.quit = true,
             Command::Unknown(name) => {
                 self.status = format!("Comando no implementado: {name}");
             }
         }
+        None
     }
 }
 
@@ -259,6 +339,103 @@ mod tests {
         let op = app.prepare_operation(crate::OperationKind::Copy).unwrap();
         assert_eq!(op.destination, right);
         assert_eq!(op.sources, vec![left.join("a.txt")]);
+        std::fs::remove_dir_all(base).ok();
+    }
+
+    #[test]
+    fn multiselection_drives_operations_and_never_marks_parent() {
+        let base = std::env::temp_dir().join(format!(
+            "rc-multi-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let left = base.join("izq");
+        let right = base.join("der");
+        std::fs::create_dir_all(&left).unwrap();
+        std::fs::create_dir_all(&right).unwrap();
+        for name in ["a.txt", "b.txt", "c.txt"] {
+            std::fs::write(left.join(name), name).unwrap();
+        }
+        let mut app = AppState::new(left.clone(), right.clone());
+        app.left.selected = Some(0); // `..`
+        assert!(!app.left.toggle_mark());
+        assert!(app.left.marked.is_empty());
+
+        let a = app
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "a.txt")
+            .unwrap();
+        let c = app
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "c.txt")
+            .unwrap();
+        app.left.selected = Some(a);
+        assert!(app.left.toggle_mark());
+        assert_eq!(app.left.selected, Some(a + 1));
+        app.left.selected = Some(c);
+        assert!(app.left.toggle_mark());
+        assert_eq!(app.left.marked.len(), 2);
+        assert!(app.left.is_marked(a) && app.left.is_marked(c));
+
+        let op = app.prepare_operation(crate::OperationKind::Copy).unwrap();
+        assert_eq!(op.sources, vec![left.join("a.txt"), left.join("c.txt")]);
+        assert_eq!(op.destination, right);
+
+        app.left.selected = Some(a);
+        assert!(!app.left.toggle_mark());
+        assert_eq!(app.left.marked.len(), 1);
+
+        app.run_command(&crate::Command::SelectAll);
+        assert_eq!(app.left.marked.len(), 3);
+        assert!(!app.left.is_marked(0));
+        app.run_command(&crate::Command::SelectNone);
+        assert!(app.left.marked.is_empty());
+        app.left.refresh();
+        assert!(app.left.marked.is_empty());
+        std::fs::remove_dir_all(base).ok();
+    }
+
+    #[test]
+    fn activate_selected_opens_files_externally_and_navigates_directories() {
+        let base = std::env::temp_dir().join(format!(
+            "rc-open-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let left = base.join("izq");
+        std::fs::create_dir_all(left.join("sub")).unwrap();
+        std::fs::write(left.join("a.txt"), "a").unwrap();
+        let mut app = AppState::new(left.clone(), std::env::temp_dir());
+
+        let file_idx = app
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "a.txt")
+            .unwrap();
+        app.left.selected = Some(file_idx);
+        assert_eq!(app.activate_selected(), Some(left.join("a.txt")));
+        assert!(app.status.contains("Abriendo externamente"));
+
+        let dir_idx = app
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "sub")
+            .unwrap();
+        app.left.selected = Some(dir_idx);
+        assert_eq!(app.activate_selected(), None);
+        assert_eq!(app.left.path, left.join("sub"));
         std::fs::remove_dir_all(base).ok();
     }
 }

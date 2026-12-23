@@ -52,6 +52,48 @@ impl Entry {
             _ => format!("{:.1} M", self.size as f64 / (1024.0 * 1024.0)),
         }
     }
+
+    /// Extensión del nombre, sin punto, o cadena vacía.
+    pub fn extension(&self) -> String {
+        Path::new(&self.name)
+            .extension()
+            .and_then(|ext| ext.to_str())
+            .unwrap_or("")
+            .to_owned()
+    }
+
+    /// Fecha de modificación en UTC (`AAAA-MM-DD HH:MM`), o `—` si no está disponible.
+    pub fn display_modified(&self) -> String {
+        format_modified(self.modified)
+    }
+}
+
+/// Convierte `SystemTime` a `AAAA-MM-DD HH:MM` en UTC sin dependencias externas.
+pub fn format_modified(time: Option<SystemTime>) -> String {
+    let Some(time) = time else {
+        return "—".to_owned();
+    };
+    let Ok(duration) = time.duration_since(SystemTime::UNIX_EPOCH) else {
+        return "—".to_owned();
+    };
+    let secs = duration.as_secs();
+    let days = (secs / 86_400) as i64;
+    let time_of_day = secs % 86_400;
+    let hour = time_of_day / 3_600;
+    let minute = (time_of_day % 3_600) / 60;
+
+    // Algoritmo civil-from-days (Howard Hinnant), válido para fechas prolepticas.
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = (z - era * 146_097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe as i64 + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = if m <= 2 { y + 1 } else { y };
+    format!("{year:04}-{m:02}-{d:02} {hour:02}:{minute:02}")
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -120,5 +162,28 @@ mod tests {
         let e = Entry::from_path(here).unwrap();
         assert_eq!(e.kind, EntryKind::Directory);
         assert_eq!(e.display_size(), "<DIR>");
+    }
+
+    #[test]
+    fn formats_extension_and_modified_utc() {
+        assert_eq!(
+            format_modified(Some(SystemTime::UNIX_EPOCH)),
+            "1970-01-01 00:00"
+        );
+        assert_eq!(
+            format_modified(Some(
+                SystemTime::UNIX_EPOCH + std::time::Duration::from_secs(86_400 * 20_000 + 3_661)
+            )),
+            "2024-10-04 01:01"
+        );
+        assert_eq!(format_modified(None), "—");
+        let entry = Entry {
+            name: "nota.txt".into(),
+            path: PathBuf::from("nota.txt"),
+            kind: EntryKind::File,
+            size: 12,
+            modified: None,
+        };
+        assert_eq!(entry.extension(), "txt");
     }
 }
