@@ -70,7 +70,7 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
   INI explícito aplica tema claro/oscuro/del sistema. Título propio con arrastre,
   minimizar, maximizar y cerrar. Toolbar y footer conectan crear/copiar/mover/
   borrar/recargar con las acciones existentes; `F10` cierra la ventana.
-  Buscar, Terminal, Dividir/Intercambiar, `F3 Ver` y `F4 Editar` no están
+  Buscar, Dividir/Intercambiar, `F3 Ver` y `F4 Editar` no están
   implementados: sus controles permanecen deshabilitados. `cm_Refresh`,
   `cm_SwitchPanel`, `cm_SelectNext`, `cm_SelectPrevious`, `cm_SelectAll`,
   `cm_SelectNone`, `cm_Open`, `cm_Clear` y `cm_Exit` muestran su efecto en la barra
@@ -117,6 +117,16 @@ elemento del grupo que parte de la fila bajo el cursor en la dirección del
 salto (1 fila o la página visible) y mueven el cursor; Shift+Fin/Inicio
 alternan desde el cursor hasta el último/primer elemento y llevan el cursor
 allí; `..` nunca se marca.
+Al cargar o recargar un panel, el cursor queda en la primera fila. La caja de
+ruta superior de cada panel es editable: Enter navega a la ruta escrita si es
+un directorio existente (si no, muestra error sin navegar) y Escape cancela;
+mientras se edita, los atajos de panel no actúan.
+El botón Terminal abre/cierra un tercer panel con la shell del sistema sobre
+un PTY en el directorio del panel activo al abrir. Una barra horizontal sobre
+la línea de comandos permite desplazar los tres paneles. Tab (sin modificadores)
+cicla izquierdo → derecho → terminal → izquierdo y revela el panel activo;
+sin terminal, alterna los dos paneles de archivos. La emulación VT es parcial,
+no garantiza compatibilidad con todas las aplicaciones de pantalla completa.
 Backspace/Ctrl+Backspace suben al padre/raíz. Ctrl+U intercambia
 rutas y Ctrl+←/→ replica la ruta activa en el otro panel. F2/Ctrl+R recargan.
 Ctrl+F3/F4/F5/F6 ordenan por nombre/extensión/fecha/tamaño. + y - abren una

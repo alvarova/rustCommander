@@ -4,9 +4,11 @@ Fecha de la última validación de aplicación: **2026-12-28** (base `1e4b944` +
 RC-015 y la iteración de RC-005 en
 `alvarova/fix/marked-commander-shortcuts`).
 Evidencia actual:
+[spec-check-1798469378.md](../analysis/verification/spec-check-1798469378.md),
+[rc-016-2026-12-28.md](../analysis/verification/rc-016-2026-12-28.md),
 [rc-005-2026-12-28.md](../analysis/verification/rc-005-2026-12-28.md),
 [rc-015-2026-12-28.md](../analysis/verification/rc-015-2026-12-28.md) y
-[spec-check-1798465793.md](../analysis/verification/spec-check-1798465793.md).
+[spec-check-1798468333.md](../analysis/verification/spec-check-1798468333.md).
 Validación anterior:
 [rc-013-2026-12-23.md](../analysis/verification/rc-013-2026-12-23.md) y
 [spec-check-1798036597.md](../analysis/verification/spec-check-1798036597.md).
@@ -51,6 +53,7 @@ actualización y se da por cerrada.
 | `cargo run -p rc-verify --locked --offline -- spec-check` | OK — 2/2 casos aprobados |
 | `python3 Docs/development/check_docs.py` (desde raíz) | OK |
 | RC-015 (2026-12-28): test workspace, fmt, Clippy, build y spec-check | OK — `rc-core`: 31/31; `rc-ui`: 22/22 (1 test nuevo de PgUp/PgDn) |
+| RC-016 (2026-12-28): test workspace, fmt, Clippy, build y spec-check | OK — core 33/33, UI 40/40; spec 2/2 |
 | RC-005 iteración (2026-12-28): ídem | OK — `rc-core`: 32/32; `rc-ui`: 31/31 (9 tests UI nuevos: Shift+selección —flecha/Pg/Fin/Inicio— y teclas º) |
 
 Nota de entorno: `cargo` requiere anteponer `$HOME/.cargo/bin` al `PATH` del shell.
@@ -81,6 +84,10 @@ egui headless. No se ejecutaron operaciones destructivas.
 
 ## Cambios de esta iteración
 
+- RC-016 (implementada, sin commit): cursor inicial en primera fila, ruta
+  editable por panel y terminal PTY integrada a la derecha, con barra horizontal,
+  Tab cíclico y cierre mediante el mismo botón. Validación headless; cotejo
+  visual nativo pendiente. Ver [evidencia RC-016](../analysis/verification/rc-016-2026-12-28.md).
 - RC-005 (iteración): Shift+↑/↓, Shift+PgUp/PgDn y Shift+Inicio/Fin alternan
   por elemento la marca del grupo que parte del cursor en la dirección del
   salto y mueven el cursor (`..` exento, clamp RC-011); tests UI nuevos para

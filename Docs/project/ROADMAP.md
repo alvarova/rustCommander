@@ -26,6 +26,7 @@ actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.
 | [RC-012](tasks/RC-012.md) | P1 | Completada (11 pruebas nuevas) | Aislar teclado/estado por panel | Secuencia 10/5 correcta, eventos ordenados, foco y estados independientes |
 | [RC-013](tasks/RC-013.md) | P1 | Completada (47 tests y cotejo X11; revisión del usuario pendiente) | Aplicar estética de referencia | Piel grafito fiel, temas, toolbar/footer reales y regresiones preservadas |
 | [RC-015](tasks/RC-015.md) | P1 | Implementada en esta rama (headless; cotejo visual pendiente) | Avanzar/retroceder página (PgUp/PgDn) y auditoría de teclas º | PgUp/PgDn saltan una página visible del panel activo con clamp y panel inactivo intacto; auditoría º registrada en evidencia |
+| [RC-016](tasks/RC-016.md) | P1 | Implementada en código (validación nativa pendiente) | Cursor inicial, ruta editable y pane de terminal | Cursor en la primera fila al cargar; ruta ingresable por panel; tercer pane terminal con Tab cíclico y scroll inferior |
 
 ## Cómo tomar una tarea
 

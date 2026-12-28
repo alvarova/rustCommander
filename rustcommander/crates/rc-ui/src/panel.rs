@@ -23,6 +23,15 @@ pub(crate) fn row_test_id(side: PanelSide, index: usize) -> egui::Id {
     egui::Id::unique(format!("test-row-{side:?}-{index}"))
 }
 
+pub(crate) fn path_input_id(side: PanelSide) -> egui::Id {
+    egui::Id::NULL.with(format!("path-input-{side:?}"))
+}
+
+#[cfg(test)]
+pub(crate) fn path_test_id(side: PanelSide) -> egui::Id {
+    egui::Id::unique(format!("test-path-{side:?}"))
+}
+
 fn columns(rect: Rect) -> [Rect; 3] {
     let size_x = rect.right() - 190.0;
     let date_x = rect.right() - 108.0;
@@ -171,17 +180,54 @@ pub fn draw(
                     egui::StrokeKind::Inside,
                 );
                 let text_rect = Rect::from_min_max(
-                    rect.min + egui::vec2(10.0, 0.0),
-                    rect.max - egui::vec2(30.0, 0.0),
+                    rect.min + egui::vec2(10.0, 4.0),
+                    rect.max - egui::vec2(30.0, 4.0),
                 );
-                theme::text(
-                    ui,
+                #[cfg(test)]
+                ui.data_mut(|data| data.insert_temp(path_test_id(side), rect));
+                let editing_before = panel.path_draft.is_some();
+                let mut draft = panel
+                    .path_draft
+                    .take()
+                    .unwrap_or_else(|| panel.path.to_string_lossy().into_owned());
+                let edit = ui.put(
                     text_rect,
-                    &panel.path.to_string_lossy(),
-                    p.text,
-                    14.0,
-                    false,
+                    egui::TextEdit::singleline(&mut draft)
+                        .id(path_input_id(side))
+                        .frame(egui::Frame::NONE)
+                        .text_color(p.text)
+                        .font(egui::FontId::proportional(14.0)),
                 );
+                if edit.gained_focus() {
+                    // Al entrar a editar, todo el texto queda seleccionado.
+                    let mut state =
+                        egui::text_edit::TextEditState::load(ui.ctx(), edit.id).unwrap_or_default();
+                    state
+                        .cursor
+                        .set_char_range(Some(egui::text::CCursorRange::select_all_str(&draft)));
+                    state.store(ui.ctx(), edit.id);
+                }
+                // El propio TextEdit pierde el foco con Enter/Escape durante
+                // este mismo dibujo: hay que atender también `lost_focus`.
+                if edit.has_focus() || edit.lost_focus() {
+                    if ui.input(|i| i.key_pressed(egui::Key::Enter))
+                        && (editing_before || edit.has_focus())
+                    {
+                        let target = PathBuf::from(draft.trim());
+                        if target.is_dir() {
+                            panel.navigate(target);
+                        } else {
+                            panel.error = Some(format!("Ruta no válida: {}", draft.trim()));
+                        }
+                        ui.memory_mut(|m| m.surrender_focus(edit.id));
+                    } else if ui.input(|i| i.key_pressed(egui::Key::Escape))
+                        && (editing_before || edit.has_focus())
+                    {
+                        ui.memory_mut(|m| m.surrender_focus(edit.id));
+                    } else if edit.has_focus() {
+                        panel.path_draft = Some(draft);
+                    }
+                }
                 theme::icon(
                     ui.painter(),
                     Rect::from_center_size(

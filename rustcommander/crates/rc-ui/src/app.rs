@@ -5,7 +5,7 @@ use crate::{
     panel,
     theme::{self, Icon},
 };
-use eframe::egui::{self, Key, Modifiers, ThemePreference};
+use eframe::egui::{self, Color32, Key, Modifiers, ThemePreference};
 use rc_core::external;
 use rc_core::jobs::{self, JobHandle, JobStatus};
 use rc_core::{AppState, Operation, OperationKind, PanelSide, PlannedAction};
@@ -20,6 +20,10 @@ fn command_line_id() -> egui::Id {
 
 fn prompt_text_id() -> egui::Id {
     egui::Id::NULL.with(PROMPT_TEXT_ID)
+}
+
+fn terminal_id() -> egui::Id {
+    egui::Id::NULL.with("terminal-pane")
 }
 
 #[derive(Clone, Copy)]
@@ -67,6 +71,12 @@ pub struct CommanderApp {
     mask: Option<(PanelSide, bool, String)>,
     /// Filas visibles por lado del último dibujo (paso de PgUp/PgDn).
     visible_rows: [usize; 2],
+    /// Pane de terminal visible a la derecha del pane derecho (RC-016).
+    terminal_open: bool,
+    terminal_active: bool,
+    terminal_reveal: bool,
+    term: Option<crate::terminal::TermState>,
+    term_error: Option<String>,
 }
 
 impl CommanderApp {
@@ -83,6 +93,11 @@ impl CommanderApp {
             tray: None,
             mask: None,
             visible_rows: [0, 0],
+            terminal_open: false,
+            terminal_active: false,
+            terminal_reveal: false,
+            term: None,
+            term_error: None,
         }
     }
 
@@ -348,8 +363,16 @@ impl CommanderApp {
                 self.state.refresh_active();
                 self.state.status = "Panel actualizado".into();
             }
-            theme::tool(ui, Icon::Terminal, "Terminal", false)
-                .on_hover_text("Terminal no implementada");
+            if theme::tool(ui, Icon::Terminal, "Terminal", true).clicked() {
+                self.terminal_open = !self.terminal_open;
+                self.terminal_active = self.terminal_open;
+                self.terminal_reveal = self.terminal_open;
+                if !self.terminal_open {
+                    self.term = None;
+                    self.term_error = None;
+                    ui.memory_mut(|m| m.surrender_focus(terminal_id()));
+                }
+            }
             ui.separator();
             theme::tool(ui, Icon::Swap, "Dividir / Intercambiar", false)
                 .on_hover_text("Dividir/intercambiar no implementado");
@@ -454,8 +477,23 @@ impl CommanderApp {
     }
 
     fn switch_panel(&mut self) {
-        self.state.active = self.state.active.other();
-        self.state.status = format!("Panel activo: {:?}", self.state.active);
+        // Ciclo Tab: izquierdo → derecho → terminal (si está abierto) → izquierdo.
+        if self.terminal_open && self.terminal_active {
+            self.terminal_active = false;
+            self.state.active = PanelSide::Left;
+            self.terminal_reveal = true;
+        } else if self.terminal_open && self.state.active == PanelSide::Right {
+            self.terminal_active = true;
+            self.terminal_reveal = true;
+        } else {
+            self.state.active = self.state.active.other();
+            self.terminal_reveal = self.terminal_open;
+        }
+        self.state.status = if self.terminal_active {
+            "Panel activo: Terminal".to_owned()
+        } else {
+            format!("Panel activo: {:?}", self.state.active)
+        };
     }
 
     fn select_all(&mut self) {
@@ -613,7 +651,14 @@ impl CommanderApp {
     fn text_clipboard(&self, ui: &egui::Ui) {
         if self.prompt.is_none()
             && self.mask.is_none()
-            && ui.memory(|m| m.focused()) != Some(command_line_id())
+            && !ui.memory(|m| {
+                [
+                    command_line_id(),
+                    panel::path_input_id(PanelSide::Left),
+                    panel::path_input_id(PanelSide::Right),
+                ]
+                .contains(&m.focused().unwrap_or(egui::Id::NULL))
+            })
         {
             return;
         }
@@ -648,7 +693,10 @@ impl CommanderApp {
     /// Reservar los eventos antes de dibujar widgets: Tab/flechas no deben
     /// activar la navegación de foco de egui además de la del administrador.
     fn take_shortcuts(&self, ui: &mut egui::Ui) -> ShortcutInput {
-        let editing = ui.memory(|m| m.focused()) == Some(command_line_id());
+        let focused = ui.memory(|m| m.focused());
+        let editing_path = focused == Some(panel::path_input_id(PanelSide::Left))
+            || focused == Some(panel::path_input_id(PanelSide::Right));
+        let editing = focused == Some(command_line_id()) || editing_path;
         let mut keys = Vec::new();
         if self.pending.is_some()
             || self.prompt.is_some()
@@ -657,6 +705,48 @@ impl CommanderApp {
             || egui::Popup::is_any_open(ui.ctx())
         {
             return ShortcutInput { editing, keys };
+        }
+        // La caja de ruta procesa Enter/Escape al dibujarse: no reservar nada.
+        if editing_path {
+            return ShortcutInput {
+                editing: true,
+                keys,
+            };
+        }
+        // Con la terminal enfocada solo se reserva Tab (cicla de pane); el
+        // resto de teclas llega tal cual al PTY al dibujarse el pane.
+        if self.terminal_active && self.terminal_open {
+            ui.input_mut(|input| {
+                input.events.retain(|event| {
+                    let egui::Event::Key {
+                        key,
+                        pressed: true,
+                        repeat,
+                        modifiers,
+                        ..
+                    } = event
+                    else {
+                        return true;
+                    };
+                    let handled = *key == Key::Tab && modifiers.matches_exact(Modifiers::NONE);
+                    if handled {
+                        keys.push(ShortcutKey {
+                            key: *key,
+                            modifiers: *modifiers,
+                            repeat: *repeat,
+                            invert: false,
+                        });
+                    }
+                    !handled
+                });
+            });
+            if !keys.is_empty() {
+                ui.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
+            }
+            return ShortcutInput {
+                editing: true,
+                keys,
+            };
         }
         ui.input_mut(|input| {
             input.events.retain(|event| {
@@ -778,10 +868,20 @@ impl CommanderApp {
                 continue;
             }
             if input.editing || ui.memory(|m| m.focused()) == Some(command_line_id()) {
-                match key {
-                    Key::Escape => ui.memory_mut(|m| m.surrender_focus(command_line_id())),
-                    Key::Enter => self.submit_command_line(ui),
-                    _ => {}
+                // Tab desde la terminal vuelve al primer pane (ciclo de 3).
+                if key == Key::Tab && self.terminal_active {
+                    self.switch_panel();
+                    ui.memory_mut(|m| m.surrender_focus(terminal_id()));
+                    continue;
+                }
+                // Con una caja de ruta enfocada, Enter/Escape los maneja el
+                // propio pane al dibujarse; aquí solo actúa la línea de comandos.
+                if ui.memory(|m| m.focused()) == Some(command_line_id()) {
+                    match key {
+                        Key::Escape => ui.memory_mut(|m| m.surrender_focus(command_line_id())),
+                        Key::Enter => self.submit_command_line(ui),
+                        _ => {}
+                    }
                 }
                 continue;
             }
@@ -1171,6 +1271,200 @@ impl CommanderApp {
 }
 
 impl CommanderApp {
+    /// Pane de terminal a la derecha del derecho: shell real sobre PTY.
+    /// Devuelve `true` si el clic cayó dentro del pane.
+    fn draw_terminal(&mut self, ui: &mut egui::Ui) -> bool {
+        let p = theme::palette(ui);
+        let active = self.terminal_active;
+        let width = ui.available_width();
+        let height = ui.available_height();
+        let mut clicked = false;
+        egui::Frame::new()
+            .fill(p.surface)
+            .stroke(egui::Stroke::new(
+                if active { 2.0 } else { 1.0 },
+                if active { p.accent } else { p.border },
+            ))
+            .corner_radius(10)
+            .inner_margin(egui::Margin {
+                left: 10,
+                right: 10,
+                top: 6,
+                bottom: 10,
+            })
+            .show(ui, |ui| {
+                let layer = ui.layer_id();
+                ui.memory_mut(|m| m.interested_in_focus(terminal_id(), layer));
+                if self.terminal_active && ui.memory(|m| m.focused()).is_none() {
+                    ui.memory_mut(|m| m.request_focus(terminal_id()));
+                }
+                ui.set_width((width - 20.0).max(0.0));
+                ui.set_min_height((height - 20.0).max(0.0));
+                ui.horizontal(|ui| {
+                    ui.set_height(28.0);
+                    ui.label(
+                        egui::RichText::new("Terminal")
+                            .size(16.0)
+                            .family(egui::FontFamily::Name("rc-bold".into())),
+                    );
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if active {
+                            egui::Frame::new()
+                                .fill(p.badge)
+                                .stroke(egui::Stroke::new(1.0, p.accent))
+                                .corner_radius(4)
+                                .inner_margin(egui::Margin::symmetric(7, 2))
+                                .show(ui, |ui| {
+                                    ui.label(
+                                        egui::RichText::new("ACTIVO")
+                                            .size(11.0)
+                                            .color(p.badge_text),
+                                    );
+                                });
+                        } else {
+                            ui.label(egui::RichText::new("Shell").color(p.muted));
+                        }
+                    });
+                });
+                ui.add_space(5.0);
+                let Some(term) = self.term.as_mut() else {
+                    let msg = self.term_error.as_deref().unwrap_or("Iniciando…");
+                    ui.colored_label(Color32::LIGHT_RED, msg);
+                    return;
+                };
+                term.poll();
+                let (rect, response) = ui.allocate_exact_size(
+                    egui::vec2(ui.available_width(), ui.available_height()),
+                    egui::Sense::click(),
+                );
+                if response.clicked() {
+                    clicked = true;
+                    ui.memory_mut(|m| m.request_focus(terminal_id()));
+                }
+                #[cfg(test)]
+                ui.data_mut(|data| data.insert_temp(egui::Id::unique("test-terminal-rect"), rect));
+                let font = egui::FontId::monospace(crate::terminal::TERMINAL_FONT_SIZE);
+                let cell = ui
+                    .painter()
+                    .layout_no_wrap("M".into(), font.clone(), p.text)
+                    .size();
+                let (cell_w, line_h) = (cell.x.max(1.0), cell.y.max(1.0));
+                let cols = ((rect.width() / cell_w) as usize).max(1);
+                let rows = ((rect.height() / line_h) as usize).max(1);
+                term.resize(cols, rows);
+                if response.hovered() {
+                    let dy = ui.input(|i| i.smooth_scroll_delta.y);
+                    if dy != 0.0 {
+                        term.scroll_view((dy / line_h).round() as i32);
+                    }
+                }
+                let focused = self.terminal_active
+                    && self.pending.is_none()
+                    && self.prompt.is_none()
+                    && self.mask.is_none()
+                    && self.job.is_none()
+                    && !egui::Popup::is_any_open(ui.ctx())
+                    && ui.memory(|m| m.focused()) == Some(terminal_id());
+                if focused {
+                    let events = ui.input(|i| i.events.clone());
+                    for event in events {
+                        match event {
+                            egui::Event::Text(text) => term.write_input(text.as_bytes()),
+                            egui::Event::Paste(text) => term.write_input(text.as_bytes()),
+                            egui::Event::Key {
+                                key,
+                                pressed: true,
+                                modifiers,
+                                ..
+                            } => {
+                                if let Some(bytes) = term.key_bytes(key, &modifiers) {
+                                    term.write_input(&bytes);
+                                }
+                            }
+                            _ => {}
+                        }
+                    }
+                    term.poll();
+                }
+                if !term.is_exited() {
+                    ui.ctx()
+                        .request_repaint_after(std::time::Duration::from_millis(50));
+                }
+                let view = term.view(rows);
+                let painter = ui.painter().with_clip_rect(rect);
+                for (row, line) in view.lines.iter().enumerate() {
+                    let y = rect.top() + row as f32 * line_h;
+                    let mut x = rect.left();
+                    let mut run_text = String::new();
+                    let mut run_style: Option<(Color32, Option<Color32>, bool)> = None;
+                    let flush =
+                        |painter: &egui::Painter,
+                         x: &mut f32,
+                         text: &mut String,
+                         style: Option<(Color32, Option<Color32>, bool)>| {
+                            let Some((fg, bg, underline)) = style else {
+                                return;
+                            };
+                            if text.is_empty() {
+                                return;
+                            }
+                            let width = text.chars().count() as f32 * cell_w;
+                            if let Some(bg) = bg {
+                                painter.rect_filled(
+                                    egui::Rect::from_min_size(
+                                        egui::pos2(*x, y),
+                                        egui::vec2(width, line_h),
+                                    ),
+                                    0.0,
+                                    bg,
+                                );
+                            }
+                            let galley =
+                                painter.layout_no_wrap(std::mem::take(text), font.clone(), fg);
+                            painter.galley(egui::pos2(*x, y), galley, fg);
+                            if underline {
+                                painter.line_segment(
+                                    [
+                                        egui::pos2(*x, y + line_h - 2.0),
+                                        egui::pos2(*x + width, y + line_h - 2.0),
+                                    ],
+                                    egui::Stroke::new(1.0, fg),
+                                );
+                            }
+                            *x += width;
+                        };
+                    for (col, cell) in line.iter().enumerate() {
+                        let cursor_here = view.cursor == Some((row, col));
+                        let mut fg = cell.style.fg.unwrap_or(p.text);
+                        let mut bg = cell.style.bg;
+                        if cell.style.dim {
+                            let base = bg.unwrap_or(p.surface);
+                            fg = Color32::from_rgb(
+                                ((fg.r() as u16 * 55 + base.r() as u16 * 45) / 100) as u8,
+                                ((fg.g() as u16 * 55 + base.g() as u16 * 45) / 100) as u8,
+                                ((fg.b() as u16 * 55 + base.b() as u16 * 45) / 100) as u8,
+                            );
+                        }
+                        if cell.style.reverse != cursor_here {
+                            let other = bg.unwrap_or(p.surface);
+                            bg = Some(fg);
+                            fg = other;
+                        }
+                        let style = (fg, bg, cell.style.underline);
+                        if run_style == Some(style) {
+                            run_text.push(cell.ch);
+                        } else {
+                            flush(&painter, &mut x, &mut run_text, run_style);
+                            run_style = Some(style);
+                            run_text.push(cell.ch);
+                        }
+                    }
+                    flush(&painter, &mut x, &mut run_text, run_style);
+                }
+            });
+        clicked
+    }
+
     fn render(&mut self, ui: &mut egui::Ui) {
         #[cfg(target_os = "linux")]
         self.text_clipboard(ui);
@@ -1201,6 +1495,13 @@ impl CommanderApp {
             .frame(bar_frame(egui::Margin::symmetric(14, 5)))
             .show(ui, |ui| self.footer(ui));
 
+        if self.terminal_open && self.term.is_none() && self.term_error.is_none() {
+            let cwd = self.state.active_panel().path.clone();
+            match crate::terminal::TermState::spawn(&cwd, 80, 24) {
+                Ok(term) => self.term = Some(term),
+                Err(error) => self.term_error = Some(error),
+            }
+        }
         let clicked = egui::CentralPanel::default()
             .frame(
                 egui::Frame::new()
@@ -1214,21 +1515,82 @@ impl CommanderApp {
             )
             .show(ui, |ui| {
                 ui.spacing_mut().item_spacing.x = 14.0;
-                ui.columns(2, |columns| {
-                    let left = panel::draw(
-                        &mut columns[0],
-                        &mut self.state.left,
-                        PanelSide::Left,
-                        self.state.active == PanelSide::Left,
-                    );
-                    let right = panel::draw(
-                        &mut columns[1],
-                        &mut self.state.right,
-                        PanelSide::Right,
-                        self.state.active == PanelSide::Right,
-                    );
-                    (left, right)
-                })
+                if self.terminal_open {
+                    let viewport_w = ui.available_width();
+                    let viewport_h = ui.available_height();
+                    let pane_w = ((viewport_w - 14.0) / 2.0).max(280.0);
+                    let viewport_h = (viewport_h - 18.0).max(1.0);
+                    let reveal = self.terminal_reveal;
+                    let target = if self.terminal_active {
+                        2
+                    } else if self.state.active == PanelSide::Right {
+                        1
+                    } else {
+                        0
+                    };
+                    let mut area = egui::ScrollArea::horizontal()
+                        .id_salt("panes-row")
+                        .max_height(viewport_h)
+                        .scroll_bar_visibility(
+                            egui::scroll_area::ScrollBarVisibility::AlwaysVisible,
+                        );
+                    if reveal {
+                        area = area.horizontal_scroll_offset(if target == 2 {
+                            (pane_w * 3.0 + 28.0 - viewport_w).max(0.0)
+                        } else {
+                            0.0
+                        });
+                    }
+                    area.show(ui, |ui| {
+                        ui.set_min_size(egui::vec2(pane_w * 3.0 + 28.0, viewport_h));
+                        let origin = ui.min_rect().min;
+                        let pane_rect = |i: usize| {
+                            egui::Rect::from_min_size(
+                                egui::pos2(origin.x + i as f32 * (pane_w + 14.0), origin.y),
+                                egui::vec2(pane_w, viewport_h),
+                            )
+                        };
+                        let mut left_ui =
+                            ui.new_child(egui::UiBuilder::new().max_rect(pane_rect(0)));
+                        let left = panel::draw(
+                            &mut left_ui,
+                            &mut self.state.left,
+                            PanelSide::Left,
+                            self.state.active == PanelSide::Left && !self.terminal_active,
+                        );
+                        let mut right_ui =
+                            ui.new_child(egui::UiBuilder::new().max_rect(pane_rect(1)));
+                        let right = panel::draw(
+                            &mut right_ui,
+                            &mut self.state.right,
+                            PanelSide::Right,
+                            self.state.active == PanelSide::Right && !self.terminal_active,
+                        );
+                        let mut term_ui =
+                            ui.new_child(egui::UiBuilder::new().max_rect(pane_rect(2)));
+                        let term_clicked = self.draw_terminal(&mut term_ui);
+                        let out = (left, right, term_clicked);
+                        self.terminal_reveal = false;
+                        out
+                    })
+                    .inner
+                } else {
+                    ui.columns(2, |columns| {
+                        let left = panel::draw(
+                            &mut columns[0],
+                            &mut self.state.left,
+                            PanelSide::Left,
+                            self.state.active == PanelSide::Left,
+                        );
+                        let right = panel::draw(
+                            &mut columns[1],
+                            &mut self.state.right,
+                            PanelSide::Right,
+                            self.state.active == PanelSide::Right,
+                        );
+                        (left, right, false)
+                    })
+                }
             })
             .inner;
         self.visible_rows = [clicked.0.visible_rows, clicked.1.visible_rows];
@@ -1237,6 +1599,24 @@ impl CommanderApp {
             self.state.active = PanelSide::Left;
         } else if clicked.1.row_clicked {
             self.state.active = PanelSide::Right;
+        }
+        if clicked.0.row_clicked || clicked.1.row_clicked {
+            self.terminal_active = false;
+            ui.memory_mut(|m| m.surrender_focus(terminal_id()));
+        }
+        if clicked.2 {
+            self.terminal_active = true;
+        }
+        // Clic en una caja de ruta o en la línea de comandos: la terminal cede.
+        let focused = ui.memory(|m| m.focused());
+        if focused == Some(panel::path_input_id(PanelSide::Left)) {
+            self.state.active = PanelSide::Left;
+        }
+        if focused == Some(panel::path_input_id(PanelSide::Right)) {
+            self.state.active = PanelSide::Right;
+        }
+        if self.terminal_active && focused.is_some() && focused != Some(terminal_id()) {
+            self.terminal_active = false;
         }
         if let Some(path) = clicked.0.opened_file.or(clicked.1.opened_file) {
             self.open_external(path);
@@ -1541,6 +1921,155 @@ mod tests {
         assert_eq!(app.state.right.selected, Some(0));
     }
 
+    #[test]
+    fn panels_start_with_cursor_on_first_row() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("firstrow");
+        std::fs::write(left.join("a.txt"), "a").unwrap();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        ready(&ctx, &mut app);
+        assert_eq!(app.state.left.selected, Some(0));
+        assert_eq!(app.state.right.selected, Some(0));
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn path_box_navigates_on_enter_rejects_invalid_and_escape_cancels() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("pathbox");
+        let other = base.join("other");
+        std::fs::create_dir_all(&other).unwrap();
+        std::fs::write(other.join("inner.txt"), "x").unwrap();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        ready(&ctx, &mut app);
+        let click_path = |ctx: &egui::Context, app: &mut CommanderApp| {
+            let rect = ctx
+                .data(|d| d.get_temp::<egui::Rect>(panel::path_test_id(PanelSide::Left)))
+                .unwrap();
+            click(ctx, app, egui::pos2(rect.left() + 14.0, rect.center().y));
+        };
+        click_path(&ctx, &mut app);
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Text(other.to_string_lossy().into_owned())],
+        );
+        // Editando la ruta, las flechas no navegan los paneles.
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(0));
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        assert_eq!(app.state.left.path, other);
+        assert_eq!(app.state.left.selected, Some(0));
+        assert_eq!(app.state.left.path_draft, None);
+        assert_eq!(app.state.right.path, right);
+
+        // Ruta inválida: no navega y deja error visible en el panel.
+        click_path(&ctx, &mut app);
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Text("/ruta-que-no-existe-rc016".into())],
+        );
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        assert_eq!(app.state.left.path, other);
+        assert!(app.state.left.error.is_some());
+
+        // Escape cancela la edición sin navegar.
+        click_path(&ctx, &mut app);
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Text(right.to_string_lossy().into_owned())],
+        );
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert_eq!(app.state.left.path, other);
+        assert_eq!(app.state.left.path_draft, None);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn tab_cycles_left_right_terminal_left() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("terminal-cycle");
+        let mut app = CommanderApp::new(AppState::new(left, right));
+        app.terminal_open = true;
+        ready(&ctx, &mut app);
+        assert!(app.term.is_some());
+        assert_eq!(app.state.active, PanelSide::Left);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.state.active, PanelSide::Right);
+        assert!(!app.terminal_active);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert!(app.terminal_active);
+        frame(&ctx, &mut app, vec![]);
+        let rect = ctx
+            .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-terminal-rect")))
+            .unwrap();
+        assert!(rect.right() <= 1120.0);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.state.active, PanelSide::Left);
+        assert!(!app.terminal_active);
+        frame(&ctx, &mut app, vec![]);
+        let rect = ctx
+            .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-terminal-rect")))
+            .unwrap();
+        assert!(rect.left() >= 1120.0);
+        drop(app);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn terminal_echo_roundtrip_through_pty() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("terminal");
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right));
+        app.terminal_open = true;
+        app.terminal_active = true;
+        app.terminal_reveal = true;
+        ready(&ctx, &mut app);
+        assert!(app.term.is_some(), "spawn: {:?}", app.term_error);
+        // Esperar a que el scroll horizontal revele el pane en pantalla.
+        let mut rect = egui::Rect::EVERYTHING;
+        for _ in 0..80 {
+            frame(&ctx, &mut app, vec![]);
+            rect = ctx
+                .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-terminal-rect")))
+                .expect("rect de terminal dibujado");
+            if rect.right() <= 1120.0 && rect.left() >= 0.0 {
+                break;
+            }
+        }
+        assert!(
+            rect.right() <= 1120.0,
+            "el pane de terminal no quedó visible: {rect:?}"
+        );
+        click(&ctx, &mut app, rect.center());
+        assert!(app.terminal_active);
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Text("printf 'rc016_%s_ok\\n' done".into())],
+        );
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        let mut found = false;
+        for _ in 0..100 {
+            std::thread::sleep(std::time::Duration::from_millis(10));
+            frame(&ctx, &mut app, vec![]);
+            if app
+                .term
+                .as_ref()
+                .is_some_and(|t| t.all_text().contains("rc016_done_ok"))
+            {
+                found = true;
+                break;
+            }
+        }
+        assert!(found, "salida de la shell no llegó a la pantalla");
+        assert_eq!(app.state.left.path, left);
+        drop(app);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
     fn real_dirs(tag: &str) -> (PathBuf, PathBuf, PathBuf) {
         let base = std::env::temp_dir().join(format!(
             "rc005-{tag}-{}-{}",
@@ -1656,7 +2185,7 @@ mod tests {
             .map(|e| e.name.clone())
             .collect();
         assert_eq!(names, vec!["..", "a.txt", "b.txt"]);
-        assert_eq!(app.state.left.selected, None);
+        assert_eq!(app.state.left.selected, Some(0));
         std::fs::remove_file(left.join("a.txt")).unwrap();
         key(&ctx, &mut app, Key::R, Modifiers::CTRL);
         let names: Vec<_> = app

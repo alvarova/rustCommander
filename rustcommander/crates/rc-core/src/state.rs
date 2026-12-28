@@ -31,6 +31,8 @@ pub struct PanelState {
     pub marked: BTreeSet<usize>,
     pub sort: SortMode,
     pub error: Option<String>,
+    /// Borrador de la caja de ruta mientras se edita (`None` = sin editar).
+    pub path_draft: Option<String>,
 }
 
 impl PanelState {
@@ -43,11 +45,12 @@ impl PanelState {
     }
 
     /// Recarga el panel desde disco; guarda el error para mostrarlo en la UI.
+    /// El cursor queda en la primera fila (pedido RC-016: siempre arriba).
     pub fn refresh(&mut self) {
         match read_directory(&self.path, self.sort) {
             Ok(entries) => {
+                self.selected = if entries.is_empty() { None } else { Some(0) };
                 self.entries = entries;
-                self.selected = None;
                 self.marked.clear();
                 self.error = None;
             }
@@ -486,6 +489,32 @@ mod tests {
         assert_same(&app.right, &right_before);
         app.run_command(&crate::Command::SwitchPanel);
         assert_same(app.active_panel(), &right_before);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn refresh_places_cursor_on_first_entry() {
+        let base = std::env::temp_dir().join(format!(
+            "rc-cursor-first-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(&base).unwrap();
+        std::fs::write(base.join("a.txt"), "a").unwrap();
+        let mut panel = PanelState::new(base.clone());
+        assert_eq!(panel.selected, None);
+        panel.refresh();
+        assert_eq!(panel.selected, Some(0));
+        panel.selected = Some(1);
+        panel.refresh();
+        assert_eq!(panel.selected, Some(0));
+        // Ruta inexistente: sin entradas el cursor vuelve a None.
+        panel.navigate(base.join("nope"));
+        assert_eq!(panel.selected, None);
+        assert!(panel.error.is_some());
         std::fs::remove_dir_all(base).unwrap();
     }
 
