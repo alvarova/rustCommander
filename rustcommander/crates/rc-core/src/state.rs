@@ -95,6 +95,33 @@ impl PanelState {
         marked
     }
 
+    /// Alterna la marca de cada elemento del grupo que parte de la fila bajo
+    /// el cursor en la dirección de `step` (Shift+flecha, Shift+PgUp/PgDn) y
+    /// luego mueve el cursor el mismo paso. Hacia abajo el grupo es
+    /// `[cursor, cursor+paso)`; hacia arriba termina en el cursor:
+    /// `[cursor-paso+1, cursor]`. `..` nunca se marca.
+    pub fn toggle_mark_step(&mut self, step: i32) {
+        let Some(cursor) = self.selected else { return };
+        let len = self.entries.len();
+        if len == 0 {
+            self.selected = None;
+            return;
+        }
+        let cursor = cursor.min(len - 1);
+        let magnitude = (step.unsigned_abs() as usize).max(1);
+        let range: Vec<usize> = if step >= 0 {
+            (cursor..cursor.saturating_add(magnitude).min(len)).collect()
+        } else {
+            (cursor.saturating_sub(magnitude - 1)..=cursor).collect()
+        };
+        for index in range {
+            if !self.is_parent_entry(index) && !self.marked.remove(&index) {
+                self.marked.insert(index);
+            }
+        }
+        self.move_cursor(step);
+    }
+
     /// Mueve el cursor sin sobrepasar la primera ni la última fila.
     pub fn move_cursor(&mut self, step: i32) {
         let Some(last) = self.entries.len().checked_sub(1) else {
@@ -329,6 +356,67 @@ mod tests {
         assert!(panel.is_marked(2));
         assert!(!panel.toggle_mark());
         assert_eq!(panel.selected, Some(2));
+    }
+
+    #[test]
+    fn toggle_mark_step_alternates_group_from_cursor_and_moves() {
+        let mut panel = cursor_fixture(6);
+        panel.selected = Some(2);
+        panel.toggle_mark_step(1);
+        assert_eq!(panel.marked.iter().copied().collect::<Vec<_>>(), vec![2]);
+        assert_eq!(panel.selected, Some(3));
+        panel.toggle_mark_step(-1);
+        // Hacia arriba el grupo termina en el cursor (3): se marca y se baja a 2.
+        assert_eq!(panel.marked.iter().copied().collect::<Vec<_>>(), vec![2, 3]);
+        assert_eq!(panel.selected, Some(2));
+        panel.toggle_mark_step(1);
+        // La fila 2 ya estaba marcada: se desmarca.
+        assert_eq!(panel.marked.iter().copied().collect::<Vec<_>>(), vec![3]);
+        assert_eq!(panel.selected, Some(3));
+
+        // Grupo de «página» hacia abajo y hacia arriba, con mezcla previa.
+        let mut panel = cursor_fixture(10);
+        panel.selected = Some(1);
+        panel.marked.insert(2);
+        panel.toggle_mark_step(3);
+        assert_eq!(panel.marked.iter().copied().collect::<Vec<_>>(), vec![1, 3]);
+        assert_eq!(panel.selected, Some(4));
+        panel.toggle_mark_step(-3);
+        // Grupo [2..=4]: invierte 2 (marcada), 3 (marcada) y 4 (libre).
+        assert_eq!(
+            panel.marked.iter().copied().collect::<Vec<_>>(),
+            vec![1, 2, 4]
+        );
+        assert_eq!(panel.selected, Some(1));
+
+        // `..` nunca se marca y el extremo detiene el cursor.
+        let mut panel = cursor_fixture(3);
+        panel.entries[0].name = "..".into();
+        panel.selected = Some(0);
+        panel.toggle_mark_step(-5);
+        assert!(panel.marked.is_empty());
+        assert_eq!(panel.selected, Some(0));
+        panel.selected = Some(2);
+        panel.toggle_mark_step(5);
+        assert_eq!(panel.marked.iter().copied().collect::<Vec<_>>(), vec![2]);
+        assert_eq!(panel.selected, Some(2));
+
+        // Pasos extremos (Shift+End / Shift+Home desde la UI).
+        let mut panel = cursor_fixture(6);
+        panel.selected = Some(2);
+        panel.toggle_mark_step(i32::MAX);
+        assert_eq!(
+            panel.marked.iter().copied().collect::<Vec<_>>(),
+            vec![2, 3, 4, 5]
+        );
+        assert_eq!(panel.selected, Some(5));
+        panel.toggle_mark_step(i32::MIN);
+        assert_eq!(panel.marked.iter().copied().collect::<Vec<_>>(), vec![0, 1]);
+        assert_eq!(panel.selected, Some(0));
+
+        let mut empty = cursor_fixture(0);
+        empty.toggle_mark_step(1);
+        assert_eq!(empty.selected, None);
     }
 
     #[test]

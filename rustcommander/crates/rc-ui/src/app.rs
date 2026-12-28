@@ -65,6 +65,8 @@ pub struct CommanderApp {
     #[cfg(target_os = "linux")]
     tray: Option<crate::desktop::Tray>,
     mask: Option<(PanelSide, bool, String)>,
+    /// Filas visibles por lado del último dibujo (paso de PgUp/PgDn).
+    visible_rows: [usize; 2],
 }
 
 impl CommanderApp {
@@ -80,6 +82,7 @@ impl CommanderApp {
             #[cfg(target_os = "linux")]
             tray: None,
             mask: None,
+            visible_rows: [0, 0],
         }
     }
 
@@ -696,18 +699,23 @@ impl CommanderApp {
                                 || modifiers.matches_exact(Modifiers::SHIFT)
                                 || modifiers.matches_exact(Modifiers::NONE)
                         }
+                        Key::ArrowDown
+                        | Key::ArrowUp
+                        | Key::PageDown
+                        | Key::PageUp
+                        | Key::Home
+                        | Key::End => {
+                            modifiers.matches_exact(Modifiers::NONE)
+                                || modifiers.matches_exact(Modifiers::SHIFT)
+                        }
                         Key::Escape => {
                             modifiers.matches_exact(Modifiers::NONE)
                                 || modifiers.matches_exact(Modifiers::SHIFT)
                         }
-                        Key::ArrowDown
-                        | Key::ArrowUp
-                        | Key::Tab
+                        Key::Tab
                         | Key::Enter
                         | Key::Insert
                         | Key::Space
-                        | Key::Home
-                        | Key::End
                         | Key::Plus
                         | Key::Minus
                         | Key::F2
@@ -734,6 +742,15 @@ impl CommanderApp {
         ShortcutInput { editing, keys }
     }
 
+    /// Paso de PgUp/PgDn: las filas visibles del lado indicado en el dibujo.
+    fn page_step(&self, side: PanelSide) -> i32 {
+        let rows = match side {
+            PanelSide::Left => self.visible_rows[0],
+            PanelSide::Right => self.visible_rows[1],
+        };
+        i32::try_from(rows.max(1)).unwrap_or(i32::MAX)
+    }
+
     fn shortcuts(&mut self, ui: &mut egui::Ui, input: ShortcutInput) {
         for ShortcutKey {
             key,
@@ -750,9 +767,14 @@ impl CommanderApp {
             {
                 break;
             }
-            // Solo las flechas admiten repetición. Consumimos también los repeats
-            // ignorados de Tab para que no terminen activando otros widgets.
-            if repeat && !matches!(key, Key::ArrowDown | Key::ArrowUp) {
+            // Solo flechas y PgUp/PgDn admiten repetición. Consumimos también
+            // los repeats ignorados de Tab para que no activen otros widgets.
+            if repeat
+                && !matches!(
+                    key,
+                    Key::ArrowDown | Key::ArrowUp | Key::PageDown | Key::PageUp
+                )
+            {
                 continue;
             }
             if input.editing || ui.memory(|m| m.focused()) == Some(command_line_id()) {
@@ -768,6 +790,12 @@ impl CommanderApp {
             match key {
                 Key::Escape if modifiers.shift => self.minimize_to_tray(ui),
                 Key::Escape => self.deselect_all(),
+                Key::End if modifiers.shift => {
+                    self.state.active_panel_mut().toggle_mark_step(i32::MAX);
+                }
+                Key::Home if modifiers.shift => {
+                    self.state.active_panel_mut().toggle_mark_step(i32::MIN);
+                }
                 Key::Home | Key::End => {
                     let p = self.state.active_panel_mut();
                     p.selected = p
@@ -868,8 +896,30 @@ impl CommanderApp {
                 }
                 Key::A => self.select_all(),
                 Key::Tab => self.switch_panel(),
+                Key::ArrowDown if modifiers.shift => {
+                    self.state.active_panel_mut().toggle_mark_step(1);
+                }
+                Key::ArrowUp if modifiers.shift => {
+                    self.state.active_panel_mut().toggle_mark_step(-1);
+                }
+                Key::PageDown if modifiers.shift => {
+                    let step = self.page_step(self.state.active);
+                    self.state.active_panel_mut().toggle_mark_step(step);
+                }
+                Key::PageUp if modifiers.shift => {
+                    let step = self.page_step(self.state.active);
+                    self.state.active_panel_mut().toggle_mark_step(-step);
+                }
                 Key::ArrowDown => self.state.move_selection(1),
                 Key::ArrowUp => self.state.move_selection(-1),
+                Key::PageDown => {
+                    let step = self.page_step(self.state.active);
+                    self.state.move_selection(step);
+                }
+                Key::PageUp => {
+                    let step = self.page_step(self.state.active);
+                    self.state.move_selection(-step);
+                }
                 Key::Insert | Key::Space => {
                     self.state.active_panel_mut().toggle_mark();
                 }
@@ -1181,6 +1231,7 @@ impl CommanderApp {
                 })
             })
             .inner;
+        self.visible_rows = [clicked.0.visible_rows, clicked.1.visible_rows];
         // El clic de selección activa el panel correspondiente para los atajos.
         if clicked.0.row_clicked {
             self.state.active = PanelSide::Left;
@@ -1406,6 +1457,295 @@ mod tests {
             (app.state.left.selected, app.state.right.selected),
             (Some(10), Some(5))
         );
+    }
+
+    #[test]
+    fn page_keys_move_by_visible_rows_clamp_and_keep_panels_independent() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        let step = app.visible_rows[0];
+        assert!(step > 1, "la ventana de test debe mostrar varias filas");
+
+        key(&ctx, &mut app, Key::PageDown, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(step));
+        assert_eq!(app.state.right.selected, Some(0));
+        key(&ctx, &mut app, Key::PageDown, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(2 * step));
+        key(&ctx, &mut app, Key::PageUp, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(step));
+        key(&ctx, &mut app, Key::PageUp, Modifiers::NONE);
+        key(&ctx, &mut app, Key::PageUp, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(0));
+
+        key(&ctx, &mut app, Key::End, Modifiers::NONE);
+        key(&ctx, &mut app, Key::PageDown, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(99));
+        key(&ctx, &mut app, Key::PageUp, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(99 - step));
+
+        // La repetición de PgDn también salta una página (como las flechas).
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Key {
+                key: Key::PageDown,
+                physical_key: None,
+                pressed: true,
+                repeat: true,
+                modifiers: Modifiers::NONE,
+            }],
+        );
+        assert_eq!(app.state.left.selected, Some(99));
+
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        let right_step = app.visible_rows[1];
+        key(&ctx, &mut app, Key::PageDown, Modifiers::NONE);
+        assert_eq!(app.state.right.selected, Some(right_step));
+        assert_eq!(app.state.left.selected, Some(99));
+    }
+
+    #[test]
+    fn shift_end_and_home_toggle_to_the_list_ends_and_move() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        app.state.left.selected = Some(90);
+        app.state.left.marked.insert(95);
+        key(&ctx, &mut app, Key::End, Modifiers::SHIFT);
+        // 90..=99 alterna por elemento: la 95 estaba marcada y se desmarca.
+        let expected: std::collections::BTreeSet<usize> = (90..=99).filter(|&i| i != 95).collect();
+        assert_eq!(app.state.left.marked, expected);
+        assert_eq!(app.state.left.selected, Some(99));
+        // Ya en la última fila, Shift+End solo la alterna a ella.
+        key(&ctx, &mut app, Key::End, Modifiers::SHIFT);
+        assert!(!app.state.left.is_marked(99));
+        assert_eq!(app.state.left.selected, Some(99));
+
+        app.state.left.selected = Some(5);
+        app.state.left.marked.insert(2);
+        key(&ctx, &mut app, Key::Home, Modifiers::SHIFT);
+        // 0..=5 alterna por elemento: la 2 estaba marcada y se desmarca;
+        // el tramo 90..98 del paso anterior queda intacto.
+        let expected: std::collections::BTreeSet<usize> = (0..=5)
+            .filter(|&i| i != 2)
+            .chain((90..=98).filter(|&i| i != 95))
+            .collect();
+        assert_eq!(app.state.left.marked, expected);
+        assert_eq!(app.state.left.selected, Some(0));
+        // Ya en la primera fila, Shift+Home solo la alterna a ella.
+        key(&ctx, &mut app, Key::Home, Modifiers::SHIFT);
+        assert!(!app.state.left.is_marked(0));
+        assert_eq!(app.state.left.selected, Some(0));
+        assert!(app.state.right.marked.is_empty());
+        assert_eq!(app.state.right.selected, Some(0));
+    }
+
+    fn real_dirs(tag: &str) -> (PathBuf, PathBuf, PathBuf) {
+        let base = std::env::temp_dir().join(format!(
+            "rc005-{tag}-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let left = base.join("left");
+        let right = base.join("right");
+        std::fs::create_dir_all(&left).unwrap();
+        std::fs::create_dir_all(&right).unwrap();
+        (base, left, right)
+    }
+
+    #[test]
+    fn shift_arrows_toggle_origin_row_and_move() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::SHIFT);
+        assert_eq!(
+            app.state.left.marked.iter().copied().collect::<Vec<_>>(),
+            vec![0]
+        );
+        assert_eq!(app.state.left.selected, Some(1));
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::SHIFT);
+        assert_eq!(
+            app.state.left.marked.iter().copied().collect::<Vec<_>>(),
+            vec![0, 1]
+        );
+        assert_eq!(app.state.left.selected, Some(2));
+        key(&ctx, &mut app, Key::ArrowUp, Modifiers::SHIFT);
+        assert_eq!(
+            app.state.left.marked.iter().copied().collect::<Vec<_>>(),
+            vec![0, 1, 2]
+        );
+        assert_eq!(app.state.left.selected, Some(1));
+        // La fila 1 está marcada: Shift+↓ la desmarca al salir de ella.
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::SHIFT);
+        assert_eq!(
+            app.state.left.marked.iter().copied().collect::<Vec<_>>(),
+            vec![0, 2]
+        );
+        assert_eq!(app.state.left.selected, Some(2));
+        assert!(app.state.right.marked.is_empty());
+        assert_eq!(app.state.right.selected, Some(0));
+    }
+
+    #[test]
+    fn shift_pages_toggle_visible_group_and_move() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        let step = app.visible_rows[0];
+        assert!(step > 1);
+        key(&ctx, &mut app, Key::PageDown, Modifiers::SHIFT);
+        assert_eq!(app.state.left.marked.len(), step);
+        assert_eq!(app.state.left.selected, Some(step));
+        key(&ctx, &mut app, Key::PageDown, Modifiers::SHIFT);
+        assert_eq!(app.state.left.marked.len(), 2 * step);
+        assert_eq!(app.state.left.selected, Some(2 * step));
+        key(&ctx, &mut app, Key::PageUp, Modifiers::SHIFT);
+        let expected: std::collections::BTreeSet<usize> = (0..=step).chain([2 * step]).collect();
+        assert_eq!(app.state.left.marked, expected);
+        assert_eq!(app.state.left.selected, Some(step));
+        // En la última fila el grupo se reduce a ella y el cursor no pasa.
+        key(&ctx, &mut app, Key::End, Modifiers::NONE);
+        key(&ctx, &mut app, Key::PageDown, Modifiers::SHIFT);
+        assert!(app.state.left.is_marked(99));
+        assert_eq!(app.state.left.selected, Some(99));
+        assert!(app.state.right.marked.is_empty());
+    }
+
+    #[test]
+    fn ctrl_u_swaps_paths_and_ctrl_arrows_replicate_active_path() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("swap");
+        let other = base.join("other");
+        std::fs::create_dir_all(&other).unwrap();
+        std::fs::write(left.join("a.txt"), "a").unwrap();
+        std::fs::write(right.join("b.txt"), "b").unwrap();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        ready(&ctx, &mut app);
+        key(&ctx, &mut app, Key::U, Modifiers::CTRL);
+        assert_eq!(app.state.left.path, right);
+        assert_eq!(app.state.right.path, left);
+        assert_eq!(app.state.left.entries[1].name, "b.txt");
+        app.state.right.navigate(other.clone());
+        key(&ctx, &mut app, Key::ArrowRight, Modifiers::CTRL);
+        assert_eq!(app.state.right.path, right);
+        assert_eq!(app.state.left.path, right);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn f2_and_ctrl_r_reload_active_panel_only() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("reload");
+        std::fs::write(left.join("a.txt"), "a").unwrap();
+        std::fs::write(right.join("r.txt"), "r").unwrap();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        ready(&ctx, &mut app);
+        std::fs::write(left.join("b.txt"), "b").unwrap();
+        app.state.left.selected = Some(1);
+        key(&ctx, &mut app, Key::F2, Modifiers::NONE);
+        let names: Vec<_> = app
+            .state
+            .left
+            .entries
+            .iter()
+            .map(|e| e.name.clone())
+            .collect();
+        assert_eq!(names, vec!["..", "a.txt", "b.txt"]);
+        assert_eq!(app.state.left.selected, None);
+        std::fs::remove_file(left.join("a.txt")).unwrap();
+        key(&ctx, &mut app, Key::R, Modifiers::CTRL);
+        let names: Vec<_> = app
+            .state
+            .left
+            .entries
+            .iter()
+            .map(|e| e.name.clone())
+            .collect();
+        assert_eq!(names, vec!["..", "b.txt"]);
+        assert_eq!(app.state.right.entries[1].name, "r.txt");
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn plus_and_minus_open_mask_dialog_and_escape_cancels() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        key(&ctx, &mut app, Key::Plus, Modifiers::NONE);
+        assert_eq!(app.mask, Some((PanelSide::Left, true, "*".to_string())));
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        assert_eq!(app.state.left.selected, Some(0));
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert_eq!(app.mask, None);
+        assert!(app.state.left.marked.is_empty());
+        key(&ctx, &mut app, Key::Minus, Modifiers::NONE);
+        assert_eq!(app.mask, Some((PanelSide::Left, false, "*".to_string())));
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert_eq!(app.mask, None);
+    }
+
+    #[test]
+    fn asterisk_text_inverts_active_panel_marks() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        for expected in [100, 0] {
+            frame(&ctx, &mut app, vec![egui::Event::Text("*".into())]);
+            assert_eq!(app.state.left.marked.len(), expected);
+            assert!(app.state.right.marked.is_empty());
+        }
+    }
+
+    #[test]
+    fn ctrl_number_keys_sort_active_panel() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("sort");
+        std::fs::write(left.join("b.md"), "x").unwrap();
+        std::fs::write(left.join("a.txt"), "xxx").unwrap();
+        std::fs::write(left.join("c.txt"), "xx").unwrap();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        ready(&ctx, &mut app);
+        // entries[0] es siempre `..`.
+        key(&ctx, &mut app, Key::F3, Modifiers::CTRL);
+        assert_eq!(app.state.left.sort, rc_core::SortMode::Name);
+        assert_eq!(app.state.left.entries[1].name, "a.txt");
+        key(&ctx, &mut app, Key::F4, Modifiers::CTRL);
+        assert_eq!(app.state.left.sort, rc_core::SortMode::Extension);
+        assert_eq!(app.state.left.entries[1].name, "b.md");
+        key(&ctx, &mut app, Key::F6, Modifiers::CTRL);
+        assert_eq!(app.state.left.sort, rc_core::SortMode::Size);
+        assert_eq!(app.state.left.entries[1].name, "a.txt");
+        key(&ctx, &mut app, Key::F5, Modifiers::CTRL);
+        assert_eq!(app.state.left.sort, rc_core::SortMode::Modified);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn enter_into_directory_navigates_active_panel() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("enter");
+        std::fs::create_dir_all(left.join("sub")).unwrap();
+        std::fs::write(left.join("sub").join("inner.txt"), "x").unwrap();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        ready(&ctx, &mut app);
+        let sub = app
+            .state
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "sub")
+            .unwrap();
+        app.state.left.selected = Some(sub);
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        assert_eq!(app.state.left.path, left.join("sub"));
+        assert_eq!(app.state.left.entries[1].name, "inner.txt");
+        assert_eq!(app.state.right.path, right);
+        std::fs::remove_dir_all(base).unwrap();
     }
 
     fn click(ctx: &egui::Context, app: &mut CommanderApp, pos: egui::Pos2) {

@@ -111,7 +111,13 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
 
 ## Atajos marcados con º
 Ver [lista de referencia](../atajos_de_total_commander.md). Home/End seleccionan
-los extremos; Backspace/Ctrl+Backspace suben al padre/raíz. Ctrl+U intercambia
+los extremos; PgDn/PgUp avanzan/retroceden una página visible del panel activo
+(sin salto circular). Shift+↑/↓ y Shift+PgUp/PgDn alternan la marca de cada
+elemento del grupo que parte de la fila bajo el cursor en la dirección del
+salto (1 fila o la página visible) y mueven el cursor; Shift+Fin/Inicio
+alternan desde el cursor hasta el último/primer elemento y llevan el cursor
+allí; `..` nunca se marca.
+Backspace/Ctrl+Backspace suben al padre/raíz. Ctrl+U intercambia
 rutas y Ctrl+←/→ replica la ruta activa en el otro panel. F2/Ctrl+R recargan.
 Ctrl+F3/F4/F5/F6 ordenan por nombre/extensión/fecha/tamaño. + y - abren una
 máscara (* y ?); * invierte las marcas sin incluir el padre. egui no distingue

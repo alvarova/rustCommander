@@ -1,8 +1,13 @@
 # Estado actual
 
-Fecha de la última validación de aplicación: **2026-12-23** (base `7c0e03a` +
-RC-011 a RC-014 en `alvarova/fix/marked-commander-shortcuts`).
+Fecha de la última validación de aplicación: **2026-12-28** (base `1e4b944` +
+RC-015 y la iteración de RC-005 en
+`alvarova/fix/marked-commander-shortcuts`).
 Evidencia actual:
+[rc-005-2026-12-28.md](../analysis/verification/rc-005-2026-12-28.md),
+[rc-015-2026-12-28.md](../analysis/verification/rc-015-2026-12-28.md) y
+[spec-check-1798465793.md](../analysis/verification/spec-check-1798465793.md).
+Validación anterior:
 [rc-013-2026-12-23.md](../analysis/verification/rc-013-2026-12-23.md) y
 [spec-check-1798036597.md](../analysis/verification/spec-check-1798036597.md).
 Correcciones previas de esta entrega:
@@ -23,7 +28,9 @@ RC-010 y la guía multiplataforma están commiteados y pusheados en `7c0e03a`.
 RC-011 corrige la deriva horizontal, el contraste del orden y la navegación
 circular. RC-012 procesa teclas en orden y aísla foco/estado por panel. RC-013
 aplica la estética de referencia grafito (título, toolbar, paneles, tabla y footer).
-Los tres están pendientes de commit/push. La GUI está verificada parcialmente
+RC-011 a RC-014 quedaron pusheados en `1e4b944`; RC-015 (PgUp/PgDn por página
+visible) y la iteración de RC-005 (selección Shift+ y cobertura de teclas º)
+quedaron en esta rama en la entrega del 2026-12-28. La GUI está verificada parcialmente
 en X11: además de las comprobaciones
 anteriores, RC-011 se recorrió hasta ambos extremos en ambos paneles sobre un
 fixture ancho, sin deriva horizontal ni salto circular. No existe aún
@@ -43,6 +50,8 @@ actualización y se da por cerrada.
 | `cargo clippy --workspace --all-targets --locked --offline -- -D warnings` | OK |
 | `cargo run -p rc-verify --locked --offline -- spec-check` | OK — 2/2 casos aprobados |
 | `python3 Docs/development/check_docs.py` (desde raíz) | OK |
+| RC-015 (2026-12-28): test workspace, fmt, Clippy, build y spec-check | OK — `rc-core`: 31/31; `rc-ui`: 22/22 (1 test nuevo de PgUp/PgDn) |
+| RC-005 iteración (2026-12-28): ídem | OK — `rc-core`: 32/32; `rc-ui`: 31/31 (9 tests UI nuevos: Shift+selección —flecha/Pg/Fin/Inicio— y teclas º) |
 
 Nota de entorno: `cargo` requiere anteponer `$HOME/.cargo/bin` al `PATH` del shell.
 
@@ -72,6 +81,18 @@ egui headless. No se ejecutaron operaciones destructivas.
 
 ## Cambios de esta iteración
 
+- RC-005 (iteración): Shift+↑/↓, Shift+PgUp/PgDn y Shift+Inicio/Fin alternan
+  por elemento la marca del grupo que parte del cursor en la dirección del
+  salto y mueven el cursor (`..` exento, clamp RC-011); tests UI nuevos para
+  la selección Shift+ y para las teclas º sin cobertura (Ctrl+U, Ctrl+←/→,
+  F2/Ctrl+R, `+`/`-`, `*`,
+  Ctrl+F3–F6, Enter a carpeta). RC-005 sigue en curso.
+  Ver [evidencia RC-005](../analysis/verification/rc-005-2026-12-28.md).
+- RC-015: PgUp/PgDn mueven el cursor una página visible del panel activo
+  (filas del área visible por panel, clamp sin salto circular, repetición
+  como las flechas) y auditoría de las teclas º: todas tienen handler; las
+  sin test UI dedicado quedan en RC-005 (cubiertas en la iteración siguiente).
+  Ver [evidencia RC-015](../analysis/verification/rc-015-2026-12-28.md).
 - RC-013: restyling fiel a [referencia](../design/rustcommander-reference.webp):
   grafito oscuro por defecto sin INI, título propio, toolbar vectorial, tarjetas
   con ACTIVO, ruta, Nombre/Tamaño/Modificado, elipsis y cabecera fija, selección

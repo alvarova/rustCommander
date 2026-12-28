@@ -12,6 +12,8 @@ const MIN_TABLE_W: f32 = 540.0;
 pub struct PanelAction {
     pub row_clicked: bool,
     pub opened_file: Option<PathBuf>,
+    /// Filas completas que caben en el área visible (paso de PgUp/PgDn).
+    pub visible_rows: usize,
     #[cfg(test)]
     pub scroll_id: Option<egui::Id>,
 }
@@ -210,6 +212,7 @@ pub fn draw(
             });
             let table_width = (ui.available_width() - 10.0).max(MIN_TABLE_W);
             let mut content_left = 0.0;
+            let mut visible_rows = 0usize;
             let output = egui::ScrollArea::both()
                 .id_salt(format!("panel-{side:?}"))
                 .auto_shrink([false, false])
@@ -223,6 +226,7 @@ pub fn draw(
                         outer_clip.min + egui::vec2(0.0, HEADER_H),
                         outer_clip.max,
                     );
+                    visible_rows = ((visible.height() / ROW_H) as usize).max(1);
                     ui.set_clip_rect(visible);
                     ui.spacing_mut().item_spacing = egui::Vec2::ZERO;
                     ui.allocate_exact_size(egui::vec2(table_width, HEADER_H), Sense::hover());
@@ -359,16 +363,13 @@ pub fn draw(
                 panel.sort = sort;
                 panel.refresh();
             }
+            let mut action = output.inner;
+            action.visible_rows = visible_rows;
             #[cfg(test)]
             {
-                let mut action = output.inner;
                 action.scroll_id = Some(output.id);
-                action
             }
-            #[cfg(not(test))]
-            {
-                output.inner
-            }
+            action
         })
         .inner
 }

@@ -16,7 +16,7 @@ actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.
 | [RC-002](tasks/RC-002.md) | P0 | Completada | Proteger operaciones de archivo | Rechazar `..`, identidad/alias origen-destino y destino dentro de origen; pruebas temporales sin pérdida de datos |
 | [RC-003](tasks/RC-003.md) | P0 | Completada (alcance acotado) | Resolver sobrescritura y fallos parciales | Confirmación explícita de conflictos, no eliminar destino antes de asegurar operación; errores detallados y pruebas |
 | [RC-004](tasks/RC-004.md) | P1 | Completada en código (GUI no verificada) | Corregir foco y panel activo | Clic cambia lado activo; escribir comandos no navega ni ejecuta operaciones accidentalmente |
-| RC-005 | P1 | Pendiente | Ampliar pruebas | Navegación, orden, symlinks, INI, locks y operaciones con fixtures reproducibles |
+| [RC-005](tasks/RC-005.md) | P1 | En curso (iteración 2026-12-28 en esta rama: selección Shift+flecha/Pg/Fin/Inicio y teclas º con test; no cerrada) | Ampliar pruebas | Navegación, orden, symlinks, INI, locks y operaciones con fixtures reproducibles |
 | [RC-006](tasks/RC-006.md) | P1 | Completada (`d98b4ef`; GUI no verificada) | E/S fuera del hilo UI | Progreso y cancelación definidos; interfaz no bloqueada por operaciones largas |
 | RC-007 | P1 | Pendiente | CI reproducible | Checkout y toolchain fijada; fmt, Clippy, tests y comprobación documental |
 | [RC-008](tasks/RC-008.md) | P2 | Completada (`3f4febb`; GUI parcialmente verificada) | Completar administrador básico | Crear carpeta, renombrar, multiselección y apertura externa con pruebas |
@@ -25,6 +25,7 @@ actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.
 | [RC-011](tasks/RC-011.md) | P1 | Completada (4 tests nuevos, GUI parcial X11) | Corregir deriva horizontal, contraste y límites del cursor | Flechas conservan X, cabecera legible en ambos temas y cursor sin salto circular |
 | [RC-012](tasks/RC-012.md) | P1 | Completada (11 pruebas nuevas) | Aislar teclado/estado por panel | Secuencia 10/5 correcta, eventos ordenados, foco y estados independientes |
 | [RC-013](tasks/RC-013.md) | P1 | Completada (47 tests y cotejo X11; revisión del usuario pendiente) | Aplicar estética de referencia | Piel grafito fiel, temas, toolbar/footer reales y regresiones preservadas |
+| [RC-015](tasks/RC-015.md) | P1 | Implementada en esta rama (headless; cotejo visual pendiente) | Avanzar/retroceder página (PgUp/PgDn) y auditoría de teclas º | PgUp/PgDn saltan una página visible del panel activo con clamp y panel inactivo intacto; auditoría º registrada en evidencia |
 
 ## Cómo tomar una tarea
 
