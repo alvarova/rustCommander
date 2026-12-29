@@ -30,6 +30,7 @@ rc-verify ──► proceso rust-anything ──► spec/cases del workspace
 | `rustcommander/crates/rc-ui/src/main.rs` | CLI headless y arranque GUI |
 | `rustcommander/crates/rc-ui/src/app.rs` | Atajos, comandos y confirmación de operaciones |
 | `rustcommander/crates/rc-ui/src/favorites.rs` | Menú anclado a ubicación, editor modal y gestor compartido |
+| `rustcommander/crates/rc-ui/src/connect.rs` | Asistente SSH (RC-025): parámetros, adaptadores sshfs/GVFS por SO y montaje en el panel solicitante ([ADR-0008](../decisions/0008-ssh-connection.md)) |
 | `rustcommander/crates/rc-ui/src/panel.rs` | Marco, ruta y tabla de paneles; cabecera fija y nombres truncados |
 | `rustcommander/crates/rc-ui/src/theme.rs` | Paleta, iconos vectoriales y tipografía de RC-013 |
 | `rustcommander/crates/rc-verify/src/main.rs` | Invocación y evidencia de rust-anything |

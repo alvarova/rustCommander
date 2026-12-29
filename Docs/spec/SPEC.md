@@ -196,3 +196,16 @@ permite editar nombre, ruta y nota o quitar el favorito sin tocar el recurso.
 Los dos paneles comparten favoritos persistentes ([ADR-0006](../decisions/0006-favorites-storage.md)).
 Seleccionar uno abre solo el panel solicitante; ante error de lectura, conserva
 su ubicación previa. Los diálogos de favoritos aíslan los atajos de panel.
+
+### Conexión SSH asistida (RC-025)
+
+El botón SSH de la toolbar y Archivo → Conectar por SSH… abren un asistente
+para el panel activo: usuario, dirección, puerto (22 por defecto),
+contraseña y ruta remota opcional (vacía = home). La conexión corre en
+segundo plano con cancelación; al éxito solo navega el panel solicitante.
+En Linux se usa sshfs si está instalado (la contraseña viaja por entorno
+a `sshpass -e`) o, en su defecto, el montaje GVFS `sftp://` del sistema
+(resuelto como en RC-022). En macOS/Windows se usa sshfs si está presente;
+sin herramientas se muestra una guía accionable. La contraseña vive solo
+en memoria del asistente: nunca en argumentos, URI, logs ni disco, y los
+montajes sshfs propios se desmontan al salir.

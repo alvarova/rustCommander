@@ -1,6 +1,7 @@
 //! RustCommander: rebanada vertical arranque -> ventana principal -> panel de archivos.
 
 mod app;
+mod connect;
 #[cfg(target_os = "linux")]
 mod desktop;
 mod favorites;

@@ -158,6 +158,7 @@ pub enum Icon {
     Right,
     Up,
     Drive,
+    Connect,
     Minimize,
     Maximize,
     Close,
@@ -300,6 +301,11 @@ pub fn icon(painter: &egui::Painter, rect: Rect, kind: Icon, color: Color32) {
             line((0.25, 0.08), (0.75, 0.08));
             line((0.75, 0.08), (0.92, 0.35));
             painter.circle_filled(at(0.77, 0.62), 1.0, color);
+        }
+        Icon::Connect => {
+            line((0.30, 0.30), (0.70, 0.70));
+            painter.circle_stroke(at(0.28, 0.28), 2.4, stroke);
+            painter.circle_stroke(at(0.72, 0.72), 2.4, stroke);
         }
         Icon::Minimize => line((0.25, 0.65), (0.75, 0.65)),
         Icon::Maximize => box_at((0.25, 0.25), (0.75, 0.75), Color32::TRANSPARENT),

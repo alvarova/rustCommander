@@ -57,6 +57,7 @@ actualización y se da por cerrada.
 | RC-005 iteración (2026-12-28): ídem | OK — `rc-core`: 32/32; `rc-ui`: 31/31 (9 tests UI nuevos: Shift+selección —flecha/Pg/Fin/Inicio— y teclas º) |
 | RC-023 v0.1.2 (2026-12-29): test workspace, fmt, Clippy, build, `--version` y spec-check | OK — `rc-core`: 38/38; `rc-ui`: 52/52 (1 live ignorado; 6 tests nuevos); `--version` → 0.1.2 |
 | RC-024 (2026-12-29): test workspace, fmt, Clippy, build y spec-check | OK — `rc-core`: 39/39; `rc-ui`: 53/53 (1 test nuevo en cada crate) |
+| RC-025 (2026-12-29): test workspace, fmt, Clippy, build y spec-check | OK — `rc-core`: 39/39; `rc-ui`: 58/58 (5 tests nuevos: constructores/validación del asistente y aislamiento); montaje real pendiente |
 
 Nota de entorno: `cargo` requiere anteponer `$HOME/.cargo/bin` al `PATH` del shell.
 
@@ -85,6 +86,8 @@ en tema claro. Tema oscuro y scroll horizontal manual se verificaron solo con
 egui headless. No se ejecutaron operaciones destructivas.
 
 ## Cambios de esta iteración
+
+- RC-025: asistente de conexión SSH/SFTP para el panel activo (usuario, dirección, puerto, contraseña solo en memoria y ruta remota opcional), con adaptadores sshfs/sshpass o GVFS en Linux y sshfs donde exista en macOS/Windows; primera entrega de RC-019. [ADR-0008](../decisions/0008-ssh-connection.md). 97 pruebas (39 core, 58 UI), fmt, Clippy, build y spec-check OK; la verificación contra un servidor real sigue pendiente (en este equipo no hay sshfs/sshpass ni credenciales aportadas).
 
 - RC-024: la entrada `..` queda siempre primera en cualquier modo de orden (antes el refresco tras una operación la hundía al final de los directorios al ordenar por tamaño o fecha) y Supr equivale a F8 para borrar la selección o las marcas, nunca sobre `..`. [Tarea](tasks/RC-024.md). 92 pruebas (39 core, 53 UI; 1 nueva en cada crate), fmt, Clippy, build y spec-check OK; cotejo visual nativo pendiente.
 

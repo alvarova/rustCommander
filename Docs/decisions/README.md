@@ -9,6 +9,7 @@
 | [0005](0005-terminal-pty.md) | Implementada; revisión nativa pendiente | Terminal PTY integrada RC-016 |
 | [0006](0006-favorites-storage.md) | Implementada; multiplataforma pendiente | Favoritos compartidos, persistencia separada del INI |
 | [0007](0007-gvfs-location.md) | Implementada Linux; RC-019 pendiente | URI SFTP/SMB de montajes GVFS/FUSE existentes |
+| [0008](0008-ssh-connection.md) | Aceptada para RC-025; SMB pendiente | Conexión SSH asistida con herramientas del sistema |
 
 Las decisiones previas de stack (eframe/egui y tres crates) están documentadas en
 [arquitectura](../architecture/OVERVIEW.md) y [bitácora](../analysis/BITACORA.md).

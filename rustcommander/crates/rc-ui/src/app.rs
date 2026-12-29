@@ -91,6 +91,9 @@ pub struct CommanderApp {
     terminal_reveal: bool,
     term: Option<crate::terminal::TermState>,
     term_error: Option<String>,
+    /// Asistente de conexión SSH (RC-025) y montajes sshfs propios.
+    connect: crate::connect::ConnectUi,
+    ssh_mounts: Vec<PathBuf>,
 }
 
 impl CommanderApp {
@@ -120,6 +123,8 @@ impl CommanderApp {
             terminal_reveal: false,
             term: None,
             term_error: None,
+            connect: crate::connect::ConnectUi::new(),
+            ssh_mounts: Vec::new(),
         }
     }
 
@@ -136,6 +141,10 @@ impl CommanderApp {
                 }
                 if ui.button("Renombrar (Shift+F6)").clicked() {
                     self.start_rename();
+                    ui.close();
+                }
+                if ui.button("Conectar por SSH…").clicked() {
+                    self.open_connect();
                     ui.close();
                 }
                 ui.separator();
@@ -312,6 +321,9 @@ impl CommanderApp {
     }
 
     fn close(&mut self, ui: &egui::Ui) {
+        if !self.ssh_mounts.is_empty() {
+            crate::connect::unmount_sshfs_mounts(std::mem::take(&mut self.ssh_mounts));
+        }
         self.state.quit = true;
         ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
     }
@@ -409,6 +421,9 @@ impl CommanderApp {
                     self.terminal_active = true;
                     self.terminal_reveal = true;
                 }
+            }
+            if theme::tool(ui, Icon::Connect, "SSH", true).clicked() {
+                self.open_connect();
             }
             ui.separator();
             theme::tool(ui, Icon::Swap, "Dividir / Intercambiar", false)
@@ -761,6 +776,7 @@ impl CommanderApp {
             || self.job.is_some()
             || self.mask.is_some()
             || self.favorites.is_open()
+            || self.connect.is_open()
             || egui::Popup::is_any_open(ui.ctx())
         {
             // RC-023: con un diálogo de botones abierto, Tab/Shift+Tab cicla
@@ -982,6 +998,7 @@ impl CommanderApp {
                 || self.job.is_some()
                 || self.mask.is_some()
                 || self.favorites.is_open()
+                || self.connect.is_open()
                 || egui::Popup::is_any_open(ui.ctx())
             {
                 break;
@@ -1446,6 +1463,12 @@ impl CommanderApp {
 }
 
 impl CommanderApp {
+    /// Abre el asistente SSH para el panel de archivos activo (RC-025).
+    fn open_connect(&mut self) {
+        self.terminal_active = false;
+        self.connect.open(self.state.active);
+    }
+
     /// Cierra el pane de terminal y libera su shell (RC-016/RC-023).
     fn close_terminal(&mut self, ui: &egui::Ui) {
         self.terminal_open = false;
@@ -1571,6 +1594,7 @@ impl CommanderApp {
                     && self.prompt.is_none()
                     && self.mask.is_none()
                     && !self.favorites.is_open()
+                    && !self.connect.is_open()
                     && self.job.is_none()
                     && !egui::Popup::is_any_open(ui.ctx())
                     && !editing_text;
@@ -1894,6 +1918,19 @@ impl CommanderApp {
         }
         if let Some(status) = self.favorites.show(ui) {
             self.state.status = status;
+        }
+        if let Some((side, connected)) = self.connect.show(ui) {
+            if let Some(mount) = connected.sshfs_mount {
+                self.ssh_mounts.push(mount);
+            }
+            let path = connected.path;
+            match side {
+                PanelSide::Left => self.state.left.navigate(path.clone()),
+                PanelSide::Right => self.state.right.navigate(path.clone()),
+            }
+            self.state.active = side;
+            self.terminal_active = false;
+            self.state.status = format!("Conectado por SSH: {}", path.display());
         }
         self.mask_dialog(ui);
         self.prompt_dialog(ui);
@@ -2847,6 +2884,23 @@ mod tests {
         assert!(app.pending.is_none());
         assert!(left.join("a.txt").exists());
         std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn ssh_wizard_open_does_not_route_keys_to_panels() {
+        // RC-025: con el asistente abierto, las teclas no navegan paneles.
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        app.open_connect();
+        assert!(app.connect.is_open());
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(
+            (app.state.left.selected, app.state.right.selected),
+            (Some(0), Some(0))
+        );
+        assert_eq!(app.state.active, PanelSide::Left);
     }
 
     fn real_dirs(tag: &str) -> (PathBuf, PathBuf, PathBuf) {

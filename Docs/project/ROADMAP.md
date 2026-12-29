@@ -30,12 +30,13 @@ actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.
 | [RC-016](tasks/RC-016.md) | P1 | Implementada en código (validación nativa pendiente) | Cursor inicial, ruta editable y pane de terminal | Cursor en la primera fila al cargar; ruta ingresable por panel; tercer pane terminal con Tab cíclico y scroll inferior |
 | [RC-017](tasks/RC-017.md) | P1 | Implementada (headless; visual pendiente) | Filtro rápido por panel | Letras/números, caja inferior temporal, navegación y selección sobre coincidencias |
 | [RC-018](tasks/RC-018.md) | P1 | Implementada (headless; visual pendiente) | Mostrar/ocultar archivos ocultos y documentar acceso de red | Casilla global, filtro combinado seguro, guía de montajes |
-| [RC-019](tasks/RC-019.md) | P1 | Pendiente | Botón Conectar a red multiplataforma | Conectar y abrir recurso en el panel activo en Windows, Linux y macOS, con errores y cancelación seguros |
+| [RC-019](tasks/RC-019.md) | P1 | En curso (SSH en RC-025; SMB pendiente) | Botón Conectar a red multiplataforma | Conectar y abrir recurso en el panel activo en Windows, Linux y macOS, con errores y cancelación seguros |
 | [RC-020](tasks/RC-020.md) | P1 | Implementada (headless; visual pendiente) | Restaurar cursor al subir al padre | Seleccionar carpeta de procedencia por nombre y hacerla visible en ambos paneles |
 | [RC-021](tasks/RC-021.md) | P1 | Implementada (headless; visual X11 parcial) | Favoritos de ubicación por panel | Menú, guardar nombre/ruta/nota, persistencia, abrir y administrar favoritos |
 | [RC-022](tasks/RC-022.md) | P1 | Implementada (Linux/GVFS, SFTP real de solo lectura) | Aceptar URI SFTP/SMB montadas desde la barra de ruta | Resolver el montaje local y abrir panel solicitante sin alterar el otro |
 | [RC-023](tasks/RC-023.md) | P1 | Implementada (headless; visual pendiente) | Foco TAB en diálogos, terminal exclusiva y botón cerrar pane (v0.1.2) | Confirmación enfoca botones y Tab cicla Aceptar/Cancelar; terminal activa recibe todo el teclado salvo textos en edición; × junto a ACTIVO |
 | [RC-024](tasks/RC-024.md) | P1 | Implementada (tests; visual pendiente) | `..` siempre primero y Supr = F8 | `..` primera en todo modo de orden tras refrescar; Supr prepara el borrado igual que F8 y nunca sobre `..` |
+| [RC-025](tasks/RC-025.md) | P1 | Implementada (headless; servidor real pendiente) | Asistente SSH por panel | Parámetros por SO, contraseña solo en memoria, conexión asíncrona y apertura en el panel solicitante (primera entrega de RC-019) |
 
 ## Cómo tomar una tarea
 
