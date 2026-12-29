@@ -27,6 +27,12 @@ actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.
 | [RC-013](tasks/RC-013.md) | P1 | Completada (47 tests y cotejo X11; revisión del usuario pendiente) | Aplicar estética de referencia | Piel grafito fiel, temas, toolbar/footer reales y regresiones preservadas |
 | [RC-015](tasks/RC-015.md) | P1 | Implementada en esta rama (headless; cotejo visual pendiente) | Avanzar/retroceder página (PgUp/PgDn) y auditoría de teclas º | PgUp/PgDn saltan una página visible del panel activo con clamp y panel inactivo intacto; auditoría º registrada en evidencia |
 | [RC-016](tasks/RC-016.md) | P1 | Implementada en código (validación nativa pendiente) | Cursor inicial, ruta editable y pane de terminal | Cursor en la primera fila al cargar; ruta ingresable por panel; tercer pane terminal con Tab cíclico y scroll inferior |
+| [RC-017](tasks/RC-017.md) | P1 | Implementada (headless; visual pendiente) | Filtro rápido por panel | Letras/números, caja inferior temporal, navegación y selección sobre coincidencias |
+| [RC-018](tasks/RC-018.md) | P1 | Implementada (headless; visual pendiente) | Mostrar/ocultar archivos ocultos y documentar acceso de red | Casilla global, filtro combinado seguro, guía de montajes |
+| [RC-019](tasks/RC-019.md) | P1 | Pendiente | Botón Conectar a red multiplataforma | Conectar y abrir recurso en el panel activo en Windows, Linux y macOS, con errores y cancelación seguros |
+| [RC-020](tasks/RC-020.md) | P1 | Implementada (headless; visual pendiente) | Restaurar cursor al subir al padre | Seleccionar carpeta de procedencia por nombre y hacerla visible en ambos paneles |
+| [RC-021](tasks/RC-021.md) | P1 | Implementada (headless; visual X11 parcial) | Favoritos de ubicación por panel | Menú, guardar nombre/ruta/nota, persistencia, abrir y administrar favoritos |
+| [RC-022](tasks/RC-022.md) | P1 | Implementada (Linux/GVFS, SFTP real de solo lectura) | Aceptar URI SFTP/SMB montadas desde la barra de ruta | Resolver el montaje local y abrir panel solicitante sin alterar el otro |
 
 ## Cómo tomar una tarea
 

@@ -264,3 +264,50 @@ como parte de esta guía.
 - Bandeja: `/usr/bin/python3` con PyGObject (`python3-gi`), bus de sesión y un
   anfitrión StatusNotifier activo. GNOME puede requerir una extensión que
   ofrezca ese anfitrión. No se oculta la ventana si falta la bandeja.
+
+### Acceso a recursos de red
+
+La caja de ruta superior de cada panel acepta una ruta de directorio accesible
+por el sistema operativo. Haz clic en ella, escribe o pega la ruta y pulsa
+Enter. RustCommander no establece conexiones SMB/SFTP/NFS directamente ni
+solicita credenciales de red. Desde RC-022, en Linux también se aceptan las URI
+`sftp://usuario@servidor/` y `smb://servidor/recurso` si ya existe un montaje
+GVFS/FUSE. Pega la URI del explorador del sistema y pulsa Enter: GIO resuelve
+la ruta local que RustCommander mostrará en la barra. Se requieren `gio`,
+`timeout` (coreutils), el backend GVFS correspondiente y FUSE. Si no hay montaje,
+conéctalo primero desde el explorador; no se solicitan credenciales en la app.
+
+- **Linux (GNOME/GVFS):** desde Archivos → Otras ubicaciones → Conectar al
+  servidor, introduce por ejemplo `smb://192.168.1.50/Compartida` e inicia
+  sesión si hace falta. Alternativamente, en una terminal de la sesión gráfica:
+
+  ```sh
+  gio mount 'smb://192.168.1.50/Compartida'
+  ls "$XDG_RUNTIME_DIR/gvfs"
+  ```
+
+  Si GVFS expone el montaje mediante FUSE, copia la ruta real de ese directorio
+  a RustCommander. Ejemplo (la ruta exacta depende del usuario y del servidor):
+  `/run/user/1000/gvfs/smb-share:server=192.168.1.50,share=compartida`.
+  Se requiere el backend SMB de GVFS y su integración FUSE. Si no está disponible,
+  usa un montaje de sistema CIFS/NFS existente, por ejemplo `/mnt/compartida`.
+- **Windows:** para un recurso SMB autorizado y accesible, pega una ruta UNC
+  como `\\192.168.1.50\Compartida` o una unidad de red asignada, por ejemplo
+  `Z:\`. Autentícate primero en Windows si corresponde.
+- **macOS:** conecta desde Finder (Ir → Conectarse al servidor) con una dirección
+  SMB y luego usa el directorio montado, por ejemplo `/Volumes/Compartida`.
+
+Sustituye los nombres/IP por los de tu red; no incluyas contraseñas en las rutas.
+Estas instrucciones describen el acceso a montajes del sistema, no una prueba de
+conectividad a un servidor real. Un montaje lento o desconectado puede demorar el
+refresco de listas, actualmente síncrono.
+
+### Favoritos de ubicación
+
+Los favoritos se guardan por usuario fuera del INI: `favorites.tsv` bajo
+`$XDG_CONFIG_HOME/rustcommander` o `~/.config/rustcommander` (Linux),
+`%APPDATA%\rustcommander` (Windows) o
+`~/Library/Application Support/rustcommander` (macOS).
+Usar `RUSTCOMMANDER_FAVORITES=/ruta/favorites.tsv` para un archivo alternativo.
+No guardar contraseñas en las notas; el archivo no está cifrado. Ver
+[ADR-0006](../decisions/0006-favorites-storage.md).

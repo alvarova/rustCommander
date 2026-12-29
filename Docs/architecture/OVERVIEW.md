@@ -20,13 +20,16 @@ rc-verify ──► proceso rust-anything ──► spec/cases del workspace
 | `rustcommander/crates/rc-core/src/state.rs` | Dos paneles, selección, navegación y comandos |
 | `rustcommander/crates/rc-core/src/ops.rs` | Planificar/ejecutar operaciones, crear carpeta y renombrar con validación de rutas y sin sobrescritura |
 | `rustcommander/crates/rc-core/src/jobs.rs` | Ejecución en hilo dedicado, progreso y cancelación cooperativa |
+| `rustcommander/crates/rc-core/src/favorites.rs` | Persistencia de favoritos por usuario, independiente del INI ([ADR-0006](../decisions/0006-favorites-storage.md)) |
 | `rustcommander/crates/rc-core/src/config.rs` | Lectura/escritura INI |
 | `rustcommander/crates/rc-core/src/instance.rs` | Lock de instancia por PID |
 | `rustcommander/crates/rc-core/src/commands.rs` | Parser de subconjunto cm_*/em_* |
+| `rustcommander/crates/rc-core/src/location.rs` | Resolución de ubicación introducida; GIO → ruta FUSE de montaje existente Linux ([ADR-0007](../decisions/0007-gvfs-location.md)) |
 | `rustcommander/crates/rc-core/src/external.rs` | Construcción del comando externo sin shell |
 | `rustcommander/crates/rc-core/src/rt_strings.rs` | Tabla generada, no editar manualmente |
 | `rustcommander/crates/rc-ui/src/main.rs` | CLI headless y arranque GUI |
 | `rustcommander/crates/rc-ui/src/app.rs` | Atajos, comandos y confirmación de operaciones |
+| `rustcommander/crates/rc-ui/src/favorites.rs` | Menú anclado a ubicación, editor modal y gestor compartido |
 | `rustcommander/crates/rc-ui/src/panel.rs` | Marco, ruta y tabla de paneles; cabecera fija y nombres truncados |
 | `rustcommander/crates/rc-ui/src/theme.rs` | Paleta, iconos vectoriales y tipografía de RC-013 |
 | `rustcommander/crates/rc-verify/src/main.rs` | Invocación y evidencia de rust-anything |

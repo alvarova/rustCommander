@@ -117,7 +117,10 @@ elemento del grupo que parte de la fila bajo el cursor en la dirección del
 salto (1 fila o la página visible) y mueven el cursor; Shift+Fin/Inicio
 alternan desde el cursor hasta el último/primer elemento y llevan el cursor
 allí; `..` nunca se marca.
-Al cargar o recargar un panel, el cursor queda en la primera fila. La caja de
+Al cargar o recargar un panel, el cursor queda en la primera fila, excepto
+cuando se navega al padre directo (RC-020): se selecciona y revela la carpeta
+que se acaba de abandonar, por nombre y no por índice, aunque cambie su posición.
+Si ya no existe o está oculta, se usa la primera fila disponible. La caja de
 ruta superior de cada panel es editable: Enter navega a la ruta escrita si es
 un directorio existente (si no, muestra error sin navegar) y Escape cancela;
 mientras se edita, los atajos de panel no actúan.
@@ -141,3 +144,45 @@ no está disponible. Las dos acciones requieren confirmación.
 Shift+Esc oculta la ventana en Linux tras registrar un icono StatusNotifier;
 activar el icono restaura la ventana. Si no hay anfitrión de bandeja la ventana
 permanece visible y se informa el motivo.
+
+### Filtro rápido por panel (RC-017)
+
+Con foco en una lista de archivos, escribir letras o números filtra por
+subcadena del nombre completo (sin distinguir mayúsculas). Cada panel mantiene
+su propio filtro y muestra una caja inferior con texto y cantidad de resultados.
+Backspace elimina el último carácter; Escape limpia el filtro. Al quedar vacío
+se restaura la lista y desaparece la caja. Cambiar de carpeta limpia el filtro;
+ordenar o refrescar conserva el texto. Navegación, marcado y operaciones usan
+solo las filas visibles; las marcas que dejan de coincidir se descartan.
+La edición de ruta, comandos, terminal y diálogos conserva su propio teclado.
+
+### Archivos ocultos (RC-018)
+
+Opciones → Mostrar archivos ocultos activa/desactiva la visibilidad en ambos
+paneles durante la sesión (marcada al iniciar, para conservar el listado
+anterior). Son ocultos los nombres que empiezan con punto y, en Windows,
+también las entradas con atributo Hidden. La entrada padre `..` permanece
+disponible cuando no hay filtro rápido. La opción se aplica antes de dicho
+filtro y se conserva al navegar, ordenar o refrescar. Las marcas de entradas
+que dejan de verse se descartan; las restantes se conservan por ruta.
+La CLI `--list` no cambia. No se modifica la configuración INI.
+
+La barra de ruta acepta directorios accesibles mediante el sistema de archivos,
+incluidos recursos de red previamente montados. RC-022 permite también
+`sftp://usuario@servidor/ruta` y `smb://servidor/recurso` en Linux si GVFS
+expone una ruta local FUSE: consulta GIO y abre esa ruta en el panel, conservando
+el otro. Ante error conserva la ruta y selección existentes. No acepta
+contraseñas en la URI ni crea montajes. No implementa un cliente SMB, SFTP, FTP
+o NFS integrado; en Windows/macOS se mantienen las rutas accesibles por el SO. Ver [acceso a recursos de red](../development/SETUP.md#acceso-a-recursos-de-red).
+
+### Favoritos de ubicación (RC-021)
+
+Al pulsar el grupo estrella/flecha/carpeta a la derecha de cada barra de ruta se
+abre un menú anclado con Guardar ubicación actual, lista de favoritos (nombre,
+ruta y nota accesible al pasar el mouse) y Administrar favoritos. El formulario
+propone el nombre de la carpeta y su ubicación, permite editar nombre y nota
+opcional y cancelar; si ya existe la misma ruta abre su edición. El gestor
+permite editar nombre, ruta y nota o quitar el favorito sin tocar el recurso.
+Los dos paneles comparten favoritos persistentes ([ADR-0006](../decisions/0006-favorites-storage.md)).
+Seleccionar uno abre solo el panel solicitante; ante error de lectura, conserva
+su ubicación previa. Los diálogos de favoritos aíslan los atajos de panel.

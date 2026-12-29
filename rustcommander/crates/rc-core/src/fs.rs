@@ -108,6 +108,16 @@ pub enum SortMode {
 /// Lee un directorio, ordena las carpetas primero (como Total Commander) y
 /// devuelve también la ruta padre como primera entrada `..`.
 pub fn read_directory(path: &Path, sort: SortMode) -> std::io::Result<Vec<Entry>> {
+    read_directory_with_hidden(path, sort, true)
+}
+
+/// Lee las entradas visibles según la política del panel. El padre sintético
+/// nunca se considera oculto.
+pub fn read_directory_with_hidden(
+    path: &Path,
+    sort: SortMode,
+    show_hidden: bool,
+) -> std::io::Result<Vec<Entry>> {
     let mut entries = Vec::new();
     if let Some(parent) = path.parent().filter(|parent| *parent != path) {
         entries.push(Entry {
@@ -120,7 +130,9 @@ pub fn read_directory(path: &Path, sort: SortMode) -> std::io::Result<Vec<Entry>
     }
     for item in fs::read_dir(path)? {
         let item = item?;
-        if let Ok(entry) = Entry::from_path(item.path()) {
+        if let Ok(entry) = Entry::from_path(item.path())
+            && (show_hidden || !is_hidden(&entry))
+        {
             entries.push(entry);
         }
     }
@@ -150,6 +162,21 @@ pub fn read_directory(path: &Path, sort: SortMode) -> std::io::Result<Vec<Entry>
         }
     });
     Ok(entries)
+}
+
+#[cfg(not(windows))]
+fn is_hidden(entry: &Entry) -> bool {
+    entry.name.starts_with('.')
+}
+
+#[cfg(windows)]
+fn is_hidden(entry: &Entry) -> bool {
+    use std::os::windows::fs::MetadataExt;
+    const FILE_ATTRIBUTE_HIDDEN: u32 = 0x2;
+    entry.name.starts_with('.')
+        || fs::symlink_metadata(&entry.path)
+            .map(|m| m.file_attributes() & FILE_ATTRIBUTE_HIDDEN != 0)
+            .unwrap_or(true)
 }
 
 #[cfg(test)]

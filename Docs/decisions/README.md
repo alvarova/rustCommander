@@ -7,6 +7,8 @@
 | [0003](0003-async-ops.md) | Aceptada (2026-12-22) | E/S asíncrona de operaciones: progreso y cancelación |
 | [0004](0004-reference-ui.md) | Implementada; revisión visual pendiente | Restyling nativo según referencia RC-013 |
 | [0005](0005-terminal-pty.md) | Implementada; revisión nativa pendiente | Terminal PTY integrada RC-016 |
+| [0006](0006-favorites-storage.md) | Implementada; multiplataforma pendiente | Favoritos compartidos, persistencia separada del INI |
+| [0007](0007-gvfs-location.md) | Implementada Linux; RC-019 pendiente | URI SFTP/SMB de montajes GVFS/FUSE existentes |
 
 Las decisiones previas de stack (eframe/egui y tres crates) están documentadas en
 [arquitectura](../architecture/OVERVIEW.md) y [bitácora](../analysis/BITACORA.md).

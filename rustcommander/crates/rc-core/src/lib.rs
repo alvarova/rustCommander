@@ -6,15 +6,18 @@
 pub mod commands;
 pub mod config;
 pub mod external;
+pub mod favorites;
 pub mod fs;
 pub mod instance;
 pub mod jobs;
+pub mod location;
 pub mod ops;
 pub mod rt_strings;
 pub mod state;
 
 pub use commands::Command;
 pub use config::Config;
+pub use favorites::Favorite;
 pub use fs::{Entry, EntryKind, SortMode};
 pub use instance::InstanceLock;
 pub use jobs::{JobEvent, JobHandle, JobProgress, JobStatus};

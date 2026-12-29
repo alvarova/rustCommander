@@ -142,6 +142,9 @@ pub fn install(ui: &mut egui::Ui) {
 pub enum Icon {
     Folder,
     FolderOutline,
+    Star,
+    Settings,
+    Down,
     FolderAdd,
     File,
     Copy,
@@ -179,6 +182,26 @@ pub fn icon(painter: &egui::Painter, rect: Rect, kind: Icon, color: Color32) {
         );
     };
     match kind {
+        Icon::Star => {
+            let points: Vec<_> = (0..=10)
+                .map(|i| {
+                    let angle = i as f32 * std::f32::consts::PI / 5.0 - std::f32::consts::FRAC_PI_2;
+                    let radius = if i % 2 == 0 { 0.49 } else { 0.22 };
+                    at(0.5 + radius * angle.cos(), 0.5 + radius * angle.sin())
+                })
+                .collect();
+            painter.add(egui::Shape::line(points, stroke));
+        }
+        Icon::Settings => {
+            for (y, x) in [(0.25, 0.33), (0.5, 0.68), (0.75, 0.43)] {
+                line((0.12, y), (0.88, y));
+                painter.circle_filled(at(x, y), r.width() * 0.09, color);
+            }
+        }
+        Icon::Down => {
+            line((0.25, 0.4), (0.5, 0.65));
+            line((0.5, 0.65), (0.75, 0.4));
+        }
         Icon::Folder | Icon::FolderOutline | Icon::FolderAdd => {
             let points = vec![
                 at(0.05, 0.25),

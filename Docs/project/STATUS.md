@@ -84,7 +84,17 @@ egui headless. No se ejecutaron operaciones destructivas.
 
 ## Cambios de esta iteración
 
-- RC-016 (implementada, sin commit): cursor inicial en primera fila, ruta
+- RC-022: resolver URI SFTP/SMB mediante GIO a montajes GVFS/FUSE existentes en Linux. Entrada por barra de ruta probada con el SFTP autorizado del usuario (solo lectura, carpeta `C:` visible). [Tarea](tasks/RC-022.md). 84 pruebas regulares + 1 live, fmt, Clippy, build y [spec-check 2/2](../analysis/verification/spec-check-1798475159.md) OK. El botón de conexión RC-019 sigue pendiente.
+
+- RC-021: menú de favoritos en ambas barras de ubicación, guardado con nombre/ruta/nota, editor y gestor compartidos con persistencia por usuario. [Tarea](tasks/RC-021.md); menú y formulario verificados visualmente en fixture X11. 80 pruebas (35 core, 45 UI), fmt, Clippy, build y [spec-check 2/2](../analysis/verification/spec-check-1798474016.md) OK. Windows/macOS pendientes.
+
+- RC-020: regresar al padre directo conserva el cursor sobre la carpeta de procedencia, incluso si cambia de índice; el scroll vuelve a revelar la fila. [Tarea](tasks/RC-020.md). 77 pruebas (34 core, 43 UI), fmt, Clippy, build y [spec-check 2/2](../analysis/verification/spec-check-1798472716.md) OK; visual nativa pendiente.
+
+- RC-018: casilla global Mostrar archivos ocultos, combinada con RC-017, y guía de acceso a recursos de red montados. [Tarea](tasks/RC-018.md). 75 pruebas (33 core, 42 UI), fmt, Clippy, build y [spec-check 2/2](../analysis/verification/spec-check-1798471924.md) OK. Validación visual nativa y servidor real pendientes.
+
+- RC-017: filtro rápido independiente por panel, caja inferior temporal y navegación/operaciones sobre coincidencias; prueba headless aprobada. [Tarea](tasks/RC-017.md). Validación visual nativa pendiente.
+
+- RC-016 (implementada, `12449ae`): cursor inicial en primera fila, ruta
   editable por panel y terminal PTY integrada a la derecha, con barra horizontal,
   Tab cíclico y cierre mediante el mismo botón. Validación headless; cotejo
   visual nativo pendiente. Ver [evidencia RC-016](../analysis/verification/rc-016-2026-12-28.md).
@@ -178,7 +188,9 @@ No se ejecutaron escenarios destructivos sobre datos reales.
 
 ## Pendiente funcional
 
-RC-005 (ampliar pruebas), RC-007 (CI reproducible), RC-009 (búsqueda/comprimidos/plugins).
+RC-005 (ampliar pruebas), RC-007 (CI reproducible), RC-009 (búsqueda/comprimidos/plugins)
+y [RC-019](tasks/RC-019.md) (botón Conectar a red en Windows, Linux y macOS).
+Actualmente se admiten rutas de recursos ya montados y URI SFTP/SMB en Linux con GVFS/FUSE (RC-022); el botón de conexión todavía no existe.
 No se ha validado soporte multiplataforma. No hay CI ni remoto configurado al crear el
 primer snapshot; `origin` está configurado. Consultar `git log` y `git status -sb`
 para identificar la entrega y su sincronización con el remoto.

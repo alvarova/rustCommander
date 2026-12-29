@@ -1,5 +1,8 @@
 //! Panel de archivos: marco, navegación y tabla de columnas estables.
-use crate::theme::{self, Icon};
+use crate::{
+    favorites,
+    theme::{self, Icon},
+};
 use eframe::egui::{self, Color32, Rect, Sense, Stroke};
 use rc_core::{EntryKind, PanelSide, PanelState, SortMode};
 use std::path::PathBuf;
@@ -12,6 +15,7 @@ const MIN_TABLE_W: f32 = 540.0;
 pub struct PanelAction {
     pub row_clicked: bool,
     pub opened_file: Option<PathBuf>,
+    pub favorite_action: Option<favorites::Action>,
     /// Filas completas que caben en el área visible (paso de PgUp/PgDn).
     pub visible_rows: usize,
     #[cfg(test)]
@@ -103,6 +107,7 @@ pub fn draw(
     panel: &mut PanelState,
     side: PanelSide,
     active: bool,
+    favorites: &[rc_core::Favorite],
 ) -> PanelAction {
     theme::install(ui);
     let p = theme::palette(ui);
@@ -130,6 +135,8 @@ pub fn draw(
                 PanelSide::Right => "Derecho",
             };
             let mut parent = false;
+            let mut favorite_action = None;
+            let mut favorite_clicked = false;
             ui.horizontal(|ui| {
                 ui.set_height(28.0);
                 ui.label(
@@ -181,7 +188,7 @@ pub fn draw(
                 );
                 let text_rect = Rect::from_min_max(
                     rect.min + egui::vec2(10.0, 4.0),
-                    rect.max - egui::vec2(30.0, 4.0),
+                    rect.max - egui::vec2(77.0, 4.0),
                 );
                 #[cfg(test)]
                 ui.data_mut(|data| data.insert_temp(path_test_id(side), rect));
@@ -213,11 +220,8 @@ pub fn draw(
                     if ui.input(|i| i.key_pressed(egui::Key::Enter))
                         && (editing_before || edit.has_focus())
                     {
-                        let target = PathBuf::from(draft.trim());
-                        if target.is_dir() {
-                            panel.navigate(target);
-                        } else {
-                            panel.error = Some(format!("Ruta no válida: {}", draft.trim()));
+                        if let Err(error) = panel.navigate_location(&draft) {
+                            panel.error = Some(error);
                         }
                         ui.memory_mut(|m| m.surrender_focus(edit.id));
                     } else if ui.input(|i| i.key_pressed(egui::Key::Escape))
@@ -228,15 +232,11 @@ pub fn draw(
                         panel.path_draft = Some(draft);
                     }
                 }
-                theme::icon(
-                    ui.painter(),
-                    Rect::from_center_size(
-                        egui::pos2(rect.right() - 16.0, rect.center().y),
-                        egui::vec2(17.0, 17.0),
-                    ),
-                    Icon::FolderOutline,
-                    p.muted,
+                let button = Rect::from_min_max(
+                    egui::pos2(rect.right() - 75.0, rect.top() + 1.0),
+                    rect.max - egui::vec2(1.0, 1.0),
                 );
+                (favorite_clicked, favorite_action) = favorites::menu(ui, button, side, favorites);
             });
             ui.add_space(9.0);
             if parent && let Some(path) = panel.path.parent().map(PathBuf::from) {
@@ -247,10 +247,10 @@ pub fn draw(
             }
 
             let selection_id = ui.make_persistent_id(format!("selection-{side:?}"));
-            let selection = (panel.path.clone(), panel.selected);
+            let selection = (panel.path.clone(), panel.selected, panel.filter.clone());
             let reveal = ui.data_mut(|data| {
                 let changed = data
-                    .get_temp::<(PathBuf, Option<usize>)>(selection_id)
+                    .get_temp::<(PathBuf, Option<usize>, String)>(selection_id)
                     .as_ref()
                     != Some(&selection);
                 data.insert_temp(selection_id, selection);
@@ -263,7 +263,10 @@ pub fn draw(
                 .id_salt(format!("panel-{side:?}"))
                 .auto_shrink([false, false])
                 .max_width(ui.available_width())
-                .max_height(ui.available_height())
+                .max_height(
+                    (ui.available_height() - if panel.filter.is_empty() { 0.0 } else { 38.0 })
+                        .max(0.0),
+                )
                 .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
                 .show(ui, |ui| {
                     content_left = ui.min_rect().left();
@@ -409,7 +412,34 @@ pub fn draw(
                 panel.sort = sort;
                 panel.refresh();
             }
+            if !panel.filter.is_empty() {
+                let width = (output.inner_rect.width() - 16.0).clamp(0.0, 300.0);
+                let rect = Rect::from_min_size(
+                    egui::pos2(
+                        output.inner_rect.left() + 8.0,
+                        output.inner_rect.bottom() + 4.0,
+                    ),
+                    egui::vec2(width, 30.0),
+                );
+                ui.painter().rect(
+                    rect,
+                    5.0,
+                    p.input,
+                    Stroke::new(1.0, p.accent),
+                    egui::StrokeKind::Inside,
+                );
+                theme::text(
+                    ui,
+                    rect.shrink2(egui::vec2(8.0, 0.0)),
+                    &format!("Filtro: {}  ({})", panel.filter, panel.entries.len()),
+                    p.text,
+                    14.0,
+                    false,
+                );
+            }
             let mut action = output.inner;
+            action.favorite_action = favorite_action;
+            action.row_clicked |= favorite_clicked;
             action.visible_rows = visible_rows;
             #[cfg(test)]
             {
@@ -467,7 +497,7 @@ mod tests {
             egui::CentralPanel::default().show(ui, |ui| {
                 ui.columns(2, |columns| {
                     for (i, side) in [PanelSide::Left, PanelSide::Right].into_iter().enumerate() {
-                        let action = draw(&mut columns[i], &mut panels[i], side, i == 0);
+                        let action = draw(&mut columns[i], &mut panels[i], side, i == 0, &[]);
                         let id = action.scroll_id.unwrap();
                         offsets[i] = egui::scroll_area::State::load(ctx, id)
                             .unwrap()

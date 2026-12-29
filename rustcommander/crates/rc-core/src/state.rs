@@ -1,7 +1,7 @@
 //! Estado compartido por los dos paneles (equivalente a `TTOTAL_CMD`).
 
 use crate::config::Config;
-use crate::fs::{Entry, SortMode, read_directory};
+use crate::fs::{Entry, SortMode, read_directory_with_hidden};
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
@@ -33,6 +33,11 @@ pub struct PanelState {
     pub error: Option<String>,
     /// Borrador de la caja de ruta mientras se edita (`None` = sin editar).
     pub path_draft: Option<String>,
+    pub filter: String,
+    /// Preferencia de sesión; false conserva el listado histórico completo.
+    pub hide_hidden: bool,
+    #[doc(hidden)]
+    pub unfiltered_entries: Option<Vec<Entry>>,
 }
 
 impl PanelState {
@@ -47,12 +52,15 @@ impl PanelState {
     /// Recarga el panel desde disco; guarda el error para mostrarlo en la UI.
     /// El cursor queda en la primera fila (pedido RC-016: siempre arriba).
     pub fn refresh(&mut self) {
-        match read_directory(&self.path, self.sort) {
+        let filter = std::mem::take(&mut self.filter);
+        self.unfiltered_entries = None;
+        match read_directory_with_hidden(&self.path, self.sort, !self.hide_hidden) {
             Ok(entries) => {
                 self.selected = if entries.is_empty() { None } else { Some(0) };
                 self.entries = entries;
                 self.marked.clear();
                 self.error = None;
+                self.set_filter(filter);
             }
             Err(e) => {
                 self.entries.clear();
@@ -63,9 +71,121 @@ impl PanelState {
         }
     }
 
+    /// Restricts all cursor and operation indices to visible entries.
+    pub fn set_filter(&mut self, filter: String) {
+        if filter == self.filter {
+            return;
+        }
+        let selected = self.selected_entry().map(|e| e.path.clone());
+        let marked: BTreeSet<_> = self
+            .marked
+            .iter()
+            .filter_map(|&i| self.entries.get(i))
+            .map(|e| e.path.clone())
+            .collect();
+        let all = self
+            .unfiltered_entries
+            .take()
+            .unwrap_or_else(|| std::mem::take(&mut self.entries));
+        self.filter = filter;
+        if self.filter.is_empty() {
+            self.entries = all;
+        } else {
+            let needle = self.filter.to_lowercase();
+            self.entries = all
+                .iter()
+                .filter(|e| e.name != ".." && e.name.to_lowercase().contains(&needle))
+                .cloned()
+                .collect();
+            self.unfiltered_entries = Some(all);
+        }
+        self.selected = self
+            .entries
+            .iter()
+            .position(|e| Some(&e.path) == selected.as_ref())
+            .or_else(|| (!self.entries.is_empty()).then_some(0));
+        self.marked = self
+            .entries
+            .iter()
+            .enumerate()
+            .filter(|(_, e)| marked.contains(&e.path))
+            .map(|(i, _)| i)
+            .collect();
+    }
+
+    /// Cambia visibilidad conservando únicamente cursor y marcas aún visibles.
+    pub fn set_show_hidden(&mut self, show: bool) {
+        if self.hide_hidden != show {
+            return;
+        }
+        let selected = self.selected_entry().map(|e| e.path.clone());
+        let marked: BTreeSet<_> = self
+            .marked
+            .iter()
+            .filter_map(|&i| self.entries.get(i))
+            .map(|e| e.path.clone())
+            .collect();
+        self.hide_hidden = !show;
+        self.refresh();
+        if let Some(index) = self
+            .entries
+            .iter()
+            .position(|e| Some(&e.path) == selected.as_ref())
+        {
+            self.selected = Some(index);
+        }
+        self.marked = self
+            .entries
+            .iter()
+            .enumerate()
+            .filter(|(_, e)| marked.contains(&e.path))
+            .map(|(i, _)| i)
+            .collect();
+    }
+
     pub fn navigate(&mut self, target: PathBuf) {
+        // El padre sintético de una ruta relativa de un componente es vacío.
+        let target = if target.as_os_str().is_empty()
+            && self.path.parent().is_some_and(|p| p.as_os_str().is_empty())
+            && self.path.file_name().is_some()
+        {
+            PathBuf::from(".")
+        } else {
+            target
+        };
+        // Al volver al padre directo, restaurar por identidad de nombre,
+        // no por índice: el orden o el contenido pueden haber cambiado.
+        let previous_child = std::path::absolute(&self.path).ok().and_then(|old| {
+            let destination = std::path::absolute(&target).ok()?;
+            if old.parent() == Some(destination.as_path()) {
+                old.file_name().map(|name| name.to_os_string())
+            } else {
+                None
+            }
+        });
+        self.filter.clear();
         self.path = target;
         self.refresh();
+        if let Some(child) = previous_child
+            && let Some(index) = self.entries.iter().position(|entry| {
+                entry.name != ".." && entry.path.file_name() == Some(child.as_os_str())
+            })
+        {
+            self.selected = Some(index);
+        }
+    }
+
+    /// Abrir una ubicación escrita sin perder el panel anterior ante un error.
+    pub fn navigate_location(&mut self, input: &str) -> Result<(), String> {
+        let target = crate::location::resolve(input)?;
+        let mut candidate = self.clone();
+        candidate.path_draft = None;
+        candidate.navigate(target);
+        if let Some(error) = candidate.error {
+            return Err(format!("No se pudo abrir la ruta: {error}"));
+        }
+        *self = candidate;
+        Ok(())
     }
 
     pub fn selected_entry(&self) -> Option<&Entry> {
@@ -201,6 +321,12 @@ impl AppState {
         app.left.refresh();
         app.right.refresh();
         app
+    }
+
+    /// La opción del menú es global a ambos paneles y persiste durante la sesión.
+    pub fn set_show_hidden(&mut self, show: bool) {
+        self.left.set_show_hidden(show);
+        self.right.set_show_hidden(show);
     }
 
     pub fn active_panel(&self) -> &PanelState {
@@ -489,6 +615,55 @@ mod tests {
         assert_same(&app.right, &right_before);
         app.run_command(&crate::Command::SwitchPanel);
         assert_same(app.active_panel(), &right_before);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn navigating_to_parent_restores_child_by_name_after_listing_changes() {
+        let base = std::env::temp_dir().join(format!(
+            "rc-parent-cursor-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        for i in 0..20 {
+            std::fs::create_dir_all(base.join(format!("folder-{i:02}"))).unwrap();
+        }
+        let child = base.join("folder-09");
+        let grandchild = child.join("nested");
+        std::fs::create_dir_all(&grandchild).unwrap();
+        let mut app = AppState::new(base.clone(), base.clone());
+        app.left.selected = Some(10);
+        assert_eq!(app.left.selected_entry().unwrap().path, child);
+        app.activate_selected();
+        assert_eq!(app.left.path, child);
+        assert_eq!(app.left.selected, Some(0));
+        app.left.navigate(grandchild);
+        app.left.navigate(child.clone());
+        assert_eq!(app.left.selected_entry().unwrap().name, "nested");
+        // El índice original ya no corresponde después de insertar otra carpeta.
+        std::fs::create_dir(base.join("aaa")).unwrap();
+        app.left.selected = Some(0);
+        app.activate_selected();
+        assert_eq!(app.left.path, base);
+        assert_eq!(app.left.selected, Some(11));
+        assert_eq!(app.left.selected_entry().unwrap().path, child);
+        assert_eq!(app.right.selected, Some(0));
+        assert!(app.left.marked.is_empty());
+
+        // Una carpeta desaparecida u oculta no debe producir un índice inválido.
+        app.left.navigate(child.clone());
+        std::fs::rename(&child, base.join(".hidden")).unwrap();
+        app.left.navigate(base.clone());
+        assert_eq!(app.left.selected, Some(0));
+        app.left.navigate(base.join(".hidden"));
+        app.left.set_show_hidden(false);
+        app.left.navigate(base.clone());
+        assert_eq!(app.left.selected, Some(0));
+        app.left.refresh();
+        assert_eq!(app.left.selected, Some(0));
         std::fs::remove_dir_all(base).unwrap();
     }
 

@@ -2,6 +2,7 @@
 //! confirmación de operaciones de archivo.
 
 use crate::{
+    favorites::FavoritesUi,
     panel,
     theme::{self, Icon},
 };
@@ -26,12 +27,13 @@ fn terminal_id() -> egui::Id {
     egui::Id::NULL.with("terminal-pane")
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct ShortcutKey {
     key: Key,
     modifiers: Modifiers,
     repeat: bool,
     invert: bool,
+    text: Option<String>,
 }
 
 struct ShortcutInput {
@@ -60,6 +62,7 @@ struct Prompt {
 
 pub struct CommanderApp {
     pub state: AppState,
+    favorites: FavoritesUi,
     pending: Option<PendingOp>,
     prompt: Option<Prompt>,
     job: Option<JobHandle>,
@@ -83,6 +86,11 @@ impl CommanderApp {
     pub fn new(state: AppState) -> Self {
         Self {
             state,
+            favorites: FavoritesUi::new(if cfg!(test) {
+                None
+            } else {
+                rc_core::favorites::default_path()
+            }),
             pending: None,
             prompt: None,
             job: None,
@@ -182,7 +190,19 @@ impl CommanderApp {
                     }
                 }
             });
-            ui.menu_button("Opciones", |ui| {
+            let options = ui.menu_button("Opciones", |ui| {
+                let mut show_hidden = !self.state.left.hide_hidden;
+                let hidden = ui.checkbox(&mut show_hidden, "Mostrar archivos ocultos");
+                #[cfg(test)]
+                ui.data_mut(|data| data.insert_temp(egui::Id::unique("test-show-hidden"), hidden.rect));
+                if hidden.changed() {
+                    self.state.set_show_hidden(show_hidden);
+                    self.state.status = if show_hidden {
+                        "Archivos ocultos visibles".into()
+                    } else {
+                        "Archivos ocultos no visibles".into()
+                    };
+                }
                 ui.checkbox(&mut self.trash_by_default, "Enviar a la papelera con F8");
                 ui.label("Tema:");
                 let mut theme = self.state.config.dark_mode;
@@ -210,6 +230,10 @@ impl CommanderApp {
                 ui.label("INI: RUSTCOMMANDER_CONFIG");
                 ui.label("Azul: cursor · Verde: marcados");
             });
+            #[cfg(test)]
+            ui.data_mut(|data| data.insert_temp(egui::Id::unique("test-options-menu"), options.response.rect));
+            #[cfg(not(test))]
+            let _ = options;
             let help = ui.menu_button("Ayuda", |ui| {
                 if ui.button("Atajos y comandos").clicked() {
                     self.state.status = String::from(
@@ -651,6 +675,7 @@ impl CommanderApp {
     fn text_clipboard(&self, ui: &egui::Ui) {
         if self.prompt.is_none()
             && self.mask.is_none()
+            && !self.favorites.is_open()
             && !ui.memory(|m| {
                 [
                     command_line_id(),
@@ -702,6 +727,7 @@ impl CommanderApp {
             || self.prompt.is_some()
             || self.job.is_some()
             || self.mask.is_some()
+            || self.favorites.is_open()
             || egui::Popup::is_any_open(ui.ctx())
         {
             return ShortcutInput { editing, keys };
@@ -735,6 +761,7 @@ impl CommanderApp {
                             modifiers: *modifiers,
                             repeat: *repeat,
                             invert: false,
+                            text: None,
                         });
                     }
                     !handled
@@ -756,6 +783,21 @@ impl CommanderApp {
                         modifiers: Modifiers::NONE,
                         repeat: false,
                         invert: true,
+                        text: None,
+                    });
+                    return false;
+                }
+                if !editing
+                    && let egui::Event::Text(text) = event
+                    && !text.is_empty()
+                    && text.chars().all(char::is_alphanumeric)
+                {
+                    keys.push(ShortcutKey {
+                        key: Key::Insert,
+                        modifiers: Modifiers::NONE,
+                        repeat: false,
+                        invert: false,
+                        text: Some(text.clone()),
                     });
                     return false;
                 }
@@ -820,6 +862,7 @@ impl CommanderApp {
                         modifiers: *modifiers,
                         repeat: *repeat,
                         invert: false,
+                        text: None,
                     });
                 }
                 !handled
@@ -847,22 +890,31 @@ impl CommanderApp {
             modifiers,
             repeat,
             invert,
+            text,
         } in input.keys
         {
             if self.pending.is_some()
                 || self.prompt.is_some()
                 || self.job.is_some()
                 || self.mask.is_some()
+                || self.favorites.is_open()
                 || egui::Popup::is_any_open(ui.ctx())
             {
                 break;
+            }
+            if let Some(text) = text {
+                if !self.terminal_active && ui.memory(|m| m.focused()) != Some(command_line_id()) {
+                    let p = self.state.active_panel_mut();
+                    p.set_filter(format!("{}{text}", p.filter));
+                }
+                continue;
             }
             // Solo flechas y PgUp/PgDn admiten repetición. Consumimos también
             // los repeats ignorados de Tab para que no activen otros widgets.
             if repeat
                 && !matches!(
                     key,
-                    Key::ArrowDown | Key::ArrowUp | Key::PageDown | Key::PageUp
+                    Key::ArrowDown | Key::ArrowUp | Key::PageDown | Key::PageUp | Key::Backspace
                 )
             {
                 continue;
@@ -889,6 +941,9 @@ impl CommanderApp {
             // ni se aplica entera al panel que resulte activo al final del frame.
             match key {
                 Key::Escape if modifiers.shift => self.minimize_to_tray(ui),
+                Key::Escape if !self.state.active_panel().filter.is_empty() => {
+                    self.state.active_panel_mut().set_filter(String::new())
+                }
                 Key::Escape => self.deselect_all(),
                 Key::End if modifiers.shift => {
                     self.state.active_panel_mut().toggle_mark_step(i32::MAX);
@@ -906,6 +961,15 @@ impl CommanderApp {
                 }
                 Key::Backspace => {
                     let p = self.state.active_panel_mut();
+                    if !p.filter.is_empty() && !modifiers.ctrl {
+                        let mut filter = p.filter.clone();
+                        filter.pop();
+                        p.set_filter(filter);
+                        continue;
+                    }
+                    if repeat {
+                        continue;
+                    }
                     let absolute = std::path::absolute(&p.path).ok();
                     let base = absolute.as_deref().unwrap_or(&p.path);
                     let target = if modifiers.ctrl {
@@ -1362,6 +1426,7 @@ impl CommanderApp {
                     && self.pending.is_none()
                     && self.prompt.is_none()
                     && self.mask.is_none()
+                    && !self.favorites.is_open()
                     && self.job.is_none()
                     && !egui::Popup::is_any_open(ui.ctx())
                     && ui.memory(|m| m.focused()) == Some(terminal_id());
@@ -1557,6 +1622,7 @@ impl CommanderApp {
                             &mut self.state.left,
                             PanelSide::Left,
                             self.state.active == PanelSide::Left && !self.terminal_active,
+                            &self.favorites.entries,
                         );
                         let mut right_ui =
                             ui.new_child(egui::UiBuilder::new().max_rect(pane_rect(1)));
@@ -1565,6 +1631,7 @@ impl CommanderApp {
                             &mut self.state.right,
                             PanelSide::Right,
                             self.state.active == PanelSide::Right && !self.terminal_active,
+                            &self.favorites.entries,
                         );
                         let mut term_ui =
                             ui.new_child(egui::UiBuilder::new().max_rect(pane_rect(2)));
@@ -1581,12 +1648,14 @@ impl CommanderApp {
                             &mut self.state.left,
                             PanelSide::Left,
                             self.state.active == PanelSide::Left,
+                            &self.favorites.entries,
                         );
                         let right = panel::draw(
                             &mut columns[1],
                             &mut self.state.right,
                             PanelSide::Right,
                             self.state.active == PanelSide::Right,
+                            &self.favorites.entries,
                         );
                         (left, right, false)
                     })
@@ -1618,6 +1687,32 @@ impl CommanderApp {
         if self.terminal_active && focused.is_some() && focused != Some(terminal_id()) {
             self.terminal_active = false;
         }
+        for (side, action) in [
+            (PanelSide::Left, clicked.0.favorite_action),
+            (PanelSide::Right, clicked.1.favorite_action),
+        ] {
+            if let Some(action) = action
+                && self.pending.is_none()
+                && self.prompt.is_none()
+                && self.mask.is_none()
+                && self.job.is_none()
+            {
+                self.state.active = side;
+                self.terminal_active = false;
+                ui.memory_mut(|m| {
+                    m.surrender_focus(terminal_id());
+                    m.surrender_focus(command_line_id());
+                    m.surrender_focus(panel::path_input_id(PanelSide::Left));
+                    m.surrender_focus(panel::path_input_id(PanelSide::Right));
+                });
+                let panel = self.state.active_panel_mut();
+                panel.path_draft = None;
+                if let Some(status) = self.favorites.handle(action, panel) {
+                    self.state.status = status;
+                }
+                ui.ctx().request_repaint();
+            }
+        }
         if let Some(path) = clicked.0.opened_file.or(clicked.1.opened_file) {
             self.open_external(path);
         }
@@ -1625,20 +1720,27 @@ impl CommanderApp {
         let before_shortcuts = (
             self.state.left.path.clone(),
             self.state.left.selected,
+            self.state.left.filter.clone(),
             self.state.right.path.clone(),
             self.state.right.selected,
+            self.state.right.filter.clone(),
         );
         self.shortcuts(ui, shortcuts);
         if before_shortcuts
             != (
                 self.state.left.path.clone(),
                 self.state.left.selected,
+                self.state.left.filter.clone(),
                 self.state.right.path.clone(),
                 self.state.right.selected,
+                self.state.right.filter.clone(),
             )
         {
             // Los paneles ya se dibujaron: revelar el nuevo cursor en el siguiente frame.
             ui.ctx().request_repaint();
+        }
+        if let Some(status) = self.favorites.show(ui) {
+            self.state.status = status;
         }
         self.mask_dialog(ui);
         self.prompt_dialog(ui);
@@ -1733,6 +1835,71 @@ mod tests {
     }
 
     #[test]
+    fn returning_to_parent_reveals_previous_folder_in_each_panel() {
+        let base = std::env::temp_dir().join(format!(
+            "rc-parent-ui-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        for i in 0..60 {
+            std::fs::create_dir_all(base.join(format!("folder-{i:02}"))).unwrap();
+        }
+        let ctx = egui::Context::default();
+        let mut app = CommanderApp::new(AppState::new(base.clone(), base.clone()));
+        ready(&ctx, &mut app);
+        for (side, row, use_parent_entry) in
+            [(PanelSide::Left, 40, true), (PanelSide::Right, 50, false)]
+        {
+            assert_eq!(app.state.active, side);
+            app.state.active_panel_mut().selected = Some(row);
+            ready(&ctx, &mut app);
+            let child = app
+                .state
+                .active_panel()
+                .selected_entry()
+                .unwrap()
+                .path
+                .clone();
+            let inactive_before = match side {
+                PanelSide::Left => app.state.right.selected,
+                PanelSide::Right => app.state.left.selected,
+            };
+            key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+            assert_eq!(app.state.active_panel().path, child);
+            assert_eq!(app.state.active_panel().selected, Some(0));
+            ready(&ctx, &mut app);
+            if use_parent_entry {
+                key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+            } else {
+                key(&ctx, &mut app, Key::Backspace, Modifiers::NONE);
+            }
+            ready(&ctx, &mut app);
+            assert_eq!(app.state.active_panel().selected, Some(row));
+            assert_eq!(
+                app.state.active_panel().selected_entry().unwrap().path,
+                child
+            );
+            let rect = ctx
+                .data(|d| d.get_temp::<egui::Rect>(panel::row_test_id(side, row)))
+                .unwrap();
+            // Lejos del inicio: la fila debe volver al viewport del panel.
+            assert!(rect.top() >= 110.0 && rect.bottom() <= 650.0, "{rect:?}");
+            assert_eq!(
+                match side {
+                    PanelSide::Left => app.state.right.selected,
+                    PanelSide::Right => app.state.left.selected,
+                },
+                inactive_before
+            );
+            key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        }
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
     fn shifted_delete_selects_opposite_policy() {
         let mut app = fixture();
         app.trash_by_default = true;
@@ -1804,6 +1971,193 @@ mod tests {
         for _ in 0..3 {
             frame(ctx, app, vec![]);
         }
+    }
+
+    #[test]
+    fn favorites_menu_saves_reloads_opens_edits_and_removes_from_either_panel() {
+        let base = std::env::temp_dir().join(format!(
+            "rc-favorites-ui-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let left = base.join("left");
+        let right = base.join("right");
+        std::fs::create_dir_all(&left).unwrap();
+        std::fs::create_dir_all(&right).unwrap();
+        let file = base.join("favorites.tsv");
+        let ctx = egui::Context::default();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        app.favorites = FavoritesUi::new(Some(file.clone()));
+        let click_named = |ctx: &egui::Context, app: &mut CommanderApp, name: &str| {
+            ready(ctx, app);
+            let pos = ctx
+                .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique(name)))
+                .unwrap_or_else(|| panic!("missing widget {name}"))
+                .center();
+            click(ctx, app, pos);
+            ready(ctx, app);
+        };
+        click_named(&ctx, &mut app, "favorites-button-Left");
+        click_named(&ctx, &mut app, "favorites-save-menu");
+        assert!(app.favorites.is_open());
+        // Form typing must not feed the quick filter or keyboard commands.
+        frame(&ctx, &mut app, vec![egui::Event::Text("Proyectos".into())]);
+        assert!(app.state.left.filter.is_empty());
+        click_named(&ctx, &mut app, "favorite-note");
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Text("Nota de prueba".into())],
+        );
+        click_named(&ctx, &mut app, "favorite-save");
+        assert!(!app.favorites.is_open(), "status: {}", app.state.status);
+        assert_eq!(app.favorites.entries.len(), 1);
+        assert_eq!(app.favorites.entries[0].path, left);
+        assert_eq!(app.favorites.entries[0].name, "Proyectos");
+        assert_eq!(app.favorites.entries[0].note, "Nota de prueba");
+        assert_eq!(
+            rc_core::favorites::load(&file).unwrap(),
+            app.favorites.entries
+        );
+
+        app.favorites = FavoritesUi::new(Some(file.clone()));
+        click_named(&ctx, &mut app, "favorites-button-Right");
+        click_named(&ctx, &mut app, "favorites-open-0");
+        assert_eq!(app.state.active, PanelSide::Right);
+        assert_eq!(app.state.right.path, left);
+        assert_eq!(app.state.left.path, left);
+
+        click_named(&ctx, &mut app, "favorites-button-Right");
+        click_named(&ctx, &mut app, "favorites-manage-menu");
+        assert!(app.favorites.is_open());
+        click_named(&ctx, &mut app, "favorite-edit-0");
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Text("Nuevo nombre".into())],
+        );
+        click_named(&ctx, &mut app, "favorite-save");
+        assert_eq!(app.favorites.entries[0].name, "Nuevo nombre");
+        assert!(app.favorites.is_open());
+        click_named(&ctx, &mut app, "favorite-remove-0");
+        assert!(app.favorites.entries.is_empty());
+        assert!(rc_core::favorites::load(&file).unwrap().is_empty());
+        assert!(left.is_dir() && right.is_dir());
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert!(!app.favorites.is_open());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn options_checkbox_toggles_hidden_entries_in_both_panels() {
+        let base = std::env::temp_dir().join(format!(
+            "rc-hidden-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let left = base.join("left");
+        let right = base.join("right");
+        for dir in [&left, &right] {
+            std::fs::create_dir_all(dir.join(".hidden-dir")).unwrap();
+            std::fs::create_dir_all(dir.join("sub")).unwrap();
+            std::fs::write(dir.join(".note"), "hidden").unwrap();
+            std::fs::write(dir.join("note"), "visible").unwrap();
+            std::fs::write(dir.join("sub/.note"), "hidden").unwrap();
+        }
+        let ctx = egui::Context::default();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        assert!(
+            app.state
+                .left
+                .entries
+                .iter()
+                .any(|e| e.name == ".hidden-dir")
+        );
+        app.state.left.set_filter("note".into());
+        app.state.left.select_all();
+        ready(&ctx, &mut app);
+        let menu_pos = ctx
+            .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-options-menu")))
+            .unwrap()
+            .center();
+        click(&ctx, &mut app, menu_pos);
+        ready(&ctx, &mut app);
+        let checkbox_pos = ctx
+            .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-show-hidden")))
+            .unwrap()
+            .center();
+        click(&ctx, &mut app, checkbox_pos);
+        assert!(app.state.left.hide_hidden && app.state.right.hide_hidden);
+        assert_eq!(app.state.left.filter, "note");
+        assert_eq!(app.state.left.entries.len(), 1);
+        assert_eq!(app.state.left.operation_sources(), vec![left.join("note")]);
+        assert!(app.state.right.entries.iter().any(|e| e.name == ".."));
+        assert!(
+            !app.state
+                .right
+                .entries
+                .iter()
+                .any(|e| e.name == ".hidden-dir" || e.name == ".note")
+        );
+        app.state.right.navigate(right.join("sub"));
+        assert_eq!(app.state.right.entries.len(), 1);
+        app.state.right.refresh();
+        assert_eq!(app.state.right.entries.len(), 1);
+        if !egui::Popup::is_any_open(&ctx) {
+            click(&ctx, &mut app, menu_pos);
+        }
+        ready(&ctx, &mut app);
+        let checkbox_pos = ctx
+            .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-show-hidden")))
+            .unwrap()
+            .center();
+        click(&ctx, &mut app, checkbox_pos);
+        assert!(!app.state.left.hide_hidden && !app.state.right.hide_hidden);
+        assert_eq!(app.state.left.entries.len(), 2);
+        assert_eq!(app.state.left.operation_sources(), vec![left.join("note")]);
+        assert!(app.state.right.entries.iter().any(|e| e.name == ".note"));
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn quick_filter_keeps_navigation_and_operations_on_visible_entries() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        frame(
+            &ctx,
+            &mut app,
+            vec![
+                egui::Event::Text("FILE".into()),
+                egui::Event::Text("09".into()),
+            ],
+        );
+        // These characters are not contiguous in the fixture names.
+        assert!(app.state.left.entries.is_empty());
+        assert!(app.state.left.operation_sources().is_empty());
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        frame(&ctx, &mut app, vec![egui::Event::Text("09".into())]);
+        assert_eq!(app.state.left.entries.len(), 11);
+        assert_eq!(app.state.right.filter, "");
+        key(&ctx, &mut app, Key::ArrowDown, Modifiers::NONE);
+        let path = app.state.left.selected_entry().unwrap().path.clone();
+        key(&ctx, &mut app, Key::Insert, Modifiers::NONE);
+        assert_eq!(app.state.left.operation_sources(), vec![path.clone()]);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        frame(&ctx, &mut app, vec![egui::Event::Text("9999".into())]);
+        assert!(app.state.right.entries.is_empty());
+        assert_eq!(app.state.left.filter, "09");
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        key(&ctx, &mut app, Key::Backspace, Modifiers::NONE);
+        key(&ctx, &mut app, Key::Backspace, Modifiers::NONE);
+        assert!(app.state.left.filter.is_empty());
+        assert_eq!(app.state.left.operation_sources(), vec![path]);
     }
 
     #[test]
@@ -1984,6 +2338,73 @@ mod tests {
         key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
         assert_eq!(app.state.left.path, other);
         assert_eq!(app.state.left.path_draft, None);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn rejected_network_uri_preserves_panel_and_does_not_echo_password() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("network-rejected");
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        ready(&ctx, &mut app);
+        let rect = ctx
+            .data(|d| d.get_temp::<egui::Rect>(panel::path_test_id(PanelSide::Right)))
+            .unwrap();
+        click(
+            &ctx,
+            &mut app,
+            egui::pos2(rect.left() + 14.0, rect.center().y),
+        );
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Text("sftp://user:secret@server/".into())],
+        );
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        assert_eq!(app.state.left.path, left);
+        assert_eq!(app.state.right.path, right);
+        assert!(!app.state.right.error.as_ref().unwrap().contains("secret"));
+        assert!(app.state.right.path_draft.is_none());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    #[ignore = "Requiere recurso autorizado ya montado en GVFS; solo lectura"]
+    fn path_box_opens_live_mounted_network_uri() {
+        let uri =
+            std::env::var("RUSTCOMMANDER_TEST_NETWORK_URI").expect("URI de recurso ya montado");
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("network-live");
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right.clone()));
+        ready(&ctx, &mut app);
+        let rect = ctx
+            .data(|d| d.get_temp::<egui::Rect>(panel::path_test_id(PanelSide::Right)))
+            .unwrap();
+        click(
+            &ctx,
+            &mut app,
+            egui::pos2(rect.left() + 14.0, rect.center().y),
+        );
+        frame(&ctx, &mut app, vec![egui::Event::Text(uri)]);
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        assert!(
+            app.state.right.error.is_none(),
+            "{:?}",
+            app.state.right.error
+        );
+        assert_eq!(app.state.left.path, left);
+        assert_ne!(app.state.right.path, right);
+        assert!(app.state.right.path.is_absolute());
+        if let Ok(name) = std::env::var("RUSTCOMMANDER_TEST_NETWORK_ENTRY") {
+            assert!(
+                app.state
+                    .right
+                    .entries
+                    .iter()
+                    .any(|entry| entry.name == name)
+            );
+        }
         std::fs::remove_dir_all(base).unwrap();
     }
 

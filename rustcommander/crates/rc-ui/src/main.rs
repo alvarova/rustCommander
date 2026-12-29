@@ -3,6 +3,7 @@
 mod app;
 #[cfg(target_os = "linux")]
 mod desktop;
+mod favorites;
 mod panel;
 mod terminal;
 mod theme;
