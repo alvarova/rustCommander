@@ -1,14 +1,14 @@
 # Estado actual
 
-Fecha de la última validación de aplicación: **2026-12-28** (base `1e4b944` +
-RC-015 y la iteración de RC-005 en
-`alvarova/fix/marked-commander-shortcuts`).
+Fecha de la última validación de aplicación: **2026-12-29** (v0.1.2, RC-023
+sobre `94e10f7` en `alvarova/fix/marked-commander-shortcuts`).
 Evidencia actual:
 [spec-check-1798469378.md](../analysis/verification/spec-check-1798469378.md),
 [rc-016-2026-12-28.md](../analysis/verification/rc-016-2026-12-28.md),
 [rc-005-2026-12-28.md](../analysis/verification/rc-005-2026-12-28.md),
 [rc-015-2026-12-28.md](../analysis/verification/rc-015-2026-12-28.md) y
-[spec-check-1798468333.md](../analysis/verification/spec-check-1798468333.md).
+[spec-check-1798468333.md](../analysis/verification/spec-check-1798468333.md) y
+[spec-check-1798548695.md](../analysis/verification/spec-check-1798548695.md).
 Validación anterior:
 [rc-013-2026-12-23.md](../analysis/verification/rc-013-2026-12-23.md) y
 [spec-check-1798036597.md](../analysis/verification/spec-check-1798036597.md).
@@ -21,7 +21,7 @@ Evidencia histórica: [RC-010](../analysis/verification/rc-010-2026-12-23.md),
 
 ## Resumen
 
-Prototipo v0.1.0, no release estable. Workspace con tres crates y UI eframe/egui.
+Prototipo v0.1.2, no release estable. Workspace con tres crates y UI eframe/egui.
 Dos paneles, navegación, ordenamiento, configuración INI, tema, bloqueo de instancia,
 línea de comandos, confirmación de operaciones y ejecución asíncrona con progreso y
 cancelación están implementados. RC-001 a RC-004 (`e775957`) y RC-006 (`d98b4ef`)
@@ -55,6 +55,7 @@ actualización y se da por cerrada.
 | RC-015 (2026-12-28): test workspace, fmt, Clippy, build y spec-check | OK — `rc-core`: 31/31; `rc-ui`: 22/22 (1 test nuevo de PgUp/PgDn) |
 | RC-016 (2026-12-28): test workspace, fmt, Clippy, build y spec-check | OK — core 33/33, UI 40/40; spec 2/2 |
 | RC-005 iteración (2026-12-28): ídem | OK — `rc-core`: 32/32; `rc-ui`: 31/31 (9 tests UI nuevos: Shift+selección —flecha/Pg/Fin/Inicio— y teclas º) |
+| RC-023 v0.1.2 (2026-12-29): test workspace, fmt, Clippy, build, `--version` y spec-check | OK — `rc-core`: 38/38; `rc-ui`: 52/52 (1 live ignorado; 6 tests nuevos); `--version` → 0.1.2 |
 
 Nota de entorno: `cargo` requiere anteponer `$HOME/.cargo/bin` al `PATH` del shell.
 
@@ -83,6 +84,8 @@ en tema claro. Tema oscuro y scroll horizontal manual se verificaron solo con
 egui headless. No se ejecutaron operaciones destructivas.
 
 ## Cambios de esta iteración
+
+- RC-023 (v0.1.2): foco TAB dentro de los diálogos (confirmación sobre los botones, con Escape para cancelar; prompt y máscara texto→botones; progreso enfoca Cancelar), terminal con tipeo exclusivo salvo texto en edición y botón × de cierre pegado a ACTIVO. [Tarea](tasks/RC-023.md). 90 pruebas (38 core, 52 UI; 6 nuevas), fmt, Clippy, build, `--version` 0.1.2 y [spec-check 2/2](../analysis/verification/spec-check-1798548695.md) OK; cotejo visual nativo pendiente.
 
 - RC-022: resolver URI SFTP/SMB mediante GIO a montajes GVFS/FUSE existentes en Linux. Entrada por barra de ruta probada con el SFTP autorizado del usuario (solo lectura, carpeta `C:` visible). [Tarea](tasks/RC-022.md). 84 pruebas regulares + 1 live, fmt, Clippy, build y [spec-check 2/2](../analysis/verification/spec-check-1798475159.md) OK. El botón de conexión RC-019 sigue pendiente.
 

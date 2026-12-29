@@ -1,11 +1,12 @@
 # Roadmap y backlog
 
-Estado de tareas al 2026-12-23. RC-001 a RC-004 (`e775957`) y RC-006 (`d98b4ef`)
+Estado de tareas al 2026-12-29. RC-001 a RC-004 (`e775957`) y RC-006 (`d98b4ef`)
 están commiteados y pusheados a `origin/main`; RC-008 está incluido en `3f4febb`.
 RC-010 y la guía multiplataforma están incluidos en `7c0e03a`. RC-011 corrige
 scroll horizontal involuntario, contraste del orden y navegación circular sobre
 esa base. RC-012 aísla el enrutado de teclado y RC-013 aplica el restyling de
-referencia. RC-011/012/013/014 se incluyen en esta entrega local. Ver [STATUS](STATUS.md),
+referencia. RC-011 a RC-014 quedaron en `1e4b944`; RC-015/RC-016 en
+`785b733`/`12449ae`; RC-017 a RC-022 en `94e10f7`; RC-023 abre la v0.1.2. Ver [STATUS](STATUS.md),
 [evidencia RC-001..004](../analysis/verification/rc-001-004-2026-12-22.md),
 [evidencia RC-006](../analysis/verification/rc-006-2026-12-22.md) (con nota de
 actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.md).
@@ -33,6 +34,7 @@ actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.
 | [RC-020](tasks/RC-020.md) | P1 | Implementada (headless; visual pendiente) | Restaurar cursor al subir al padre | Seleccionar carpeta de procedencia por nombre y hacerla visible en ambos paneles |
 | [RC-021](tasks/RC-021.md) | P1 | Implementada (headless; visual X11 parcial) | Favoritos de ubicación por panel | Menú, guardar nombre/ruta/nota, persistencia, abrir y administrar favoritos |
 | [RC-022](tasks/RC-022.md) | P1 | Implementada (Linux/GVFS, SFTP real de solo lectura) | Aceptar URI SFTP/SMB montadas desde la barra de ruta | Resolver el montaje local y abrir panel solicitante sin alterar el otro |
+| [RC-023](tasks/RC-023.md) | P1 | Implementada (headless; visual pendiente) | Foco TAB en diálogos, terminal exclusiva y botón cerrar pane (v0.1.2) | Confirmación enfoca botones y Tab cicla Aceptar/Cancelar; terminal activa recibe todo el teclado salvo textos en edición; × junto a ACTIVO |
 
 ## Cómo tomar una tarea
 

@@ -812,7 +812,8 @@ impl TermState {
     }
 
     /// Traduce una tecla de egui a los bytes que espera la PTY. Los
-    /// caracteres imprimibles llegan aparte como eventos `Text`.
+    /// caracteres imprimibles llegan aparte como eventos `Text` (con todos
+    /// los modificadores, incluida AltGr: `|`/`@` no se duplican aquí).
     pub fn key_bytes(&self, key: Key, m: &Modifiers) -> Option<Vec<u8>> {
         if m.command || m.alt {
             return None;
@@ -1002,5 +1003,20 @@ mod tests {
             Some(b"\x1bOB".to_vec())
         );
         assert_eq!(t.key_bytes(Key::A, &Modifiers::NONE), None);
+    }
+
+    #[test]
+    fn key_translation_altgr_combos_yield_no_bytes() {
+        // AltGr llega como Alt+Ctrl en Linux: el carácter (`@`, `|`, …) lo
+        // aporta el evento `Text` del backend, no la traducción de tecla.
+        let t = term(10, 2);
+        let altgr = Modifiers {
+            alt: true,
+            ctrl: true,
+            ..Modifiers::NONE
+        };
+        assert_eq!(t.key_bytes(Key::Num2, &altgr), None);
+        assert_eq!(t.key_bytes(Key::Num1, &altgr), None);
+        assert_eq!(t.key_bytes(Key::A, &altgr), None);
     }
 }

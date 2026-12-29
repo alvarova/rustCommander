@@ -14,6 +14,7 @@ use std::path::PathBuf;
 
 const COMMAND_LINE_ID: &str = "command-line";
 const PROMPT_TEXT_ID: &str = "prompt-text";
+const MASK_TEXT_ID: &str = "mask-text";
 
 fn command_line_id() -> egui::Id {
     egui::Id::NULL.with(COMMAND_LINE_ID)
@@ -21,6 +22,10 @@ fn command_line_id() -> egui::Id {
 
 fn prompt_text_id() -> egui::Id {
     egui::Id::NULL.with(PROMPT_TEXT_ID)
+}
+
+fn mask_text_id() -> egui::Id {
+    egui::Id::NULL.with(MASK_TEXT_ID)
 }
 
 fn terminal_id() -> egui::Id {
@@ -74,6 +79,12 @@ pub struct CommanderApp {
     mask: Option<(PanelSide, bool, String)>,
     /// Filas visibles por lado del último dibujo (paso de PgUp/PgDn).
     visible_rows: [usize; 2],
+    /// Foco inicial/cíclico de la confirmación (RC-023): `true` en Aceptar.
+    confirm_focus_accept: bool,
+    /// Foco del prompt de nombre (RC-023): 0 texto, 1 Aceptar, 2 Cancelar.
+    prompt_focus: u8,
+    /// Foco del diálogo de máscara (RC-023): 0 texto, 1 Aplicar, 2 Cancelar.
+    mask_focus: u8,
     /// Pane de terminal visible a la derecha del pane derecho (RC-016).
     terminal_open: bool,
     terminal_active: bool,
@@ -100,6 +111,9 @@ impl CommanderApp {
             #[cfg(target_os = "linux")]
             tray: None,
             mask: None,
+            confirm_focus_accept: true,
+            prompt_focus: 0,
+            mask_focus: 0,
             visible_rows: [0, 0],
             terminal_open: false,
             terminal_active: false,
@@ -388,13 +402,12 @@ impl CommanderApp {
                 self.state.status = "Panel actualizado".into();
             }
             if theme::tool(ui, Icon::Terminal, "Terminal", true).clicked() {
-                self.terminal_open = !self.terminal_open;
-                self.terminal_active = self.terminal_open;
-                self.terminal_reveal = self.terminal_open;
-                if !self.terminal_open {
-                    self.term = None;
-                    self.term_error = None;
-                    ui.memory_mut(|m| m.surrender_focus(terminal_id()));
+                if self.terminal_open {
+                    self.close_terminal(ui);
+                } else {
+                    self.terminal_open = true;
+                    self.terminal_active = true;
+                    self.terminal_reveal = true;
                 }
             }
             ui.separator();
@@ -535,6 +548,7 @@ impl CommanderApp {
             self.state.status = String::from("Cierra el diálogo u operación en curso primero");
             return;
         }
+        self.prompt_focus = 0;
         self.prompt = Some(Prompt {
             kind: PromptKind::CreateDir,
             text: String::new(),
@@ -550,6 +564,7 @@ impl CommanderApp {
         let selected = self.state.active_panel().selected_entry().cloned();
         match selected {
             Some(entry) if entry.name != ".." => {
+                self.prompt_focus = 0;
                 self.prompt = Some(Prompt {
                     kind: PromptKind::Rename(entry.path),
                     text: entry.name,
@@ -584,6 +599,7 @@ impl CommanderApp {
             }
             Ok(plan) => {
                 let has_conflicts = plan.iter().any(|action| action.overwrite);
+                self.confirm_focus_accept = true;
                 self.pending = Some(PendingOp {
                     title: format!("{} — {} acción(es)", kind.label(), plan.len()),
                     operation,
@@ -634,6 +650,8 @@ impl CommanderApp {
         let mut apply = false;
         let mut open = true;
         let mut cancel = false;
+        let focus = self.mask_focus;
+        let mut text_clicked = false;
         egui::Window::new(if *add {
             "Ampliar selección"
         } else {
@@ -643,12 +661,27 @@ impl CommanderApp {
         .collapsible(false)
         .show(ui.ctx(), |ui| {
             ui.label("Máscara (* y ?)");
-            ui.text_edit_singleline(mask);
-            apply = ui.button("Aplicar").clicked();
-            if ui.button("Cancelar").clicked() || ui.input(|i| i.key_pressed(Key::Escape)) {
+            let response = ui.add(egui::TextEdit::singleline(mask).id(mask_text_id()));
+            if focus == 0 {
+                ui.memory_mut(|m| m.request_focus(mask_text_id()));
+            }
+            text_clicked = response.clicked();
+            let apply_resp = ui.button("Aplicar");
+            let cancel_resp = ui.button("Cancelar");
+            if focus == 1 {
+                apply_resp.request_focus();
+            }
+            if focus == 2 {
+                cancel_resp.request_focus();
+            }
+            apply = apply_resp.clicked();
+            if cancel_resp.clicked() || ui.input(|i| i.key_pressed(Key::Escape)) {
                 cancel = true;
             }
         });
+        if text_clicked {
+            self.mask_focus = 0;
+        }
         if apply && !cancel {
             let panel = match side {
                 PanelSide::Left => &mut self.state.left,
@@ -717,7 +750,7 @@ impl CommanderApp {
 
     /// Reservar los eventos antes de dibujar widgets: Tab/flechas no deben
     /// activar la navegación de foco de egui además de la del administrador.
-    fn take_shortcuts(&self, ui: &mut egui::Ui) -> ShortcutInput {
+    fn take_shortcuts(&mut self, ui: &mut egui::Ui) -> ShortcutInput {
         let focused = ui.memory(|m| m.focused());
         let editing_path = focused == Some(panel::path_input_id(PanelSide::Left))
             || focused == Some(panel::path_input_id(PanelSide::Right));
@@ -730,6 +763,57 @@ impl CommanderApp {
             || self.favorites.is_open()
             || egui::Popup::is_any_open(ui.ctx())
         {
+            // RC-023: con un diálogo de botones abierto, Tab/Shift+Tab cicla
+            // su foco (Aceptar↔Cancelar en la confirmación; texto→botones
+            // en prompt/máscara) en vez de navegar fuera con egui.
+            let dialog = if self.pending.is_some() {
+                Some(0)
+            } else if self.prompt.is_some() {
+                Some(1)
+            } else if self.mask.is_some() {
+                Some(2)
+            } else if self.job.is_some() {
+                Some(3)
+            } else {
+                None
+            };
+            if let Some(dialog) = dialog {
+                let mut toggled = false;
+                ui.input_mut(|input| {
+                    input.events.retain(|event| {
+                        let egui::Event::Key {
+                            key,
+                            pressed: true,
+                            repeat,
+                            modifiers,
+                            ..
+                        } = event
+                        else {
+                            return true;
+                        };
+                        let forward = *key == Key::Tab && modifiers.matches_exact(Modifiers::NONE);
+                        let backward = *key == Key::Tab && modifiers.shift_only();
+                        if !forward && !backward {
+                            return true;
+                        }
+                        toggled = true;
+                        if !*repeat {
+                            match (dialog, forward) {
+                                (0, _) => self.confirm_focus_accept = !self.confirm_focus_accept,
+                                (1, true) => self.prompt_focus = (self.prompt_focus + 1) % 3,
+                                (1, false) => self.prompt_focus = (self.prompt_focus + 2) % 3,
+                                (2, true) => self.mask_focus = (self.mask_focus + 1) % 3,
+                                (2, false) => self.mask_focus = (self.mask_focus + 2) % 3,
+                                _ => {}
+                            }
+                        }
+                        false
+                    });
+                });
+                if toggled {
+                    ui.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
+                }
+            }
             return ShortcutInput { editing, keys };
         }
         // La caja de ruta procesa Enter/Escape al dibujarse: no reservar nada.
@@ -995,6 +1079,7 @@ impl CommanderApp {
                     }
                 }
                 Key::Plus | Key::Minus => {
+                    self.mask_focus = 0;
                     self.mask = Some((self.state.active, key == Key::Plus, "*".into()))
                 }
                 Key::Insert if invert => {
@@ -1123,11 +1208,15 @@ impl CommanderApp {
         };
         let mut accept = false;
         let mut cancel = false;
+        let focus = self.prompt_focus;
+        let mut text_clicked = false;
         egui::Window::new(title)
             .collapsible(false)
             .resizable(false)
             .show(ui.ctx(), |ui| {
-                ui.memory_mut(|m| m.request_focus(prompt_text_id()));
+                if focus == 0 {
+                    ui.memory_mut(|m| m.request_focus(prompt_text_id()));
+                }
                 ui.label(label);
                 let response = ui.add_sized(
                     [220.0, 20.0],
@@ -1136,13 +1225,25 @@ impl CommanderApp {
                 if let Some(error) = &prompt.error {
                     ui.colored_label(egui::Color32::RED, error);
                 }
+                text_clicked = response.clicked();
                 let enter = response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
                 cancel = ui.input(|i| i.key_pressed(Key::Escape));
                 ui.horizontal(|ui| {
-                    accept = ui.button("Aceptar").clicked() || enter;
-                    cancel |= ui.button("Cancelar").clicked();
+                    let accept_resp = ui.button("Aceptar");
+                    let cancel_resp = ui.button("Cancelar");
+                    if focus == 1 {
+                        accept_resp.request_focus();
+                    }
+                    if focus == 2 {
+                        cancel_resp.request_focus();
+                    }
+                    accept = accept_resp.clicked() || enter;
+                    cancel |= cancel_resp.clicked();
                 });
             });
+        if text_clicked {
+            self.prompt_focus = 0;
+        }
 
         if cancel {
             ui.memory_mut(|m| m.surrender_focus(prompt_text_id()));
@@ -1219,6 +1320,7 @@ impl CommanderApp {
                 })
                 .collect();
 
+            let focus_accept = self.confirm_focus_accept;
             egui::Window::new(title)
                 .collapsible(false)
                 .resizable(false)
@@ -1243,8 +1345,15 @@ impl CommanderApp {
                         });
                     ui.separator();
                     ui.horizontal(|ui| {
-                        accept = ui.button("Aceptar").clicked();
-                        cancel = ui.button("Cancelar").clicked();
+                        let accept_resp = ui.button("Aceptar");
+                        let cancel_resp = ui.button("Cancelar");
+                        if focus_accept {
+                            accept_resp.request_focus();
+                        } else {
+                            cancel_resp.request_focus();
+                        }
+                        accept = accept_resp.clicked();
+                        cancel = cancel_resp.clicked() || ui.input(|i| i.key_pressed(Key::Escape));
                     });
                 });
         }
@@ -1291,7 +1400,9 @@ impl CommanderApp {
                             format!("{} error(es) hasta ahora", progress.errors.len()),
                         );
                     }
-                    cancel = ui.button("Cancelar").clicked();
+                    let cancel_resp = ui.button("Cancelar");
+                    cancel_resp.request_focus();
+                    cancel = cancel_resp.clicked() || ui.input(|i| i.key_pressed(Key::Escape));
                 });
             if cancel {
                 job.cancel();
@@ -1335,6 +1446,16 @@ impl CommanderApp {
 }
 
 impl CommanderApp {
+    /// Cierra el pane de terminal y libera su shell (RC-016/RC-023).
+    fn close_terminal(&mut self, ui: &egui::Ui) {
+        self.terminal_open = false;
+        self.terminal_active = false;
+        self.terminal_reveal = false;
+        self.term = None;
+        self.term_error = None;
+        ui.memory_mut(|m| m.surrender_focus(terminal_id()));
+    }
+
     /// Pane de terminal a la derecha del derecho: shell real sobre PTY.
     /// Devuelve `true` si el clic cayó dentro del pane.
     fn draw_terminal(&mut self, ui: &mut egui::Ui) -> bool {
@@ -1343,6 +1464,7 @@ impl CommanderApp {
         let width = ui.available_width();
         let height = ui.available_height();
         let mut clicked = false;
+        let mut close_requested = false;
         egui::Frame::new()
             .fill(p.surface)
             .stroke(egui::Stroke::new(
@@ -1359,7 +1481,16 @@ impl CommanderApp {
             .show(ui, |ui| {
                 let layer = ui.layer_id();
                 ui.memory_mut(|m| m.interested_in_focus(terminal_id(), layer));
-                if self.terminal_active && ui.memory(|m| m.focused()).is_none() {
+                // RC-023: activa, la terminal retiene el foco egui y todo el
+                // teclado salvo cuando se edita un texto (comandos, ruta o
+                // diálogo), que conserva su propio ámbito.
+                let editing_text = matches!(ui.memory(|m| m.focused()), Some(id)
+                    if id == command_line_id()
+                        || id == panel::path_input_id(PanelSide::Left)
+                        || id == panel::path_input_id(PanelSide::Right)
+                        || id == prompt_text_id()
+                        || id == mask_text_id());
+                if self.terminal_active && !editing_text {
                     ui.memory_mut(|m| m.request_focus(terminal_id()));
                 }
                 ui.set_width((width - 20.0).max(0.0));
@@ -1372,6 +1503,19 @@ impl CommanderApp {
                             .family(egui::FontFamily::Name("rc-bold".into())),
                     );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        // RC-023: cerrar en la esquina superior derecha,
+                        // pegado al distintivo ACTIVO.
+                        let close_resp = theme::tool(ui, Icon::Close, "Cerrar terminal", true);
+                        if close_resp.clicked() {
+                            close_requested = true;
+                        }
+                        #[cfg(test)]
+                        ui.data_mut(|data| {
+                            data.insert_temp(
+                                egui::Id::unique("test-terminal-close-rect"),
+                                close_resp.rect,
+                            )
+                        });
                         if active {
                             egui::Frame::new()
                                 .fill(p.badge)
@@ -1429,7 +1573,7 @@ impl CommanderApp {
                     && !self.favorites.is_open()
                     && self.job.is_none()
                     && !egui::Popup::is_any_open(ui.ctx())
-                    && ui.memory(|m| m.focused()) == Some(terminal_id());
+                    && !editing_text;
                 if focused {
                     let events = ui.input(|i| i.events.clone());
                     for event in events {
@@ -1527,6 +1671,9 @@ impl CommanderApp {
                     flush(&painter, &mut x, &mut run_text, run_style);
                 }
             });
+        if close_requested {
+            self.close_terminal(ui);
+        }
         clicked
     }
 
@@ -1684,7 +1831,13 @@ impl CommanderApp {
         if focused == Some(panel::path_input_id(PanelSide::Right)) {
             self.state.active = PanelSide::Right;
         }
-        if self.terminal_active && focused.is_some() && focused != Some(terminal_id()) {
+        // Solo un texto en edición (ruta o línea de comandos) cede la
+        // terminal; cualquier otro foco conserva el tipeo exclusivo (RC-023).
+        let editing_text = matches!(focused, Some(id)
+            if id == command_line_id()
+                || id == panel::path_input_id(PanelSide::Left)
+                || id == panel::path_input_id(PanelSide::Right));
+        if self.terminal_active && editing_text {
             self.terminal_active = false;
         }
         for (side, action) in [
@@ -2487,6 +2640,165 @@ mod tests {
         }
         assert!(found, "salida de la shell no llegó a la pantalla");
         assert_eq!(app.state.left.path, left);
+        drop(app);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn confirm_dialog_focuses_buttons_and_tab_cycles_between_them() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("confirm-tab");
+        std::fs::write(left.join("a.txt"), b"datos").unwrap();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right));
+        ready(&ctx, &mut app);
+        app.state.left.selected = app
+            .state
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "a.txt");
+        app.prepare(OperationKind::Delete);
+        assert!(app.pending.is_some(), "status: {}", app.state.status);
+        ready(&ctx, &mut app);
+        assert!(app.confirm_focus_accept);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert!(!app.confirm_focus_accept);
+        key(&ctx, &mut app, Key::Tab, Modifiers::SHIFT);
+        assert!(app.confirm_focus_accept);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert!(!app.confirm_focus_accept);
+        // Enter sobre Cancelar enfocado: no borra nada.
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        assert!(app.pending.is_none());
+        assert!(left.join("a.txt").exists());
+        // Escape también cancela, y al reabrir el foco vuelve a Aceptar.
+        app.prepare(OperationKind::Delete);
+        assert!(app.pending.is_some(), "status: {}", app.state.status);
+        ready(&ctx, &mut app);
+        assert!(app.confirm_focus_accept);
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert!(app.pending.is_none());
+        assert!(left.join("a.txt").exists());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn prompt_tab_cycles_text_and_buttons_without_switching_panel() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        key(&ctx, &mut app, Key::F7, Modifiers::NONE);
+        assert!(app.prompt.is_some());
+        assert_eq!(app.prompt_focus, 0);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.prompt_focus, 1);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.prompt_focus, 2);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.prompt_focus, 0);
+        assert_eq!(app.state.active, PanelSide::Left);
+        // Enter sobre Cancelar enfocado cierra sin crear nada.
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        assert!(app.prompt.is_none());
+        assert_eq!(app.state.status, "Diálogo cancelado");
+    }
+
+    #[test]
+    fn mask_tab_cycles_text_and_buttons() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        ready(&ctx, &mut app);
+        key(&ctx, &mut app, Key::Plus, Modifiers::NONE);
+        assert!(app.mask.is_some());
+        assert_eq!(app.mask_focus, 0);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.mask_focus, 1);
+        key(&ctx, &mut app, Key::Tab, Modifiers::NONE);
+        assert_eq!(app.mask_focus, 2);
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert!(app.mask.is_none());
+    }
+
+    #[test]
+    fn terminal_typing_is_exclusive_and_altgr_characters_reach_the_shell() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("terminal-exclusive");
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right));
+        app.terminal_open = true;
+        app.terminal_active = true;
+        app.terminal_reveal = true;
+        ready(&ctx, &mut app);
+        assert!(app.term.is_some(), "spawn: {:?}", app.term_error);
+        let mut rect = egui::Rect::EVERYTHING;
+        for _ in 0..80 {
+            frame(&ctx, &mut app, vec![]);
+            rect = ctx
+                .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-terminal-rect")))
+                .expect("rect de terminal dibujado");
+            if rect.right() <= 1120.0 && rect.left() >= 0.0 {
+                break;
+            }
+        }
+        click(&ctx, &mut app, rect.center());
+        assert!(app.terminal_active);
+        let selected = app.state.left.selected;
+        // `@` y `|` llegan como texto (AltGr): van a la shell sin disparar
+        // el filtro rápido ni mover el cursor del panel.
+        frame(
+            &ctx,
+            &mut app,
+            vec![egui::Event::Text("printf '@|%s\\n' ok".into())],
+        );
+        key(&ctx, &mut app, Key::Enter, Modifiers::NONE);
+        let mut found = false;
+        for _ in 0..100 {
+            std::thread::sleep(std::time::Duration::from_millis(10));
+            frame(&ctx, &mut app, vec![]);
+            if app
+                .term
+                .as_ref()
+                .is_some_and(|t| t.all_text().contains("@|ok"))
+            {
+                found = true;
+                break;
+            }
+        }
+        assert!(found, "los caracteres AltGr no llegaron a la shell");
+        assert_eq!(app.state.left.selected, selected);
+        assert!(app.state.left.filter.is_empty());
+        drop(app);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn terminal_close_button_closes_the_pane() {
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("terminal-close");
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right));
+        app.terminal_open = true;
+        app.terminal_active = true;
+        app.terminal_reveal = true;
+        ready(&ctx, &mut app);
+        assert!(app.term.is_some(), "spawn: {:?}", app.term_error);
+        let mut close_rect = egui::Rect::EVERYTHING;
+        for _ in 0..80 {
+            frame(&ctx, &mut app, vec![]);
+            close_rect = ctx
+                .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-terminal-close-rect")))
+                .expect("rect de cierre dibujado");
+            let term_rect = ctx
+                .data(|d| d.get_temp::<egui::Rect>(egui::Id::unique("test-terminal-rect")))
+                .expect("rect de terminal dibujado");
+            if close_rect.right() <= 1120.0 && term_rect.left() >= 0.0 {
+                break;
+            }
+        }
+        click(&ctx, &mut app, close_rect.center());
+        assert!(!app.terminal_open);
+        assert!(!app.terminal_active);
+        assert!(app.term.is_none());
         drop(app);
         std::fs::remove_dir_all(base).unwrap();
     }

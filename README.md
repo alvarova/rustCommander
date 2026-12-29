@@ -3,7 +3,7 @@
 Prototipo de administrador de archivos de dos paneles en Rust, basado en el
 comportamiento observable de Total Commander 11.51 x64.
 
-**Estado:** prototipo v0.1.0, no release estable. Compilación y pruebas verificadas
+**Estado:** prototipo v0.1.2, no release estable. Compilación y pruebas verificadas
 en Linux; macOS y Windows aún no validados. **Usar carpetas de prueba:** el borrado
 es permanente, sin papelera ni rollback. Ver [estado actual](Docs/project/STATUS.md).
 

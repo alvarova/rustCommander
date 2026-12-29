@@ -18,7 +18,8 @@ fn main() -> eframe::Result<()> {
     match args.first().map(String::as_str) {
         Some("--version") => {
             println!(
-                "RustCommander 0.1.0 (reference Total Commander {})",
+                "RustCommander {} (reference Total Commander {})",
+                env!("CARGO_PKG_VERSION"),
                 rc_core::REFERENCE_VERSION
             );
             return Ok(());

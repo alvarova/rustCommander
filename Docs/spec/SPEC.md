@@ -36,7 +36,11 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
   desde el índice 0, incluso si las pulsaciones llegan juntas en un frame.
   Los eventos de teclado se ejecutan en su orden original una sola vez, sin
   compartirlos con la navegación de foco de widgets. Menús/diálogos abiertos y
-  edición de comandos aíslan el teclado de los paneles.
+  edición de comandos aíslan el teclado de los paneles. Al mostrarse un diálogo,
+  el foco va a sus botones (Aceptar en la confirmación de operaciones, Cancelar
+  en la ventana de progreso); Tab/Shift+Tab los cicla sin salir del diálogo,
+  Enter/Space activa el botón enfocado y Escape cancela. En el prompt de nombre
+  y en la máscara el ciclo es texto → Aceptar/Aplicar → Cancelar.
   Se incluyen línea de comandos y barra de estado. `Tab` cambia de panel sin repetición de
   tecla; `↑/↓` mueve el cursor y se detiene en la primera/última fila, sin
   navegación circular (también `cm_SelectPrevious`/`cm_SelectNext`).
@@ -125,7 +129,13 @@ ruta superior de cada panel es editable: Enter navega a la ruta escrita si es
 un directorio existente (si no, muestra error sin navegar) y Escape cancela;
 mientras se edita, los atajos de panel no actúan.
 El botón Terminal abre/cierra un tercer panel con la shell del sistema sobre
-un PTY en el directorio del panel activo al abrir. Una barra horizontal sobre
+un PTY en el directorio del panel activo al abrir. El pane lleva además un
+botón de cierre (×) en la esquina superior derecha, pegado al distintivo
+ACTIVO, equivalente al botón Terminal de la toolbar. Con la terminal activa,
+todo el teclado va exclusivamente a la shell: texto (letras, números y
+caracteres generados con AltGr u otras combinaciones, como `@` o `|`), teclas
+de control y combinaciones; solo un texto en edición (ruta, línea de comandos
+o diálogo) conserva su propio ámbito y le cede el foco. Una barra horizontal sobre
 la línea de comandos permite desplazar los tres paneles. Tab (sin modificadores)
 cicla izquierdo → derecho → terminal → izquierdo y revela el panel activo;
 sin terminal, alterna los dos paneles de archivos. La emulación VT es parcial,
