@@ -910,7 +910,7 @@ impl CommanderApp {
                         | Key::ArrowRight
                         | Key::F3
                         | Key::F4 => modifiers.matches_exact(Modifiers::CTRL),
-                        Key::F5 | Key::F6 | Key::F8 | Key::Backspace => {
+                        Key::F5 | Key::F6 | Key::F8 | Key::Delete | Key::Backspace => {
                             modifiers.matches_exact(Modifiers::CTRL)
                                 || modifiers.matches_exact(Modifiers::SHIFT)
                                 || modifiers.matches_exact(Modifiers::NONE)
@@ -1177,7 +1177,7 @@ impl CommanderApp {
                 Key::F5 => self.prepare(OperationKind::Copy),
                 Key::F6 if self.state.left.path == self.state.right.path => self.start_rename(),
                 Key::F6 => self.prepare(OperationKind::Move),
-                Key::F8 => self.prepare(self.delete_kind(modifiers.shift)),
+                Key::F8 | Key::Delete => self.prepare(self.delete_kind(modifiers.shift)),
                 Key::F10 => self.close(ui),
                 Key::Enter => {
                     if self.state.command_line.trim().is_empty() {
@@ -2800,6 +2800,52 @@ mod tests {
         assert!(!app.terminal_active);
         assert!(app.term.is_none());
         drop(app);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn delete_key_prepares_same_as_f8_and_ignores_parent_entry() {
+        // RC-024: Supr equivale a F8 sobre seleccionados/marcados, pero
+        // nunca sobre la entrada padre `..`.
+        let ctx = egui::Context::default();
+        let (base, left, right) = real_dirs("delete-key");
+        std::fs::write(left.join("a.txt"), b"datos").unwrap();
+        let mut app = CommanderApp::new(AppState::new(left.clone(), right));
+        ready(&ctx, &mut app);
+        assert_eq!(
+            app.state.left.selected_entry().map(|e| e.name.as_str()),
+            Some("..")
+        );
+        key(&ctx, &mut app, Key::Delete, Modifiers::NONE);
+        assert!(
+            app.pending.is_none(),
+            "Supr sobre `..` no debe preparar nada: {}",
+            app.state.status
+        );
+        app.state.left.selected = app
+            .state
+            .left
+            .entries
+            .iter()
+            .position(|e| e.name == "a.txt");
+        key(&ctx, &mut app, Key::Delete, Modifiers::NONE);
+        let expected = app.delete_kind(false);
+        assert_eq!(
+            app.pending.as_ref().map(|p| p.operation.kind),
+            Some(expected)
+        );
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert!(app.pending.is_none());
+        assert!(left.join("a.txt").exists());
+        // F8 sigue preparando la misma operación.
+        key(&ctx, &mut app, Key::F8, Modifiers::NONE);
+        assert_eq!(
+            app.pending.as_ref().map(|p| p.operation.kind),
+            Some(expected)
+        );
+        key(&ctx, &mut app, Key::Escape, Modifiers::NONE);
+        assert!(app.pending.is_none());
+        assert!(left.join("a.txt").exists());
         std::fs::remove_dir_all(base).unwrap();
     }
 

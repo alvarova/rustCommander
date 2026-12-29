@@ -56,6 +56,7 @@ actualización y se da por cerrada.
 | RC-016 (2026-12-28): test workspace, fmt, Clippy, build y spec-check | OK — core 33/33, UI 40/40; spec 2/2 |
 | RC-005 iteración (2026-12-28): ídem | OK — `rc-core`: 32/32; `rc-ui`: 31/31 (9 tests UI nuevos: Shift+selección —flecha/Pg/Fin/Inicio— y teclas º) |
 | RC-023 v0.1.2 (2026-12-29): test workspace, fmt, Clippy, build, `--version` y spec-check | OK — `rc-core`: 38/38; `rc-ui`: 52/52 (1 live ignorado; 6 tests nuevos); `--version` → 0.1.2 |
+| RC-024 (2026-12-29): test workspace, fmt, Clippy, build y spec-check | OK — `rc-core`: 39/39; `rc-ui`: 53/53 (1 test nuevo en cada crate) |
 
 Nota de entorno: `cargo` requiere anteponer `$HOME/.cargo/bin` al `PATH` del shell.
 
@@ -84,6 +85,8 @@ en tema claro. Tema oscuro y scroll horizontal manual se verificaron solo con
 egui headless. No se ejecutaron operaciones destructivas.
 
 ## Cambios de esta iteración
+
+- RC-024: la entrada `..` queda siempre primera en cualquier modo de orden (antes el refresco tras una operación la hundía al final de los directorios al ordenar por tamaño o fecha) y Supr equivale a F8 para borrar la selección o las marcas, nunca sobre `..`. [Tarea](tasks/RC-024.md). 92 pruebas (39 core, 53 UI; 1 nueva en cada crate), fmt, Clippy, build y spec-check OK; cotejo visual nativo pendiente.
 
 - RC-023 (v0.1.2): foco TAB dentro de los diálogos (confirmación sobre los botones, con Escape para cancelar; prompt y máscara texto→botones; progreso enfoca Cancelar), terminal con tipeo exclusivo salvo texto en edición y botón × de cierre pegado a ACTIVO. [Tarea](tasks/RC-023.md). 90 pruebas (38 core, 52 UI; 6 nuevas), fmt, Clippy, build, `--version` 0.1.2 y [spec-check 2/2](../analysis/verification/spec-check-1798548695.md) OK; cotejo visual nativo pendiente.
 

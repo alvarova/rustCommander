@@ -106,7 +106,8 @@ pub enum SortMode {
 }
 
 /// Lee un directorio, ordena las carpetas primero (como Total Commander) y
-/// devuelve también la ruta padre como primera entrada `..`.
+/// devuelve también la ruta padre como primera entrada `..`, siempre
+/// primero sin importar el modo de orden (RC-024).
 pub fn read_directory(path: &Path, sort: SortMode) -> std::io::Result<Vec<Entry>> {
     read_directory_with_hidden(path, sort, true)
 }
@@ -118,16 +119,17 @@ pub fn read_directory_with_hidden(
     sort: SortMode,
     show_hidden: bool,
 ) -> std::io::Result<Vec<Entry>> {
-    let mut entries = Vec::new();
-    if let Some(parent) = path.parent().filter(|parent| *parent != path) {
-        entries.push(Entry {
+    let parent = path
+        .parent()
+        .filter(|parent| *parent != path)
+        .map(|parent| Entry {
             name: "..".to_owned(),
             path: parent.to_path_buf(),
             kind: EntryKind::Directory,
             size: 0,
             modified: None,
         });
-    }
+    let mut entries = Vec::new();
     for item in fs::read_dir(path)? {
         let item = item?;
         if let Ok(entry) = Entry::from_path(item.path())
@@ -161,6 +163,11 @@ pub fn read_directory_with_hidden(
                 .then_with(|| a.name.cmp(&b.name)),
         }
     });
+    // RC-024: `..` no participa del ordenamiento; va siempre primero
+    // (por tamaño o fecha caía al final de los directorios tras refrescar).
+    if let Some(parent) = parent {
+        entries.insert(0, parent);
+    }
     Ok(entries)
 }
 
@@ -212,5 +219,44 @@ mod tests {
             modified: None,
         };
         assert_eq!(entry.extension(), "txt");
+    }
+
+    #[test]
+    fn parent_entry_stays_first_in_every_sort_mode() {
+        // RC-024: `..` no debe hundirse al final de los directorios al
+        // ordenar por tamaño (size 0) o fecha (sin modificación).
+        let base = std::env::temp_dir().join(format!(
+            "rc-fs-parent-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(base.join("zeta")).unwrap();
+        std::fs::create_dir_all(base.join("alfa")).unwrap();
+        std::fs::write(base.join("big.bin"), vec![0u8; 100]).unwrap();
+        std::fs::write(base.join("small.txt"), b"x").unwrap();
+        for sort in [
+            SortMode::Name,
+            SortMode::Extension,
+            SortMode::Size,
+            SortMode::Modified,
+        ] {
+            let entries = read_directory(&base, sort).unwrap();
+            assert_eq!(
+                entries.first().map(|e| e.name.as_str()),
+                Some(".."),
+                "{sort:?}"
+            );
+            assert_eq!(entries[0].kind, EntryKind::Directory);
+        }
+        // El orden real entre entradas se conserva (archivos por tamaño).
+        let by_size = read_directory(&base, SortMode::Size).unwrap();
+        let names: Vec<&str> = by_size.iter().map(|e| e.name.as_str()).collect();
+        let big = names.iter().position(|n| *n == "big.bin").unwrap();
+        let small = names.iter().position(|n| *n == "small.txt").unwrap();
+        assert!(big < small, "por tamaño: {names:?}");
+        std::fs::remove_dir_all(base).unwrap();
     }
 }

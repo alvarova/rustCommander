@@ -22,7 +22,7 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
 ## Outputs
 
 - GUI: menú desplegable (Archivo, Editar, Comandos, Opciones, Ayuda), dos paneles
-  ordenados (directorios primero) con columnas `Nombre`, `Tamaño` y `Modificado`
+  ordenados (directorios primero, con `..` siempre primera en cualquier modo de orden) con columnas `Nombre`, `Tamaño` y `Modificado`
   (fecha UTC `AAAA-MM-DD`) alineadas y ordenables por clic, con cabecera fija
   verticalmente. Orden por extensión disponible en Editar.
   Nombres largos truncados con elipsis, iconos de tipo y tooltip de ruta completa;
@@ -51,7 +51,7 @@ Expone una GUI nativa (eframe/egui) y un modo headless para verificar casos.
   se pinta azul (gris en el inactivo) y los elementos marcados verde, sin
   asteriscos. Mientras la línea de comandos tiene foco solo actúan `Intro`
   (ejecuta comando) y `Escape`.
-  `F5`/`F6`/`F8` preparan copiar/mover/borrar con confirmación; rechazan `..`,
+  `F5`/`F6`/`F8` (Supr equivale a F8) preparan copiar/mover/borrar con confirmación; rechazan `..`,
   alias origen-destino y destino descendiente, y exigen confirmación explícita
   para sobrescribir ([ADR-0002](../decisions/0002-ops-safety.md)).
   El plan confirmado se ejecuta en un hilo dedicado, con ventana de progreso por

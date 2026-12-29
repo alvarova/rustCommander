@@ -35,6 +35,7 @@ actualización) y [evidencia RC-008](../analysis/verification/rc-008-2026-12-23.
 | [RC-021](tasks/RC-021.md) | P1 | Implementada (headless; visual X11 parcial) | Favoritos de ubicación por panel | Menú, guardar nombre/ruta/nota, persistencia, abrir y administrar favoritos |
 | [RC-022](tasks/RC-022.md) | P1 | Implementada (Linux/GVFS, SFTP real de solo lectura) | Aceptar URI SFTP/SMB montadas desde la barra de ruta | Resolver el montaje local y abrir panel solicitante sin alterar el otro |
 | [RC-023](tasks/RC-023.md) | P1 | Implementada (headless; visual pendiente) | Foco TAB en diálogos, terminal exclusiva y botón cerrar pane (v0.1.2) | Confirmación enfoca botones y Tab cicla Aceptar/Cancelar; terminal activa recibe todo el teclado salvo textos en edición; × junto a ACTIVO |
+| [RC-024](tasks/RC-024.md) | P1 | Implementada (tests; visual pendiente) | `..` siempre primero y Supr = F8 | `..` primera en todo modo de orden tras refrescar; Supr prepara el borrado igual que F8 y nunca sobre `..` |
 
 ## Cómo tomar una tarea
 
